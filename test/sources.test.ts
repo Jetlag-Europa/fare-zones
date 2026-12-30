@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { type StopPoint, toStops } from "../src/sources/london.ts";
 import { SOURCES } from "../src/sources/index.ts";
-import { toNetworks, zonesOfStop } from "../src/sources/switzerland.ts";
+import { type Link, toNetworks, zonesOfStops } from "../src/sources/switzerland.ts";
 
 test("London: one stop for each station, with all its zones", () => {
   const point = (commonName: string, zone: string | null, lat = 51.5, lon = -0.1): StopPoint => ({
@@ -28,51 +28,81 @@ test("London: one stop for each station, with all its zones", () => {
   );
 });
 
-test("Switzerland: a stop is in the zones its short links are in", () => {
-  // Stettbach is on the border; Zürich HB isn't, however far its trains go.
-  assert.deepEqual(zonesOfStop([["110"], ["121"], ["120", "121", "122"]]), ["110", "121"]);
-  assert.deepEqual(zonesOfStop([["110"], ["110", "154"], ["110", "121"]]), ["110"]);
-  // Only expresses stop in Rupperswil.
-  const express = [
-    ["510", "511"],
-    ["511", "530"],
-    ["511", "530", "550"],
-    ["530", "571"],
-  ];
-  assert.deepEqual(zonesOfStop(express), ["511", "530"]);
-  // The bus stop in front of it tells which one it is, unless it is in quite another zone.
-  assert.deepEqual(zonesOfStop(express, ["511"]), ["511"]);
-  assert.deepEqual(zonesOfStop([["75", "76"]], ["180"]), ["75", "76", "180"]);
-  assert.deepEqual(zonesOfStop([["110"]], ["121"]), ["110"]);
+/** Stops a kilometer apart, but for those with a name ending in "bus", beside the one before. */
+function zonesOf(links: Record<string, string>): Record<string, string> {
+  const all = Object.entries(links).map(
+    ([stops, zones]): Link => ({ stops: stops.split(" - "), zones: zones.split("/") }),
+  );
+  const ids = [...new Set(all.flatMap((link) => link.stops))].sort();
+  let lat = 47;
+  const places = new Map(
+    ids.map((id) => [id, { lng: 8, lat: (lat += id.endsWith("bus") ? 0.001 : 0.01) }]),
+  );
+  const zones = zonesOfStops(all, places);
+  return Object.fromEntries(ids.map((id) => [id, zones.get(id)!.toSorted().join("/")]));
+}
+
+test("Switzerland: links within one zone tell which ones a stop is in", () => {
+  const zones = zonesOf({
+    "HB - Oerlikon": "110",
+    "HB - Uitikon": "110/154",
+    "HB - Stettbach": "110",
+    "Dübendorf - Stettbach": "121",
+    "Stettbach - Winterthur": "120/121/122",
+  });
+  assert.equal(zones.HB, "110");
+  assert.equal(zones.Stettbach, "110/121");
 });
 
-test("Switzerland: a station with only links across a border is in the zone of its bus stop", () => {
-  const plan = "https://lod.opentransportdata.swiss/zoningplan/zvv/zvv-abo-amp-billett";
-  const row = (name: string, lng: string, codes: string) => ({
-    ...{ id: name, name, lng, lat: "47.3", plan, codes },
+test("Switzerland: a stop with only links across a border is on its other side", () => {
+  const zones = zonesOf({
+    "Kempten - Wetzikon": "132",
+    "Hinwil - Wetzikon": "132/133",
+    // A stop beside it doesn't matter then.
+    "Hinwil bus - Kempten": "132",
   });
-  const [zvv] = toNetworks(
-    [
-      row("Hinwil", "8.84", "132/133"),
-      row("Hinwil, Bahnhof", "8.841", "133"),
-      row("Hinwil, Far away", "8.85", "132"),
-    ],
-    [],
-  );
-  assert.deepEqual(
-    zvv!.stops.map((s) => s.zones),
-    [["133"], ["133"], ["132"]],
+  assert.equal(zones.Hinwil, "133");
+});
+
+test("Switzerland: all stops of a village in two zones are in both", () => {
+  const zones = zonesOf({
+    "Horw - Mattli": "10",
+    "Badi - Mattli": "10/21",
+    "Badi - Obermatt": "10/21",
+    "Obermatt - Station": "10/21",
+    "Station - Stansstad": "21",
+  });
+  assert.deepEqual([zones.Badi, zones.Obermatt], ["10/21", "10/21"]);
+});
+
+test("Switzerland: a stop its links tell nothing of is in the zones of those beside it", () => {
+  const links = { "Stammheim - Winterthur": "120/161/162", "Winterthur - Zürich": "110/120" };
+  assert.equal(zonesOf({ ...links, "Stammheim bus - Waltalingen": "162" }).Stammheim, "162");
+  // Unless a link tells otherwise, or nothing tells which are right.
+  const village = {
+    "Passionsplatz - Selzach": "201/250",
+    "Bellach - Passionsplatz": "201",
+    "Altreu - Passionsplatz": "250",
+    "Schildmatte - Selzach": "201/250",
+    "Bellach - Schildmatte": "201",
+    "Bellach - Selzach bus": "201",
+  };
+  assert.equal(zonesOf(village).Selzach, "201/250");
+  assert.equal(zonesOf(links).Stammheim, "120/161/162");
+  assert.equal(
+    zonesOf({ ...links, "Stammheim bus - Waltalingen": "959" }).Stammheim,
+    "120/161/162/959",
   );
 });
 
 test("Switzerland: networks with the zones that have stops, by name where there is one", () => {
   const plan = "https://lod.opentransportdata.swiss/zoningplan/zvv/zvv-abo-amp-billett";
-  const hb = { id: "8503000", name: "Zürich HB", lng: "8.54021", lat: "47.37818", plan };
   const networks = toNetworks(
     [
-      { ...hb, codes: "110" },
-      { ...hb, codes: "110/154" },
+      { plan, stops: "8503000/8503006", codes: "110" },
+      { plan, stops: "8503000/8503001", codes: "110/154" },
     ],
+    [{ id: "8503000", name: "Zürich HB", lng: "8.54021", lat: "47.37818" }],
     [
       { plan, code: "110", name: "Zürich" },
       { plan, code: "1001", name: "Adliswil" },

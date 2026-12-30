@@ -31,10 +31,11 @@ test("writes networks and lists them", async () => {
     { name: "Zoo", lng: 8.123456789, lat: 47.1, zones: ["1"] },
     { name: "Border", lng: 8.2, lat: 47.2, zones: ["10", "1"] },
   ];
-  const network: Network = { ...net("a", stops), zones: [{ code: "10" }, { code: "1" }] };
+  const zones = [{ code: "10" }, { code: "1", name: "Center" }];
+  const network: Network = { ...net("a", stops), modes: ["rail"], zones };
   assert.deepEqual(await collect([source(() => [network])], dir, { today }), []);
   assert.deepEqual(await file("a"), {
-    ...{ id: "a", name: "A", zones: [{ code: "1" }, { code: "10" }] },
+    ...{ id: "a", name: "A", zones: [{ code: "1", name: "Center" }, { code: "10" }] },
     stops: [
       ["Border", 8.2, 47.2, "1/10"],
       ["Zoo", 8.12346, 47.1, "1"],
@@ -43,7 +44,11 @@ test("writes networks and lists them", async () => {
   assert.deepEqual(await readIndex(dir), [
     {
       ...{ id: "a", name: "A", bounds: [8.12346, 47.1, 8.2, 47.2], zones: 2, stops: 2 },
-      ...{ updated: today, source: { id: "s", name: "Source s", url: "https://example.org" } },
+      ...{
+        modes: ["rail"],
+        updated: today,
+        source: { id: "s", name: "Source s", url: "https://example.org" },
+      },
     },
   ]);
 });

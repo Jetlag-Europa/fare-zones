@@ -7,15 +7,39 @@ Which public transport stops are in which fare zone, as files the
 - **Updates:** the Collect workflow runs every Monday and commits what is new.
 - **Covered:** London (TfL), and all 18 fare networks of Switzerland and Liechtenstein (NOVA).
 
-## Files
+## Format
 
-- `v1/networks.json` lists the networks, each with the `bounds` its stops are in (west, south,
-  east, north) and, where not all are, the `modes` of transport that are in its zones.
-- `v1/networks/<id>.json` has the `zones` of a network, some with a name, and its `stops` as
-  `[name, longitude, latitude, zones]`. A stop on a border is in both zones: `"2/3"`.
+This is what the Map Creator relies on. Where the data comes from and how its zones are worked
+out can change at any time; this can't. `test/collect.test.ts` checks it.
 
-Maps are saved with ids such as `zvv:110`, so the id of a network never changes. What would
-break the Map Creator goes to `v2/`.
+`v1/networks.json` lists the networks, to tell which ones to load:
+
+```json
+{ "networks": [{ "id": "zvv", "name": "ZVV", "bounds": [8.363, 47.17465, 8.94276, 47.69149] }] }
+```
+
+- `bounds`: the box all its stops are in, as west, south, east, north.
+- `modes`: the kinds of transport that are in its zones. Left out when all are.
+- `zones` and `stops`: how many. `updated`: the day it was last collected. `source`: from where.
+
+`v1/networks/<id>.json` has one network:
+
+```json
+{
+  "id": "zvv",
+  "name": "ZVV",
+  "zones": [{ "code": "110", "name": "Zürich" }, { "code": "121" }],
+  "stops": [["Stettbach", 8.59614, 47.39722, "110/121"]]
+}
+```
+
+- `zones`: some have no name.
+- `stops`: name, longitude, latitude and zones. A stop in several zones has a slash between them:
+  a ticket for either is valid there.
+
+Every website may load these files. Maps are saved with ids such as `zvv:110`, so the id of a
+network never changes. New fields may be added to `v1/`; what would break the Map Creator goes to
+`v2/`, next to it.
 
 ## When Collect fails
 

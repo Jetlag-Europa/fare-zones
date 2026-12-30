@@ -39,12 +39,14 @@ PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 const FARES = "GRAPH <https://lindas.admin.ch/sbb/nova>";
 const STOPS = "GRAPH <https://lindas.admin.ch/sbb/didok>";
 
-/** The zones of every link of a stop to another one, each combination once. */
-const LINKS = `SELECT DISTINCT ?id ?name ?lng ?lat ?plan ?codes WHERE {
-{ SELECT ?s ?link ?plan (GROUP_CONCAT(DISTINCT ?code; separator="/") AS ?codes) WHERE {
+/** Every link between two stops, with the zones a ticket for it is needed for. */
+const LINKS = `SELECT ?plan (GROUP_CONCAT(DISTINCT ?id; separator="/") AS ?stops) (GROUP_CONCAT(DISTINCT ?code; separator="/") AS ?codes) WHERE {
 ${PLAN_VALUES}
 ${FARES} { ?link gtfs:stop ?s ; otd:zone ?z . ?z otd:zoningPlan ?plan ; schema:identifier ?code }
-} GROUP BY ?s ?link ?plan }
+${STOPS} { ?s schema:identifier ?id }
+} GROUP BY ?link ?plan`;
+const PLACES = `SELECT DISTINCT ?id ?name ?lng ?lat WHERE {
+${FARES} { ?link gtfs:stop ?s }
 ${STOPS} { ?s schema:identifier ?id ; schema:name ?name ; geo:long ?lng ; geo:lat ?lat }
 }`;
 const NAMES = `SELECT ?plan ?code ?name WHERE { ${PLAN_VALUES} ${FARES} { ?z otd:zoningPlan ?plan ; schema:identifier ?code ; rdfs:label ?name } }`;
@@ -76,58 +78,107 @@ function metersBetween(a: Position, b: Position): number {
 }
 
 type Position = Pick<Stop, "lng" | "lat">;
-/** The zones of each link of a stop to another one. */
-type Links = readonly (readonly string[])[];
+type Place = Omit<Stop, "zones">;
 
-/** The zones the links within one zone are in. A stop on a border has such links on both sides. */
-const zonesWithin = (links: Links): string[] => [
-  ...new Set(links.filter((zones) => zones.length === 1).flat()),
-];
+/** From one stop to another: a ticket for it needs all these zones. */
+export interface Link {
+  /** Ids of both stops. */
+  stops: readonly string[];
+  zones: readonly string[];
+}
+
+const unique = (zones: readonly string[]): string[] => [...new Set(zones)];
+
+/** The zones most links share. */
+function usualZones(links: readonly Link[]): string[] {
+  const uses = Map.groupBy(
+    links.flatMap((link) => link.zones),
+    (zone) => zone,
+  );
+  const most = Math.max(...[...uses.values()].map((own) => own.length));
+  return [...uses].flatMap(([zone, own]) => (own.length === most ? zone : []));
+}
 
 /**
- * The zones a stop is in. NOVA only has those of its links, and a link into the next zone is in
- * both. So the links within one zone decide. Where only trains stop, all links may be longer:
- * then it is in the zones of the bus stops beside it, `beside`, or else in those most links share.
+ * The zones each stop is in, by its id. NOVA only has those of the links, so it takes, in this
+ * order, whatever is known:
+ * 1. The zones of its links within one zone. A stop on a border has such links on both sides.
+ * 2. The other zone of its links across a border: one from zone 132 that needs 132 and 133 ends
+ *    in 133 only, as 132 would do otherwise.
+ * 3. The zones of the stops beside it, if its links have them too.
+ * 4. The zones most of its links share: rather one too many than one missing.
  */
-export function zonesOfStop(links: Links, beside: readonly string[] = []): string[] {
-  const within = zonesWithin(links);
-  if (within.length > 0) return within;
-  const uses = Map.groupBy(links.flat(), (zone) => zone);
-  const shared = [...new Set(beside)].filter((zone) => uses.has(zone));
-  if (shared.length > 0) return shared;
-  const most = Math.max(...[...uses.values()].map((own) => own.length));
-  const usual = [...uses].flatMap(([zone, own]) => (own.length === most ? zone : []));
-  // Nothing tells which are right when they have none in common.
-  return [...new Set([...usual, ...beside])];
-}
+export function zonesOfStops(
+  links: readonly Link[],
+  places: ReadonlyMap<string, Position>,
+): Map<string, string[]> {
+  const linksOf = new Map<string, Link[]>([...places.keys()].map((id) => [id, []]));
+  for (const link of links) for (const id of link.stops) linksOf.get(id)?.push(link);
+  const known = new Map<string, string[]>();
+  /** Adds what `find` tells of the stops nothing is known of yet. */
+  const learn = (find: (own: readonly Link[], id: string) => string[]): void => {
+    const found = [...linksOf].flatMap(([id, own]): [string, string[]][] => {
+      const zones = known.has(id) || own.length === 0 ? [] : unique(find(own, id));
+      return zones.length > 0 ? [[id, zones]] : [];
+    });
+    for (const [id, zones] of found) known.set(id, zones);
+  };
 
-/** The stops of one network with their zones. */
-function toStops(rows: readonly Row[]): Stop[] {
-  const stops = [...Map.groupBy(rows, (row) => row.id).values()].map((own) => {
-    const { name = "", lng, lat } = own[0]!;
-    const links = own.map(({ codes = "" }) => codes.split("/"));
-    return { name, lng: Number(lng), lat: Number(lat), links, within: zonesWithin(links) };
+  learn((own) => own.flatMap(({ zones }) => (zones.length === 1 ? zones : [])));
+
+  /** For each link that needs two zones, those that the stop at its other end isn't in. */
+  const acrossBorder = (own: readonly Link[], id: string): string[][] =>
+    own.flatMap(({ stops, zones }) => {
+      if (zones.length !== 2) return [];
+      const theirs = known.get(stops.find((other) => other !== id) ?? "") ?? [];
+      return [zones.filter((zone) => !theirs.includes(zone))];
+    });
+
+  // Some villages are in two zones as a whole, and so are all links there: Hergiswil in 10 and
+  // 21. Then the next stop isn't in one of them only.
+  learn((own, id) => {
+    const across = acrossBorder(own, id);
+    return across.every((zones) => zones.length === 1) ? across.flat() : [];
   });
-  const known = stops.filter((stop) => stop.within.length > 0);
-  return stops.map(({ links, within, ...stop }) => {
-    if (within.length > 0) return { ...stop, zones: within };
-    const beside = known.filter((other) => metersBetween(stop, other) <= BESIDE_METERS);
-    const zones = zonesOfStop(
-      links,
-      beside.flatMap((other) => other.within),
+
+  learn((own, id) => {
+    const place = places.get(id)!;
+    const beside = [...known].flatMap(([other, zones]) =>
+      metersBetween(place, places.get(other)!) <= BESIDE_METERS ? zones : [],
     );
-    return { ...stop, zones };
+    const shared = beside.filter((zone) => own.some((link) => link.zones.includes(zone)));
+    // Nothing tells which are right when they have none in common, or a link tells otherwise.
+    return shared.length > 0
+      ? [...shared, ...acrossBorder(own, id).flatMap((zones) => (zones.length === 1 ? zones : []))]
+      : [...usualZones(own), ...beside];
   });
+  return known;
 }
 
-export function toNetworks(links: readonly Row[], names: readonly Row[]): Network[] {
+export function toNetworks(
+  links: readonly Row[],
+  places: readonly Row[],
+  names: readonly Row[],
+): Network[] {
+  const placeOf = new Map(
+    places.map(({ id = "", name = "", lng, lat }): [string, Place] => [
+      id,
+      { name, lng: Number(lng), lat: Number(lat) },
+    ]),
+  );
   const linksOf = Map.groupBy(links, (row) => row.plan);
   const namesOf = Map.groupBy(names, (row) => row.plan);
   return Object.entries(NETWORKS).map(([id, [name, plan]]): Network => {
-    const stops = toStops(linksOf.get(PLANS + plan) ?? []);
+    const own = (linksOf.get(PLANS + plan) ?? []).map(
+      ({ stops = "", codes = "" }): Link => ({ stops: stops.split("/"), zones: codes.split("/") }),
+    );
+    const stops = [...zonesOfStops(own, placeOf)].map(([stop, zones]) => ({
+      ...placeOf.get(stop)!,
+      zones,
+    }));
     const named = new Map((namesOf.get(PLANS + plan) ?? []).map((row) => [row.code, row.name]));
     // A plan also lists zones that no stop is in, such as all of the canton's municipalities.
-    const zones = [...new Set(stops.flatMap((stop) => stop.zones))].map((code) => {
+    const zones = unique(stops.flatMap((stop) => stop.zones)).map((code) => {
       const name = named.get(code);
       return { code, ...(name && { name }) };
     });
@@ -143,5 +194,5 @@ export const switzerland: Source = {
   id: "nova",
   name: "opentransportdata.swiss",
   url: "https://opentransportdata.swiss/",
-  collect: async () => toNetworks(await ask(LINKS), await ask(NAMES)),
+  collect: async () => toNetworks(await ask(LINKS), await ask(PLACES), await ask(NAMES)),
 };
