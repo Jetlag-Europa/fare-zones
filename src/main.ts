@@ -18,7 +18,8 @@ if (unknown.length > 0) {
   process.exit(2);
 }
 const sources = SOURCES.filter(({ id }) => positionals.length === 0 || positionals.includes(id));
+console.log(`Collecting from ${sources.length} sources`);
 const problems = await collect(sources, "public", { isTrusted: values.trust });
+console.log(problems.length > 0 ? `\n${problems.length} problems:` : "\nAll collected");
 for (const problem of problems) console.error(problem);
-console.log(problems.length > 0 ? `${problems.length} problems` : "All collected");
 process.exitCode = problems.length > 0 ? 1 : 0;

@@ -5,6 +5,15 @@ const PAUSE_MS = 30_000;
 /** TfL can take more than a minute. There is no hurry. */
 const TIMEOUT_MS = 180_000;
 
+/** What a service says is wrong, on one line. Often it is a whole page. */
+const gist = (body: Buffer) =>
+  body
+    .toString("utf8", 0, 5000)
+    .replace(/<[^>]*>|\s+/g, " ")
+    .replace(/ +/g, " ")
+    .trim()
+    .slice(0, 100);
+
 /** The answer, trying again when a service is busy or down for a moment. */
 export async function fetchFile(url: string, init: RequestInit = {}): Promise<Buffer> {
   for (let attempt = 1; ; attempt++) {
@@ -16,9 +25,11 @@ export async function fetchFile(url: string, init: RequestInit = {}): Promise<Bu
       });
       const body = Buffer.from(await res.arrayBuffer());
       if (res.ok) return body;
-      throw new Error(`HTTP ${res.status} ${body.toString("utf8", 0, 200)}`);
+      throw new Error(`HTTP ${res.status} ${gist(body)}`);
     } catch (err) {
-      if (attempt === TRIES) throw new Error(`${new URL(url).host}: ${String(err)}`);
+      const problem = `${new URL(url).host}: ${String(err)}`;
+      if (attempt === TRIES) throw new Error(problem);
+      console.log(`  Trying again in ${PAUSE_MS / 1e3} s. ${problem}`);
       await sleep(PAUSE_MS);
     }
   }

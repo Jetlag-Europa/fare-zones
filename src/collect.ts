@@ -22,24 +22,33 @@ export async function collect(
 ): Promise<string[]> {
   const index = new Map((await readStatus(dir)).map((network) => [network.id, network]));
   const problems: string[] = [];
+  const report = (problem: string) => {
+    problems.push(problem);
+    console.log(`✗ ${problem}`);
+  };
   const waiting = [...sources];
   const next = async (): Promise<void> => {
     const source = waiting.shift();
     if (!source) return;
     await collectOne(source).catch((err: unknown) =>
-      problems.push(`${source.name}: ${err instanceof Error ? err.message : String(err)}`),
+      report(`${source.name}: ${err instanceof Error ? err.message : String(err)}`),
     );
     return next();
   };
   const collectOne = async ({ id: sourceId, name: sourceName, url, collect }: Source) => {
+    const start = Date.now();
     const networks: Network[] = await collect();
+    const seconds = Math.round((Date.now() - start) / 1e3);
+    const stopCount = networks.reduce((sum, { stops }) => sum + stops.length, 0);
+    const count = networks.length === 1 ? "1 network" : `${networks.length} networks`;
+    console.log(`${sourceName}: ${count}, ${stopCount} stops, ${seconds} s`);
     for (const network of networks) {
       const { id, name, zones, stops } = network;
       const wrong = isTrusted
         ? problemsOf(network)
         : problemsOf(network, index.get(id), await readZones(dir, id));
       if (wrong.length > 0) {
-        problems.push(`${name}: ${wrong.join(", ")}`);
+        report(`${name}: ${wrong.join(", ")}`);
         continue;
       }
       await writeNetwork(dir, network);
@@ -53,7 +62,7 @@ export async function collect(
     }
     for (const { id, name, source } of index.values()) {
       const isGone = source.id === sourceId && !networks.some((network) => network.id === id);
-      if (isGone) problems.push(`${name}: no longer collected`);
+      if (isGone) report(`${name}: no longer collected`);
     }
   };
   await Promise.all(Array.from({ length: AT_ONCE }, next));

@@ -71,7 +71,7 @@ many zones and stops it has, and where they are from.
 
 ## When Collect fails
 
-GitHub sends an email. The log says what was wrong; that network stays as it was, all others are
+GitHub sends an email. The log ends with what was wrong; that network stays as it was, all others are
 updated. The usual reasons:
 
 - **"5 stops instead of 10"**: look at the source. When it is right, run Collect again with
