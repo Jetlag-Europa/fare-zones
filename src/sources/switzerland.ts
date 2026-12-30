@@ -65,30 +65,66 @@ async function ask(query: string): Promise<Row[]> {
   );
 }
 
+/** A bus stop this close is in front of the station, in meters. */
+const BESIDE_METERS = 150;
+
+/** Meters between two stops, good enough at such distances. */
+function metersBetween(a: Position, b: Position): number {
+  const perDegree = 111_320;
+  const x = (a.lng - b.lng) * Math.cos((a.lat * Math.PI) / 180);
+  return Math.hypot(x, a.lat - b.lat) * perDegree;
+}
+
+type Position = Pick<Stop, "lng" | "lat">;
+/** The zones of each link of a stop to another one. */
+type Links = readonly (readonly string[])[];
+
+/** The zones the links within one zone are in. A stop on a border has such links on both sides. */
+const zonesWithin = (links: Links): string[] => [
+  ...new Set(links.filter((zones) => zones.length === 1).flat()),
+];
+
 /**
- * The zones a stop is in. NOVA only has those of each link to another stop, and a link into
- * the next zone is in both. So the links within one zone decide. A stop on a border has such
- * links on both sides, and is in both.
+ * The zones a stop is in. NOVA only has those of its links, and a link into the next zone is in
+ * both. So the links within one zone decide. Where only trains stop, all links may be longer:
+ * then it is in the zones of the bus stops beside it, `beside`, or else in those most links share.
  */
-export function zonesOfStop(links: readonly (readonly string[])[]): string[] {
-  const within = links.filter((zones) => zones.length === 1).flat();
-  if (within.length > 0) return [...new Set(within)];
-  // Only expresses stop there. Their links go through many zones, but most through its own.
+export function zonesOfStop(links: Links, beside: readonly string[] = []): string[] {
+  const within = zonesWithin(links);
+  if (within.length > 0) return within;
   const uses = Map.groupBy(links.flat(), (zone) => zone);
+  const shared = [...new Set(beside)].filter((zone) => uses.has(zone));
+  if (shared.length > 0) return shared;
   const most = Math.max(...[...uses.values()].map((own) => own.length));
-  return [...uses].flatMap(([zone, own]) => (own.length === most ? zone : []));
+  const usual = [...uses].flatMap(([zone, own]) => (own.length === most ? zone : []));
+  // Nothing tells which are right when they have none in common.
+  return [...new Set([...usual, ...beside])];
+}
+
+/** The stops of one network with their zones. */
+function toStops(rows: readonly Row[]): Stop[] {
+  const stops = [...Map.groupBy(rows, (row) => row.id).values()].map((own) => {
+    const { name = "", lng, lat } = own[0]!;
+    const links = own.map(({ codes = "" }) => codes.split("/"));
+    return { name, lng: Number(lng), lat: Number(lat), links, within: zonesWithin(links) };
+  });
+  const known = stops.filter((stop) => stop.within.length > 0);
+  return stops.map(({ links, within, ...stop }) => {
+    if (within.length > 0) return { ...stop, zones: within };
+    const beside = known.filter((other) => metersBetween(stop, other) <= BESIDE_METERS);
+    const zones = zonesOfStop(
+      links,
+      beside.flatMap((other) => other.within),
+    );
+    return { ...stop, zones };
+  });
 }
 
 export function toNetworks(links: readonly Row[], names: readonly Row[]): Network[] {
   const linksOf = Map.groupBy(links, (row) => row.plan);
   const namesOf = Map.groupBy(names, (row) => row.plan);
   return Object.entries(NETWORKS).map(([id, [name, plan]]): Network => {
-    const byStop = Map.groupBy(linksOf.get(PLANS + plan) ?? [], (row) => row.id);
-    const stops = [...byStop.values()].map((rows): Stop => {
-      const { name = "", lng, lat } = rows[0]!;
-      const zones = zonesOfStop(rows.map(({ codes = "" }) => codes.split("/")));
-      return { name, lng: Number(lng), lat: Number(lat), zones };
-    });
+    const stops = toStops(linksOf.get(PLANS + plan) ?? []);
     const named = new Map((namesOf.get(PLANS + plan) ?? []).map((row) => [row.code, row.name]));
     // A plan also lists zones that no stop is in, such as all of the canton's municipalities.
     const zones = [...new Set(stops.flatMap((stop) => stop.zones))].map((code) => {

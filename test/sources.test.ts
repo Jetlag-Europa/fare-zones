@@ -40,6 +40,29 @@ test("Switzerland: a stop is in the zones its short links are in", () => {
     ["530", "571"],
   ];
   assert.deepEqual(zonesOfStop(express), ["511", "530"]);
+  // The bus stop in front of it tells which one it is, unless it is in quite another zone.
+  assert.deepEqual(zonesOfStop(express, ["511"]), ["511"]);
+  assert.deepEqual(zonesOfStop([["75", "76"]], ["180"]), ["75", "76", "180"]);
+  assert.deepEqual(zonesOfStop([["110"]], ["121"]), ["110"]);
+});
+
+test("Switzerland: a station with only links across a border is in the zone of its bus stop", () => {
+  const plan = "https://lod.opentransportdata.swiss/zoningplan/zvv/zvv-abo-amp-billett";
+  const row = (name: string, lng: string, codes: string) => ({
+    ...{ id: name, name, lng, lat: "47.3", plan, codes },
+  });
+  const [zvv] = toNetworks(
+    [
+      row("Hinwil", "8.84", "132/133"),
+      row("Hinwil, Bahnhof", "8.841", "133"),
+      row("Hinwil, Far away", "8.85", "132"),
+    ],
+    [],
+  );
+  assert.deepEqual(
+    zvv!.stops.map((s) => s.zones),
+    [["133"], ["133"], ["132"]],
+  );
 });
 
 test("Switzerland: networks with the zones that have stops, by name where there is one", () => {
