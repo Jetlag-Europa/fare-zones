@@ -17,7 +17,8 @@ const stopsIn = (count: number): Stop[] =>
     ...{ name: `Stop ${i}`, lng: 8 + i / 100, lat: 47, zones: ["1"] },
   }));
 const net = (id: string, stops: Stop[]): Network => ({
-  ...{ id, name: id.toUpperCase(), zones: [{ code: "1", name: "Center" }], stops },
+  ...{ id, name: id.toUpperCase(), modes: ["rail", "bus"] },
+  ...{ zones: [{ id: "1", code: "1", name: "Center" }], stops },
 });
 const source = (networks: () => Network[], id = "s"): Source => ({
   ...{ id, name: `Source ${id}`, url: "https://example.org", collect: async () => networks() },
@@ -26,29 +27,35 @@ const today = "2026-12-30";
 const file = async (id: string) =>
   JSON.parse(await readFile(join(dir, `v1/networks/${id}.json`), "utf8"));
 
+// The Map Creator reads exactly this.
 test("writes networks and lists them", async () => {
   const stops: Stop[] = [
-    { name: "Zoo", lng: 8.123456789, lat: 47.1, zones: ["1"] },
-    { name: "Border", lng: 8.2, lat: 47.2, zones: ["10", "1"] },
+    { name: "Zoo", lng: 8.123456789, lat: 47.1, zones: ["1"], modes: ["bus", "rail"] },
+    { name: "Border", lng: 8.2, lat: 47.2, zones: ["10", "2b"], modes: ["rail"] },
+    { name: "Border", lng: 8.2, lat: 47.2, zones: ["10"], modes: ["bus"] },
+    { name: "Border", lng: 8.2, lat: 47.2, zones: ["10"], modes: ["bus"] },
   ];
-  const zones = [{ code: "10" }, { code: "1", name: "Center" }];
-  const network: Network = { ...net("a", stops), modes: ["rail"], zones };
-  assert.deepEqual(await collect([source(() => [network])], dir, { today }), []);
+  const zones = [
+    { id: "2b", code: "2B'" },
+    { id: "1", code: "1", name: "Center" },
+    { id: "10", name: "Coast" },
+  ];
+  assert.deepEqual(
+    await collect([source(() => [{ ...net("a", stops), zones }])], dir, { today }),
+    [],
+  );
   assert.deepEqual(await file("a"), {
-    ...{ id: "a", name: "A", zones: [{ code: "1", name: "Center" }, { code: "10" }] },
+    ...{ id: "a", name: "A", modes: ["rail", "bus"], zones },
     stops: [
-      ["Border", 8.2, 47.2, "1/10"],
-      ["Zoo", 8.12346, 47.1, "1"],
+      ["Border", 8.2, 47.2, ["10"], ["bus"]],
+      ["Border", 8.2, 47.2, ["2b", "10"], ["rail"]],
+      ["Zoo", 8.12346, 47.1, ["1"]],
     ],
   });
   assert.deepEqual(await readIndex(dir), [
     {
-      ...{ id: "a", name: "A", bounds: [8.12346, 47.1, 8.2, 47.2], zones: 2, stops: 2 },
-      ...{
-        modes: ["rail"],
-        updated: today,
-        source: { id: "s", name: "Source s", url: "https://example.org" },
-      },
+      ...{ id: "a", name: "A", bounds: [8.12346, 47.1, 8.2, 47.2], zones: 3, stops: 4 },
+      ...{ updated: today, source: { id: "s", name: "Source s", url: "https://example.org" } },
     },
   ]);
 });
@@ -94,7 +101,22 @@ test("never takes what is broken, trusted or not", async () => {
     net("nowhere", [...good, { name: "X", lng: NaN, lat: 47, zones: ["1"] }]),
     net("nameless", [...good, { name: "", lng: 8, lat: 47, zones: ["1"] }]),
     net("unknown", [...good, { name: "X", lng: 8, lat: 47, zones: ["2"] }]),
-    { ...net("slash", good), zones: [{ code: "1" }, { code: "2/3" }] },
+    {
+      ...net("slash", good),
+      zones: [
+        { id: "1", code: "1" },
+        { id: "2/3", code: "2" },
+      ],
+    },
+    { ...net("nothing", good), zones: [{ id: "1" }] },
+    {
+      ...net("unused", good),
+      zones: [
+        { id: "1", code: "1" },
+        { id: "2", code: "2" },
+      ],
+    },
+    net("boat", [...good, { name: "X", lng: 8, lat: 47, zones: ["1"], modes: ["ferry"] }]),
   ];
   const problems = await collect([source(() => bad)], dir, { isTrusted: true });
   assert.equal(problems.length, bad.length);

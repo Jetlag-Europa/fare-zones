@@ -1,5 +1,6 @@
 import { fetchText } from "../fetch.ts";
-import type { Network, Source, Stop } from "../types.ts";
+import { inOrder, metersBetween } from "../read/stations.ts";
+import { MODES, type Network, type Source, type Stop } from "../types.ts";
 
 const LINDAS_URL = "https://lindas.admin.ch/query";
 const NOVA = "https://lod.opentransportdata.swiss";
@@ -69,13 +70,6 @@ async function ask(query: string): Promise<Row[]> {
 
 /** A bus stop this close is in front of the station, in meters. */
 const BESIDE_METERS = 150;
-
-/** Meters between two stops, good enough at such distances. */
-function metersBetween(a: Position, b: Position): number {
-  const perDegree = 111_320;
-  const x = (a.lng - b.lng) * Math.cos((a.lat * Math.PI) / 180);
-  return Math.hypot(x, a.lat - b.lat) * perDegree;
-}
 
 type Position = Pick<Stop, "lng" | "lat">;
 type Place = Omit<Stop, "zones">;
@@ -178,11 +172,11 @@ export function toNetworks(
     }));
     const named = new Map((namesOf.get(PLANS + plan) ?? []).map((row) => [row.code, row.name]));
     // A plan also lists zones that no stop is in, such as all of the canton's municipalities.
-    const zones = unique(stops.flatMap((stop) => stop.zones)).map((code) => {
+    const zones = inOrder(stops.flatMap((stop) => stop.zones)).map((code) => {
       const name = named.get(code);
-      return { code, ...(name && { name }) };
+      return { id: code, code, ...(name && { name }) };
     });
-    return { id, name, zones, stops };
+    return { id, name, modes: MODES, zones, stops };
   });
 }
 

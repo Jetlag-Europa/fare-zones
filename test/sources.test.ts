@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { type StopPoint, toStops } from "../src/sources/london.ts";
+import { MODES } from "../src/types.ts";
 import { SOURCES } from "../src/sources/index.ts";
 import { type Link, toNetworks, zonesOfStops } from "../src/sources/switzerland.ts";
 
@@ -111,7 +112,12 @@ test("Switzerland: networks with the zones that have stops, by name where there 
   assert.deepEqual(
     networks.find((n) => n.id === "zvv"),
     {
-      ...{ id: "zvv", name: "ZVV", zones: [{ code: "110", name: "Zürich" }] },
+      ...{
+        id: "zvv",
+        name: "ZVV",
+        modes: MODES,
+        zones: [{ id: "110", code: "110", name: "Zürich" }],
+      },
       stops: [{ name: "Zürich HB", lng: 8.54021, lat: 47.37818, zones: ["110"] }],
     },
   );

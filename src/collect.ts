@@ -8,6 +8,9 @@ interface Options {
   today?: string;
 }
 
+/** Most of the time goes into waiting, but some need a gigabyte of memory. */
+const AT_ONCE = 3;
+
 /**
  * Collects these sources into `dir`. A network that looks wrong, or didn't come, stays as it
  * was, and those of other sources aren't touched. Resolves to what is wrong.
@@ -19,16 +22,19 @@ export async function collect(
 ): Promise<string[]> {
   const index = new Map((await readIndex(dir)).map((network) => [network.id, network]));
   const problems: string[] = [];
-  for (const { id: sourceId, name: sourceName, url, collect } of sources) {
-    let networks: Network[];
-    try {
-      networks = await collect();
-    } catch (err) {
-      problems.push(`${sourceName}: ${err instanceof Error ? err.message : String(err)}`);
-      continue;
-    }
+  const waiting = [...sources];
+  const next = async (): Promise<void> => {
+    const source = waiting.shift();
+    if (!source) return;
+    await collectOne(source).catch((err: unknown) =>
+      problems.push(`${source.name}: ${err instanceof Error ? err.message : String(err)}`),
+    );
+    return next();
+  };
+  const collectOne = async ({ id: sourceId, name: sourceName, url, collect }: Source) => {
+    const networks: Network[] = await collect();
     for (const network of networks) {
-      const { id, name, modes, zones, stops } = network;
+      const { id, name, zones, stops } = network;
       const wrong = problemsOf(network, isTrusted ? undefined : index.get(id));
       if (wrong.length > 0) {
         problems.push(`${name}: ${wrong.join(", ")}`);
@@ -36,7 +42,7 @@ export async function collect(
       }
       await writeNetwork(dir, network);
       const listed: Listed = {
-        ...{ id, name, bounds: boundsOf(stops), ...(modes && { modes }) },
+        ...{ id, name, bounds: boundsOf(stops) },
         ...{ zones: zones.length, stops: stops.length, updated: today },
         source: { id: sourceId, name: sourceName, url },
       };
@@ -46,7 +52,8 @@ export async function collect(
       const isGone = source.id === sourceId && !networks.some((network) => network.id === id);
       if (isGone) problems.push(`${name}: no longer collected`);
     }
-  }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE }, next));
   await writeIndex(
     dir,
     [...index.values()].sort((a, b) => (a.id < b.id ? -1 : 1)),

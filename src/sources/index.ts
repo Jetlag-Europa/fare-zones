@@ -1,6 +1,16 @@
-import { london } from "./london.ts";
-import { switzerland } from "./switzerland.ts";
 import type { Source } from "../types.ts";
+import { dach } from "./dach.ts";
+import { london } from "./london.ts";
+import { northAmerica } from "./northAmerica.ts";
+import { northernEurope } from "./northernEurope.ts";
+import { oceania } from "./oceania.ts";
+import { southernEurope } from "./southernEurope.ts";
+import { easternEurope } from "./easternEurope.ts";
+import { switzerland } from "./switzerland.ts";
 
-/** Everything that is collected. A new source is one file and one entry here. */
-export const SOURCES: readonly Source[] = [london, switzerland];
+/** Everything that is collected. */
+export const SOURCES: readonly Source[] = [
+  ...[london, switzerland],
+  ...[...northernEurope, ...dach, ...southernEurope, ...easternEurope],
+  ...[...northAmerica, ...oceania],
+];

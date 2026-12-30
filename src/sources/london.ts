@@ -58,14 +58,14 @@ export const london: Source = {
       points.push(...(JSON.parse(text) as StopPoint[]));
     }
     const stops = toStops(points);
-    const codes = [...new Set(stops.flatMap((s) => s.zones))];
+    const codes = [...new Set(stops.flatMap((s) => s.zones))].sort();
     return [
       {
         id: "london",
         name: "London",
         // Any ticket is valid on all buses and trams.
         modes: ["rail", "suburban", "metro"],
-        zones: codes.map((code) => ({ code })),
+        zones: codes.map((code) => ({ id: code, code })),
         stops,
       },
     ];

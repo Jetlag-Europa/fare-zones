@@ -2,12 +2,16 @@
 export type Bounds = [west: number, south: number, east: number, north: number];
 
 /** Kinds of transport, as the Map Creator calls them. */
-export type Mode = "rail" | "suburban" | "metro" | "tram" | "ferry" | "cable" | "bus";
+export const MODES = ["rail", "suburban", "metro", "tram", "ferry", "cable", "bus"] as const;
+export type Mode = (typeof MODES)[number];
 
+/** Has a `code`, a `name` or both. */
 export interface Zone {
-  /** What is on the zone map: "110". */
-  code: string;
-  /** Where that is: "Zürich". None where people only know the number. */
+  /** Never changes nor means another area later: maps are saved with it, such as "zvv:110". */
+  id: string;
+  /** What is on the zone map: "110", "2B'". */
+  code?: string;
+  /** Where that is: "Zürich". */
   name?: string;
 }
 
@@ -15,17 +19,21 @@ export interface Stop {
   name: string;
   lng: number;
   lat: number;
-  /** Codes of its zones: several for a stop on a border, where a ticket for either is valid. */
+  /** Ids of its zones: several for a stop on a border, where a ticket for either is valid. */
   zones: string[];
+  /** What stops there, where the source tells: the train station can be in another zone than the
+   * bus stop in front of it. */
+  modes?: Mode[];
 }
 
 /** Who sells tickets by zone. */
 export interface Network {
-  /** Never changes: maps are saved with ids of zones such as "zvv:110". */
+  /** Never changes: maps are saved with it. */
   id: string;
   name: string;
-  /** Kinds of transport that are in its zones; all when left out. */
-  modes?: Mode[];
+  /** Kinds of transport that its zones hold for, also those that stops are missing of. */
+  modes: readonly Mode[];
+  /** In the order people know them. */
   zones: Zone[];
   stops: Stop[];
 }
@@ -45,7 +53,6 @@ export interface Listed {
   name: string;
   /** The box all its stops are in. */
   bounds: Bounds;
-  modes?: Mode[];
   /** How many. */
   zones: number;
   stops: number;

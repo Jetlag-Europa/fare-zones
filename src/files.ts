@@ -2,31 +2,39 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { page } from "./page.ts";
-import type { Bounds, Listed, Network, Stop } from "./types.ts";
+import { type Bounds, type Listed, type Mode, MODES, type Network, type Stop } from "./types.ts";
 
 /** About a meter. */
 const degrees = (value: number) => Math.round(value * 1e5) / 1e5;
-const byCode = new Intl.Collator("en", { numeric: true });
+const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** An array with an entry on each line, for changes to be easy to read in Git. */
 const lines = (entries: readonly unknown[]) =>
   `[\n${entries.map((entry) => JSON.stringify(entry)).join(",\n")}\n]`;
 
-/**
- * A network's zones and stops. Stops are rows, as thousands of them would repeat the keys.
- * They are always in the same order.
- */
-export function networkFile({ id, name, zones, stops }: Network): string {
+/** A stop as a row, as thousands of them would repeat the keys. */
+type Row = [name: string, lng: number, lat: number, zones: string[], modes?: Mode[]];
+
+/** A network's zones and stops, always in the same order. */
+export function networkFile({ id, name, modes, zones, stops }: Network): string {
+  const place = new Map(zones.map((zone, i) => [zone.id, i]));
   const rows = stops
-    .map((s): [string, number, number, string] => [
-      ...([s.name, degrees(s.lng), degrees(s.lat)] as const),
-      s.zones.toSorted(byCode.compare).join("/"),
-    ])
-    .sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1] || a[2] - b[2]));
-  const sorted = zones.toSorted((a, b) => byCode.compare(a.code, b.code));
+    .map((stop): Row => {
+      const own = MODES.filter((mode) => stop.modes?.includes(mode));
+      const isAll = own.length === 0 || modes.every((mode) => own.includes(mode));
+      return [
+        ...([stop.name, degrees(stop.lng), degrees(stop.lat)] as const),
+        [...new Set(stop.zones)].sort((a, b) => place.get(a)! - place.get(b)!),
+        ...(isAll ? ([] as const) : ([own] as const)),
+      ];
+    })
+    .map((row) => ({ row, line: JSON.stringify(row) }))
+    .sort((a, b) => compare(a.row[0], b.row[0]) || compare(a.line, b.line))
+    .filter(({ line }, i, all) => line !== all[i - 1]?.line);
   return `{"id":${JSON.stringify(id)},"name":${JSON.stringify(name)},
-"zones":${lines(sorted)},
-"stops":${lines(rows)}}
+"modes":${JSON.stringify(MODES.filter((mode) => modes.includes(mode)))},
+"zones":${lines(zones)},
+"stops":[\n${rows.map(({ line }) => line).join(",\n")}\n]}
 `;
 }
 
