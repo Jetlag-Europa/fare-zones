@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - name: Collect
         run: node src/main.ts ${{ inputs.trust && '--trust' || '' }}
       # What went well is worth keeping when something else didn't.
