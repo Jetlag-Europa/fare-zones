@@ -1,8 +1,0 @@
-[Unit]
-Description=Get the fare zones GitHub Actions collected
-After=network-online.target
-
-[Service]
-Type=oneshot
-WorkingDirectory=%h/projects/fare-zones
-ExecStart=/usr/bin/git pull --ff-only --quiet

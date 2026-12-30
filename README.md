@@ -44,14 +44,6 @@ Needs Node 22.18 or later. `pnpm install`, then `npm run check` for types, forma
 Cloudflare Workers serves `public/` as static files (`wrangler.jsonc`), and deploys every push to
 `main` by itself. The address https://fare-zones.jl-e.org is a custom domain of that Worker.
 
-`docker compose up -d` serves the same files with Caddy behind Traefik instead, for a server of
-your own. `deploy/` has a timer that pulls once a day:
-
-```sh
-ln -s ~/projects/fare-zones/deploy/fare-zones-pull.{service,timer} ~/.config/systemd/user/
-systemctl --user daemon-reload && systemctl --user enable --now fare-zones-pull.timer
-```
-
 ## Licences of the data
 
 - London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights.
