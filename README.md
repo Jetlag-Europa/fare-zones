@@ -41,16 +41,16 @@ Needs Node 22.18 or later. `pnpm install`, then `npm run check` for types, forma
 
 ## Hosting
 
-`docker compose up -d` serves `public/` with Caddy behind Traefik. The timer in `deploy/` pulls
-once a day:
+Cloudflare Workers serves `public/` as static files (`wrangler.jsonc`), and deploys every push to
+`main` by itself. The address https://fare-zones.jl-e.org is a custom domain of that Worker.
+
+`docker compose up -d` serves the same files with Caddy behind Traefik instead, for a server of
+your own. `deploy/` has a timer that pulls once a day:
 
 ```sh
 ln -s ~/projects/fare-zones/deploy/fare-zones-pull.{service,timer} ~/.config/systemd/user/
 systemctl --user daemon-reload && systemctl --user enable --now fare-zones-pull.timer
 ```
-
-It also works as a Cloudflare Pages project without a build command, with `public` as its output
-directory: `public/_headers` is for that.
 
 ## Licences of the data
 

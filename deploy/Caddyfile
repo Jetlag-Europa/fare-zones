@@ -3,7 +3,7 @@
 	auto_https off
 }
 
-# The same headers as public/_headers, which is for Cloudflare Pages.
+# The same headers as public/_headers, which is for Cloudflare.
 :8080 {
 	root * /srv
 	encode zstd gzip
