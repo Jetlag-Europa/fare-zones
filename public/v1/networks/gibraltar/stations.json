@@ -1,0 +1,15 @@
+{"id":"gibraltar","name":"Campo de Gibraltar",
+"modes":["rail","suburban","metro","tram","ferry","bus"],
+"zones":[
+{"id":"A","code":"A","name":"Arco Bahía Occidental"},
+{"id":"AB","code":"AB","name":"Arco Bahía Central"},
+{"id":"B","code":"B","name":"Arco Bahía Oriental"},
+{"id":"C","code":"C","name":"Costa Sur"},
+{"id":"D","code":"D","name":"Los Alcornocales"},
+{"id":"E","code":"E","name":"Costa Oriental"},
+{"id":"F","code":"F","name":"Costa Occidental"},
+{"id":"G","code":"G","name":"Sierra"}
+],
+"stops":[
+
+]}

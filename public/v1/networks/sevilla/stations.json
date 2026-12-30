@@ -1,0 +1,13 @@
+{"id":"sevilla","name":"Sevilla",
+"modes":["rail","suburban","metro","tram","ferry","bus"],
+"zones":[
+{"id":"A","code":"A"},
+{"id":"B","code":"B"},
+{"id":"C","code":"C"},
+{"id":"D","code":"D"},
+{"id":"E","code":"E"},
+{"id":"F","code":"F"}
+],
+"stops":[
+
+]}

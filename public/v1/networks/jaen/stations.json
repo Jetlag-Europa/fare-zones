@@ -1,0 +1,15 @@
+{"id":"jaen","name":"Jaén",
+"modes":["rail","suburban","metro","tram","ferry","bus"],
+"zones":[
+{"id":"A","code":"A"},
+{"id":"B","code":"B"},
+{"id":"BC","code":"BC","name":"Zona Frontera"},
+{"id":"C","code":"C"},
+{"id":"D","code":"D"},
+{"id":"E","code":"E"},
+{"id":"F","code":"F"},
+{"id":"G","code":"G","name":"Pol. Ind. Martos. G"}
+],
+"stops":[
+
+]}

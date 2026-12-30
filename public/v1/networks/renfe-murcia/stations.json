@@ -1,0 +1,26 @@
+{"id":"renfe-murcia","name":"Cercanías Murcia/Alicante",
+"modes":["rail","suburban"],
+"zones":[
+{"id":"1","code":"1"},
+{"id":"2","code":"2"},
+{"id":"3","code":"3"},
+{"id":"4","code":"4"},
+{"id":"5","code":"5"},
+{"id":"6","code":"6"},
+{"id":"7","code":"7"}
+],
+"stops":[
+["Alicante/Alacant-Terminal",-0.49552,38.34471,["6"],["rail"]],
+["Beniel",-0.99948,38.04486,["2"],["rail"]],
+["Callosa de Segura",-0.87457,38.12277,["2"],["rail"]],
+["Crevillente",-0.78153,38.22456,["3"],["rail"]],
+["Elche/Elx-Carrús",-0.7064,38.26898,["4"],["rail"]],
+["Elche/Elx-Parc",-0.69522,38.27178,["4"],["rail"]],
+["Murcia del Carmen",-1.13151,37.97482,["1"],["rail"]],
+["Orihuela-Miguel Hernández",-0.94461,38.07793,["2"],["rail"]],
+["San Isidro-Albatera-Catral",-0.83809,38.16702,["3"],["rail"]],
+["Sant Gabriel",-0.50869,38.32906,["5"],["rail"]],
+["Sant Vicent Centre",-0.52872,38.39465,["7"],["rail"]],
+["Torrellano",-0.58246,38.28964,["5"],["rail"]],
+["Universidad de Alicante",-0.52841,38.38417,["6"],["rail"]]
+]}
