@@ -1,6 +1,6 @@
 import { fetchText } from "../fetch.ts";
 import { inOrder, metersBetween } from "../read/stations.ts";
-import { MODES, type Network, type Source, type Stop } from "../types.ts";
+import { type Mode, MODES, type Network, type Source, type Stop } from "../types.ts";
 
 const LINDAS_URL = "https://lindas.admin.ch/query";
 const NOVA = "https://lod.opentransportdata.swiss";
@@ -46,10 +46,15 @@ ${PLAN_VALUES}
 ${FARES} { ?link gtfs:stop ?s ; otd:zone ?z . ?z otd:zoningPlan ?plan ; schema:identifier ?code }
 ${STOPS} { ?s schema:identifier ?id }
 } GROUP BY ?link ?plan`;
-const PLACES = `SELECT DISTINCT ?id ?name ?lng ?lat WHERE {
-${FARES} { ?link gtfs:stop ?s }
-${STOPS} { ?s schema:identifier ?id ; schema:name ?name ; geo:long ?lng ; geo:lat ?lat }
-}`;
+const PLACES = `SELECT ?id ?name ?lng ?lat (GROUP_CONCAT(DISTINCT ?mean; separator=" ") AS ?means) WHERE {
+{ SELECT DISTINCT ?s WHERE { ${FARES} { ?link gtfs:stop ?s } } }
+${STOPS} { ?s schema:identifier ?id ; schema:name ?name ; geo:long ?lng ; geo:lat ?lat OPTIONAL { ?s otd:meanOfTransport ?mean } }
+} GROUP BY ?id ?name ?lng ?lat`;
+/** What `meanOfTransport` ends in; all others are kinds of cable cars. */
+const MEANS: Record<string, Mode> = {
+  ...{ train: "rail", metro: "metro", tram: "tram", bus: "bus", boat: "ferry" },
+  ...{ "rack-railway": "rail" },
+};
 const NAMES = `SELECT ?plan ?code ?name WHERE { ${PLAN_VALUES} ${FARES} { ?z otd:zoningPlan ?plan ; schema:identifier ?code ; rdfs:label ?name } }`;
 
 export type Row = Record<string, string | undefined>;
@@ -155,10 +160,10 @@ export function toNetworks(
   names: readonly Row[],
 ): Network[] {
   const placeOf = new Map(
-    places.map(({ id = "", name = "", lng, lat }): [string, Place] => [
-      id,
-      { name, lng: Number(lng), lat: Number(lat) },
-    ]),
+    places.map(({ id = "", name = "", lng, lat, means = "" }): [string, Place] => {
+      const modes = means.match(/[^/ ]+(?= |$)/g)?.map((mean) => MEANS[mean] ?? "cable");
+      return [id, { name, lng: Number(lng), lat: Number(lat), ...(modes && { modes }) }];
+    }),
   );
   const linksOf = Map.groupBy(links, (row) => row.plan);
   const namesOf = Map.groupBy(names, (row) => row.plan);
