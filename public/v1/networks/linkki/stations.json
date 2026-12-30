@@ -1,0 +1,10 @@
+{"id":"linkki","name":"Linkki",
+"modes":["bus"],
+"zones":[
+{"id":"A","code":"A"},
+{"id":"B","code":"B"},
+{"id":"C","code":"C"}
+],
+"stops":[
+
+]}

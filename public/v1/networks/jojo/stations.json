@@ -1,0 +1,11 @@
+{"id":"jojo","name":"JOJO",
+"modes":["bus"],
+"zones":[
+{"id":"A","code":"A"},
+{"id":"B","code":"B"},
+{"id":"C","code":"C"},
+{"id":"D","code":"D"}
+],
+"stops":[
+
+]}

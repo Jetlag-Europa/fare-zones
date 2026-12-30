@@ -1,0 +1,16 @@
+{"id":"liemobil","name":"LIEmobil",
+"modes":["rail","suburban","metro","tram","ferry","cable","bus"],
+"zones":[
+{"id":"238","code":"238","name":"Sennwald"},
+{"id":"239","code":"239","name":"Buchs SG"},
+{"id":"300","code":"300","name":"Feldkirch"},
+{"id":"301","code":"301","name":"Schaan/Vaduz"},
+{"id":"303","code":"303","name":"Balzers"},
+{"id":"305","code":"305","name":"Malbun/Gaflei"},
+{"id":"307","code":"307","name":"Nedeln/Mauren/Eschen"},
+{"id":"380","code":"380","name":"Sargans"},
+{"id":"381","code":"381","name":"Sevelen"}
+],
+"stops":[
+["Buchs SG",9.47864,47.16841,["239"],["rail"]]
+]}

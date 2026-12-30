@@ -1,0 +1,27 @@
+{"id":"rail-runner","name":"Rail Runner",
+"modes":["rail"],
+"zones":[
+{"id":"santafe","name":"Santa Fe"},
+{"id":"nm599","name":"Santa Fe County/NM 599"},
+{"id":"kewa","name":"Kewa Pueblo"},
+{"id":"sandobenalillo","name":"Bernalillo"},
+{"id":"abq","name":"Albuquerque"},
+{"id":"lunas_belen","name":"Los Lunas and Belen"}
+],
+"stops":[
+["Belen",-106.76623,34.66331,["lunas_belen"]],
+["Bernalillo County",-106.65722,35.03028,["abq"]],
+["Downtown Albuquerque",-106.64722,35.08342,["abq"]],
+["Downtown Bernalillo",-106.54698,35.30362,["sandobenalillo"]],
+["Isleta Pueblo",-106.67321,34.94661,["abq"]],
+["Kewa",-106.32188,35.51113,["kewa"]],
+["Los Lunas",-106.73687,34.7995,["lunas_belen"]],
+["Los Ranchos/Journal Center",-106.61706,35.17625,["abq"]],
+["Montaño",-106.63232,35.13689,["abq"]],
+["Sandia Pueblo",-106.59752,35.21054,["abq"]],
+["Sandoval County/U.S. 550",-106.53872,35.31586,["sandobenalillo"]],
+["Santa Fe County/N.M. 599",-106.06069,35.5917,["nm599"]],
+["Santa Fe Depot",-105.94662,35.68467,["santafe"]],
+["South Capitol",-105.9574,35.67281,["santafe"]],
+["Zia Road",-105.95701,35.64641,["santafe"]]
+]}

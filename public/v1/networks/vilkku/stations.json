@@ -1,0 +1,12 @@
+{"id":"vilkku","name":"Vilkku",
+"modes":["bus"],
+"zones":[
+{"id":"AB","code":"AB"},
+{"id":"C","code":"C"},
+{"id":"D","code":"D"},
+{"id":"E","code":"E"},
+{"id":"F","code":"F"}
+],
+"stops":[
+
+]}

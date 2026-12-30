@@ -5,7 +5,9 @@ Which public transport stops are in which fare zone, as files the
 
 - **Data:** `public/`, served at https://fare-zones.jl-e.org. Changes of zones are in its Git history.
 - **Updates:** the Collect workflow runs every Monday and commits what is new.
-- **Covered:** London (TfL), and all 18 fare networks of Switzerland and Liechtenstein (NOVA).
+- **Covered:** more than 80 networks in Europe, North America, Australia and New Zealand, all
+  listed on https://fare-zones.jl-e.org. A region with one ticket for all of it, such as Vienna, is a
+  network with one zone.
 
 ## Format
 
@@ -103,5 +105,15 @@ Cloudflare Workers serves `public/` as static files (`wrangler.jsonc`), and depl
 
 ## Licences of the data
 
+The data belongs to the operators and authorities it is from: https://fare-zones.jl-e.org names and
+links them all. Some want to be named in a certain way:
+
 - London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights.
 - Switzerland: [opentransportdata.swiss](https://opentransportdata.swiss/en/terms-of-use/)
+- Norway: contains data under the Norwegian licence for open government data (NLOD), made available
+  by Entur AS.
+- Great Britain: contains public sector information licensed under the Open Government Licence v3.0.
+- Berlin (VBB), Helsinki (HSL), Prague (PID), Styria, Auckland, Montréal (ARTM): CC BY 4.0.
+
+Zones were taken out of the original data, joined into stations, and filled in where some were
+missing. None of the operators has anything to do with this.

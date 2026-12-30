@@ -1,0 +1,13 @@
+{"id":"perth-ftz","name":"Perth Free Transit Zone",
+"modes":["rail","bus"],
+"zones":[
+{"id":"ftz","code":"FTZ","name":"Free Transit Zone"}
+],
+"stops":[
+["City West Stn",115.8455,-31.94485,["ftz"]],
+["Claisebrook Stn",115.87219,-31.94957,["ftz"],["rail"]],
+["Elizabeth Quay Stn",115.85549,-31.95663,["ftz"],["rail"]],
+["Mciver Stn",115.86642,-31.95175,["ftz"],["rail"]],
+["Perth Stn",115.85991,-31.95125,["ftz"],["rail"]],
+["Perth Underground Stn",115.8582,-31.95146,["ftz"],["rail"]]
+]}

@@ -1,0 +1,31 @@
+{"id":"tri-rail","name":"Tri-Rail",
+"modes":["rail"],
+"zones":[
+{"id":"west-palm-beach","name":"Mangonia Park – Lake Worth Beach"},
+{"id":"delray-beach","name":"Boynton Beach – Delray Beach"},
+{"id":"pompano-beach","name":"Boca Raton – Pompano Beach"},
+{"id":"fort-lauderdale","name":"Cypress Creek – Fort Lauderdale"},
+{"id":"hollywood","name":"Fort Lauderdale Airport – Hollywood"},
+{"id":"miami","name":"Golden Glades – MiamiCentral"}
+],
+"stops":[
+["Boca Raton",-80.09903,26.3927,["pompano-beach"]],
+["Boynton Beach",-80.07059,26.55378,["delray-beach"]],
+["Cypress Creek",-80.15037,26.20119,["fort-lauderdale"]],
+["Deerfield Beach",-80.12255,26.31686,["pompano-beach"]],
+["Delray Beach",-80.09097,26.45424,["delray-beach"]],
+["Fort Lauderdale",-80.16981,26.11994,["fort-lauderdale"]],
+["Fort Lauderdale Airport",-80.16568,26.06165,["hollywood"]],
+["Golden Glades",-80.21692,25.92155,["miami"]],
+["Hialeah Market",-80.25871,25.81124,["miami"]],
+["Hollywood",-80.16766,26.01241,["hollywood"]],
+["Lake Worth Beach",-80.06913,26.61614,["west-palm-beach"]],
+["Mangonia Park",-80.07693,26.75874,["west-palm-beach"]],
+["Metrorail Transfer",-80.25962,25.84639,["miami"]],
+["Miami Airport",-80.25833,25.79594,["miami"]],
+["MiamiCentral",-80.19601,25.78097,["miami"]],
+["Opa-Locka",-80.25269,25.90004,["miami"]],
+["Pompano Beach",-80.13481,26.27229,["pompano-beach"]],
+["Sheridan Street",-80.16808,26.03222,["hollywood"]],
+["West Palm Beach",-80.06254,26.7133,["west-palm-beach"]]
+]}

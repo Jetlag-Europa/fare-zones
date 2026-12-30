@@ -1,0 +1,18 @@
+{"id":"ostfold","name":"Østfold kollektivtrafikk",
+"modes":["bus"],
+"zones":[
+{"id":"261","name":"Aremark"},
+{"id":"260","name":"Halden"},
+{"id":"265","name":"Hvaler"},
+{"id":"274","name":"Indre Østfold"},
+{"id":"275","name":"Marker"},
+{"id":"266","name":"Moss"},
+{"id":"262","name":"Nedre Glomma"},
+{"id":"263","name":"Rakkestad"},
+{"id":"267","name":"Råde"},
+{"id":"273","name":"Skiptvet"},
+{"id":"268","name":"Våler"}
+],
+"stops":[
+
+]}

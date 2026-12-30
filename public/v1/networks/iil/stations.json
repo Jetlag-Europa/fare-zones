@@ -1,0 +1,27 @@
+{"id":"iil","name":"Põhja-Eesti (IIL)",
+"modes":["bus"],
+"zones":[
+{"id":"Harju1","code":"Harju 1"},
+{"id":"Harju2","code":"Harju 2"},
+{"id":"Harju3","code":"Harju 3"},
+{"id":"Harju4A","code":"Harju 4A"},
+{"id":"Harju4B","code":"Harju 4B"},
+{"id":"Kohila","code":"Kohila"},
+{"id":"Rapla1","code":"Rapla 1"},
+{"id":"Rapla2","code":"Rapla 2"},
+{"id":"Rapla3","code":"Rapla 3"},
+{"id":"Rapla4","code":"Rapla 4"},
+{"id":"Laane1","code":"Lääne 1"},
+{"id":"Laane2","code":"Lääne 2"},
+{"id":"Laane3","code":"Lääne 3"},
+{"id":"Viru1","code":"Viru 1"},
+{"id":"Viru2","code":"Viru 2"},
+{"id":"Viru3","code":"Viru 3"},
+{"id":"Viru4","code":"Viru 4"},
+{"id":"Viru5","code":"Viru 5"},
+{"id":"Viru7","code":"Viru 7"},
+{"id":"Simuna","code":"Simuna"}
+],
+"stops":[
+
+]}

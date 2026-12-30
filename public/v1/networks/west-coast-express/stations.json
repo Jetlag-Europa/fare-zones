@@ -1,0 +1,18 @@
+{"id":"west-coast-express","name":"West Coast Express",
+"modes":["rail"],
+"zones":[
+{"id":"1","code":"1"},
+{"id":"3","code":"3"},
+{"id":"4","code":"4"},
+{"id":"5","code":"5"}
+],
+"stops":[
+["Coquitlam Central",-122.80042,49.27434,["3"]],
+["Maple Meadows",-122.66621,49.21651,["4"]],
+["Mission City",-122.3049,49.13369,["5"]],
+["Moody Centre",-122.84603,49.27801,["3"]],
+["Pitt Meadows",-122.68838,49.2258,["4"]],
+["Port Coquitlam",-122.774,49.2615,["3"]],
+["Port Haney",-122.60524,49.2122,["4"]],
+["Waterfront",-123.11177,49.28569,["1"]]
+]}
