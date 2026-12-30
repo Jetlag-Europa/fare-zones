@@ -9,8 +9,8 @@ const TIMEOUT_MS = 180_000;
 const gist = (body: Buffer) =>
   body
     .toString("utf8", 0, 5000)
-    .replace(/<[^>]*>|\s+/g, " ")
-    .replace(/ +/g, " ")
+    .replace(/<(style|script)\b.*?(<\/\1>|$)|<[^>]*>/gis, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .slice(0, 100);
 
