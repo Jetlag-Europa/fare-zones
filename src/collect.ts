@@ -1,0 +1,55 @@
+import { problemsOf } from "./check.ts";
+import { boundsOf, readIndex, writeIndex, writeNetwork } from "./files.ts";
+import type { Listed, Network, Source } from "./types.ts";
+
+interface Options {
+  /** Also takes networks that lost many stops, after somebody had a look at why. */
+  isTrusted?: boolean;
+  today?: string;
+}
+
+/**
+ * Collects these sources into `dir`. A network that looks wrong, or didn't come, stays as it
+ * was, and those of other sources aren't touched. Resolves to what is wrong.
+ */
+export async function collect(
+  sources: readonly Source[],
+  dir: string,
+  { isTrusted = false, today = new Date().toISOString().slice(0, 10) }: Options = {},
+): Promise<string[]> {
+  const index = new Map((await readIndex(dir)).map((network) => [network.id, network]));
+  const problems: string[] = [];
+  for (const { id: sourceId, name: sourceName, url, collect } of sources) {
+    let networks: Network[];
+    try {
+      networks = await collect();
+    } catch (err) {
+      problems.push(`${sourceName}: ${err instanceof Error ? err.message : String(err)}`);
+      continue;
+    }
+    for (const network of networks) {
+      const { id, name, modes, zones, stops } = network;
+      const wrong = problemsOf(network, isTrusted ? undefined : index.get(id));
+      if (wrong.length > 0) {
+        problems.push(`${name}: ${wrong.join(", ")}`);
+        continue;
+      }
+      await writeNetwork(dir, network);
+      const listed: Listed = {
+        ...{ id, name, bounds: boundsOf(stops), ...(modes && { modes }) },
+        ...{ zones: zones.length, stops: stops.length, updated: today },
+        source: { id: sourceId, name: sourceName, url },
+      };
+      index.set(id, listed);
+    }
+    for (const { id, name, source } of index.values()) {
+      const isGone = source.id === sourceId && !networks.some((network) => network.id === id);
+      if (isGone) problems.push(`${name}: no longer collected`);
+    }
+  }
+  await writeIndex(
+    dir,
+    [...index.values()].sort((a, b) => (a.id < b.id ? -1 : 1)),
+  );
+  return problems;
+}

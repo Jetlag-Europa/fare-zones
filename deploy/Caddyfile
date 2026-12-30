@@ -1,0 +1,15 @@
+{
+	admin off
+	auto_https off
+}
+
+# The same headers as public/_headers, which is for Cloudflare Pages.
+:8080 {
+	root * /srv
+	encode zstd gzip
+	header Access-Control-Allow-Origin *
+	header X-Content-Type-Options nosniff
+	header /v1/* Cache-Control "public, max-age=3600"
+	respond /_headers 404
+	file_server
+}

@@ -1,0 +1,22 @@
+{
+  "name": "fare-zones",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "collect": "node src/main.ts",
+    "trust": "node src/main.ts --trust",
+    "test": "node --test",
+    "typecheck": "tsc",
+    "format": "prettier --write .",
+    "check": "tsc && prettier --check . && node --test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "prettier": "3.5.3",
+    "typescript": "~5.9.2"
+  }
+}

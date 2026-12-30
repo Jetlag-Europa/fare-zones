@@ -1,0 +1,17 @@
+# Serves public/ at https://fare-zones.jl-e.org. Cloudflare is in front of Traefik there.
+name: fare-zones
+services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    volumes:
+      - ./public:/srv:ro
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+    healthcheck:
+      test: [CMD, wget, -qO, /dev/null, http://127.0.0.1:8080/v1/networks.json]
+      interval: 1m
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.fare-zones.rule=Host(`fare-zones.jl-e.org`)
+      - traefik.http.routers.fare-zones.tls.certresolver=cloudflare
+      - traefik.http.services.fare-zones.loadbalancer.server.port=8080
