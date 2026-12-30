@@ -23,6 +23,10 @@ type Spot = Pick<Platform, "name" | "lng" | "lat"> & {
   zones: readonly string[];
 };
 
+/** Trains first, buses last. */
+const rankOf = ({ modes = [] }: Spot) =>
+  Math.min(MODES.length, ...[...modes].map((mode) => MODES.indexOf(mode)));
+
 /**
  * One stop for all platforms of a station, or of one name side by side, in the zones of all of
  * them. But the zones of its trains are only those of the platforms where trains stop: when others
@@ -46,7 +50,9 @@ export function toStations(platforms: readonly Spot[]): Stop[] {
     station.own.push(spot);
     if (spot.station !== undefined) byId.set(spot.station, station);
   }
-  return stations.flatMap(({ first: { name, lng, lat }, own }): Stop[] => {
+  return stations.flatMap(({ own }): Stop[] => {
+    // It is called as where its trains stop, not as the bus stop beside it.
+    const { name, lng, lat } = own.toSorted((a, b) => rankOf(a) - rankOf(b))[0]!;
     const zonesFor = (mode?: Mode) => [
       ...new Set(
         own.flatMap(({ modes, zones }) =>

@@ -55,6 +55,8 @@ test("stations: all platforms together, but trains in their own zones", () => {
     { ...at, name: "Central", station: "c", zones: ["1"], modes: ["rail"] },
     { ...at, name: "Central", station: "c", zones: ["2"], modes: ["rail", "metro"] },
     { ...at, name: "Central", station: "d", zones: ["3"], modes: ["bus"] },
+    { ...at, name: "Harbor Street", station: "h", zones: ["1"], modes: ["bus"] },
+    { ...at, name: "Harbor", station: "h", zones: ["1"], modes: ["tram"] },
     { ...at, name: "Outside", zones: [], modes: ["bus"] },
     // Another village has a church, too.
     { ...at, name: "Church", zones: ["1"], modes: ["bus"] },
@@ -66,6 +68,7 @@ test("stations: all platforms together, but trains in their own zones", () => {
       ["Central", ["1", "2"], ["rail"]],
       ["Central", ["2"], ["metro"]],
       ["Central", ["3"], ["bus"]],
+      ["Harbor", ["1"], ["tram", "bus"]],
       ["Church", ["1"], ["bus"]],
       ["Church", ["2"], ["bus"]],
     ],
