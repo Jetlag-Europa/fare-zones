@@ -12,34 +12,60 @@ Which public transport stops are in which fare zone, as files the
 This is what the Map Creator relies on. Where the data comes from and how its zones are worked
 out can change at any time; this can't. `test/collect.test.ts` checks it.
 
-`v1/networks.json` lists the networks, to tell which ones to load:
+### `v1/networks.json`
+
+Which networks there are, to load only those near a map.
 
 ```json
-{ "networks": [{ "id": "zvv", "name": "ZVV", "bounds": [8.363, 47.17465, 8.94276, 47.69149] }] }
+{ "networks": [{ "id": "pid", "bounds": [13.3, 49.43, 15.61, 50.68], "buses": true }] }
 ```
 
-- `bounds`: the box all its stops are in, as west, south, east, north.
-- `modes`: the kinds of transport that are in its zones. Left out when all are.
-- `zones` and `stops`: how many. `updated`: the day it was last collected. `source`: from where.
+- `bounds`: a box around all its stops, as west, south, east, north.
+- `buses`: whether `buses.json` has any stops. Left out when not.
 
-`v1/networks/<id>.json` has one network:
+### `v1/networks/<id>/stations.json` and `buses.json`
 
 ```json
 {
-  "id": "zvv",
-  "name": "ZVV",
-  "zones": [{ "code": "110", "name": "Zürich" }, { "code": "121" }],
-  "stops": [["Stettbach", 8.59614, 47.39722, "110/121"]]
+  "id": "pid",
+  "name": "PID",
+  "modes": ["rail", "metro", "tram", "ferry", "cable", "bus"],
+  "zones": [
+    { "id": "P", "code": "P" },
+    { "id": "core", "name": "Core zone" }
+  ],
+  "stops": [
+    ["Letňany", 14.51678, 50.12597, ["P"], ["metro"]],
+    ["Roztoky u Prahy", 14.39844, 50.15968, ["1"], ["rail"]]
+  ]
 }
 ```
 
-- `zones`: some have no name.
-- `stops`: name, longitude, latitude and zones. A stop in several zones has a slash between them:
-  a ticket for either is valid there.
+- `modes`: the kinds of transport that the zones hold for, also those that stops are missing of:
+  `rail`, `suburban`, `metro`, `tram`, `ferry`, `cable`, `bus`.
+- `zones`: in the order people know them. `code` is what is on the zone map, whatever that is
+  (`2B'`, `+`), and `name` where it is. One of them can be missing.
+- `stops`: name, longitude, latitude, the ids of all its zones, and what stops there. The last is
+  left out, or `null`, when that is all `modes` of the file. A stop on a border is in several
+  zones: a ticket for either is valid there. A name can be there twice, for kinds of transport in
+  different zones.
+- Stops that only buses have are in `buses.json`: there are thousands, and most maps have none. All
+  others are in `stations.json`, also where buses stop as well or nobody knows what does.
+- Both files are always there and need nothing from each other, so it doesn't matter when one comes
+  from a cache and is older. `stations.json` has all zones, also those with only buses.
 
-Every website may load these files. Maps are saved with ids such as `zvv:110`, so the id of a
-network never changes. New fields may be added to `v1/`; what would break the Map Creator goes to
-`v2/`, next to it.
+### What never changes
+
+- Maps are saved with `<network id>:<zone id>`, such as `zvv:110`. An id never means another area
+  later, not even when it is long gone. New zones get new ids.
+- Network ids are `a-z`, `0-9` and `-`; zone ids also have capitals, `_` and `.`.
+- Old versions of the app keep reading `v1/`. They ignore fields, columns and kinds of transport
+  they don't know, so new ones may be added, but only if ignoring them does no harm. Anything else
+  goes to `v2/`, next to it.
+- A stop that isn't listed isn't known to be in any zone.
+
+`status.json` and `index.html` are for people and for Collect: when each network was collected, how
+many zones and stops it has, and where they are from.
 
 ## When Collect fails
 
@@ -47,14 +73,21 @@ GitHub sends an email. The log says what was wrong; that network stays as it was
 updated. The usual reasons:
 
 - **"5 stops instead of 10"**: look at the source. When it is right, run Collect again with
-  "Also take networks that lost many stops".
+  "Also take networks that lost many stops or changed their zones".
+- **"96 stops with other zones than before"**: the operator has new zones. When their codes mean other
+  areas now, give the zones new ids in the source first.
 - **"no longer collected"** or an HTTP error: the source has changed or is down.
 
 ## Add a source
 
-1. Write `src/sources/<name>.ts` with a `Source`: `collect` resolves to its networks.
-2. List it in `src/sources/index.ts`.
-3. Run `node src/main.ts <id>` and look at the files in `public/v1/networks/`.
+- **A GTFS feed with zones:** a few lines for `feedSource` in the file of its region, in
+  `src/sources/`. Look at what the operator writes there first: many a `zone_id` is no fare zone, and
+  some zones were given up years ago.
+- **Anything else:** a `Source` whose `collect` resolves to its networks. `src/read/` has what helps:
+  stops on the platforms of one station, zones as outlines, CSV and zip files.
+
+Then run `node src/main.ts <id>`, look at the files in `public/v1/networks/`, and compare some
+stations with the operator's own map, also on borders.
 
 The Map Creator needs no change. For a source that doesn't answer GitHub, run that same command
 elsewhere and commit the result.

@@ -47,7 +47,7 @@ export interface Source {
   collect: () => Promise<Network[]>;
 }
 
-/** A network as `networks.json` lists it, to tell which ones to load. */
+/** What is known of a network that was collected. */
 export interface Listed {
   id: string;
   name: string;
@@ -56,6 +56,8 @@ export interface Listed {
   /** How many. */
   zones: number;
   stops: number;
+  /** How many of the stops only buses have. */
+  buses: number;
   /** The day it was last collected. */
   updated: string;
   source: Pick<Source, "id" | "name" | "url">;

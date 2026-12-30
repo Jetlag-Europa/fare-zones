@@ -1,5 +1,5 @@
 import { problemsOf } from "./check.ts";
-import { boundsOf, readIndex, writeIndex, writeNetwork } from "./files.ts";
+import { boundsOf, kindOf, readStatus, readZones, writeIndex, writeNetwork } from "./files.ts";
 import type { Listed, Network, Source } from "./types.ts";
 
 interface Options {
@@ -20,7 +20,7 @@ export async function collect(
   dir: string,
   { isTrusted = false, today = new Date().toISOString().slice(0, 10) }: Options = {},
 ): Promise<string[]> {
-  const index = new Map((await readIndex(dir)).map((network) => [network.id, network]));
+  const index = new Map((await readStatus(dir)).map((network) => [network.id, network]));
   const problems: string[] = [];
   const waiting = [...sources];
   const next = async (): Promise<void> => {
@@ -35,7 +35,9 @@ export async function collect(
     const networks: Network[] = await collect();
     for (const network of networks) {
       const { id, name, zones, stops } = network;
-      const wrong = problemsOf(network, isTrusted ? undefined : index.get(id));
+      const wrong = isTrusted
+        ? problemsOf(network)
+        : problemsOf(network, index.get(id), await readZones(dir, id));
       if (wrong.length > 0) {
         problems.push(`${name}: ${wrong.join(", ")}`);
         continue;
@@ -43,7 +45,8 @@ export async function collect(
       await writeNetwork(dir, network);
       const listed: Listed = {
         ...{ id, name, bounds: boundsOf(stops) },
-        ...{ zones: zones.length, stops: stops.length, updated: today },
+        ...{ zones: zones.length, stops: stops.length },
+        ...{ buses: stops.filter((stop) => kindOf(stop) === "buses").length, updated: today },
         source: { id: sourceId, name: sourceName, url },
       };
       index.set(id, listed);

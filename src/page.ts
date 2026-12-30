@@ -7,7 +7,7 @@ const escape = (text: string) => text.replace(/[&<>"]/g, (c) => ESCAPED[c]!);
 export function page(networks: readonly Listed[]): string {
   const rows = networks.map(
     ({ id, name, zones, stops, updated, source }) => `<tr>
-<td><a href="v1/networks/${escape(id)}.json">${escape(name)}</a></td>
+<td><a href="v1/networks/${escape(id)}/stations.json">${escape(name)}</a></td>
 <td>${zones.toLocaleString("en")}</td>
 <td>${stops.toLocaleString("en")}</td>
 <td>${escape(updated)}</td>
@@ -36,11 +36,7 @@ ${rows.join("\n")}
 </tbody>
 </table></div>
 <p>London: powered by TfL Open Data. Contains OS data © Crown copyright and database rights.</p>
-<h2>Data</h2>
-<p><a href="v1/networks.json">v1/networks.json</a> lists the networks with the box each is in.
-<code>v1/networks/&lt;id&gt;.json</code> has the zones of one, and its stops as
-<code>[name, longitude, latitude, zones]</code>. A stop on the border of two zones has both:
-<code>"2/3"</code>.</p>
+<p>The format is described in the repository's README.</p>
 </html>
 `;
 }

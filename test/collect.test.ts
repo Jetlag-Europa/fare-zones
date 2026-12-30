@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
 import { collect } from "../src/collect.ts";
-import { readIndex } from "../src/files.ts";
+import { readStatus } from "../src/files.ts";
 import type { Network, Source, Stop } from "../src/types.ts";
 
 let dir: string;
@@ -24,8 +24,9 @@ const source = (networks: () => Network[], id = "s"): Source => ({
   ...{ id, name: `Source ${id}`, url: "https://example.org", collect: async () => networks() },
 });
 const today = "2026-12-30";
-const file = async (id: string) =>
-  JSON.parse(await readFile(join(dir, `v1/networks/${id}.json`), "utf8"));
+const read = async (path: string) =>
+  JSON.parse(await readFile(join(dir, `v1/${path}.json`), "utf8"));
+const file = (id: string) => read(`networks/${id}/stations`);
 
 // The Map Creator reads exactly this.
 test("writes networks and lists them", async () => {
@@ -47,14 +48,21 @@ test("writes networks and lists them", async () => {
   assert.deepEqual(await file("a"), {
     ...{ id: "a", name: "A", modes: ["rail", "bus"], zones },
     stops: [
-      ["Border", 8.2, 47.2, ["10"], ["bus"]],
       ["Border", 8.2, 47.2, ["2b", "10"], ["rail"]],
       ["Zoo", 8.12346, 47.1, ["1"]],
     ],
   });
-  assert.deepEqual(await readIndex(dir), [
+  assert.deepEqual(await read("networks/a/buses"), {
+    ...{ id: "a", name: "A", modes: ["bus"], zones: [{ id: "10", name: "Coast" }] },
+    stops: [["Border", 8.2, 47.2, ["10"]]],
+  });
+  const bounds = [8.12346, 47.1, 8.2, 47.2];
+  assert.deepEqual(await read("networks"), {
+    networks: [{ id: "a", bounds: [8.12, 47.1, 8.2, 47.2], buses: true }],
+  });
+  assert.deepEqual(await readStatus(dir), [
     {
-      ...{ id: "a", name: "A", bounds: [8.12346, 47.1, 8.2, 47.2], zones: 3, stops: 4 },
+      ...{ id: "a", name: "A", bounds, zones: 3, stops: 4, buses: 2 },
       ...{ updated: today, source: { id: "s", name: "Source s", url: "https://example.org" } },
     },
   ]);
@@ -67,7 +75,7 @@ test("keeps a network that lost many stops, but updates the others", async () =>
   assert.deepEqual(problems, ["A: 5 stops instead of 10"]);
   assert.equal((await file("a")).stops.length, 10);
   assert.equal((await file("b")).stops.length, 9);
-  const updated = (await readIndex(dir)).map((n) => [n.id, n.updated]);
+  const updated = (await readStatus(dir)).map((n) => [n.id, n.updated]);
   assert.deepEqual(updated, [
     ["a", today],
     ["b", "2027-01-30"],
@@ -75,6 +83,24 @@ test("keeps a network that lost many stops, but updates the others", async () =>
   // Somebody had a look: it is right.
   assert.deepEqual(await collect(later, dir, { isTrusted: true }), []);
   assert.equal((await file("a")).stops.length, 5);
+});
+
+test("keeps a network whose zones mean something else now", async () => {
+  const zones = [
+    { id: "1", code: "1" },
+    { id: "2", code: "2" },
+  ];
+  const stops = stopsIn(100).map((stop, i) => ({ ...stop, zones: [i < 50 ? "1" : "2"] }));
+  const swapped = stops.map((stop) => ({ ...stop, zones: [stop.zones[0] === "1" ? "2" : "1"] }));
+  const some = stops.map((stop, i) => (i < 4 ? { ...stop, zones: ["2"] } : stop));
+  const collectStops = (own: Stop[]) =>
+    collect([source(() => [{ ...net("a", own), zones }])], dir, { today });
+  await collectStops(stops);
+  assert.deepEqual(await collectStops(some), []);
+  assert.deepEqual(await collectStops(swapped), [
+    'A: 96 stops with other zones than before, such as "Stop 4"',
+  ]);
+  assert.deepEqual((await file("a")).stops[0][3], ["2"]);
 });
 
 test("keeps everything of a source that fails or lost a network", async () => {
@@ -88,7 +114,7 @@ test("keeps everything of a source that fails or lost a network", async () => {
     "B: no longer collected",
   ]);
   assert.deepEqual(
-    (await readIndex(dir)).map((n) => n.id),
+    (await readStatus(dir)).map((n) => n.id),
     ["a", "b", "c"],
   );
   assert.equal((await file("b")).stops.length, 3);
@@ -120,13 +146,13 @@ test("never takes what is broken, trusted or not", async () => {
   ];
   const problems = await collect([source(() => bad)], dir, { isTrusted: true });
   assert.equal(problems.length, bad.length);
-  assert.deepEqual(await readIndex(dir), []);
+  assert.deepEqual(await readStatus(dir), []);
 });
 
 test("writes the same files for the same data in another order", async () => {
   const stops = stopsIn(20);
   await collect([source(() => [net("a", stops)])], dir, { today });
-  const before = await readFile(join(dir, "v1/networks/a.json"), "utf8");
+  const before = await readFile(join(dir, "v1/networks/a/stations.json"), "utf8");
   await collect([source(() => [net("a", stops.toReversed())])], dir, { today });
-  assert.equal(await readFile(join(dir, "v1/networks/a.json"), "utf8"), before);
+  assert.equal(await readFile(join(dir, "v1/networks/a/stations.json"), "utf8"), before);
 });

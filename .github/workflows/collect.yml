@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       trust:
-        description: Also take networks that lost many stops
+        description: Also take networks that lost many stops or changed their zones
         type: boolean
         default: false
 permissions:
