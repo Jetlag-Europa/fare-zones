@@ -4,7 +4,7 @@ Which public transport stops are in which fare zone, as files the
 [Searchlight](https://github.com/Jetlag-Europa/Searchlight) Map Creator loads in the browser.
 
 - **Data:** `public/`, served at https://fare-zones.jl-e.org. Changes of zones are in its Git history.
-- **Updates:** the Collect workflow runs monthly and commits what is new.
+- **Updates:** the Collect workflow runs every Monday and commits what is new.
 - **Covered:** London (TfL), and all 18 fare networks of Switzerland and Liechtenstein (NOVA).
 
 ## Files

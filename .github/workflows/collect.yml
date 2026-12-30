@@ -2,7 +2,7 @@ name: Collect
 # GitHub writes an email when it fails: a network looked wrong, and stayed as it was.
 on:
   schedule:
-    - cron: "17 4 3 * *"
+    - cron: "17 4 * * 1"
   workflow_dispatch:
     inputs:
       trust:
