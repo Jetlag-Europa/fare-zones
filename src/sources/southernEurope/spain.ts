@@ -78,7 +78,7 @@ export const barcelona = feedSource({
 export const valencia = feedSource({
   ...{ id: "metrovalencia", name: "Metrovalencia", modes: ["metro", "tram"] },
   site: "https://www.metrovalencia.es/en/fares/",
-  url: copyOf(2830),
+  url: "https://www.metrovalencia.es/google_transit_feed/google_transit.zip",
   zones: [...plainZones(["A", "B"]), { id: "airport", code: "+", name: "Aeroport" }],
   // "A B" where they overlap.
   zonesOf: ({ zone }) => zone.split(" ").map((code) => (code === "+" ? "airport" : code)),
@@ -87,7 +87,7 @@ export const valencia = feedSource({
 export const alicante = feedSource({
   ...{ id: "tram-alacant", name: "TRAM d'Alacant", modes: ["rail", "suburban", "tram"] },
   site: "https://www.tramalacant.es/",
-  url: copyOf(2829),
+  url: "https://www.tramalacant.es/google_transit_feed/google_transit.zip",
   // T1 lies over the border of A and B, T2 over that of B and C: "A T1".
   zones: plainZones(["A", "T1", "B", "T2", "C"]),
   zonesOf: ({ zone }) => zone.split(" "),

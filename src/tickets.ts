@@ -7,6 +7,7 @@ import { franceDerived, franceTickets } from "./tickets/france.ts";
 import { germanyNorthDerived, germanyNorthTickets } from "./tickets/germanyNorth.ts";
 import { germanySouthTickets } from "./tickets/germanySouth.ts";
 import { nordicsBalticsDerived, nordicsBalticsTickets } from "./tickets/nordicsBaltics.ts";
+import { southDerived, southTickets } from "./tickets/south.ts";
 import { southeastDerived, southeastTickets } from "./tickets/southeast.ts";
 import { ukLocalDerived, ukLocalTickets } from "./tickets/ukLocal.ts";
 import { ukRailTickets } from "./tickets/ukRail.ts";
@@ -49,6 +50,7 @@ export const TICKETS: readonly Ticket[] = [
   ...germanyNorthTickets,
   ...germanySouthTickets,
   ...nordicsBalticsTickets,
+  ...southTickets,
   ...southeastTickets,
   ...ukLocalTickets,
   ...ukRailTickets,
@@ -62,6 +64,7 @@ export const DERIVED: readonly Derived[] = [
   ...franceDerived,
   ...germanyNorthDerived,
   ...nordicsBalticsDerived,
+  ...southDerived,
   ...southeastDerived,
   ...ukLocalDerived,
 ];

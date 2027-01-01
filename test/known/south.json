@@ -1,0 +1,440 @@
+{
+  "tickets": {
+    "mobilcard": {
+      "valid": [
+        "Brennero: rail",
+        "Malles: rail",
+        "San Candido: rail",
+        "Trento: rail",
+        "Mezzocorona: rail",
+        "Collalbo: rail",
+        "Caldaro, Passo Mendola: cable",
+        "Colle, Funivia del Colle: cable"
+      ],
+      "invalid": [
+        "Rovereto: rail",
+        "Ala: rail",
+        "Innsbruck, Stazione di Innsbruck Centrale: rail",
+        "Lienz, Stazione di Lienz: rail"
+      ]
+    },
+    "ivol": {
+      "valid": [
+        "Chiasso: rail",
+        "Peschiera Del Garda: rail",
+        "Novara: rail",
+        "Piacenza: rail",
+        "Arona: rail",
+        "Tortona: rail",
+        "CASALE MONFERRATO: rail",
+        "CANDIA LOMELLINA: rail",
+        "Tirano: rail",
+        "POGGIO RUSCO: rail",
+        "Suzzara: rail",
+        "Rolo-Novi-Fabbrico: rail",
+        "DUOMO M1: metro",
+        "Albino: tram",
+        "Vittoria: metro",
+        "Iseo: ferry"
+      ],
+      "invalid": [
+        "Malpensa Aeroporto T1: rail",
+        "Malpensa Aeroporto T2: rail",
+        "Verona Porta Nuova: rail",
+        "Stresa: rail",
+        "Mendrisio: rail",
+        "Vercelli: rail",
+        "Parma: rail",
+        "Alessandria: rail",
+        "Pegognaga: rail"
+      ]
+    },
+    "italia-in-tour": {
+      "valid": [
+        "LEVANTO: rail",
+        "LA SPEZIA CENTRALE: rail",
+        "TRENTO: rail",
+        "MEZZOCORONA: rail",
+        "PESCHIERA DEL GARDA: rail",
+        "FIUMICINO AEROPORTO: rail",
+        "TARVISIO BOSCOVERDE: rail",
+        "Vignola: rail",
+        "Portomaggiore: rail",
+        "PALERMO CENTRALE: rail",
+        "CAGLIARI: rail",
+        "VENTIMIGLIA: rail"
+      ],
+      "invalid": [
+        "MONTEROSSO: rail",
+        "RIOMAGGIORE: rail",
+        "BASSANO DEL GRAPPA: rail",
+        "BORGO VALSUGANA CENTRO: rail",
+        "BOLZANO: rail",
+        "SALORNO: rail",
+        "MILANO CENTRALE: rail",
+        "BRESCIA: rail",
+        "LIENZ: rail"
+      ]
+    },
+    "actv": {
+      "valid": [
+        "Lido S.M.E. \"A\": ferry",
+        "Chioggia: ferry",
+        "Burano \"A\": ferry",
+        "Punta Sabbioni \"A\": ferry",
+        "Monte Celo Favaro: tram",
+        "Salamonio Marghera: tram",
+        "Tronchetto People Mover: cable"
+      ],
+      "invalid": ["Aeroporto MARCO POLO: bus", "VENEZIA S.LUCIA: rail"]
+    },
+    "napoli": {
+      "valid": [
+        "BAGNOLI AGNANO TERME: rail",
+        "NAPOLI S.GIOVANNI BARRA: rail",
+        "PIETRARSA: rail",
+        "Traccia: rail",
+        "Pianura: rail",
+        "Ponticelli: rail",
+        "PISCINOLA: metro",
+        "MOSTRA: metro",
+        "P. FUGA: cable"
+      ],
+      "invalid": [
+        "POZZUOLI SOLFATARA: rail",
+        "PORTICI-ERCOLANO: rail",
+        "CASORIA-AFRAGOLA: rail",
+        "Pozzuoli: rail",
+        "Ercolano Scavi: rail",
+        "Quarto: rail",
+        "Cercola: rail",
+        "Pompei Scavi Villa dei Misteri: rail"
+      ]
+    },
+    "palermo": {
+      "valid": [
+        "Palermo Roccella: rail",
+        "Palermo Sferracavallo: rail",
+        "Palermo Tommaso Natale: rail",
+        "PALERMO CENTRALE: rail",
+        "Palermo Cardillo-Zen: rail",
+        "CEP: tram"
+      ],
+      "invalid": ["ISOLA DELLE FEMMINE: rail", "Ficarazzi: rail", "Capaci: rail"]
+    },
+    "metdaily-genova": {
+      "valid": [
+        "BRIN: metro",
+        "RIGHI: cable",
+        "GRANAROLO: cable",
+        "CASELLA/PAESE: rail",
+        "PORTELLO: cable"
+      ],
+      "invalid": ["GENOVA BRIGNOLE: rail", "GENOVA PIAZZA PRINCIPE: rail"]
+    },
+    "roma-24h": {
+      "valid": [
+        "Cristoforo Colombo: rail",
+        "Ostia Antica: rail",
+        "Montebello: rail",
+        "ROMA TERMINI: rail",
+        "COLLE MATTIA: rail",
+        "FIERA DI ROMA: rail",
+        "Rebibbia: metro"
+      ],
+      "invalid": [
+        "FIUMICINO AEROPORTO: rail",
+        "PARCO LEONARDO: rail",
+        "CIAMPINO: rail",
+        "Viterbo: rail"
+      ]
+    },
+    "btr-lazio": {
+      "valid": [
+        "ROMA TERMINI: rail",
+        "Cristoforo Colombo: rail",
+        "CASSINO: rail",
+        "FORMIA-GAETA: rail",
+        "MONTALTO DI CASTRO: rail",
+        "ORTE: rail",
+        "Viterbo: rail",
+        "Civita Castellana: rail",
+        "PARCO LEONARDO: rail"
+      ],
+      "invalid": [
+        "FIUMICINO AEROPORTO: rail",
+        "ROCCA D'EVANDRO: rail",
+        "CARSOLI: rail",
+        "ATTIGLIANO: rail",
+        "SESSA AURUNCA-ROCCAMONFINA: rail"
+      ]
+    },
+    "rail-smartpass": {
+      "valid": [
+        "CATTOLICA S.GIOVANNI GABICCE: rail",
+        "RAVENNA: rail",
+        "CASTELBOLOGNESE: rail",
+        "Lugo: rail",
+        "RUSSI: rail",
+        "Cesenatico: rail"
+      ],
+      "invalid": [
+        "IMOLA: rail",
+        "PESARO: rail",
+        "BRISIGHELLA: rail",
+        "Alfonsine: rail",
+        "Lavezzola: rail",
+        "SAVIGNANO GRECI: rail"
+      ]
+    },
+    "abono-unico": {
+      "valid": [
+        "A Coruña: rail",
+        "Madrid-Aeropuerto T4: rail",
+        "Salamanca: rail",
+        "Alicante/Alacant-Terminal: rail",
+        "Murcia del Carmen: rail",
+        "Tortosa: rail",
+        "Portbou: rail",
+        "Irun: rail",
+        "Cádiz: rail",
+        "Vigo-Guixar: rail"
+      ],
+      "invalid": [
+        "Segovia-Guiomar: rail",
+        "Toledo: rail",
+        "Cuenca-Fernando Zóbel: rail",
+        "Cerbère: rail",
+        "Figueres-Vilafant: rail",
+        "Puente Genil-Herrera: rail"
+      ]
+    },
+    "mallorca": { "valid": ["Manacor: rail", "Sa Pobla: rail", "ParcBit: metro"], "invalid": [] },
+    "tenmas": { "valid": ["La Trinidad: tram", "Intercambiador: tram"], "invalid": [] },
+    "navegante-metropolitano": {
+      "valid": [
+        "Carregado: rail",
+        "Setúbal: rail",
+        "Jerumelo: rail",
+        "Sintra: rail",
+        "Montijo: ferry",
+        "Trafaria: ferry"
+      ],
+      "invalid": ["Azambuja: rail", "Torres Vedras: rail"]
+    },
+    "lisboa-24h": {
+      "valid": ["Odivelas: metro", "Reboleira: metro"],
+      "invalid": ["Cais do Sodré: rail", "Sintra: rail"]
+    },
+    "lisboa-24h-cp": {
+      "valid": [
+        "Azambuja: rail",
+        "Sintra: rail",
+        "Cascais: rail",
+        "Praias do Sado A: rail",
+        "Mira Sintra-Meleças: rail",
+        "Odivelas: metro"
+      ],
+      "invalid": ["Mafra: rail", "Sabugo: rail", "Pragal: rail", "Coina: rail"]
+    },
+    "lisboa-24h-transtejo": {
+      "valid": ["Cacilhas: ferry", "Cais Sodré: ferry"],
+      "invalid": ["Montijo: ferry", "Barreiro: ferry"]
+    },
+    "andante-tour": {
+      "valid": [
+        "Paredes: rail",
+        "Lousado: rail",
+        "Vila das Aves: rail",
+        "Paramos: rail",
+        "Porto-São Bento: rail",
+        "Póvoa de Varzim: metro"
+      ],
+      "invalid": ["Penafiel: rail", "Famalicão: rail", "Esmoriz: rail", "Lordelo: rail"]
+    },
+    "madrid-tourist-a": {
+      "valid": ["SOL: metro", "AEROPUERTO T-4: metro", "ARAVACA: rail", "PUERTA DE ARGANDA: metro"],
+      "invalid": [
+        "RIVAS URBANIZACIONES: metro",
+        "LA FORTUNA: metro",
+        "GETAFE CENTRAL: metro",
+        "POZUELO: rail"
+      ]
+    },
+    "hola-barcelona": {
+      "valid": [
+        "Aeroport T1: metro",
+        "Aeroport: rail",
+        "Castelldefels: rail",
+        "Badalona Pompeu Fabra: metro",
+        "Parc de Montjuïc: cable",
+        "Montgat Nord: rail"
+      ],
+      "invalid": ["Sant Cugat Centre: rail"]
+    },
+    "madrid-tourist-t": {
+      "valid": ["RIVAS VACIAMADRID: metro", "GETAFE CENTRAL: metro", "POZUELO OESTE: tram"],
+      "invalid": []
+    },
+    "t-dia-1": {
+      "valid": [
+        "Aeroport T1: metro",
+        "Aeroport: rail",
+        "Castelldefels: rail",
+        "Badalona Pompeu Fabra: metro",
+        "Parc de Montjuïc: cable",
+        "Montgat Nord: rail"
+      ],
+      "invalid": ["Sant Cugat Centre: rail"]
+    },
+    "suma-t": {
+      "valid": ["Bétera: metro", "Empalme: metro", "Sagunt: rail"],
+      "invalid": ["Aeroport: metro", "Gandia: rail", "Cullera: rail"]
+    },
+    "suma-t-plus": {
+      "valid": ["Bétera: metro", "Aeroport: metro", "Sagunt: rail"],
+      "invalid": ["Gandia: rail", "Cullera: rail"]
+    },
+    "stibm-mi1-mi3": {
+      "valid": ["ASSAGO MILANOFIORI FORUM: metro", "COLOGNO NORD: metro", "RHO FIERAMILANO: metro"],
+      "invalid": ["GESSATE: metro", "Monza: rail", "Melegnano: rail"]
+    },
+    "stibm": {
+      "valid": ["GESSATE: metro", "Monza: rail", "Melegnano: rail"],
+      "invalid": ["Malpensa Aeroporto T1: rail", "Pavia: rail"]
+    },
+    "formula": {
+      "valid": ["Rivarolo Canavese: rail", "CARMAGNOLA: rail", "CHIVASSO: rail", "PINEROLO: rail"],
+      "invalid": ["ASTI: rail", "IVREA: rail"]
+    }
+  },
+  "networks": {
+    "metrebus-lazio": {
+      "CIAMPINO: rail": ["B"],
+      "TIVOLI: rail": ["B"],
+      "ANZIO: rail": ["C"],
+      "COLLEFERRO-SEGNI-PALIANO: rail": ["C"],
+      "CIVITAVECCHIA: rail": ["D"],
+      "LATINA: rail": ["D"],
+      "ORTE: rail": ["D"],
+      "FROSINONE: rail": ["E"],
+      "MONTALTO DI CASTRO: rail": ["E"],
+      "CASSINO: rail": ["F"],
+      "FORMIA-GAETA: rail": ["F"],
+      "Viterbo: rail": ["D"]
+    },
+    "renfe-malaga": {
+      "Málaga-Centro Alameda: rail": ["0"],
+      "Victoria Kent: rail": ["1"],
+      "Málaga-Aeropuerto: rail": ["1"],
+      "Plaza Mayor: rail": ["2"],
+      "El Pinillo: rail": ["2"],
+      "Benalmádena-Arroyo de la Miel: rail": ["3"],
+      "Torreblanca del Sol: rail": ["3"],
+      "Los Boliches: rail": ["4"],
+      "Cártama: rail": ["2"],
+      "Aljaima: rail": ["3"],
+      "Álora: rail": ["4"]
+    },
+    "renfe-cadiz": {
+      "Cortadura: rail": ["1"],
+      "Río Arillo: tram": ["2"],
+      "San Fernando-Bahía Sur: rail": ["2"],
+      "San Fernando-Centro: rail": ["2", "3"],
+      "Venta de Vargas: tram": ["2"],
+      "Tres Caminos: tram": ["3"],
+      "Pelagatos: tram": ["3"],
+      "Las Aletas: rail": ["3"],
+      "Valdelagrana: rail": ["4"],
+      "Jerez de la Frontera: rail": ["5"]
+    },
+    "renfe-bilbao": {
+      "Zorrotza: rail": ["1"],
+      "Lutxana-Barakaldo: rail": ["2"],
+      "Santurtzi: rail": ["2"],
+      "Putxeta: rail": ["2"],
+      "Muskiz: rail": ["3"],
+      "La Peña de Bilbao: rail": ["1"],
+      "Ollargan: rail": ["2"],
+      "Arrigorriaga: rail": ["2"],
+      "Ugao-Miraballes: rail": ["3"],
+      "Areta: rail": ["4"],
+      "Salbio: rail": ["5"],
+      "Irauregui: rail": ["1", "2"],
+      "Sodupe: rail": ["2", "3"],
+      "Zalla: rail": ["3", "4"],
+      "Artzentales: rail": ["4", "5"]
+    },
+    "renfe-asturias": {
+      "Oviedo: rail": ["1"],
+      "Lugones: rail": ["1", "2"],
+      "El Berrón: rail": ["1", "2"],
+      "Noreña: rail": ["2", "3"],
+      "Mieres-Puente: rail": ["2", "3"],
+      "Oyanco: rail": ["2", "3"],
+      "Villallana: rail": ["3"],
+      "Pola de Lena: rail": ["4"],
+      "La Rocica: rail": ["3", "4B"],
+      "Avilés: rail": ["4B", "4C"],
+      "Candás: rail": ["4C", "4D"],
+      "Veriña: rail": ["3", "4D"],
+      "Gijón-Sanz Crespo: rail": ["4D"],
+      "Pravia: rail": ["4A"],
+      "Santiago del Monte: rail": ["4A", "4B"],
+      "Nava: rail": ["3", "4"],
+      "El Entrego: rail": ["3"]
+    },
+    "renfe-leon": {
+      "San Feliz: rail": ["1"],
+      "Palazuelo: rail": ["1", "2"],
+      "Pardavé: rail": ["2", "3"],
+      "Aviados: rail": ["3", "4"],
+      "Boñar: rail": ["4", "5"],
+      "La Ercina: rail": ["5", "6"],
+      "Cistierna: rail": ["6"]
+    },
+    "renfe-zaragoza": { "Casetas: rail": ["1"], "Zaragoza-Miraflores: rail": ["1"] },
+    "suma-trens": {
+      "València-Estació del Nord: rail": ["A"],
+      "València-Cabanyal: rail": ["A"],
+      "Silla: rail": ["A", "B"],
+      "Puçol: rail": ["A", "B"],
+      "Aldaia: rail": ["A", "B"],
+      "Sagunt: rail": ["B"],
+      "Les Valls: rail": ["B"],
+      "Almenara: rail": ["C"],
+      "Buñol: rail": ["B"],
+      "Siete Aguas: rail": ["C"],
+      "Algemesí: rail": ["B"],
+      "Alzira: rail": ["C"],
+      "Xàtiva: rail": ["C"],
+      "Sueca: rail": ["B"],
+      "Cullera: rail": ["C"],
+      "Gandia: rail": ["D"],
+      "Moncofa: rail": ["C"],
+      "Nules la Villavella: rail": ["C"],
+      "Soneja: rail": ["C"],
+      "Segorbe-Ciudad: rail": ["D"]
+    },
+    "mugi": {
+      "Hendaia: rail": ["bidasoa"],
+      "Irun: rail": ["bidasoa"],
+      "Lezo-Rentería: rail": ["donostialdea"],
+      "Andoain: rail": ["donostialdea"],
+      "Lasarte-Oria: rail": ["donostialdea"],
+      "Billabona-Zizurkil: rail": ["tolosaldea"],
+      "Ikaztegieta: rail": ["tolosaldea"],
+      "Legorreta: rail": ["goierri"],
+      "Zumarraga: rail": ["goierri"],
+      "Aia-Orio: rail": ["urola-kosta"],
+      "Deba: rail": ["debabarrena"]
+    },
+    "metro-sevilla": {
+      "San Juan Bajo: metro": ["0"],
+      "Blas Infante: metro": ["1"],
+      "Pablo de Olavide: metro": ["1"],
+      "Condequinto: metro": ["2"],
+      "Olivar de Quintos: metro": ["2"]
+    }
+  }
+}
