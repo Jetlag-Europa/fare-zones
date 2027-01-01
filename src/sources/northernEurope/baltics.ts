@@ -108,16 +108,25 @@ const tartuCity = city(
 
 const TIMETABLES =
   "https://data.gov.lv/dati/api/3/action/package_show?id=6d78358a-0095-4ce3-b119-6cde5d0ac54f";
-/** A new file each month, and nobody says which is the last. */
+/**
+ * The last of the files there are for each month: "marsrutusaraksti11_2026.zip". When they were added
+ * doesn't tell, as older ones come again.
+ */
+export function lastMonth(urls: readonly string[]): string {
+  const files = urls.map((url) => {
+    const [, month, year] = /(\d\d)_(\d{4})(?:\.zip)+$/.exec(url) ?? [];
+    if (!month || !year) throw new Error(`No month in ${url}`);
+    return { url, when: `${year}-${month}` };
+  });
+  const last = files.sort((a, b) => a.when.localeCompare(b.when)).at(-1);
+  if (!last) throw new Error("No timetables of Riga");
+  return last.url;
+}
 async function latestOfRiga(): Promise<string> {
   const { result } = JSON.parse(await fetchText(TIMETABLES)) as {
-    result: { resources: { url: string; last_modified: string | null; created: string }[] };
+    result: { resources: { url: string }[] };
   };
-  const files = result.resources.filter(({ url }) => url.endsWith(".zip"));
-  const dayOf = (file: (typeof files)[number]) => file.last_modified ?? file.created;
-  const latest = files.sort((a, b) => dayOf(a).localeCompare(dayOf(b))).at(-1);
-  if (!latest) throw new Error("No timetables of Riga");
-  return latest.url;
+  return lastMonth(result.resources.map(({ url }) => url).filter((url) => url.endsWith(".zip")));
 }
 const rigaCity = city(
   {

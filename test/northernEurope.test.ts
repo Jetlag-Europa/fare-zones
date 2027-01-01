@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { elementsOf } from "../src/read/netex.ts";
+import { lastMonth } from "../src/sources/northernEurope/baltics.ts";
 import { stopOf, zoneOf } from "../src/sources/northernEurope/norway.ts";
 import { placesOf, stationsOf } from "../src/sources/northernEurope/tables.ts";
 
@@ -55,4 +56,12 @@ test("tables: on a border in both zones, and nothing that has no place", () => {
     { name: "Bath and Wells", lng: 2, lat: 50, zones: ["B"], modes: ["rail"] },
   ]);
   assert.throws(() => stationsOf({ A: "Nowhere" }, ["rail"], places), /No place for Nowhere/);
+});
+
+test("Riga: the timetable of the last month, also when an older one was added after it", () => {
+  const files = ["03_2025.zip.zip", "12_2024.zip", "01_2025.zip"].map(
+    (name) => `https://x/file${name}`,
+  );
+  assert.equal(lastMonth(files), files[0]);
+  assert.throws(() => lastMonth([...files, "https://x/new.zip"]), /No month/);
 });
