@@ -1,6 +1,6 @@
 import { type Platform, readGtfs } from "../../read/gtfs.ts";
 import { once } from "../../read/once.ts";
-import type { Mode, Source } from "../../types.ts";
+import type { Source } from "../../types.ts";
 import { namesOf, named, ticketNetwork, withLines } from "./ticket.ts";
 
 const FEEDS = "https://api-management-opendata-production.azure-api.net/api/gtfs/feed";
@@ -36,6 +36,10 @@ export const belgianTrains = once(async () =>
 );
 const inBelgium = ({ station }: Platform) => /:S?88\d{5}/.test(station);
 
+/** "Aalst Station perron 4", "Knokke Station Tramperron" and "Liège Expo quai 0": one stop each. */
+export const withoutPlatform = (name: string) =>
+  name.replace(/ (tram)?perron( .*)?$| quai \d+$/i, "");
+
 /** "GILLY Gazomètre (M)", with the town in capitals. */
 export const withoutCapitals = (name: string) =>
   name
@@ -48,18 +52,9 @@ export const withoutCapitals = (name: string) =>
 export const tecStops = once(async () =>
   (await readGtfs(`${FEEDS}/tec/static`)).map((stop) => ({
     ...stop,
-    name: withoutCapitals(stop.name),
+    name: withoutPlatform(withoutCapitals(stop.name)),
   })),
 );
-
-const ON_RAILS: readonly Mode[] = ["metro", "tram"];
-
-/** Zones of TEC, which only these passes still have, and its rails there, which have no zone. */
-const tecIn = (stops: readonly Platform[], zones: string, mode: Mode): Platform[] => {
-  const missing = zones.split(/\s+/).filter((zone) => !stops.some((stop) => stop.zone === zone));
-  if (missing.length > 0) throw new Error(`TEC has no zone ${missing.join(", ")}`);
-  return stops.filter((stop) => zones.split(/\s+/).includes(stop.zone) || stop.modes.has(mode));
-};
 
 /** Trains of SNCB, and everything of De Lijn and TEC. */
 export const sncb: Source = {
@@ -99,52 +94,12 @@ export const deLijn: Source = {
     const stops = await readGtfs(`${FEEDS}/delijn/static`, (line) =>
       /^17[89]$/.test(line) ? null : undefined,
     );
-    return [ticketNetwork("de-lijn", "De Lijn", ["tram", "bus"], stops)];
+    const stations = stops.map((stop) => ({ ...stop, name: withoutPlatform(stop.name) }));
+    return [ticketNetwork("de-lijn", "De Lijn", ["tram", "bus"], stations)];
   },
 };
 
 export const tec: Source = {
   ...{ id: "tec", name: "LETEC", url: "https://www.letec.be/" },
-  collect: async () => {
-    const stops = await tecStops();
-    const trains = (await belgianTrains()).filter(inBelgium);
-    return [
-      ticketNetwork("tec", "TEC", [...ON_RAILS, "bus"], stops),
-      // Both from https://www.letec.be/View/Les_titres_en_combinaison_avec_la_SNCB/179
-      ticketNetwork(
-        ...(["city-pass-liege", "City Pass Liège"] as const),
-        ["rail", "tram", "bus"],
-        [
-          ...named(
-            trains,
-            `Angleur, Ans, Bierset-Awans, Bressoux, Chaudfontaine, Chênée, Flémalle-Grande,
-            Flémalle-Haute, Herstal, Jemeppe-sur-Meuse, Leman, Liège-Carré, Liège-Guillemins,
-            Liège-Saint-Lambert, Liers, Milmort, Ougrée, Pont-de-Seraing, Sclessin, Seraing, Tilff,
-            Trooz`,
-          ),
-          ...tecIn(stops, "5810 5820", "tram"),
-        ],
-      ),
-      // And the names of its 28 zones from https://www.charleroi.be/assets/files/Ligne-A-DEPLIANT-CityPass-CH1.pdf
-      ticketNetwork(
-        ...(["city-pass-charleroi", "City Pass Charleroi"] as const),
-        ["rail", "metro", "bus"],
-        [
-          ...named(
-            trains,
-            `Aiseau, Beignée, Charleroi-Central, Charleroi-Ouest, Châtelet, Couillet,
-            Cour-sur-Heure, Courcelles-Motte, Farciennes, Fleurus, Forchies, Gouy-lez-Piéton,
-            Ham-sur-Heure, Hourpes, Jamioulx, Landelies, Le Campinaire, Lodelinsart, Luttre,
-            Marchienne-au-Pont, Marchienne-Zone, Piéton, Pont-à-Celles, Roux`,
-          ),
-          ...tecIn(
-            stops,
-            `3217 4160 7101 7102 7105 7106 7107 7108 7109 7110 7111 7112 7113 7114 7116 7118 7119
-            7120 7121 7123 7124 7126 7127 7131 7132 7133 7141 7144`,
-            "metro",
-          ),
-        ],
-      ),
-    ];
-  },
+  collect: async () => [ticketNetwork("tec", "TEC", ["metro", "tram", "bus"], await tecStops())],
 };

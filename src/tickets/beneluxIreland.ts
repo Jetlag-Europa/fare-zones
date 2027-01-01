@@ -16,8 +16,9 @@ const DUTCH: readonly Ticket[] = [
   {
     ...{ id: "holland-travel-ticket", name: "Holland Travel Ticket", region: NETHERLANDS },
     ...{ in: ["netherlands-trains", "netherlands-trams"], isNationwide: true },
-    note: "Also on nearly all buses, whose stops aren't included. Not on ferries, Eurostar and Nightjet. Intercity direct and ICE cost extra",
-    url: "https://www.transdev.nl/en/shop/tickets/holland-travel-ticket",
+    also: ["Holland Travel Ticket Off-Peak"],
+    note: "Also on nearly all buses, whose stops aren't included. Not on ferries, Eurostar and Nightjet. Intercity direct and ICE cost extra. Off-Peak isn't valid from Monday to Friday between 6:30 and 9:00",
+    url: "https://www.ns.nl/en/products/holland-travel-ticket",
   },
   {
     ...{ id: "gvb-day-ticket", name: "GVB day ticket (Amsterdam)", region: NETHERLANDS },
@@ -29,7 +30,7 @@ const DUTCH: readonly Ticket[] = [
     ...{ id: "amsterdam-travel-ticket", name: "Amsterdam Travel Ticket", region: NETHERLANDS },
     in: ["gvb", "amsterdam-trains"],
     note: "All of GVB, and trains between Amsterdam and Schiphol. Also bus 397 and N97 to Schiphol, whose stops aren't included",
-    url: "https://en.gvb.nl/validity-tickets-visitors",
+    url: "https://www.ns.nl/en/products/amsterdam-travel-ticket",
   },
   {
     ...{ id: "amsterdam-region-travel-ticket", name: "Amsterdam & Region Travel Ticket" },
@@ -64,19 +65,19 @@ const DUTCH: readonly Ticket[] = [
   {
     ...{ id: "rrreis-dagkaart", name: "RRReis Dagkaart Bus", region: NETHERLANDS, in: ["rrreis"] },
     also: ["Gelderland", "Overijssel", "Flevoland", "Breng", "Dagkaart Oost"],
-    note: "Only buses of RRReis, not trains, flexRRReis and haltetaxiRRReis, nor allGo in Almere",
+    note: "Only buses of RRReis, not trains, flexRRReis, haltetaxiRRReis, line 58 to Kleve and allGo in Almere. Some neighbourhood buses (buurtbus) don't take it",
     url: "https://www.rrreis.nl/abonnementen-kaartjes/vervoerbewijzen/losse-kaartjes/dagkaart-bus/",
   },
   {
     ...{ id: "bravo-dalurendagkaart", name: "Dalurendagkaart Brabant", region: NETHERLANDS },
     ...{ in: ["bravo"], also: ["Bravo", "Noord-Brabant"] },
-    note: "Only buses, and from Monday to Friday only after 9:00. Neighbourhood buses and lines 360, 500 and 501 aren't included",
-    url: "https://www.bravo.info/nieuws/nieuwe-tarieven-busvervoer-brabant-2027",
+    note: "Only buses. From Monday to Friday only after 9:00, but all day in July and August. Not on lines 82, 870 and 871. Lines 360, 500 and 501 cost more on long trips, and aren't included",
+    url: "https://www.bravo.info/vervoerbewijzen/losse-kaartjes/dalurendagkaart",
   },
   {
     ...{ id: "dagkaart-groningen-drenthe", name: "Dagkaart Groningen Drenthe" },
     ...{ region: NETHERLANDS, in: ["groningen-drenthe"], also: ["Qbuzz dagkaart"] },
-    note: "Only buses in the two provinces, not trains. Qliners 315 and 324 aren't included",
+    note: "Only buses in the two provinces, not trains. Qliners 315 and 324 are of Friesland, and aren't included",
     url: "https://busgd.nl/productvoorwaarden-ov-chipkaart",
   },
 ];
@@ -86,7 +87,7 @@ const BELGIAN: readonly Ticket[] = [
     ...{ id: "sncb-unlimited", name: "SNCB/NMBS Unlimited Season Ticket", region: BELGIUM },
     ...{ in: ["belgium-trains"], isNationwide: true },
     also: ["Belgian rail network season ticket", "Abonnement illimité", "Netabonnement"],
-    note: "Trains of SNCB only, not Eurostar and other trains to book ahead",
+    note: "By the month. Trains of SNCB only, not Eurostar and other trains to book ahead. Brussels Airport costs nothing extra",
     url: "https://www.belgiantrain.be/en/tickets-and-railcards/rail-network-season-ticket/",
   },
   {
@@ -99,13 +100,13 @@ const BELGIAN: readonly Ticket[] = [
     ...{ id: "tec-day-ticket", name: "TEC 1 day Express", region: BELGIUM, in: ["tec"] },
     also: ["LETEC", "1 jour", "Wallonia"],
     note: "All trams, metro and buses of TEC. The cheaper Classic ticket isn't valid on Express lines",
-    url: "https://www.letec.be/News/Detail/23147",
+    url: "https://presse.groupe.letec.be/letec-annonce-sa-nouvelle-grille-tarifaire-a-partir-du-1er-fevrier-2026",
   },
   {
     ...{ id: "stib-day-ticket", name: "STIB/MIVB 1 day (Brussels)", region: BELGIUM },
     ...{ in: ["stib"], also: ["STIB 24h", "MIVB"] },
-    note: "Only STIB, not trains, and not to the airport",
-    url: "https://www.stib-mivb.be/buy/your-transport-ticket-in-and-around-brussels-with-brupass-xl",
+    note: "Only STIB, not trains. Not on bus 12 from the airport, whose stop there isn't included",
+    url: "https://www.stib-mivb.be/files/live/sites/STIBMIVB/files/Legal/Transport-Tickets-STIB-MIVB.pdf",
   },
   {
     ...{ id: "brupass", name: "Brupass (Brussels)", region: BELGIUM, in: ["brupass-city"] },
@@ -130,22 +131,13 @@ const BELGIAN: readonly Ticket[] = [
     note: "By the month. Trains only between stations in and around Ghent, trams and buses in all of Flanders",
     url: "https://www.delijn.be/nl/content/abonnementen/city-pass/",
   },
-  {
-    ...{ id: "city-pass-liege", name: "City Pass Liège", region: BELGIUM, in: ["city-pass-liege"] },
-    url: "https://www.letec.be/View/Les_titres_en_combinaison_avec_la_SNCB/179",
-  },
-  {
-    ...{ id: "city-pass-charleroi", name: "City Pass Charleroi", region: BELGIUM },
-    in: ["city-pass-charleroi"],
-    url: "https://www.letec.be/View/Les_titres_en_combinaison_avec_la_SNCB/179",
-  },
 ];
 
 const LUXEMBOURGISH: readonly Ticket[] = [
   {
     ...{ id: "luxembourg", name: "Free public transport in Luxembourg", region: "Luxembourg" },
     ...{ in: ["luxembourg"], isNationwide: true, also: ["mobiliteit.lu", "CFL"] },
-    note: "No ticket needed in 2nd class. Trains are also free to Athus, Audun-le-Tiche and Volmerange-les-Mines",
+    note: "No ticket needed in 2nd class. 1st class costs extra. Trains are also free to Athus in Belgium, and Audun-le-Tiche and Volmerange-les-Mines in France",
     url: "https://www.mobiliteit.lu/en/fares-and-practical-information/free-public-transport-and-fares/",
   },
   {
@@ -178,7 +170,7 @@ const IRISH: readonly Ticket[] = [
   {
     ...{ id: "cork-city-bus", name: "Cork city buses (Leap daily cap)", region: IRELAND },
     in: ["cork-city-bus"],
-    note: "Not on trains, nor buses 200, 226, 228, 240, 241, 245, 260 and 261",
+    note: "Only buses with the 90 minute fare. Not on trains, nor buses to other towns, such as 226, 233, 240, 245 and 261",
     url: "https://about.leapcard.ie/cork",
   },
   {
@@ -190,13 +182,13 @@ const IRISH: readonly Ticket[] = [
   {
     ...{ id: "limerick-city-bus", name: "Limerick city buses (Red Zone)", region: IRELAND },
     in: ["limerick-city-bus"],
-    note: "Buses 301 to 306 and 310 only",
+    note: "Buses 301 to 306, 310 and 313 only",
     url: "https://about.leapcard.ie/limerick",
   },
   {
     ...{ id: "waterford-city-bus", name: "Waterford city buses (Red Zone)", region: IRELAND },
     in: ["waterford-city-bus"],
-    note: "Buses W1 to W5 only",
+    note: "Buses W1 to W5, and 360 and 360A to Tramore, only",
     url: "https://about.leapcard.ie/waterford",
   },
 ];
@@ -211,7 +203,7 @@ const ACROSS_BORDERS: readonly Ticket[] = [
   {
     ...{ id: "interrail-benelux", name: "Interrail Benelux Pass", region: BELGIUM },
     ...{ in: ["netherlands-trains", "belgium-trains", "luxembourg"], also: ["Eurail"] },
-    note: "Trains only in the Netherlands and Belgium. In Luxembourg, trams and buses are free anyway",
+    note: "Trains only in the Netherlands and Belgium. From and to Brussels Airport costs extra. In Luxembourg, trams and buses are free anyway",
     url: "https://www.interrail.com/en-int/plan-your-trip/tips-and-tricks/trains-europe/railway-companies",
   },
 ];
