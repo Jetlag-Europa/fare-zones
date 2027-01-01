@@ -87,14 +87,6 @@ export const southeastTickets: readonly Ticket[] = [
     note: "Not to the airport. Bus stops aren't included",
     url: "https://www.oasa.gr/en/tickets/prices-of-products/",
   },
-  {
-    ...{ id: "bucharest", name: "Bucharest metro and surface pass", region: "Romania" },
-    ...{
-      in: ["bucharest"],
-      also: ["București", "STB", "Metrorex", "Abonament metropolitan și metrou"],
-    },
-    url: "https://www.stb.ro/tarife",
-  },
 ];
 
 export const southeastDerived: readonly Derived[] = [

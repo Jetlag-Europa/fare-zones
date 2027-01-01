@@ -1,15 +1,6 @@
 import type { Source } from "../../types.ts";
 import { feedSource } from "../feeds.ts";
 
-/** "Abonament metropolitan și metrou": everything in the city and in Ilfov, whoever runs it. */
-const bucharest = feedSource({
-  ...{ id: "bucharest", name: "București", modes: ["metro", "tram", "bus"], by: "TPBI" },
-  site: "https://www.stb.ro/tarife",
-  url: "https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip",
-  zones: [{ id: "bucharest", name: "București and Ilfov" }],
-  zonesOf: () => ["bucharest"],
-});
-
 /** "Abonament general": all lines, also those to the villages around. */
 const timisoara = feedSource({
   ...{ id: "timisoara", name: "Timișoara", modes: ["tram", "bus"], by: "SMTT Timișoara" },
@@ -31,4 +22,4 @@ const iasi = feedSource({
   zonesOf: ({ zone }) => [zone],
 });
 
-export const romania: readonly Source[] = [bucharest, timisoara, iasi];
+export const romania: readonly Source[] = [timisoara, iasi];

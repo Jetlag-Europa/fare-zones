@@ -227,16 +227,6 @@
         "Αφίδνες: rail"
       ]
     },
-    "bucharest": {
-      "valid": [
-        "Piața Unirii: metro",
-        "Pipera: metro",
-        "Tudor Arghezi: metro",
-        "Străulești: metro",
-        "Bd. Preciziei: tram"
-      ],
-      "invalid": ["București Nord: rail", "Aeroport Henri Coandă: rail"]
-    },
     "zpcg-k10": {
       "valid": [
         "Bar: rail",
@@ -312,10 +302,6 @@
       "Μαγούλα: rail": ["urban"],
       "Νέα Πέραμος: rail": [],
       "Κορωπί: rail": ["urban"]
-    },
-    "bucharest": {
-      "Piața Unirii: metro": ["bucharest"],
-      "Pipera: metro": ["bucharest"]
     },
     "timisoara": {
       "Catedrala Mitropolitană: tram": ["timisoara"],

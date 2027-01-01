@@ -15,7 +15,7 @@ has to be opened before anything is built on it.
 | Serbia                 | Belgrade (free travel)                                  |
 | Bulgaria               | Sofia, BDZ regional ticket                              |
 | Greece                 | Athens                                                  |
-| Romania                | București, Timișoara, Iași                              |
+| Romania                | Timișoara, Iași                                         |
 | Bosnia and Herzegovina | nothing: no data                                        |
 | Montenegro             | railway pass                                            |
 | Kosovo                 | nothing: no data of Prishtina's buses                   |
@@ -135,13 +135,10 @@ Class: **manual** (`manual/athens.json`).
   where is in a RAR file, so those of the airport buses can't be told apart.
 - Not used: data.gov.gr, which has the same data. Its robots.txt doesn't allow Claude and other AI agents.
 
-### Romania: `bucharest`, `timisoara`, `iasi`
+### Romania: `timisoara`, `iasi`
 
 Class: weekly, 2 s each.
 
-- `bucharest`: [STB](https://www.stb.ro/tarife), "Abonament metropolitan și metrou": all surface transport in the region of
-  București and Ilfov and the metro. Data: [TPBI](https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip). The train to the
-  airport needs another pass.
 - `timisoara`: [STPT](https://stpt.ro/en/bilete-si-abonamente/), "General": all lines, also metropolitan ones, which go as far
   as Cruceni. The boat is only on the day pass, and has no data. Data: [SMTT](https://smtt.ro/).
 - `iasi`: [CTP Iași](https://sctpiasi.ro/) for the city, [AMTPI](https://www.amtpi.ro/) for "Toate comunele + Iași".
@@ -161,6 +158,10 @@ Class: weekly, 2 s each.
   intercity buses for a day (18 €), three days, a week or a month. But nap.si needs a login, and the railway's sites
   (potniski.sz.si, infrastruktura.sz.si) answer 403. Somebody with a browser can take the stations from "Priloga 2B" of the network
   statement for 2027, and positions from Wikidata. The register of stops on podatki.gov.si is of 2017 and names no licence.
+- **București** – weekly, held back. "Abonament metropolitan și metrou" ([STB](https://www.stb.ro/tarife)) is valid on all surface
+  transport in București and Ilfov and the metro, and [TPBI](https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip) has a good feed. Its
+  robots.txt allows everybody to use it as a reference, but names ClaudeBot and others for training. Revert the commit
+  "Hold back București" when that is accepted.
 - **Osijek** (HŽPP and GPP) – unavailable. The [zones of trains](https://www.hzpp.hr/hr/prije-putovanja/karte) are known, but the
   ticket is also valid on trams, and no open source has their stops: the national access point answers 401.
 - **Thessaloniki** – unavailable. [OSETH](https://oseth.com.gr/el/article/i-politiki-komistroy-gia-metro-kai-leoforeia-se-fek) has
