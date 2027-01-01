@@ -2,12 +2,16 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, test } from "node:test";
+import { afterEach, beforeEach, mock, test } from "node:test";
 
 import { collect } from "../src/collect.ts";
 import { TemporaryOutage } from "../src/fetch.ts";
 import { readStatus } from "../src/files.ts";
 import type { Network, Source, Stop, Ticket } from "../src/types.ts";
+
+// What collect logs goes the same way as the results of the tests. Now and then Node mixes them up, and
+// fails with "Unable to deserialize cloned data".
+mock.method(console, "log", () => {});
 
 let dir: string;
 beforeEach(async () => (dir = await mkdtemp(join(tmpdir(), "fare-zones-"))));
