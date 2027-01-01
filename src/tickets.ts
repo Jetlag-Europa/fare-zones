@@ -1,5 +1,6 @@
 import type { Derived } from "./derived.ts";
 import { ROVER_TICKETS } from "./sources/britishRovers.ts";
+import { beneluxIrelandDerived, beneluxIrelandTickets } from "./tickets/benelux-ireland.ts";
 import type { Ticket } from "./types.ts";
 
 const SWITZERLAND = "Switzerland";
@@ -32,7 +33,8 @@ export const TICKETS: readonly Ticket[] = [
     url: "https://content.tfl.gov.uk/london-rail-and-tube-services-map.pdf",
   },
   ...ROVER_TICKETS,
+  ...beneluxIrelandTickets,
 ];
 
 /** Extra datasets for tickets that cover only selected zones. Reference their ids in TICKETS. */
-export const DERIVED: readonly Derived[] = [];
+export const DERIVED: readonly Derived[] = [...beneluxIrelandDerived];
