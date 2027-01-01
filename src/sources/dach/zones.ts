@@ -158,3 +158,17 @@ export const VRB = named([
 
 /** Rings, and stations further along the railway to the north. */
 export const AUGSBURG = plainZones("10 20 30 40 50 60 70 84 94 95 97 98".split(" "));
+
+/** In the order of the numbers they have in the planner. */
+export const OEFFIS: readonly Zone[] = (
+  [
+    ["HM", "Hameln"],
+    ["BM", "Bad Münder"],
+    ["CO", "Coppenbrügge"],
+    ["SH", "Salzhemmendorf"],
+    ["EM", "Emmerthal"],
+    ["AE", "Aerzen"],
+    ["PY", "Bad Pyrmont"],
+    ["HO", "Hessisch Oldendorf"],
+  ] as const
+).map(([code, name]) => ({ id: code.toLowerCase(), code, name }));

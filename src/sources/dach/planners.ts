@@ -1,11 +1,13 @@
 import { type EfaStop, readEfa } from "../../read/efa.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
-import { MODES, type Network, type Source, type Zone } from "../../types.ts";
+import { type Mode, MODES, type Network, type Source, type Zone } from "../../types.ts";
 import { kvvZonesOf, KVV_ZONES } from "./karlsruhe.ts";
 import * as lists from "./zones.ts";
 
 interface PlannerNetwork extends Pick<Network, "id" | "name"> {
   zonesOf: (stop: EfaStop, all: readonly EfaStop[]) => string[];
+  /** What its tickets are for, when that isn't all that stops there. */
+  isFor?: (mode: Mode, stop: EfaStop) => boolean;
   /** All there are, when they are few or have names; the others are called as their ids. */
   zones?: readonly Zone[];
 }
@@ -25,8 +27,13 @@ const planner = ({ planner, around, networks, ...source }: Planner): Source => (
     for (const [center, km] of around)
       for (const stop of await readEfa(planner, center, km)) found.set(stop.station, stop);
     const all = [...found.values()];
-    return networks.map(({ id, name, zonesOf, zones }) => {
-      const stops = toStations(all.map((stop) => ({ ...stop, zones: zonesOf(stop, all) })));
+    return networks.map(({ id, name, zonesOf, zones, isFor = () => true }) => {
+      const stops = toStations(
+        all.flatMap((stop) => {
+          const modes = [...stop.modes].filter((mode) => isFor(mode, stop));
+          return modes.length > 0 ? [{ ...stop, modes, zones: zonesOf(stop, all) }] : [];
+        }),
+      );
       const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
       const own = zones ?? plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
       return toNetwork({ id, name, modes, zones: own }, stops);
@@ -162,6 +169,22 @@ const saxony = planner({
   ],
 });
 
+const vogtland = planner({
+  ...{ id: "vvv", name: "VVV", url: "https://vogtlandauskunft.de/tickets/tickets-tarif" },
+  planner: "https://efa.vvo-online.de/VMSSL3",
+  around: [[[12.25, 50.45], 45]],
+  networks: [
+    {
+      ...{ id: "vvv", name: "VVV" },
+      // From 300 on they are for lines that leave the area.
+      zonesOf: zonesBy("zvv", (code) => (Number(code) < 300 ? code : undefined)),
+    },
+  ],
+});
+
+const LAMMETAL =
+  /^(Hildesheim (Haupt|Ost)bahnhof|Groß Düngen Bahnhof|Wesseln\/Bahnhof|Detfurth\/Solebad|(Bad Salzdetfurth|Bodenburg)\/Bahnhof)/;
+
 const lowerSaxony = planner({
   ...{ id: "efa-de", name: "Connect Niedersachsen/Bremen", url: "https://www.efa.de/" },
   planner: "https://www.efa.de/efa",
@@ -174,6 +197,20 @@ const lowerSaxony = planner({
       zones: letters("ABC"),
     },
     { id: "vrb", name: "VRB", zonesOf: zonesBy("bs", (code) => code), zones: lists.VRB },
+    // 999 isn't on the map.
+    {
+      ...{ id: "rosa", name: "ROSA (Hildesheim)" },
+      zonesOf: zonesBy("hi", (code) => (code === "999" ? undefined : code)),
+      // Of the trains only those through the valley of the Lamme.
+      isFor: (mode, { name }) => mode === "bus" || (mode === "rail" && LAMMETAL.test(name)),
+    },
+    {
+      ...{ id: "oeffis", name: "Öffis (Hameln-Pyrmont)" },
+      // The municipality is the first digit of the small zones there were before, and 9 is outside.
+      zonesOf: zonesBy("hm", (code) => lists.OEFFIS[Number(code[0]) - 1]?.id),
+      zones: lists.OEFFIS,
+      isFor: (mode) => mode === "bus",
+    },
   ],
 });
 
@@ -232,6 +269,6 @@ const vienna = planner({
 
 /** Networks whose zones come from the operators' own journey planners. */
 export const planners: readonly Source[] = [
-  ...[munich, rhineRuhr, stuttgart, rhineNeckar, karlsruhe, nuremberg, saxony],
+  ...[munich, rhineRuhr, stuttgart, rhineNeckar, karlsruhe, nuremberg, saxony, vogtland],
   ...[lowerSaxony, augsburg, freiburg, vienna],
 ];

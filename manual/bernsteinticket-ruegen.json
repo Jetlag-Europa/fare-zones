@@ -1,0 +1,32 @@
+{
+  "id": "bernsteinticket-ruegen",
+  "name": "Bernsteinticket Rügen",
+  "modes": ["rail"],
+  "isTicket": true,
+  "checked": "2027-01-01",
+  "sources": [
+    {"by": "Deutschlandtarifverbund", "url": "https://www.deutschlandtarifverbund.de/wp-content/uploads/2026/12/20261217_I_9_GB-DT_Geltungsbereiche_Aktionsang_Dez2026.pdf", "what": "area, Teil I, page 41", "licence": "facts only"},
+    {"by": "gtfs.de", "url": "https://gtfs.de/de/feeds/de_rv/", "what": "positions and the stations between those named", "licence": "CC BY 4.0"}
+  ],
+  "zones": [{"id": "1", "name": "Bernsteinticket Rügen"}],
+  "stops": [
+    ["Altefähr", 13.14108, 54.32299, ["1"], ["rail"]],
+    ["Bergen", 13.41874, 54.42082, ["1"], ["rail"]],
+    ["Lancken", 13.60789, 54.51803, ["1"], ["rail"]],
+    ["Lauterbach", 13.50043, 54.34527, ["1"], ["rail"]],
+    ["Lauterbach Mole", 13.50298, 54.34226, ["1"], ["rail"]],
+    ["Lietzow", 13.51116, 54.48112, ["1"], ["rail"]],
+    ["Ostseebad Binz", 13.6005, 54.40482, ["1"], ["rail"]],
+    ["Prora", 13.56405, 54.445, ["1"], ["rail"]],
+    ["Prora Ost", 13.576, 54.42917, ["1"], ["rail"]],
+    ["Putbus", 13.48075, 54.35709, ["1"], ["rail"]],
+    ["Rambin", 13.20404, 54.35449, ["1"], ["rail"]],
+    ["Sagard", 13.56371, 54.52349, ["1"], ["rail"]],
+    ["Samtens", 13.29081, 54.35467, ["1"], ["rail"]],
+    ["Sassnitz", 13.63653, 54.51608, ["1"], ["rail"]],
+    ["Stralsund Hauptbahnhof", 13.07777, 54.30911, ["1"], ["rail"]],
+    ["Stralsund Rügendammbahnhof", 13.10712, 54.30568, ["1"], ["rail"]],
+    ["Stralsund-Grünhufe (DB)", 13.04398, 54.30428, ["1"], ["rail"]],
+    ["Teschenhagen", 13.37349, 54.38935, ["1"], ["rail"]]
+  ]
+}
