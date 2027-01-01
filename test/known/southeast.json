@@ -197,7 +197,8 @@
         "Благоевград: rail",
         "Кюстендил: rail",
         "Банкя: rail",
-        "Перник: rail"
+        "Перник: rail",
+        "ЖП школа - Лакатник: rail"
       ],
       "invalid": [
         "Враца: rail",
@@ -239,7 +240,8 @@
         "Podgorica: rail",
         "Nikšić: rail",
         "Kolašin: rail",
-        "Bijelo Polje: rail"
+        "Bijelo Polje: rail",
+        "Kruševački Potok: rail"
       ],
       "invalid": ["Brodarevo: rail", "Prijepolje: rail", "Priboj: rail", "Beograd Centar: rail"]
     }
@@ -295,6 +297,8 @@
       "Nova Pazova: rail": [],
       "Pančevo glavna: rail": [],
       "Lazarevac: rail": ["beograd"],
+      "Novi Beograd: rail": [],
+      "Vukov spomenik: rail": [],
       "Stepojevac: rail": ["beograd"]
     },
     "sofia": {

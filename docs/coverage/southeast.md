@@ -59,7 +59,8 @@ Class: counties **manual** (`manual/megyeberlet.json`), Budapest's own lines **w
   alone, it was compared with outlines of the counties from Eurostat: of 1077 stations with a county in both, only
   Szár differed, which is in two anyway. Nothing of those outlines is in the data.
 - Wikidata has Óbög and Újbög the wrong way round (line 145 calls at Tiszakécske, Újbög, Óbög, Tiszajenő alsó), and Látókép
-  1.9 km too far west. Látókép is placed by OpenStreetMap.
+  1.9 km too far west. Nagymaros-Visegrád is 630 m off. Both are
+  placed by OpenStreetMap.
 - HÉV: stations and positions from BKK's feed. Budapest's tickets end where the fare tables of November 2026 say:
   [H5](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h5-os_hev-en.pdf),
   [H6](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h6-os_hev-en.pdf),
@@ -81,7 +82,8 @@ Ticket: `zagreb-zet-hzpp`. Class: weekly, 2 to 7 s.
 - To do it again: take each "zona" of the page. Between the stations it names are some it doesn't (Lubena, Remetinec
   Križevački and Haganj before Sveti Ivan Žabno, and those from Cirkvena to Stare Plavnice before Bjelovar).
   They count for the zone of the next one.
-- Data: [HŽPP](https://www.hzpp.hr/GTFS_files.zip), which names no licence; tram stops from the open data of
+- Data: [HŽPP](https://www.hzpp.hr/GTFS_files.zip), which names no licence, but
+  [data.gov.hr](https://data.gov.hr/) says it is published for the public to make applications with (read on 2027-01-01); tram stops from the open data of
   [Zagreb](https://data.zagreb.hr/), downloaded from arcgis.com.
 - Left out: bus stops and the funicular. The list of bus stops doesn't say which are outside the city, where the
   ticket doesn't hold.
@@ -94,6 +96,7 @@ Class: weekly, 9 s.
   [Tourist Organisation of Belgrade](https://www.tob.rs/sr/korisne-informacije/korisne-informacije/gradski-prevoz).
   Not on small express buses (E lines) and the A1 to the airport, which are left out.
 - Stations: [timetable of BG Voz for 2027](https://www.srbvoz.rs/wp-content/redvoznje/rv_bg_voza_za_2027.pdf), both lines.
+  No train stops at Novi Beograd and Vukov spomenik in it, so they aren't included: look again when there is a new one.
   Other trains that stop there need a ticket. Positions: Wikidata (CC0), and OpenStreetMap for Barajevo Centar.
 - Buses and trams: [data.gov.rs](https://data.gov.rs/sr/datasets/prigradski-javni-prevoz-u-u-beogradu-gtfs/), two feeds of the
   city.
@@ -106,7 +109,7 @@ Class: **manual** (`manual/zpcg-k10.json`).
   relacije za II razred u svim vozovima na čitavoj pruzi CG".
 - Stations: the list "Polazna stanica" of its [timetable](https://www.zpcg.me/me/red-voznje/lokalni), without those in Serbia. Which
   are in Montenegro is in the [network statement for 2027](https://beta.zicg.me/wp-content/uploads/network-statement/NETWORK-STATEMENT-2027.pdf).
-- Positions: Wikidata (CC0). It doesn't have Kruševački Potok, so that stop is missing.
+- Positions: Wikidata (CC0). Kruševački Potok is placed by OpenStreetMap.
 
 ### Bulgaria: `sofia`, `bdz-sofia-region`
 
@@ -114,15 +117,16 @@ Class: `sofia` weekly, 2 s; `bdz-sofia-region` **manual** (`manual/bdz-sofia-reg
 
 - `bdz-sofia-region`: [Регионален билет](https://www.bdz.bg/bg/a/regionalen-bilet), and article 74 of the
   [tariff of 2026-04-07](https://p.bdz.bg/www/t/a/tarifa-s-kor-km-07042026-4847.pdf), page 32. Passenger and fast trains,
-  Tuesday to Thursday. The page names the stations on the border. Those between were first taken from the order of
-  stops in the timetable of livetransport.eu, which isn't official, and then compared with BDZ's own file.
+  Tuesday to Thursday. The page names the stations on the border. Those between are on
+  its [map of the region](https://p.bdz.bg/www/0/3/03272009-12-02-region-sofia-map-2445-760x0-138-1140x0.jpg), which is of 2009:
+  where trains stop today is on BDZ's [departure boards](https://live.bdz.bg/bg), one for each station.
 - Positions: Wikidata (CC0). 14 are from BDZ's file at the
   [national access point](https://sipbg.gov.bg/bgnap/portal/bg/catalog), which names no licence, as Wikidata lacks them or is
   more than 400 m off.
-- Left out: Bobov dol, on the border, as no train goes there any more, and the stop "ЖП школа - Лакатник", whose
-  position isn't known.
+- Left out: Bobov dol, on the border, and Kosta Petrov, Obedinena and Kariera Skakavitsa, where no train stops any more.
 - `sofia`: cards for all lines, from the [metro](https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro).
-  Nothing says that they hold on trains of BDZ, so those aren't there. Data:
+  The [day card](https://www.sofiatraffic.bg/bg/info-center/daily-pass) is
+  "за цялата градска мрежа". Nothing says that they hold on trains of BDZ, so those aren't there. Data:
   [Sofia Traffic](https://www.sofiatraffic.bg/bg/info-center/gtfs-danni).
 
 ### Greece: `athens`
@@ -143,7 +147,9 @@ Class: **manual** (`manual/athens.json`).
 Class: weekly, 2 s each.
 
 - `timisoara`: [STPT](https://stpt.ro/en/bilete-si-abonamente/), "General": all lines, also metropolitan ones, which go as far
-  as Cruceni. The boat is only on the day pass, and has no data. Data: [SMTT](https://smtt.ro/).
+  as Cruceni. Trams, trolleybuses,
+  buses and boats ([SMTT's tariff](https://smtt.ro/wp-content/uploads/2025/11/Tarife-de-calatorie.pdf)), but the boats have no data.
+  Data: [SMTT](https://smtt.ro/).
 - `iasi`: [CTP Iași](https://sctpiasi.ro/) for the city, [AMTPI](https://www.amtpi.ro/) for "Toate comunele + Iași".
   Zones are `zone_id` of the feed: compared with the communes AMTPI lists (Aroneanu, Bârnova, Ciurea, Holboca,
   Miroslava, Popricani, Rediu, Tomești, Valea Lupului), for twelve stops.
