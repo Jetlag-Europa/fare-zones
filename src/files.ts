@@ -2,7 +2,15 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { page } from "./page.ts";
-import { type Bounds, type Listed, type Mode, MODES, type Network, type Stop } from "./types.ts";
+import {
+  type Bounds,
+  type Listed,
+  type Mode,
+  MODES,
+  type Network,
+  type Stop,
+  type Ticket,
+} from "./types.ts";
 
 /** About a meter. */
 const degrees = (value: number) => Math.round(value * 1e5) / 1e5;
@@ -107,14 +115,49 @@ export async function writeNetwork(dir: string, network: Network): Promise<void>
   }
 }
 
+/** A box around all of them. */
+const boxAround = (all: readonly Bounds[]): Bounds => [
+  Math.min(...all.map(([west]) => west)),
+  Math.min(...all.map(([, south]) => south)),
+  Math.max(...all.map(([, , east]) => east)),
+  Math.max(...all.map(([, , , north]) => north)),
+];
+
+/** Tickets as the Map Creator lists them, without those that are valid in a network that isn't there. */
+function ticketRows(tickets: readonly Ticket[], networks: readonly Listed[]) {
+  const byId = new Map(networks.map((network) => [network.id, network]));
+  return tickets.flatMap(({ id, name, also, region, in: ids, isNationwide, note, url }) => {
+    const own = ids.flatMap((network) => byId.get(network) ?? []);
+    if (own.length < ids.length) return [];
+    const buses = own.reduce((sum, network) => sum + network.buses, 0);
+    return {
+      ...{ id, name, ...(also && { also }), region },
+      bounds: roughly(boxAround(own.map((network) => network.bounds))),
+      in: ids,
+      stations: own.reduce((sum, network) => sum + network.stops, 0) - buses,
+      ...(buses > 0 && { buses: true }),
+      ...(isNationwide && { nationwide: true }),
+      ...(note && { note }),
+      url,
+    };
+  });
+}
+
 /** What the Map Creator needs to know which networks to load, and what people want to know. */
-export async function writeIndex(dir: string, networks: readonly Listed[]): Promise<void> {
+export async function writeIndex(
+  dir: string,
+  networks: readonly Listed[],
+  tickets: readonly Ticket[],
+): Promise<void> {
   await mkdir(join(dir, "v1"), { recursive: true });
-  const index = networks.map(({ id, bounds, buses }) => ({
+  const forMaps = networks.filter((network) => !network.isTicket);
+  const index = forMaps.map(({ id, bounds, buses }) => ({
     ...{ id, bounds: roughly(bounds) },
     ...(buses > 0 && { buses: true }),
   }));
   await writeFile(join(dir, "v1/networks.json"), `{"networks":${lines(index)}}\n`);
+  const rows = ticketRows(tickets, networks);
+  await writeFile(join(dir, "v1/tickets.json"), `{"tickets":${lines(rows)}}\n`);
   await writeFile(statusPath(dir), `{"networks":${lines(networks)}}\n`);
-  await writeFile(join(dir, "index.html"), page(networks));
+  await writeFile(join(dir, "index.html"), page(networks, tickets));
 }

@@ -3,7 +3,7 @@ import { inOrder, metersBetween } from "../read/stations.ts";
 import { type Mode, MODES, type Network, type Source, type Stop } from "../types.ts";
 
 const LINDAS_URL = "https://lindas.admin.ch/query";
-const NOVA = "https://lod.opentransportdata.swiss";
+export const NOVA = "https://lod.opentransportdata.swiss";
 const PLANS = `${NOVA}/zoningplan/`;
 
 /** The networks by id: what people call them, and which of their zone plans to use. */
@@ -37,8 +37,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX gtfs: <http://vocab.gtfs.org/terms#>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 `;
-const FARES = "GRAPH <https://lindas.admin.ch/sbb/nova>";
-const STOPS = "GRAPH <https://lindas.admin.ch/sbb/didok>";
+export const FARES = "GRAPH <https://lindas.admin.ch/sbb/nova>";
+export const STOPS = "GRAPH <https://lindas.admin.ch/sbb/didok>";
 
 /** Every link between two stops, with the zones a ticket for it is needed for. */
 const LINKS = `SELECT ?plan (GROUP_CONCAT(DISTINCT ?id; separator="/") AS ?stops) (GROUP_CONCAT(DISTINCT ?code; separator="/") AS ?codes) WHERE {
@@ -59,7 +59,7 @@ const NAMES = `SELECT ?plan ?code ?name WHERE { ${PLAN_VALUES} ${FARES} { ?z otd
 
 export type Row = Record<string, string | undefined>;
 
-async function ask(query: string): Promise<Row[]> {
+export async function ask(query: string): Promise<Row[]> {
   const text = await fetchText(LINDAS_URL, {
     method: "POST",
     headers: { Accept: "application/sparql-results+json" },
@@ -77,7 +77,6 @@ async function ask(query: string): Promise<Row[]> {
 const BESIDE_METERS = 150;
 
 type Position = Pick<Stop, "lng" | "lat">;
-type Place = Omit<Stop, "zones">;
 
 /** From one stop to another: a ticket for it needs all these zones. */
 export interface Link {
@@ -154,17 +153,23 @@ export function zonesOfStops(
   return known;
 }
 
-export function toNetworks(
-  links: readonly Row[],
-  places: readonly Row[],
-  names: readonly Row[],
-): Network[] {
-  const placeOf = new Map(
+type Place = Omit<Stop, "zones">;
+
+/** Stops by their ids. */
+export const placesById = (places: readonly Row[]): Map<string, Place> =>
+  new Map(
     places.map(({ id = "", name = "", lng, lat, means = "" }): [string, Place] => {
       const modes = means.match(/[^/ ]+(?= |$)/g)?.map((mean) => MEANS[mean] ?? "cable");
       return [id, { name, lng: Number(lng), lat: Number(lat), ...(modes && { modes }) }];
     }),
   );
+
+export function toNetworks(
+  links: readonly Row[],
+  places: readonly Row[],
+  names: readonly Row[],
+): Network[] {
+  const placeOf = placesById(places);
   const linksOf = Map.groupBy(links, (row) => row.plan);
   const namesOf = Map.groupBy(names, (row) => row.plan);
   return Object.entries(NETWORKS).map(([id, [name, plan]]): Network => {

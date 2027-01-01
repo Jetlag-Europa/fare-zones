@@ -1,0 +1,6 @@
+{"tickets":[
+{"id":"ga","name":"GA travelcard","also":["GA","Generalabonnement","AG","abonnement général","abbonamento generale"],"region":"Switzerland","bounds":[5.96,45.73,10.67,47.8],"in":["ga"],"stations":2743,"buses":true,"nationwide":true,"url":"https://www.sbb.ch/en/offers/ga-travelcard"},
+{"id":"swiss-travel-pass","name":"Swiss Travel Pass","region":"Switzerland","bounds":[5.96,45.73,10.67,47.8],"in":["swiss-travel-pass"],"stations":2666,"buses":true,"nationwide":true,"url":"https://www.sbb.ch/en/offers/swiss-travel-pass"},
+{"id":"zvv","name":"ZVV, all zones","also":["Zürcher Verkehrsverbund","ZVV NetworkPass","NetzPass"],"region":"Switzerland","bounds":[8.36,47.17,8.95,47.7],"in":["zvv"],"stations":449,"buses":true,"url":"https://www.zvv.ch/en/travelcards-and-tickets.html"},
+{"id":"oyster","name":"Oyster","also":["London","TfL"],"region":"Great Britain","bounds":[-0.62,51.15,0.33,51.81],"in":["london","oyster"],"stations":685,"note":"Also beyond zone 9, as far as Gatwick, Hertford and Shenfield. Bus stops aren't included","url":"https://content.tfl.gov.uk/london-rail-and-tube-services-map.pdf"}
+]}

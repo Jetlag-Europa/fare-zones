@@ -1,0 +1,32 @@
+import type { Ticket } from "./types.ts";
+
+const SWITZERLAND = "Switzerland";
+const GREAT_BRITAIN = "Great Britain";
+
+/**
+ * Tickets that people play with, by region. Only where the data has all the stations a ticket is
+ * valid at: somebody compared it with what the operator says.
+ */
+export const TICKETS: readonly Ticket[] = [
+  {
+    ...{ id: "ga", name: "GA travelcard", region: SWITZERLAND, in: ["ga"], isNationwide: true },
+    also: ["GA", "Generalabonnement", "AG", "abonnement général", "abbonamento generale"],
+    url: "https://www.sbb.ch/en/offers/ga-travelcard",
+  },
+  {
+    ...{ id: "swiss-travel-pass", name: "Swiss Travel Pass", region: SWITZERLAND },
+    ...{ in: ["swiss-travel-pass"], isNationwide: true },
+    url: "https://www.sbb.ch/en/offers/swiss-travel-pass",
+  },
+  {
+    ...{ id: "zvv", name: "ZVV, all zones", region: SWITZERLAND, in: ["zvv"] },
+    also: ["Zürcher Verkehrsverbund", "ZVV NetworkPass", "NetzPass"],
+    url: "https://www.zvv.ch/en/travelcards-and-tickets.html",
+  },
+  {
+    ...{ id: "oyster", name: "Oyster", region: GREAT_BRITAIN, in: ["london", "oyster"] },
+    also: ["London", "TfL"],
+    note: "Also beyond zone 9, as far as Gatwick, Hertford and Shenfield. Bus stops aren't included",
+    url: "https://content.tfl.gov.uk/london-rail-and-tube-services-map.pdf",
+  },
+];

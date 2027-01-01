@@ -11,7 +11,7 @@ th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px s
 .wide { overflow-x: auto }
 </style>
 <h1>Fare zones</h1>
-<p>Which public transport stops are in which fare zone, collected once a week from open data for
+<p>Which public transport stops are in which fare zone or covered by which ticket, collected once a week from open data for
 the Searchlight Map Creator.</p>
 <div class="wide"><table>
 <thead><tr><th>Network</th><th>Zones</th><th>Stops</th><th>Updated</th><th>Source</th></tr></thead>
@@ -855,6 +855,40 @@ the Searchlight Map Creator.</p>
 <td>2,759</td>
 <td>2026-12-30</td>
 <td><a href="https://opentransportdata.swiss/">opentransportdata.swiss</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tickets</h2>
+<div class="wide"><table>
+<thead><tr><th>Ticket</th><th>Region</th><th>Valid in</th><th>Stops</th><th>Updated</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://www.sbb.ch/en/offers/ga-travelcard">GA travelcard</a></td>
+<td>Switzerland</td>
+<td><a href="v1/networks/ga/stations.json">GA travelcard</a></td>
+<td>25,364</td>
+<td>2027-01-01</td>
+</tr>
+<tr>
+<td><a href="https://www.sbb.ch/en/offers/swiss-travel-pass">Swiss Travel Pass</a></td>
+<td>Switzerland</td>
+<td><a href="v1/networks/swiss-travel-pass/stations.json">Swiss Travel Pass</a></td>
+<td>25,247</td>
+<td>2027-01-01</td>
+</tr>
+<tr>
+<td><a href="https://www.zvv.ch/en/travelcards-and-tickets.html">ZVV, all zones</a></td>
+<td>Switzerland</td>
+<td><a href="v1/networks/zvv/stations.json">ZVV</a></td>
+<td>2,759</td>
+<td>2026-12-30</td>
+</tr>
+<tr>
+<td><a href="https://content.tfl.gov.uk/london-rail-and-tube-services-map.pdf">Oyster</a></td>
+<td>Great Britain</td>
+<td><a href="v1/networks/london/stations.json">London</a>, <a href="v1/networks/oyster/stations.json">Oyster beyond the zones</a></td>
+<td>685</td>
+<td>2026-12-30</td>
 </tr>
 </tbody>
 </table></div>

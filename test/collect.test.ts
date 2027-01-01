@@ -6,7 +6,7 @@ import { afterEach, beforeEach, test } from "node:test";
 
 import { collect } from "../src/collect.ts";
 import { readStatus } from "../src/files.ts";
-import type { Network, Source, Stop } from "../src/types.ts";
+import type { Network, Source, Stop, Ticket } from "../src/types.ts";
 
 let dir: string;
 beforeEach(async () => (dir = await mkdtemp(join(tmpdir(), "fare-zones-"))));
@@ -66,6 +66,40 @@ test("writes networks and lists them", async () => {
       ...{ updated: today, source: { id: "s", name: "Source s", url: "https://example.org" } },
     },
   ]);
+});
+
+test("lists tickets with the networks they are valid in", async () => {
+  const own: Network = { ...net("extra", stopsIn(3)), isTicket: true };
+  const bus: Stop = { name: "Bus", lng: 9, lat: 46, zones: ["1"], modes: ["bus"] };
+  const sources = [source(() => [net("a", [...stopsIn(2), bus]), own])];
+  const [both, gone]: Ticket[] = [
+    {
+      ...{ id: "both", name: "Both", also: ["Two"], region: "Somewhere", in: ["a", "extra"] },
+      ...{ isNationwide: true, note: "Not at night", url: "https://example.org/both" },
+    },
+    { id: "gone", name: "Gone", region: "Somewhere", in: ["a", "b"], url: "https://example.org" },
+  ];
+  const problems = await collect(sources, dir, { today, tickets: [both!, gone!] });
+  assert.deepEqual(problems, ["Gone: there is no b"]);
+  assert.deepEqual(await read("tickets"), {
+    tickets: [
+      {
+        ...{ id: "both", name: "Both", also: ["Two"], region: "Somewhere" },
+        ...{ bounds: [8, 46, 9, 47], in: ["a", "extra"], stations: 5, buses: true },
+        ...{ nationwide: true, note: "Not at night", url: "https://example.org/both" },
+      },
+    ],
+  });
+  // Maps near it don't need its network, but it is checked and kept like all others.
+  assert.deepEqual(
+    (await read("networks")).networks.map((n: { id: string }) => n.id),
+    ["a"],
+  );
+  assert.equal((await file("extra")).stops.length, 3);
+  assert.deepEqual(
+    await collect([source(() => [net("a", stopsIn(3)), { ...own, stops: stopsIn(1) }])], dir),
+    ["EXTRA: 1 stops instead of 3"],
+  );
 });
 
 test("keeps a network that lost many stops, but updates the others", async () => {
