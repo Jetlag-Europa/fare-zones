@@ -35,37 +35,6 @@
         "Eischoll (Bergstation): cable"
       ]
     },
-    "klimaticket-oe": {
-      "valid": [
-        "Wien Stephansplatz: metro",
-        "Graz Jakominiplatz: tram",
-        "Sillian Bahnhof: rail",
-        "Pamhagen Bahnhof: rail",
-        "Mayrhofen: rail",
-        "Mariazell Bahnhof: rail",
-        "Passau Hauptbahnhof: rail",
-        "Simbach (Inn): rail",
-        "Lindau-Reutin: rail",
-        "St.Margrethen Bahnhof: rail",
-        "Buchs Bahnhof: rail",
-        "Brennero, Stazione di Brennero: rail",
-        "Tarvisio Boscoverde: rail",
-        "Sopron: rail",
-        "Freilassing: rail",
-        "Freilassing-Hofham: rail"
-      ],
-      "invalid": [
-        "Lindau-Insel: rail",
-        "Kiefersfelden: rail",
-        "Mittenwald: rail",
-        "Spitz/Donau Bahnhof: rail",
-        "Drosendorf Bahnhof: rail",
-        "Weitra Bahnhof: rail",
-        "Serfaus Zentrum: metro",
-        "Innsbruck Station Hungerburg: cable",
-        "Bad Reichenhall: rail"
-      ]
-    },
     "einfach-raus-ticket": {
       "valid": [
         "Wien Hauptbahnhof: rail",
@@ -164,21 +133,6 @@
         "Linz/Donau Hauptbahnhof: rail",
         "Ternberg Bahnhof: rail",
         "Rohrbach-Vorau Bahnhof: rail"
-      ]
-    },
-    "klimaticket-ooe": {
-      "valid": [
-        "Linz/Donau Hauptbahnhof: rail",
-        "Hauptplatz: tram",
-        "Gmunden Seebahnhof: rail",
-        "Summerau Bahnhof: rail",
-        "Enns Bahnhof: rail",
-        "Obertraun-Dachsteinhöhlen Bahnhof: rail"
-      ],
-      "invalid": [
-        "Köstendorf Weng S-Bahn: rail",
-        "Salzburg Hauptbahnhof: rail",
-        "Amstetten Bahnhof: rail"
       ]
     },
     "klimaticket-salzburg": {
