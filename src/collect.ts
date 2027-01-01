@@ -19,10 +19,17 @@ interface Options {
   warn?: (warning: string) => void;
   tickets?: readonly Ticket[];
   derived?: readonly Derived[];
+  /** No source is asked any more after that. */
+  longestMs?: number;
 }
 
 /** Most of the time goes into waiting, but some need a gigabyte of memory. */
 const AT_ONCE = 3;
+/**
+ * Usually all takes ten minutes. The workflow is stopped after 45, and then nothing it did is kept. A
+ * service that never answers takes up to ten, and there can be many of one that is down.
+ */
+const LONGEST_MS = 25 * 60_000;
 const STALE_DAYS = 14;
 /** Lists kept by hand are to be looked at every month. Half a year later, Collect says so. */
 const UNCHECKED_DAYS = 180;
@@ -42,6 +49,7 @@ export async function collect(
     today = new Date().toISOString().slice(0, 10),
     tickets = [],
     derived = [],
+    longestMs = LONGEST_MS,
   }: Options = {},
 ): Promise<string[]> {
   const previous = await readStatus(dir);
@@ -85,12 +93,17 @@ export async function collect(
     index.set(id, listed);
   };
   const waiting = [...sources];
+  const begun = Date.now();
   const next = async (): Promise<void> => {
     for (let source; (source = waiting.shift()); ) {
       const { id, name, url, checked } = source;
       const start = Date.now();
       let networks: Network[];
       try {
+        // Lists kept by hand are there already.
+        if (!checked && start - begun > longestMs) {
+          throw new TemporaryOutage("Not asked: the others took too long");
+        }
         networks = await source.collect();
       } catch (err) {
         if (err instanceof TemporaryOutage) {
