@@ -4,6 +4,7 @@
 {"id":"1","name":"Nógrád Megye24"}
 ],
 "stops":[
+["Acsa-Erdőkürt",19.38608,47.80103,["1"],["rail"]],
 ["Balassagyarmat",19.29361,48.07139,["1"],["rail"]],
 ["Becske alsó",19.36726,47.89562,["1"],["rail"]],
 ["Berkenye",19.07131,47.88553,["1"],["rail"]],

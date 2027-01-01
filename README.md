@@ -237,7 +237,7 @@ links them all. Some want to be named in a certain way:
 - Northern Ireland: Translink, by OpenDataNI, Open Government Licence v3.0. Jersey: Open Government
   Licence – Jersey v1.0.
 - Lists kept by hand: where each is from is in `sources` of its file in `manual/`. Most positions there are
-  from Wikidata (CC0).
+  from Wikidata (CC0), and a few © OpenStreetMap contributors (ODbL).
 
 Zones were taken out of the original data, joined into stations, and filled in where some were
 missing. None of the operators has anything to do with this.
