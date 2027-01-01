@@ -4,6 +4,7 @@ import type { Ticket } from "../types.ts";
 const [AUSTRIA, SWITZERLAND] = ["Austria", "Switzerland"] as const;
 
 const LOCAL_TRAINS = "Local trains only, not Railjet, IC or Westbahn";
+const VOR_BUSES = "Stops of buses that leave the area aren't included";
 const SEASONAL = "Some mountain railways, ships and buses across passes only run in summer";
 
 const austria: readonly Ticket[] = [
@@ -23,36 +24,40 @@ const austria: readonly Ticket[] = [
     ...{ id: "klimaticket-metropolregion", name: "VOR KlimaTicket MetropolRegion" },
     ...{ region: AUSTRIA, in: ["noe-burgenland", "vor-border", "vor-wien"] },
     also: ["Wien, Niederösterreich, Burgenland", "Vienna", "Ostregion"],
-    note: "Not on the City Airport Train. Stops of buses that leave the area aren't included",
+    note: `Not on the City Airport Train. ${VOR_BUSES}`,
     url: "https://www.vor.at/tickets/ticketuebersicht/jahreskarte/klimaticket",
   },
   {
     ...{ id: "klimaticket-vor-region", name: "VOR KlimaTicket Region", region: AUSTRIA },
-    ...{ in: ["noe-burgenland", "vor-border"], also: ["Niederösterreich, Burgenland"] },
-    note: "Not in Vienna, nor through it. Stops of buses that leave the area aren't included",
+    in: ["noe-burgenland", "vor-border", "vor-kernzonengrenze"],
+    also: ["Niederösterreich, Burgenland"],
+    note: `Not through Vienna, only as far as the first station there. ${VOR_BUSES}`,
     url: "https://www.vor.at/tickets/ticketuebersicht/jahreskarte/klimaticket",
   },
   {
     ...{ id: "vor-freizeitticket", name: "VOR Freizeitticket", region: AUSTRIA },
-    ...{ in: ["noe-burgenland"], also: ["Niederösterreich, Burgenland"] },
-    note: `Weekends and public holidays. ${LOCAL_TRAINS}`,
+    in: ["noe-burgenland", "vor-border", "vor-weekend-border", "vor-kernzonengrenze"],
+    also: ["Niederösterreich, Burgenland"],
+    note: `Weekends and public holidays. Not through Vienna, only as far as the first station there. ${LOCAL_TRAINS}. ${VOR_BUSES}`,
     url: "https://www.vor.at/tickets/ticketuebersicht/freizeitticket",
   },
   {
     ...{ id: "vor-freizeitticket-plus", name: "VOR Freizeitticket Plus", region: AUSTRIA },
-    ...{ in: ["noe-burgenland", "vor-wien"], also: ["Wien, Niederösterreich, Burgenland"] },
-    note: `Weekends and public holidays. ${LOCAL_TRAINS}`,
+    in: ["noe-burgenland", "vor-border", "vor-weekend-border", "vor-wien"],
+    also: ["Wien, Niederösterreich, Burgenland"],
+    note: `Weekends and public holidays. ${LOCAL_TRAINS}. ${VOR_BUSES}`,
     url: "https://www.vor.at/tickets/ticketuebersicht/freizeitticket",
   },
   {
     ...{ id: "wien", name: "Wien, Kernzone", region: AUSTRIA, in: ["vienna"] },
     also: ["Vienna", "24 Stunden Wien", "Jahreskarte Wien", "Wiener Linien"],
+    note: "Some stops of regional buses at the border aren't included",
     url: "https://www.wienerlinien.at/tickets/kernzone-wien",
   },
   {
     ...{ id: "klimaticket-ooe", name: "KlimaTicket OÖ Gesamt", region: AUSTRIA },
     ...{ in: ["oberoesterreich"], also: ["Oberösterreich", "Upper Austria", "OÖVV"] },
-    note: "Stops beyond the state border aren't included",
+    note: "Stations beyond the state border aren't included, though it may be valid as far as some, such as Passau",
     url: "https://www.ooevv.at/de/tickets-preise/klimaticket.html",
   },
   {
@@ -77,12 +82,12 @@ const austria: readonly Ticket[] = [
     ...{ id: "tagesticket-tirol", name: "Tagesticket Tirol 2Plus", region: AUSTRIA, in: ["tirol"] },
     also: ["Tyrol", "VVT"],
     note: `${LOCAL_TRAINS}. Stops of buses beyond the state border aren't included`,
-    url: "https://www.vvt.at/tickets/zeitkarten",
+    url: "https://www.vvt.at/tickets/tariffolder",
   },
   {
     ...{ id: "klimaticket-vmobil", name: "KlimaTicket VMOBIL Maximo", region: AUSTRIA },
     ...{ in: ["vmobil"], also: ["Vorarlberg", "Maximo 24 Stunden", "VVV"] },
-    note: "Also by train to Nendeln. Stops of buses in Germany aren't included",
+    note: "Also by train to Nendeln, and with the yearly ticket on buses in the Kleinwalsertal. Stops of buses in Germany aren't included",
     url: "https://www.vmobil.at/de/tarifwelt",
   },
   {
@@ -117,8 +122,8 @@ const austria: readonly Ticket[] = [
   {
     ...{ id: "linz", name: "Linz, Kernzone", region: AUSTRIA, in: ["linz"] },
     also: ["24-Stunden-Karte Linz", "Linz AG Linien"],
-    note: "Only one return trip on the Pöstlingbergbahn",
-    url: "https://www.linzag.at/linien",
+    note: "On the Pöstlingbergbahn only with the Erlebnisticket, for one return trip",
+    url: "https://www.linzag.at/portal/de/privatkunden/unterwegs/tickets___tarife/einzel__und_tagestickets",
   },
   {
     ...{ id: "salzburg-stadt", name: "Salzburg, Kernzone", region: AUSTRIA },
@@ -211,7 +216,7 @@ const swissPasses: readonly Ticket[] = [
   {
     ...{ id: "graubuenden-pass-sued", name: "graubünden Pass, Süd", region: SWITZERLAND },
     ...{ in: ["graubuenden-pass-sued"], also: ["Engadin", "Grisons", "RhB"] },
-    note: "Bus stops in Austria and Italy aren't included",
+    note: "Bus stops in Austria and Italy and most of Klosters aren't included",
     url: "https://www.rhb.ch/de/regionenpaesse/graubuendenpass/",
   },
   {

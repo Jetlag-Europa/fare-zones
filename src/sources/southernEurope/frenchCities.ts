@@ -325,6 +325,9 @@ const areaTicket = (
   isTicket: true,
 });
 
+/** Across the Rhine: for Alsa+, CTS only says that the train there is excluded, and nothing of the tram. */
+const KEHL = /^(Kehl (Bahnhof|Rathaus)|Hochschule \/ Läger)$/;
+
 /**
  * Trains and trams of Alsace, by the zones of https://mmt.vsct.fr/sites/default/files/swt/CGRE/2025-10/11003%20ALSA%20Plus%203%20volets_Octobre%202025%20-%20impression.pdf
  * Those of the small towns have only buses and a train or two.
@@ -332,7 +335,7 @@ const areaTicket = (
 const alsace: Source = {
   ...{ id: "alsa-plus", name: "Fluo Grand Est", url: "https://www.fluo.grandest.fr/" },
   collect: async () => {
-    const [all, strasbourg, mulhouse, isInStrasbourg, isInMulhouse] = await Promise.all([
+    const [all, trams, mulhouse, isInStrasbourg, isInMulhouse] = await Promise.all([
       trainStations(),
       withoutBuses(feedOf("cts-strasbourg")),
       withoutBuses(feedOf("solea")),
@@ -341,6 +344,7 @@ const alsace: Source = {
     ]);
     const inside = (...codes: string[]) =>
       all.filter(({ department = "" }) => codes.includes(department));
+    const strasbourg = trams.filter(({ name }) => !KEHL.test(name));
     const near = mulhouse.filter(({ name }) => !THANN.test(name));
     const modes: Mode[] = ["rail", "suburban", "tram", "bus"];
     const ticket = (id: string, name: string) => ({ id, name, modes });

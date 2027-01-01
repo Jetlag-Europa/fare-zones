@@ -53,13 +53,21 @@ const TOURIST_STATIONS = new Set(
 
 /** Stations that tickets are also valid at, beyond their state or abroad, by their names there. */
 const BEYOND = {
-  /** Shared by two railways, as annex 1 of the conditions has them, and on the way to them. */
+  /**
+   * Shared by two railways, as annex 1 of the conditions has them, and on the way to them. Freilassing
+   * is in those of Salzburg (2.1 and annex 7), which say that this ticket is valid in the same area.
+   */
   austria: `Buchs Bahnhof, Schaan Bahnhof, Schaan Forst Hilti Bahnhof, Nendeln Bahnhof,
     St. Margrethen SG, Lindau-Reutin, Passau Hbf, Simbach (Inn), Tarvisio Boscoverde,
-    San Candido\\, Stazione di San Candido, Brennero/Brenner, Sopron`,
+    San Candido\\, Stazione di San Candido, Brennero/Brenner, Sopron,
+    Freilassing, Freilassing-Hofham`,
   vor: `Mitterbach am Erlaufsee Bahnhof, Mariazell Bahnhof, Tauchen-Schaueregg Bahnhof,
     Pinggau Markt Bahnhof, Friedberg Bahnhof, Oberland OÖ Bahnhof, Gaflenz Bahnhst,
     Weyer/Enns Bahnhof, Steyr-Münichholz Bahnhst, Steyr Bahnhof, Garsten Bahnhof, Sopron`,
+  /** The weekend tickets are also valid on the railway to Linz, but only as far as Enns. */
+  vorWeekend: `Enns Bahnhof`,
+  /** In Vienna, but on the border of its core zone, by annex 6: tickets without Vienna end there. */
+  vorVienna: `Wien Liesing, Wien Strebersdorf, Wien Süßenbrunn, Wien Aspern Nord, Wien Kaiserebersdorf`,
   salzburg: `Freilassing, Freilassing-Hofham, Hochfilzen Bahnhof, Oberhofen-Zell am Moos Bahnhst,
     Diepoltsdorf S-Bahn, Eiferding S-Bahn, Ostermiething S-Bahn, Riedersbach S-Bahn,
     St.Pantaleon Reith S-Bahn, Trimmelkam Bahnhof, Wildshut Kirchberg S-Bahn`,
@@ -113,6 +121,14 @@ const TICKETS: readonly Ticket[] = [
     ...{ id: "vor-wien", name: "VOR, Wien", modes: ["metro", ...LOCAL], states: [VIENNA] },
   },
   { id: "vor-border", name: "VOR, Grenzbahnhöfe", modes: RAIL, states: [], also: BEYOND.vor },
+  {
+    ...{ id: "vor-weekend-border", name: "VOR, Enns", modes: RAIL, states: [] },
+    also: BEYOND.vorWeekend,
+  },
+  {
+    ...{ id: "vor-kernzonengrenze", name: "VOR, Kernzonengrenze Wien", modes: RAIL, states: [] },
+    also: BEYOND.vorVienna,
+  },
   { id: "oberoesterreich", name: "Oberösterreich", modes: LOCAL, states: [UPPER_AUSTRIA] },
   {
     ...{ id: "salzburg-land", name: "Salzburg", modes: LOCAL, states: [SALZBURG] },
@@ -145,7 +161,8 @@ interface City extends Pick<Network, "id" | "name" | "modes"> {
 const SALZBURG_ENDS = new Set(
   names(`Anif Zoo Salzburg, Bergheim Fischach, Bergheim Ortsmitte, Bergheim Schlachthof S-Bahn,
     Bergheim Schule, Bergheim S-Bahn, Elsbethen Glasenbach, Himmelreich Outlet, Lengfelden Feuerwehr,
-    Lengfelden Moosfeldstraße, Wals Schwarzenbergkaserne`),
+    Lengfelden Moosfeldstraße, Viehhausen Autobahnweg, Viehhausen Ortsmitte, Viehhausen Schule,
+    Wals Schwarzenbergkaserne, Wals Walserfeld Schule`),
 );
 /** The same for the city fare of Klagenfurt, from annex B.1.1. */
 const KLAGENFURT_ENDS = /^(Ebenthal Schlosswirt|Krumpendorf\/Wörthersee Leinsdorf|Walddorf)$/;
