@@ -127,12 +127,12 @@
         "Ellesmere Port: rail",
         "Newton-le-Willows: rail",
         "Seacombe: ferry",
-        "Gerry Marsden: ferry"
+        "Gerry Marsden: ferry",
+        "Hough Green: rail"
       ],
       "invalid": [
         "Runcorn: rail",
         "Widnes: rail",
-        "Hough Green: rail",
         "Burscough Junction: rail",
         "Bryn: rail",
         "Woodside Birkenhead: ferry"
@@ -143,12 +143,18 @@
       "invalid": ["Roby: rail", "Liverpool Central: rail"]
     },
     "saveaway-b": {
-      "valid": ["Birkenhead Park: rail", "Heswall: rail"],
+      "valid": ["Birkenhead Park: rail", "Heswall: rail", "Hooton: rail"],
       "invalid": ["Liverpool James Street: rail", "Ellesmere Port: rail", "Chester: rail"]
     },
     "saveaway-c": {
       "valid": ["Kirkby: rail", "Huyton: rail", "Halewood: rail", "Maghull: rail"],
-      "invalid": ["Rainhill: rail", "Hightown: rail", "Ormskirk: rail", "Birkenhead Park: rail"]
+      "invalid": [
+        "Rainhill: rail",
+        "Hightown: rail",
+        "Ormskirk: rail",
+        "Birkenhead Park: rail",
+        "Hough Green: rail"
+      ]
     },
     "saveaway-d": {
       "valid": ["Hightown: rail", "Southport: rail"],
@@ -400,6 +406,24 @@
     "discover-jersey": {
       "valid": ["Ville Emphrie: bus", "St Lawrence Church: bus"],
       "invalid": []
+    },
+    "west-midlands-anytrain": {
+      "valid": [
+        "Wolverhampton: rail",
+        "Coventry: rail",
+        "Blake Street: rail",
+        "Earlswood: rail",
+        "Kings Heath: rail",
+        "Stourbridge Junction: rail"
+      ],
+      "invalid": [
+        "Rugeley Town: rail",
+        "Lichfield City: rail",
+        "Hagley: rail",
+        "Kidderminster: rail",
+        "Kenilworth: rail",
+        "Jewellery Quarter: tram"
+      ]
     }
   },
   "networks": {
