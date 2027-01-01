@@ -1,13 +1,17 @@
 import { type EfaStop, readEfa } from "../../read/efa.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
-import { MODES, type Network, type Source, type Zone } from "../../types.ts";
+import { type Mode, MODES, type Network, type Source, type Zone } from "../../types.ts";
 import { kvvZonesOf, KVV_ZONES } from "./karlsruhe.ts";
 import * as lists from "./zones.ts";
 
-interface PlannerNetwork extends Pick<Network, "id" | "name"> {
+interface PlannerNetwork extends Pick<Network, "id" | "name" | "isTicket"> {
   zonesOf: (stop: EfaStop, all: readonly EfaStop[]) => string[];
   /** All there are, when they are few or have names; the others are called as their ids. */
   zones?: readonly Zone[];
+  /** Left out when its tickets are valid on all that stops there. */
+  modes?: readonly Mode[];
+  /** Maps have its trams as metro or tram, and the planner doesn't tell. */
+  isStadtbahn?: true;
 }
 
 interface Planner extends Pick<Source, "id" | "name" | "url"> {
@@ -15,34 +19,49 @@ interface Planner extends Pick<Source, "id" | "name" | "url"> {
   planner: string;
   /** Two, where one answer can't have them all. */
   around: [center: [lng: number, lat: number], km: number][];
+  /**
+   * Keeps the train station and the bus stop in front of it where both have the same id. Without it
+   * only the last is there. The older networks are still to be compared with what that changes.
+   */
+  hasTwins?: true;
   networks: PlannerNetwork[];
 }
 
-const planner = ({ planner, around, networks, ...source }: Planner): Source => ({
+export const planner = ({ planner, around, hasTwins, networks, ...source }: Planner): Source => ({
   ...source,
   collect: async () => {
     const found = new Map<string, EfaStop>();
     for (const [center, km] of around)
-      for (const stop of await readEfa(planner, center, km)) found.set(stop.station, stop);
+      for (const stop of await readEfa(planner, center, km))
+        found.set(hasTwins ? `${stop.station} ${stop.name}` : stop.station, stop);
     const all = [...found.values()];
-    return networks.map(({ id, name, zonesOf, zones }) => {
-      const stops = toStations(all.map((stop) => ({ ...stop, zones: zonesOf(stop, all) })));
-      const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
+    return networks.map((network) => {
+      const { id, name, zonesOf, zones, modes: kinds = MODES, isStadtbahn, isTicket } = network;
+      const stops = toStations(
+        all.map((stop) => ({
+          ...stop,
+          zones: zonesOf(stop, all),
+          ...(isStadtbahn &&
+            stop.modes.has("tram") && { modes: new Set<Mode>([...stop.modes, "metro"]) }),
+        })),
+      );
+      const modes = kinds.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
       const own = zones ?? plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
-      return toNetwork({ id, name, modes, zones: own }, stops);
+      const found = toNetwork({ id, name, modes, zones: own }, stops);
+      return isTicket ? { ...found, isTicket } : found;
     });
   },
 });
 
 /** Zones of one network, from its codes in the planner; none for those that aren't on its map. */
-const zonesBy =
+export const zonesBy =
   (key: string, toId: (code: string) => string | undefined) =>
   ({ zones }: EfaStop): string[] => [
     ...new Set((zones.get(key) ?? []).flatMap((code) => toId(code) ?? [])),
   ];
 
 /** Only the numbers that are on the map, as others are for other kinds of tickets. */
-const listedIn = (zones: readonly Zone[]) => {
+export const listedIn = (zones: readonly Zone[]) => {
   const ids = new Set(zones.map(({ id }) => id));
   return (code: string) => (ids.has(code) ? code : undefined);
 };

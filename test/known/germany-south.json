@@ -1,0 +1,446 @@
+{
+  "tickets": {
+    "vrr": {
+      "valid": ["Essen Altenessen Bf: rail", "Düsseldorf Hbf: rail"],
+      "invalid": ["Köln Hbf: rail", "Münster (Westf)  Hauptbahnhof: rail"]
+    },
+    "rheinlandtarif": {
+      "valid": [
+        "Köln Heumarkt: tram",
+        "Köln Heumarkt: metro",
+        "Bonn Hbf: rail",
+        "Gummersbach Bf: rail",
+        "Kerpen Buir Bf: suburban",
+        "Merzenich, Bf: suburban",
+        "Aachen, Hbf: rail",
+        "Erkelenz, Bf: rail"
+      ],
+      "invalid": [
+        "Remagen Bahnhof: rail",
+        "Mönchengladbach Wickrath Bf: rail",
+        "Rommerskirchen Bahnhof: rail",
+        "Dormagen Bahnhof: suburban"
+      ]
+    },
+    "westfalentarif": {
+      "valid": [
+        "Bielefeld, Jahnplatz: metro",
+        "Rheine, Bahnhof: rail",
+        "Siegen Hbf: rail",
+        "Unna, Bahnhof: rail",
+        "Holzwickede, Bahnhof: rail",
+        "Bielefeld, Quelle Bahnhof: rail"
+      ],
+      "invalid": [
+        "Dortmund Sölde Bf: rail",
+        "Dortmund Kurl Bf: rail",
+        "Bad Pyrmont, Bahnhof: rail",
+        "Herdorf: rail"
+      ]
+    },
+    "rmv": {
+      "valid": [
+        "Darmstadt Hauptbahnhof: rail",
+        "Darmstadt Böllenfalltor: tram",
+        "Hanau Hbf: rail",
+        "Lorch Bahnhof: rail",
+        "Großkrotzenburg Bahnhof: rail"
+      ],
+      "invalid": [
+        "Kahl (Main): rail",
+        "Zwingenberg, Bahnhof: rail",
+        "Bingen, Stadtbahnhof: rail",
+        "Burgwald-Ernsthausen Bahnhof: rail"
+      ]
+    },
+    "nvv": {
+      "valid": [
+        "Kassel Am Stern: tram",
+        "Bebra Bahnhof: rail",
+        "Hann. Münden Bahnhof: rail",
+        "Burgwald-Ernsthausen Bahnhof: rail"
+      ],
+      "invalid": [
+        "Münchhausen (Marburg) Bahnhof: rail",
+        "Gerstungen: rail",
+        "Friedland (Han): rail"
+      ]
+    },
+    "vrm": {
+      "valid": [
+        "Koblenz Hauptbahnhof: rail",
+        "Koblenz-Lützel: rail",
+        "St Goar: rail",
+        "Unkel: rail",
+        "Diez Ost: rail",
+        "Andernach Bahnhof: rail"
+      ],
+      "invalid": [
+        "Limburg (Lahn) Bahnhof: rail",
+        "Bad Honnef Bf: rail",
+        "Lorch-Lorchhausen Bahnhof: rail"
+      ]
+    },
+    "vrt": {
+      "valid": [
+        "Trier, Hauptbahnhof: rail",
+        "Gerolstein, Bahnhof/ZOB: rail",
+        "Reil, Bahnhof: rail"
+      ],
+      "invalid": [
+        "Mettlach: rail",
+        "Saarhölzbach: rail",
+        "Dahlem Bf: rail",
+        "Wasserbillig Centre: rail"
+      ]
+    },
+    "rnn": {
+      "valid": [
+        "Bad Kreuznach, Bahnhof: rail",
+        "Bacharach, Bahnhof: rail",
+        "Guntersblum, Bahnhof: rail"
+      ],
+      "invalid": [
+        "Alsheim, Bahnhof: rail",
+        "Mainz, Marienborn: rail",
+        "Rüdesheim (Rhein) Bahnhof: rail"
+      ]
+    },
+    "saarvv": {
+      "valid": [
+        "Landwehrplatz, Saarbrücken: tram",
+        "Homburg (Saar) Hbf: rail",
+        "Einöd (Saar): rail",
+        "Perl: rail",
+        "Saarhölzbach: rail"
+      ],
+      "invalid": ["Zweibrücken, Hbf: rail", "Palzem, Bahnhof: rail", "Forbach: rail"]
+    },
+    "vrn": {
+      "valid": [
+        "Heidelberg, Bismarckplatz: tram",
+        "Alzey, Bahnhof: rail",
+        "Bestenheid, Bahnhof Glashütte: rail",
+        "Zwingenberg, Bahnhof: rail"
+      ],
+      "invalid": [
+        "Homburg (Saar) Hbf: rail",
+        "Albig, Bahnhof: rail",
+        "Hasloch (Main): rail",
+        "Alsbach Hähnlein-Alsbach Bahnhof: rail"
+      ]
+    },
+    "bodo": {
+      "valid": ["Aulendorf Bahnhof: rail", "Hergatz Bahnhof: rail", "Sipplingen Bahnhof: rail"],
+      "invalid": [
+        "Ludwigshafen(Bodensee) Bahnhof: rail",
+        "Bad Schussenried Bahnhof: rail",
+        "Bregenz Bahnhof: rail"
+      ]
+    },
+    "ding": {
+      "valid": [
+        "Ulm Ehinger Tor: tram",
+        "Bad Schussenried Bahnhof: rail",
+        "Amstetten Bahnhof: rail",
+        "Tannheim Bahnhof: rail"
+      ],
+      "invalid": [
+        "Aulendorf Bahnhof: rail",
+        "Geislingen (Steige): rail",
+        "Münsingen Bhf: rail",
+        "Memmingen, Bahnhof ZOB: rail"
+      ]
+    },
+    "htv": {
+      "valid": [
+        "Heidenheim Bahnhof: rail",
+        "Giengen (Brenz) Bahnhof: rail",
+        "Niederstotzingen Bahnhof: rail",
+        "Königsbronn Bahnhof: rail"
+      ],
+      "invalid": ["Oberkochen, Bahnhof: rail", "Rammingen Bahnhof: rail"]
+    },
+    "naldo": {
+      "valid": [
+        "Reutlingen Hauptbahnhof: rail",
+        "Metzingen Bahnhof: rail",
+        "Ergenzingen Bahnhof: rail",
+        "Beuron Bahnhof: rail"
+      ],
+      "invalid": ["Bempflingen: rail", "Bondorf: rail", "Fridingen Bahnhof: rail"]
+    },
+    "hnv": {
+      "valid": [
+        "Öhringen Hbf: suburban",
+        "Kirchheim (N): rail",
+        "Roigheim: rail",
+        "Gundelsheim (Neckar): rail"
+      ],
+      "invalid": ["Besigheim: rail", "Sennfeld, Bahnhof: rail", "Haßmersheim, Bahnhof: rail"]
+    },
+    "ostalbmobil": {
+      "valid": [
+        "Aalen, Hauptbahnhof: rail",
+        "Lorch-Waldhausen, Bahnhof: rail",
+        "Nördlingen: rail",
+        "Oberkochen, Bahnhof: rail"
+      ],
+      "invalid": ["Plüderhausen: rail", "Königsbronn Bahnhof: rail"]
+    },
+    "kvsh": {
+      "valid": [
+        "Crailsheim Bahnhof: rail",
+        "Schrozberg Bahnhof: rail",
+        "Satteldorf Bahnhof: rail",
+        "Fornsbach: rail"
+      ],
+      "invalid": ["Schnelldorf Bahnhof: rail", "Niederstetten, Bahnhof: rail", "Murrhardt: rail"]
+    },
+    "vhb": {
+      "valid": ["Konstanz Bahnhof: rail", "Engen: rail", "Singen (Htw) Bahnhof: rail"],
+      "invalid": ["Sipplingen Bahnhof: rail", "Kreuzlingen: rail", "Thayngen: rail"]
+    },
+    "wtv": {
+      "valid": [
+        "Waldshut Bahnhof: suburban",
+        "Seebrugg Bahnhof: suburban",
+        "Lottstetten Bf SBB: suburban"
+      ],
+      "invalid": ["Schluchsee Bahnhof: suburban", "Koblenz Dorf: rail", "Rafz: suburban"]
+    },
+    "move": {
+      "valid": [
+        "Villingen Bahnhof/ZOB: rail",
+        "Schiltach: rail",
+        "Döggingen Bahnhof: suburban",
+        "Triberg Bahnhof: rail"
+      ],
+      "invalid": [
+        "Hornberg (Schwarzw): rail",
+        "Löffingen Bahnhof: suburban",
+        "Engen: rail",
+        "Alpirsbach Bahnhof: rail"
+      ]
+    },
+    "rvl": {
+      "valid": [
+        "Lörrach Hauptbahnhof: suburban",
+        "Weil am Rhein Bahnhof/Zentrum: tram",
+        "Schliengen Bahnhof: rail"
+      ],
+      "invalid": ["Basel Bad Bf: rail", "Auggen Bahnhof: rail"]
+    },
+    "tgo": {
+      "valid": [
+        "Offenburg Bahnhof: rail",
+        "Kehl: rail",
+        "Ringsheim/Europa-Park: rail",
+        "Hornberg (Schwarzw): rail",
+        "Halbmeil Bahnhof: rail"
+      ],
+      "invalid": ["Strasbourg Homme de Fer: tram", "Schiltach: rail", "Triberg Bahnhof: rail"]
+    },
+    "europass": {
+      "valid": ["Strasbourg Homme de Fer: tram", "Kehl Rathaus: tram", "Offenburg Bahnhof: rail"],
+      "invalid": ["Schiltach: rail", "Herbolzheim (Brsg) Bahnhof: rail"]
+    },
+    "vgc": {
+      "valid": [
+        "Bad Wildbad, Bhf: rail",
+        "Hochdorf, Bahnhof: rail",
+        "Unterreichenbach, Bahnhof: rail",
+        "Höfen, Nord: suburban",
+        "Monbach-Neuhausen: rail"
+      ],
+      "invalid": [
+        "Bad Herrenalb: suburban",
+        "Weil der Stadt: suburban",
+        "Pforzheim-Weißenstein: rail",
+        "Eutingen im Gäu Bahnhof: rail"
+      ]
+    },
+    "vgf": {
+      "valid": ["Alpirsbach Bahnhof: rail", "Horb Bahnhof/ZOB: rail", "Schönmünzach Bahnhof: rail"],
+      "invalid": ["Schenkenzell: rail", "Raumünzach: rail", "Bondorf: rail"]
+    },
+    "rvv": {
+      "valid": [
+        "Regensburg Hbf: rail",
+        "Straubing: rail",
+        "Neumarkt (Oberpf): rail",
+        "Cham (Oberpf): rail"
+      ],
+      "invalid": ["Straubing-Ost: rail", "Pölling Bahnhof: rail"]
+    },
+    "nvm": {
+      "valid": [
+        "Würzburg Berliner Platz: tram",
+        "Schweinfurt Hbf: rail",
+        "Hasloch (Main): rail",
+        "Wiesthal: rail"
+      ],
+      "invalid": [
+        "Heigenbrücken: rail",
+        "Wertheim, Bahnhof: rail",
+        "Wittighausen, Bahnhof: rail",
+        "Sinntal-Jossa Bahnhof: rail"
+      ]
+    },
+    "vab-aufachse": {
+      "valid": [
+        "Aschaffenburg Hbf: rail",
+        "Kahl (Main): rail",
+        "Heigenbrücken: rail",
+        "Amorbach: rail",
+        "Faulbach (Main): rail"
+      ],
+      "invalid": ["Hasloch (Main): rail", "Großkrotzenburg Bahnhof: rail", "Wiesthal: rail"]
+    },
+    "oberallgaeu-tages-ticket": {
+      "valid": [
+        "Kempten (Allgäu) Hbf: rail",
+        "Oberstdorf: rail",
+        "Oberstaufen: rail",
+        "Maria Rain: rail"
+      ],
+      "invalid": ["Nesselwang: rail", "Bad Grönenbach: rail", "Röthenbach Bahnhof: rail"]
+    },
+    "bayerwald-ticket": {
+      "valid": [
+        "Zwiesel (Bay): rail",
+        "Bayerisch Eisenstein: rail",
+        "Gotteszell: rail",
+        "Grafenau: rail",
+        "Lam: rail",
+        "Schwandorf: rail"
+      ],
+      "invalid": ["Plattling: rail", "Deggendorf Hbf: rail", "Irrenlohe: rail", "Spicak: rail"]
+    },
+    "vvs": {
+      "valid": ["Herrenberg: suburban", "Geislingen (Steige): rail"],
+      "invalid": ["Amstetten Bahnhof: rail", "Ergenzingen Bahnhof: rail"]
+    },
+    "kvv": {
+      "valid": ["Bad Herrenalb: suburban", "Maulbronn West: rail"],
+      "invalid": ["Bad Liebenzell, Bahnhof: rail"]
+    },
+    "rvf": {
+      "valid": ["Auggen Bahnhof: rail", "Seebrugg Bahnhof: suburban"],
+      "invalid": ["Schliengen Bahnhof: rail", "Triberg Bahnhof: rail"]
+    },
+    "mvv": {
+      "valid": ["Marienplatz: metro"],
+      "invalid": ["Augsburg Hbf: rail"]
+    },
+    "vgn": {
+      "valid": ["Ansbach Bahnhof: rail", "Bamberg Bahnhof: rail"],
+      "invalid": ["Regensburg Hbf: rail", "Kitzingen: rail"]
+    }
+  },
+  "networks": {
+    "bodo": {
+      "Sipplingen Bahnhof: rail": ["26"],
+      "Aulendorf Bahnhof: rail": ["49"],
+      "Lindau-Reutin: rail": ["400"]
+    },
+    "ding": {
+      "Blaustein Bahnhof: rail": ["20", "35"],
+      "Lonsee Bahnhof: rail": ["44", "53"],
+      "Rottenacker Bahnhof: rail": ["68", "78"],
+      "Bad Schussenried Bahnhof: rail": ["134", "145"],
+      "Ulm Ehinger Tor: tram": ["10"]
+    },
+    "naldo": {
+      "Ergenzingen Bahnhof: rail": ["18"],
+      "Metzingen Bahnhof: rail": ["29"],
+      "Wannweil Bahnhof: rail": ["220"],
+      "Altingen Bahnhof: rail": ["191"],
+      "Bad Niedernau Bahnhof: rail": ["112"]
+    },
+    "hnv": {
+      "Öhringen Hbf: suburban": ["831"],
+      "Kirchheim (N): rail": ["156"],
+      "Roigheim: rail": ["182"],
+      "Ittlingen: rail": ["59"]
+    },
+    "kvsh": {
+      "Crailsheim Bahnhof: rail": ["12711"],
+      "Hessental Bahnhof: rail": ["12713"],
+      "Fornsbach: rail": ["12717"],
+      "Wallhausen Bahnhof: rail": ["12707"]
+    },
+    "vhb": {
+      "Allensbach Bahnhof: rail": ["4", "5"],
+      "Mühlhausen (bei Engen) Bahnhof: rail": ["1", "2"],
+      "Konstanz Bahnhof: rail": ["5"],
+      "Stahringen Bahnhof: suburban": ["3", "4"]
+    },
+    "wtv": {
+      "Waldshut Bahnhof: suburban": ["2", "3"],
+      "Seebrugg Bahnhof: suburban": ["5", "6"],
+      "Jestetten Bahnhof: suburban": ["4"]
+    },
+    "move": {
+      "Trossingen Bahnhof: rail": ["2", "4", "7"],
+      "Leipferdingen Bahnhof: rail": ["6", "8"],
+      "Schiltach: rail": ["3"],
+      "Triberg Bahnhof: rail": ["5"]
+    },
+    "tgo": {
+      "Achern: rail": ["3"],
+      "Gutach Freilichtmuseum: rail": ["8"],
+      "Kehl: rail": ["2"],
+      "Appenweier: rail": ["4"]
+    },
+    "vgc": {
+      "Calmbach, Bahnhof: rail": ["41", "42", "48"],
+      "Ostelsheim, Bahnhof: rail": ["74"]
+    },
+    "vrs": {
+      "Köln Weiden West: suburban": ["2100", "2810", "2820"],
+      "Bonn Hbf: rail": ["2600"],
+      "Kerpen Buir Bf: suburban": ["2870"],
+      "Gummersbach Bf: rail": ["2480"]
+    },
+    "avv-aachen": {
+      "Aachen, Hbf: rail": ["3100"],
+      "Eschweiler, St. Jöris Bf: rail": ["3140", "3150", "3160"],
+      "Merzenich, Bf: suburban": ["3680"]
+    },
+    "westfalentarif": {
+      "Bielefeld, Jahnplatz: metro": ["60000"],
+      "Siegen Hbf: rail": ["81500"],
+      "Rheine, Bahnhof: rail": ["51780"],
+      "Fröndenberg, Bahnhof: rail": ["42590", "48170"]
+    },
+    "vrm": {
+      "Unkel: rail": ["227"],
+      "Dausenau: rail": ["503"],
+      "Diez Ost: rail": ["521"],
+      "Koblenz Hauptbahnhof: rail": ["101"]
+    },
+    "rnn": {
+      "Bad Kreuznach, Bahnhof: rail": ["400"],
+      "Bingen, Hauptbahnhof: rail": ["330"],
+      "Heidesheim, Bahnhof: rail": ["310", "320"],
+      "Hochstetten, Bahnhof: rail": ["429", "430"]
+    },
+    "vrt": {
+      "Trier, Hauptbahnhof: rail": ["1"],
+      "Quint, Bahnhof: rail": ["2"]
+    },
+    "rvv": {
+      "Regensburg Hbf: rail": ["1"],
+      "Regensburg-Prüfening: rail": ["1", "2"],
+      "Parsberg: rail": ["6"],
+      "Laaber: rail": ["4", "5"],
+      "Amberg: rail": ["9"]
+    },
+    "ostalbmobil": {
+      "Aalen, Hauptbahnhof: rail": ["1000"],
+      "Oberkochen, Bahnhof: rail": ["1163"],
+      "Lorch-Waldhausen, Bahnhof: rail": ["2118"]
+    }
+  }
+}
