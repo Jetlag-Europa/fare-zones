@@ -1,6 +1,7 @@
 import { readGtfs } from "../../read/gtfs.ts";
 import { toStations } from "../../read/stations.ts";
 import type { Source } from "../../types.ts";
+import { ticketNetwork } from "../benelux/ticket.ts";
 import { networkOf, placesOf, stationsOf, type Table } from "./tables.ts";
 
 const FEEDS = "https://www.transportforireland.ie/transitData/Data";
@@ -40,5 +41,61 @@ export const dublin: Source = {
       modes: ["rail", "suburban", "tram", "bus"] as const,
     };
     return [networkOf(network, STATIONS, stops)];
+  },
+};
+
+/** Across the border, where Irish Rail's own tickets for tourists end. */
+const NORTHERN_IRELAND = ["Newry", "Portadown", "Lurgan", "Lisburn", "Belfast"];
+
+/** All trains in the Republic, DART included. */
+export const irishRail: Source = {
+  ...{ id: "irish-rail", name: "Transport for Ireland" },
+  url: "https://www.irishrail.ie/en-ie/rail-fares-and-tickets/tickets-explained",
+  collect: async () => {
+    const trains = await readGtfs(`${FEEDS}/GTFS_Irish_Rail.zip`);
+    const own = trains.filter(
+      ({ name, modes }) => modes.has("rail") && !NORTHERN_IRELAND.includes(name),
+    );
+    return [
+      ticketNetwork(
+        "irish-rail",
+        "Irish Rail",
+        ["rail", "suburban"],
+        own.map((stop) => ({
+          ...stop,
+          modes: new Set(["rail", "suburban"] as const),
+        })),
+      ),
+    ];
+  },
+};
+
+/** Lines of the buses in each city that a ticket for a day is valid on. */
+const CITY_BUSES: Record<string, [name: string, lines: RegExp]> = {
+  // From https://www.transportforireland.ie/fares/leap-card/tfi-90-minute-fare/ and the map of
+  // July 2026, which lists those with and without this fare.
+  "cork-city-bus": [
+    "Cork city buses",
+    /^(31|20[1-35-9]|202A|207A|209A|21[02-69]|215A|22[035]|220X|223X|225L)$/i,
+  ],
+  // Those of City Direct (410 to 412) have other tickets: https://about.leapcard.ie/galway
+  "galway-city-bus": ["Galway city buses", /^40[1-9]$/],
+  "limerick-city-bus": ["Limerick city buses", /^(30[1-6]|304A|305A|310)$/i],
+  "waterford-city-bus": ["Waterford city buses", /^W[1-5]$/],
+};
+
+export const irishCities: Source = {
+  ...{ id: "bus-eireann", name: "Transport for Ireland" },
+  url: "https://about.leapcard.ie/about/fares-discounts",
+  collect: async () => {
+    const buses = await readGtfs(`${FEEDS}/GTFS_Bus_Eireann.zip`);
+    return Object.entries(CITY_BUSES).map(([id, [name, lines]]) =>
+      ticketNetwork(
+        ...([id, name, ["bus"]] as const),
+        buses.filter(({ routes }) =>
+          routes.some(({ route_short_name = "" }) => lines.test(route_short_name)),
+        ),
+      ),
+    );
   },
 };

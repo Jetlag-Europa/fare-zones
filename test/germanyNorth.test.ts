@@ -90,7 +90,7 @@ test("Schleswig-Holstein: its own zones among those of others", () => {
 
 test("Schleswig-Holstein: a stop of buses isn't a station when they replace trains", () => {
   const platform = (name: string, ...modes: Mode[]): Platform => ({
-    ...{ id: name, station: name, name, lng: 10, lat: 54, zone: "", areas: [] },
+    ...{ id: name, station: name, name, lng: 10, lat: 54, zone: "", areas: [], routes: [] },
     modes: new Set(modes),
   });
   assert.throws(() => withoutReplacements([]), /Not found: Dagebüll Kirche/);

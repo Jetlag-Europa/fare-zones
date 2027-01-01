@@ -5,7 +5,7 @@ import { britishCities } from "./northernEurope/britishCities.ts";
 import { britishPasses } from "./northernEurope/britishPasses.ts";
 import { copenhagen } from "./northernEurope/copenhagen.ts";
 import { finland } from "./northernEurope/finland.ts";
-import { dublin } from "./northernEurope/ireland.ts";
+import { dublin, irishCities, irishRail } from "./northernEurope/ireland.ts";
 import { jersey } from "./northernEurope/jersey.ts";
 import { londonTickets } from "./northernEurope/londonTickets.ts";
 import { northernIreland } from "./northernEurope/northernIreland.ts";
@@ -14,5 +14,5 @@ import { norway } from "./northernEurope/norway.ts";
 export const northernEurope: readonly Source[] = [
   ...[...finland, copenhagen, norway],
   ...[...britain, ...britishCities, ...britishPasses, ...londonTickets],
-  ...[...northernIreland, jersey, dublin, ...baltics],
+  ...[...northernIreland, jersey, dublin, irishRail, irishCities, ...baltics],
 ];
