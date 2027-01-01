@@ -17,14 +17,25 @@ node -e 'import("./src/sources/manual.ts").then(({ manualLists }) => {
 
 ## Refresh a list
 
-1. Open every link in `sources`. Is the ticket still sold, with the same area, operators, kinds of
-   transport and times? When a document has a new version, replace its link.
+1. Open every link in `sources`, and the page where the document is listed: the link may still work when
+   there is a newer one. Is the ticket still sold, with the same area, operators, kinds of transport and
+   times? Look beyond the list of lines, also in the general conditions and on the seller's page, for
+   trips that are left out. "Start and destination can't be in the same transport association" makes a
+   ticket useless here. When a document has a new version, replace its link.
 2. Extract the stations again from the original **without looking at the old list**, and write down
-   page or map section for each group. For a PDF, `pdftotext -layout file.pdf -`; for a map without
+   page or map section for each group. Pages in `sources` are those printed on them, and a PDF can have
+   more in front. For a PDF, `pdftotext -layout file.pdf -`; for a map without
    text, look at `pdftoppm -r 200 -png file.pdf page` line by line.
-3. Compare both lists. Explain each difference with the document, not with what seems likely.
+   When the document only names the ends of a line, take the stations between them from the trips of
+   **each operator it names** in the feed, all patterns together: a fast train skips most. A line
+   without any trip is closed for works. Take its stations from the timetable of the buses instead.
+   Names differ in the feed: Erfurt Hbf is "Hauptbahnhof" there.
+3. Save your list, and only then open the old one. Compare by place, not by name: within 600 m it is
+   the same station. Explain each difference with the document, not with what seems likely.
 4. Take positions from the source named for them in `sources`, never from memory. Each name has to
-   match exactly one station there. Look at those that don't.
+   match exactly one station there. Look at those that don't: there are two of Altenstadt and Wasserburg,
+   and Harras is in Munich and in Thuringia. Keep what tells them apart, as in "Wasserburg (Günz)". A
+   test fails when a station is more than 50 km from all others.
 5. Somebody else, or another agent that only gets the links and the file, checks: every end of a
    line, every station on a border, ten others at random, and ten stations just outside. Differences
    go back to step 2.
@@ -34,6 +45,9 @@ node -e 'import("./src/sources/manual.ts").then(({ manualLists }) => {
 
 Keep zone ids: see "What never changes" in the [README](../README.md). A ticket that isn't sold any
 more stays as it is.
+
+Lists with the same document are quicker together. Twelve of them took an agent six minutes, without
+reading the conditions: [the trial](coverage/review/manual-batch.md).
 
 ## Lists a script makes
 

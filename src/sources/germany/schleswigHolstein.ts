@@ -28,12 +28,26 @@ export const shZones = (zone: string): string[] => [
 
 /** Stations that the feed only has as a bus stop, or as one with it. */
 const WITH_TRAINS = [
-  ...["Dagebüll Kirche", "Dagebüll Mole", "Lübeck-Kücknitz Bahnhof", "Lübeck-Moisling Bahnhof"],
+  ...["Dagebüll Kirche", "Dagebüll Mole", "S Aumühle", "Bargteheide Bahnhof"],
+  ...["Reinfeld (Holst) Bahnhof", "Sattenfelde Bahnhof Kupfermühle"],
+  ...["Lübeck-Kücknitz Bahnhof", "Lübeck-Moisling Bahnhof"],
   ...["Lübeck IKEA LUV SHOPPING", "Lübeck-Travemünde Hafenbahnhof(Bus)", "Melsdorf"],
   ...["Lübeck-Travemünde Strandbahnhof", "Neumünster Bahnhof am Stadtwald"],
   ...["Neustadt in Holstein ZOB/Bahnhof", "Scharbeutz Bahnhof", "Scharbeutz-Haffkrug Bahnhof"],
   ...["Sierksdorf Feuerwehr", "Timmendorfer Strand Bahnhof"],
 ];
+
+/** Stations without trains now, where no stop of a bus is near. Zones are those of the stops around. */
+const WITHOUT_STOP: readonly Platform[] = (
+  [
+    ["Wohltorf", 10.27789, 53.52062, "606-170"],
+    ["Lübeck-St. Jürgen", 10.703, 53.8423, "6000-6099"],
+    ["Lübeck-Travemünde Skandinavienkai", 10.85403, 53.95079, "6007-6021"],
+  ] as const
+).map(([name, lng, lat, zone]) => ({
+  ...{ id: `de:01:${name}`, station: name, name, lng, lat, zone, areas: [], routes: [] },
+  modes: new Set<Mode>(["rail"]),
+}));
 
 /**
  * Buses instead of trains are called trains in the feed. They go to the stops of other buses, where
@@ -60,7 +74,10 @@ export const schleswigHolstein: Source = {
     const { result } = JSON.parse(await fetchText(CATALOGUE));
     const [feed] = result.resources as { url: string }[];
     if (!feed) throw new Error("No feed in the catalogue");
-    const platforms = withoutReplacements(await readGtfs(feed.url, modeOfLine));
+    const platforms = [
+      ...withoutReplacements(await readGtfs(feed.url, modeOfLine)),
+      ...WITHOUT_STOP,
+    ];
     const network = (id: string, name: string, zonesOf: (platform: Platform) => string[]) => {
       const stops = toStations(platforms.map((one) => ({ ...one, zones: zonesOf(one) })));
       const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));

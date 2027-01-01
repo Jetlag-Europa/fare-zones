@@ -14,7 +14,9 @@
         "Marienplatz: metro",
         "Hamburg, Landungsbrücken Brücke 1: ferry",
         "Wuppertal Hbf: cable",
-        "Zwickau, Brauerei: tram"
+        "Zwickau, Brauerei: tram",
+        "Sarreguemines: rail",
+        "Kempten St. Mang: rail"
       ],
       "invalid": [
         "Brocken: rail",
@@ -40,7 +42,9 @@
         "Venlo: rail",
         "Tønder: rail",
         "Brocken: rail",
-        "Marienplatz: metro"
+        "Marienplatz: metro",
+        "Raestrup-Everswinkel: rail",
+        "Nordhorn: rail"
       ]
     },
     "bayern-ticket": {
@@ -54,7 +58,8 @@
         "Lermoos: rail",
         "Grainau: rail",
         "Kahl (Main): rail",
-        "Marienplatz: metro"
+        "Marienplatz: metro",
+        "Kempten St. Mang: rail"
       ],
       "invalid": [
         "Eibsee: rail",
@@ -77,7 +82,9 @@
         "Lindau Inselbahnhof: rail",
         "Miltenberg: rail",
         "Ludwigshafen, Hauptbahnhof: rail",
-        "Viernheim, Bahnhof: tram"
+        "Viernheim, Bahnhof: tram",
+        "Altenstadt (Iller): rail",
+        "Breitendiel: rail"
       ],
       "invalid": [
         "Aschaffenburg Hbf: rail",
@@ -145,7 +152,9 @@
         "Arnhem Centraal: rail",
         "Venlo: rail",
         "Heerlen: rail",
-        "Wuppertal Adlerbrücke: cable"
+        "Wuppertal Adlerbrücke: cable",
+        "Kerkrade Centrum: rail",
+        "Heerlen Woonboulevard: rail"
       ],
       "invalid": [
         "Hengelo: rail",
@@ -313,49 +322,6 @@
       ],
       "invalid": ["Göttingen: rail", "Northeim: rail", "Braunschweig, Hauptbahnhof: rail"]
     },
-    "regio-ticket-allgaeu-schwaben": {
-      "valid": [
-        "Oberstdorf: rail",
-        "Füssen: rail",
-        "München Hbf: rail",
-        "Ingolstadt Hbf: rail",
-        "Nördlingen: rail",
-        "Pfronten-Ried: rail"
-      ],
-      "invalid": ["Vils Stadt: rail", "Kressbronn: rail", "Crailsheim: rail"]
-    },
-    "regio-ticket-franken-thueringen": {
-      "valid": [
-        "Nürnberg Hbf: rail",
-        "Saalfeld (Saale): rail",
-        "Würzburg Hbf: rail",
-        "Sonneberg (Thüringen) Hbf: rail"
-      ],
-      "invalid": ["Erfurt, Hauptbahnhof: rail", "Bayreuth Hbf: rail", "Bad Kissingen: rail"]
-    },
-    "regio-ticket-franken-thueringen-erfurt": {
-      "valid": ["Erfurt, Hauptbahnhof: rail"],
-      "invalid": ["Weimar: rail"]
-    },
-    "regio-ticket-muenchen-nuernberg": {
-      "valid": ["Treuchtlingen: rail", "Ingolstadt Nord: rail", "Allersberg (Rothsee): rail"],
-      "invalid": ["Eichstätt Stadt: rail", "Augsburg Hbf: rail"]
-    },
-    "regio-ticket-werdenfels": {
-      "valid": [
-        "Mittenwald: rail",
-        "Kochel: rail",
-        "Oberammergau: rail",
-        "Pfronten-Ried: rail",
-        "Flughafen München: suburban",
-        "Herrsching: suburban"
-      ],
-      "invalid": ["Scharnitz: rail", "Schongau: rail", "Kempten, Hauptbahnhof: rail"]
-    },
-    "regio-ticket-werdenfels-innsbruck": {
-      "valid": ["Innsbruck Hbf: rail", "Seefeld in Tirol: rail"],
-      "invalid": ["Kufstein: rail"]
-    },
     "suedostbayern-ticket": {
       "valid": [
         "Salzburg Hbf: rail",
@@ -368,7 +334,7 @@
       "invalid": ["Kufstein: rail", "Prien am Chiemsee: rail", "Herrsching: suburban"]
     },
     "suedostbayern-ticket-s-bahn": {
-      "valid": ["Herrsching: suburban", "Passau Hbf: rail"],
+      "valid": ["Herrsching: suburban", "Passau Hbf: rail", "München Harras: suburban"],
       "invalid": ["Kufstein: rail"]
     },
     "trilex-tagesticket": {
@@ -376,7 +342,8 @@
         "Dresden Hauptbahnhof: rail",
         "Zgorzelec: rail",
         "Liberec: rail",
-        "Seifhennersdorf: rail"
+        "Seifhennersdorf: rail",
+        "Dresden S-Bf. Freiberger Straße: rail"
       ],
       "invalid": ["Pirna: rail", "Königsbrück: rail", "Hoyerswerda: rail"]
     },
@@ -416,7 +383,10 @@
         "Kiel Hbf: rail",
         "Laboe (Fähre): ferry",
         "Toender st: rail",
-        "Westerland(Sylt) ZOB/Bahnhof: rail"
+        "Westerland(Sylt) ZOB/Bahnhof: rail",
+        "Bargteheide Bahnhof: rail",
+        "Wohltorf: rail",
+        "Lübeck-Travemünde Skandinavienkai: rail"
       ],
       "invalid": ["Lüneburg: rail", "Schwerin Hbf: rail"]
     },
@@ -469,7 +439,8 @@
       "Flensburg: rail": ["2000"],
       "Lübeck Hbf: rail": ["6000"],
       "Kiel Friedrichsort (Fähre): ferry": ["3130"],
-      "Kiel-Oppendorf: rail": ["5140"]
+      "Kiel-Oppendorf: rail": ["5140"],
+      "Lübeck-St. Jürgen: rail": ["6000"]
     },
     "vvv": {
       "Plauen, Bahnhof Mitte: tram": ["1"],

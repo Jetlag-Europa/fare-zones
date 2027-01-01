@@ -66,6 +66,7 @@ Hilgenroth Kloster Marienthal|7.66854|50.73864
 Hämerten|11.9714|52.5992
 Ittling|12.63814|48.88493
 Jävenitz|11.49255|52.51955
+Kempten St. Mang|10.3256|47.70846
 Kirchen (Sieg)|7.88025|50.80632
 Kolkwitz|14.24938|51.7578
 Kunersdorf|14.18853|51.76857
@@ -153,6 +154,7 @@ Alsdorf (Sieg)|7.89047|50.78088
 Altenahr|6.98957|50.51565
 Altenahr Kreuzberg|6.97851|50.50644
 Altenkirchen (Westerw)|7.63823|50.6844
+Altenstadt (Iller)|10.11021|48.1612
 Amorbach|9.22315|49.64561
 Arnhem Centraal|5.901|51.98478
 Bad Breisig|7.30453|50.5042
@@ -185,6 +187,7 @@ Bonn UN Campus|7.11799|50.71453
 Bonn-Bad Godesberg|7.15956|50.68392
 Bonn-Mehlem|7.18131|50.66915
 Brachbach|7.94152|50.82199
+Breitendiel|9.22505|49.69138
 Breitscheidt|7.66145|50.74842
 Brohl|7.33262|50.48142
 Bronnbach|9.54357|49.71495
@@ -194,6 +197,7 @@ Büchen|10.62094|53.47663
 Bülzig|12.75272|51.89489
 Bünde|8.57387|52.20208
 Cammin|13.30002|53.43888
+Chevremont|6.05944|50.87611
 Coevorden|6.73574|52.66339
 Collenberg|9.32972|49.77112
 Crailsheim|10.06432|49.13791
@@ -225,6 +229,7 @@ Enschede De Eschmarke|6.9511|52.22114
 Enzisweiler|9.66524|47.56411
 Erpel|7.24158|50.58205
 Etzbach|7.68861|50.78132
+Eygelshoven|6.04611|50.88972
 Eygelshoven Markt|6.0576|50.89607
 Falkenberg (Elster)|13.24759|51.58319
 Faulbach (Main)|9.43761|49.78693
@@ -266,6 +271,7 @@ Hasbergen|7.95379|52.24172
 Hasloch (Main)|9.48212|49.78933
 Hedemünden|9.76164|51.39217
 Heerlen|5.97584|50.89069
+Heerlen Woonboulevard|5.95278|50.89611
 Heiligenstein|8.39361|49.28558
 Heimersheim (Ahr)|7.18611|50.54855
 Heiterwang-Plansee|10.74825|47.44234
@@ -310,6 +316,7 @@ Karlsruhe-Knielingen|8.3412|49.02666
 Karlsruhe-Mühlburg|8.35112|49.01457
 Karstädt (PR)|11.73839|53.16052
 Kellmünz|10.12482|48.12038
+Kerkrade Centrum|6.05694|50.86139
 Kirchen (Sieg)|7.88025|50.80632
 Kirchheim (Unterfr)|9.85772|49.65675
 Kirchlengern|8.64378|52.19675
@@ -323,6 +330,7 @@ Krzewina Zgorzelecka|14.9398|51.01556
 Kufstein|12.16555|47.58308
 LU Rheingönheim|8.40961|49.4473
 LU-Mundenheim|8.42126|49.46167
+Landgraaf|6.01972|50.89639
 Langelsheim|10.34296|51.93013
 Laubenheim|8.31414|49.96117
 Lauchhammer|13.74301|51.47459
@@ -461,6 +469,7 @@ Salzburg Mülln-Altstadt|13.03418|47.8084
 Salzburg Taxham Europark|13.01039|47.81631
 Salzgitter-Ringelheim|10.31433|52.0381
 Sandförde|13.97063|53.56459
+Sarreguemines|7.06788|49.10726
 Sassenroth|7.91525|50.77157
 Schaffhausen|8.63276|47.69828
 Scheuerfeld (Sieg)|7.83631|50.7918
@@ -544,6 +553,7 @@ Wittighausen|9.84625|49.61834
 Witzighausen|10.09835|48.31686
 Worms Hbf|8.35695|49.63511
 Wullenstetten Bahnhalt|10.07138|48.31403
+Wörth (Rhein) Zügelstraße|8.26198|49.0529
 Wörth/Rh|8.27307|49.04569
 Würzburg Hbf|9.93578|49.8018
 Würzburg Süd|9.94351|49.78819
@@ -574,12 +584,16 @@ const LINES = {
   "Berg – Lauterbourg": "Lauterbourg",
   "Winden – Wissembourg": "Wissembourg",
   "Igel – Wasserbillig": "Wasserbillig",
+  "Hanweiler – Sarreguemines": "Sarreguemines",
   "Kaldenkirchen – Venlo": "Venlo",
   "Bad Bentheim – Hengelo": "Oldenzaal|Hengelo",
   "Laarwald – Coevorden": "Coevorden",
   "Gronau – Enschede": "Glanerbrug|Enschede De Eschmarke|Enschede",
   "Emmerich – Arnhem": "Zevenaar|Arnhem Centraal",
-  "Herzogenrath – Heerlen": "Eygelshoven Markt|Heerlen",
+  "Herzogenrath – Heerlen": "Eygelshoven Markt|Landgraaf|Heerlen",
+  // Not in the feed.
+  "Kerkrade – Heerlen Woonboulevard":
+    "Kerkrade Centrum|Chevremont|Eygelshoven|Landgraaf|Heerlen|Heerlen Woonboulevard",
   "Görlitz – Zgorzelec": "Zgorzelec",
   "Hirschfelde – Hagenwerder": "Krzewina Zgorzelecka",
   "Zittau – Hrádek": "Hrádek nad Nisou",
@@ -601,20 +615,20 @@ const LINES = {
   "Garmisch-Partenkirchen – Grainau":
     "Garmisch-Partenkirchen Hausberg|Kreuzeck-/Alpspitzbahn|Hammersbach|Grainau",
   "Karlsruhe-Knielingen – Ludwigshafen":
-    "Maximiliansau, Im Rüsten|Maximiliansau, Eisenbahnstraße|Maximiliansau, West|Germersheim|Speyer Hbf|Schifferstadt|Ludwigshafen, Hauptbahnhof|Ludwigshafen, Mitte|Wörth/Rh|Jockgrim|Rheinzabern, Alte Römerstraße|Rheinzabern|Rülzheim|Bellheim|Sondernheim|Germersheim, Mitte/Rhein|Lingenfeld|Heiligenstein|Berghausen (Pfalz)|Speyer, Nord/West|Schifferstadt, Südbahnhof|Limburgerhof|LU Rheingönheim|LU-Mundenheim|Rülzheim, Freizeitzentrum|Germersheim, Süd/Nolte|Rheinzabern, Rappengasse|Bellheim, Am Mühlbuckel",
+    "Maximiliansau, Im Rüsten|Maximiliansau, Eisenbahnstraße|Maximiliansau, West|Germersheim|Speyer Hbf|Schifferstadt|Ludwigshafen, Hauptbahnhof|Ludwigshafen, Mitte|Wörth/Rh|Wörth (Rhein) Zügelstraße|Jockgrim|Rheinzabern, Alte Römerstraße|Rheinzabern|Rülzheim|Bellheim|Sondernheim|Germersheim, Mitte/Rhein|Lingenfeld|Heiligenstein|Berghausen (Pfalz)|Speyer, Nord/West|Schifferstadt, Südbahnhof|Limburgerhof|LU Rheingönheim|LU-Mundenheim|Rülzheim, Freizeitzentrum|Germersheim, Süd/Nolte|Rheinzabern, Rappengasse|Bellheim, Am Mühlbuckel",
   "Mannheim – Ludwigshafen": "Ludwigshafen, Mitte|Ludwigshafen, Hauptbahnhof",
   "Rheinsheim – Germersheim": "Germersheim, Mitte/Rhein|Germersheim",
   "Neckargemünd – Eberbach": "Neckarsteinach|Neckarhausen b.Neckarsteinach|Hirschhorn",
   "Ulm – Langenau": "Thalfingen|Oberelchingen|Unterelchingen",
   "Ulm – Neu-Ulm": "Neu-Ulm",
   "Rippberg – Bestenheid":
-    "Schneeberg im Odenwald|Amorbach|Weilbach (Unterfr)|Miltenberg|Freudenberg-Kirschfurt|Collenberg|Dorfprozelten|Stadtprozelten|Faulbach (Main)|Hasloch (Main)",
+    "Schneeberg im Odenwald|Amorbach|Weilbach (Unterfr)|Breitendiel|Miltenberg|Freudenberg-Kirschfurt|Collenberg|Dorfprozelten|Stadtprozelten|Faulbach (Main)|Hasloch (Main)",
   "Lauda – Würzburg":
     "Gaubüttelbrunn|Kirchheim (Unterfr)|Geroldshausen|Reichenberg (Unterfr)|Würzburg Süd|Würzburg Hbf",
   "Crailsheim – Schnelldorf": "Schnelldorf",
   "Pflaumloch – Nördlingen": "Nördlingen",
   "Ulm – Memmingen und Weißenhorn":
-    "Illertissen|Memmingen|Neu-Ulm|Neu-Ulm S-Bahnhalt Finn. Str.|Neu-Ulm S-Bahnhalt Gerlenhofen|Senden|Vöhringen|Bellenberg|Kellmünz|Wullenstetten Bahnhalt|Witzighausen|Weißenhorn Bahnhalt Eschach|Weißenhorn",
+    "Illertissen|Altenstadt (Iller)|Memmingen|Neu-Ulm|Neu-Ulm S-Bahnhalt Finn. Str.|Neu-Ulm S-Bahnhalt Gerlenhofen|Senden|Vöhringen|Bellenberg|Kellmünz|Wullenstetten Bahnhalt|Witzighausen|Weißenhorn Bahnhalt Eschach|Weißenhorn",
   "Tannheim – Memmingen": "Memmingen",
   "Wangen und Kressbronn – Lindau":
     "Hergatz|Nonnenhorn|Wasserburg|Enzisweiler|Lindau-Aeschach|Lindau, Reutin|Lindau Inselbahnhof",
