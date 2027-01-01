@@ -101,6 +101,7 @@
 {"id":"metlink","bounds":[174.72,-41.35,175.69,-40.73],"buses":true},
 {"id":"metra","bounds":[-88.62,41.41,-87.54,42.59]},
 {"id":"metrebus","bounds":[12.23,41.65,12.86,42.13],"buses":true},
+{"id":"metrebus-lazio","bounds":[11.49,41.2,13.99,42.83],"buses":true},
 {"id":"metro-north","bounds":[-73.99,40.75,-72.92,41.82]},
 {"id":"metro-sevilla","bounds":[-6.06,37.32,-5.93,37.39]},
 {"id":"metrolink","bounds":[-2.35,53.36,-2.08,53.62]},

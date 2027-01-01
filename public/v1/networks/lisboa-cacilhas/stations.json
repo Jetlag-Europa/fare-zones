@@ -1,0 +1,9 @@
+{"id":"lisboa-cacilhas","name":"Lisboa: Cacilhas - Cais do Sodré",
+"modes":["ferry"],
+"zones":[
+{"id":"1","name":"Lisboa: Cacilhas - Cais do Sodré"}
+],
+"stops":[
+["Cacilhas",-9.1479,38.68807,["1"]],
+["Cais Sodré",-9.14498,38.70519,["1"]]
+]}
