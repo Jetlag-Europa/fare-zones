@@ -90,7 +90,8 @@ const PASSES: readonly Pass[] = [
       ...(["Winden – Wissembourg", "Kaldenkirchen – Venlo", "Bad Bentheim – Hengelo"] as const),
       ...(["Gronau – Enschede", "Emmerich – Arnhem", "Görlitz – Zgorzelec"] as const),
       ...(["Hirschfelde – Hagenwerder", "Zittau – Hrádek", "Bärenstein – Vejprty"] as const),
-      "Zittau – Varnsdorf – Seifhennersdorf",
+      // The Saarbahn.
+      ...(["Zittau – Varnsdorf – Seifhennersdorf", "Hanweiler – Sarreguemines"] as const),
     ],
   },
   {
@@ -148,6 +149,7 @@ const PASSES: readonly Pass[] = [
       ...(["Bad Honnef – Linz", "Bonn-Mehlem – Brohl", "Dahlem – Gerolstein"] as const),
       ...(["Remagen – Ahrbrück", "Gronau – Enschede", "Emmerich – Arnhem"] as const),
       ...(["Kaldenkirchen – Venlo", "Herzogenrath – Heerlen"] as const),
+      "Kerkrade – Heerlen Woonboulevard",
     ],
   },
   {
@@ -279,6 +281,8 @@ const passes: Source = {
 
 /** Who isn't on the list of the Quer-durchs-Land-Ticket, though most of their trains are regional. */
 const NOT_ACROSS = /^(Bentheimer|eurobahn|Schwäbische Alb|Regionalverkehre Start)/;
+/** Of eurobahn, on a line that is closed. */
+const CLOSED_NOT_ACROSS = "Raestrup-Everswinkel";
 
 /** A ticket for trains only, of fewer operators. Apart, as it doesn't need the large feed. */
 const acrossTheCountry: Source = {
@@ -293,7 +297,8 @@ const acrossTheCountry: Source = {
       ...{ id: "quer-durchs-land-ticket", name: "Quer-durchs-Land-Ticket", trains: [""] },
       lines: [...SOUTH, "Ahlbeck – Świnoujście"],
     };
-    return [networkOf(pass, platformsOf(pass, withClosed(named(platforms)).map(place)))];
+    const trains = withClosed(named(platforms)).filter(({ name }) => name !== CLOSED_NOT_ACROSS);
+    return [networkOf(pass, platformsOf(pass, trains.map(place)))];
   },
 };
 

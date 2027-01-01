@@ -12,7 +12,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
     ...{ id: "deutschlandticket", name: "Deutschlandticket", region, in: ["deutschlandticket"] },
     also: ["D-Ticket", "Germany ticket", "49-Euro-Ticket", "Deutschland-Ticket"],
     isNationwide: true,
-    note: `${NO_BUSES}, and ferries only in Berlin, Hamburg, Kiel, Potsdam, Rostock and along the Elbe near Dresden. Regional trains only, not IC or ICE`,
+    note: `${NO_BUSES}, and ferries only in Berlin, Hamburg, Kiel, Potsdam, Rostock and along the Elbe near Dresden, though the one to Hiddensee is valid, too. Regional trains only, not IC or ICE`,
     url: "https://www.bahn.de/angebot/regio/deutschland-ticket",
   },
   {
@@ -57,7 +57,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
       in: ["niedersachsen-ticket", "hvv-ab"],
       also: ["Lower Saxony", "Bremen", "Länder-Ticket"],
     },
-    note: `${NO_BUSES} outside of Hamburg`,
+    note: `${NO_BUSES} outside of Hamburg. IC only between Bremen and Norddeich or Emden`,
     url: "https://www.niedersachsentarif.de/fahrkarten/niedersachsen-ticket/",
   },
   {
@@ -83,7 +83,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
     ...{ id: "brandenburg-berlin-ticket", name: "Brandenburg-Berlin-Ticket", region },
     in: ["vbb", "brandenburg-berlin-ticket", "szczecin-trams"],
     also: ["Länder-Ticket", "Brandenburg-Berlin-Ticket Nacht"],
-    note: `Valid ${FROM_NINE}. Buses in Szczecin aren't included`,
+    note: `Valid ${FROM_NINE}, but not on tram 88 of Schöneiche and Rüdersdorf. Buses in Szczecin aren't included`,
     url: DTV,
   },
   ...(
@@ -115,7 +115,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
   {
     ...{ id: "suedostbayern-ticket-s-bahn", name: "Südostbayern-Ticket + S-Bahn", region },
     in: ["suedostbayern-ticket", "s-bahn-muenchen"],
-    note: `Trains of the Südostbayernbahn and Munich's S-Bahn only, ${FROM_NINE}`,
+    note: `Trains of the Südostbayernbahn, Munich's S-Bahn and regional trains within its network only, ${FROM_NINE}`,
     url: DTV,
   },
   {
@@ -125,7 +125,11 @@ export const germanyNorthTickets: readonly Ticket[] = [
   },
   {
     ...{ id: "waldbahn-tagesticket", name: "waldbahn-Tagesticket", region },
-    ...{ in: ["waldbahn-tagesticket"], note: "Trains of the waldbahn only", url: DTV },
+    ...{
+      in: ["waldbahn-tagesticket"],
+      note: "Trains of the waldbahn only, from 8 on weekdays",
+      url: DTV,
+    },
   },
   {
     ...{ id: "bernsteinticket-ruegen", name: "Bernsteinticket Rügen", region },
