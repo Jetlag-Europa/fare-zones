@@ -11,7 +11,8 @@ const PAID = /^(E\d+|A1)$/;
 /**
  * Stations of BG Voz in its timetable, which has no feed. Other trains that stop there aren't free:
  * https://www.srbvoz.rs/wp-content/redvoznje/rv_bg_voza_za_2027.pdf. Placed by
- * Wikidata (CC0), and Barajevo Centar by OpenStreetMap.
+ * Wikidata (CC0), and Barajevo Centar by OpenStreetMap. Trains pass Novi Beograd and Vukov spomenik
+ * without stopping, all year.
  */
 const BG_VOZ: Record<string, [lng: number, lat: number]> = {
   Batajnica: [20.2733, 44.8975],
@@ -20,10 +21,8 @@ const BG_VOZ: Record<string, [lng: number, lat: number]> = {
   Altina: [20.34556, 44.85028],
   Zemun: [20.3728, 44.8367],
   "Tošin bunar": [20.3944, 44.8178],
-  "Novi Beograd": [20.418, 44.8067],
   "Beograd Centar": [20.4539, 44.7936],
   "Karađorđev park": [20.4653, 44.7931],
-  "Vukov spomenik": [20.47734, 44.80522],
   "Pančevački most": [20.4895, 44.8195],
   "Krnjača most": [20.497, 44.84],
   Krnjača: [20.50639, 44.84889],

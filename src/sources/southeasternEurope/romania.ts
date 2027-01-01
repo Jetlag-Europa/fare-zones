@@ -4,7 +4,7 @@ import { feedSource } from "../feeds.ts";
 /** "Abonament general": all lines, also those to the villages around. */
 const timisoara = feedSource({
   ...{ id: "timisoara", name: "Timișoara", modes: ["tram", "bus"], by: "SMTT Timișoara" },
-  site: "https://stpt.ro/en/bilete-si-abonamente/",
+  site: "https://smtt.ro/tarife-si-titluri-de-calatorie/",
   url: "https://smtt.ro/transit/gtfs/maps/smtt-timisoara-ro.zip",
   zones: [{ id: "timisoara", name: "Timișoara" }],
   zonesOf: () => ["timisoara"],

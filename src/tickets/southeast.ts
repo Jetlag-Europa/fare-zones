@@ -66,7 +66,7 @@ export const southeastTickets: readonly Ticket[] = [
   {
     ...{ id: "zpcg-k10", name: "Montenegro rail pass (K-10)", region: "Montenegro" },
     ...{ in: ["zpcg-k10"], isNationwide: true, also: ["ŽPCG", "Mjesečna pretplatna karta"] },
-    note: "For 30 days or longer. Not in Serbia. The stop Kruševački Potok is missing",
+    note: "For 30 days or longer. Not in Serbia",
     url: "https://www.zpcg.me/me/lokalni-prevoz/povlastice",
   },
   {
