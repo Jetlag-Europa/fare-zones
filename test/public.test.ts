@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
@@ -154,6 +155,21 @@ test("tickets.json only has tickets whose networks are there", () => {
   }
 });
 
+// Maps are saved with these ids. Below, one that isn't there only counts as new.
+test("nothing that was there in the last commit is gone", () => {
+  const before = (path: string) =>
+    JSON.parse(
+      execFileSync("git", ["show", `HEAD:public/${path}`], {
+        encoding: "utf8",
+        maxBuffer: 2 ** 28,
+      }),
+    );
+  const gone = (old: readonly { id: string }[], now: readonly { id: string }[]) =>
+    idsOf(old).filter((id) => !now.some((one) => one.id === id));
+  assert.deepEqual(gone(before("status.json").networks, status), []);
+  assert.deepEqual(gone(before("v1/tickets.json").tickets, tickets), []);
+});
+
 /** Of a ticket or a network, each stop as "name: kind of transport". */
 interface Known {
   tickets?: Record<string, { valid: string[]; invalid: string[] }>;
@@ -170,8 +186,8 @@ const known: Known[] = await Promise.all(
 );
 
 /**
- * One whose source was down the first time mustn't hold up all others. Collect never takes away what
- * is there, and says what it couldn't get.
+ * One whose source was down the first time mustn't hold up all others. Collect says what it couldn't
+ * get, and the test above that nothing is gone.
  */
 const NOT_YET = "not collected yet";
 
