@@ -1,22 +1,17 @@
 import type { Platform } from "../../read/gtfs.ts";
-import { metersBetween, toNetwork, toStations } from "../../read/stations.ts";
+import { names } from "../../read/names.ts";
+import { metersBetween, ticketNetwork as networkOfTicket } from "../../read/stations.ts";
 import type { Mode, Network } from "../../types.ts";
 
 export type Line = Platform["routes"][number];
 
-/** The network of a ticket: all stops where one of these platforms is, in one zone. */
+/** The same as for other tickets, with each on a line. */
 export const ticketNetwork = (
   id: string,
   name: string,
   modes: readonly Mode[],
   platforms: readonly Platform[],
-): Network => ({
-  ...toNetwork(
-    { id, name, modes, zones: [{ id: "1", name }] },
-    toStations(platforms.map((platform) => ({ ...platform, zones: ["1"] }))),
-  ),
-  isTicket: true,
-});
+): Network => networkOfTicket({ id, name, modes }, platforms);
 
 /** Only what stops there of these lines; platforms without any are left out. */
 export const withLines = (
@@ -29,9 +24,6 @@ export const withLines = (
     return routes.length > 0 ? [{ ...platform, routes, modes: new Set(routes.map(modeOf)) }] : [];
   });
 
-/** Names split by commas, as in the tables of stations. */
-export const namesOf = (list: string) => list.split(/,\s*/);
-
 /** A junction can have several stations of one name, but not in two places. */
 const APART_METERS = 2_000;
 
@@ -43,9 +35,9 @@ export function named(
   platforms: readonly Platform[],
   list: string | readonly string[],
 ): Platform[] {
-  const names = new Set(typeof list === "string" ? namesOf(list) : list);
-  const found = platforms.filter(({ name }) => names.has(name));
-  const lost = [...names].filter((name) => !found.some((platform) => platform.name === name));
+  const wanted = new Set(typeof list === "string" ? names(list) : list);
+  const found = platforms.filter(({ name }) => wanted.has(name));
+  const lost = [...wanted].filter((name) => !found.some((platform) => platform.name === name));
   if (lost.length > 0) throw new Error(`Not found: ${lost.join(", ")}`);
   const first = new Map(found.toReversed().map((platform) => [platform.name, platform]));
   const twice = found.find(

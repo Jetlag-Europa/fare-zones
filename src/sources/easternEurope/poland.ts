@@ -1,11 +1,11 @@
 import { parseCsv } from "../../read/csv.ts";
 import { parseGtfs, type Platform, readShared, sharedFeed } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
+import { ticketAt, toStations } from "../../read/stations.ts";
 import { unzip } from "../../read/zip.ts";
 import type { Mode, Network, Source, Stop } from "../../types.ts";
 import { KURANOWSKI, readSpots } from "./joined.ts";
-import { names } from "./names.ts";
+import { names } from "../../read/names.ts";
 import {
   FEW_REGIO,
   GZM_TRAINS,
@@ -17,10 +17,8 @@ import {
 export const POLISH_TRAINS = `${KURANOWSKI}/polish_trains.zip`;
 
 /** All in one zone: where a ticket is valid. */
-const ticketNetwork = (id: string, name: string, modes: Mode[], stops: Stop[]): Network => ({
-  ...toNetwork({ id, name, modes, zones: [{ id: "1", name }] }, stops),
-  isTicket: true,
-});
+const ticketNetwork = (id: string, name: string, modes: Mode[], stops: Stop[]): Network =>
+  ticketAt({ id, name, modes }, stops);
 const TRAINS: Mode[] = ["rail", "suburban"];
 
 const inOne = (platforms: readonly Platform[]): Stop[] =>

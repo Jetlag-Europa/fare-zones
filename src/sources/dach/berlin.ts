@@ -1,8 +1,8 @@
 import { fetchText } from "../../fetch.ts";
 import { parseCsv } from "../../read/csv.ts";
 import { readGtfs } from "../../read/gtfs.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
-import { MODES, type Source, type Zone } from "../../types.ts";
+import { modesIn, toNetwork, toStations, zonesIn } from "../../read/stations.ts";
+import type { Source, Zone } from "../../types.ts";
 
 /** Which places are in which part of a city's zones; also of those that aren't in the feed's. */
 const PLACES =
@@ -77,8 +77,8 @@ export const berlin: Source = {
     const whole = toNetwork(
       {
         ...{ id: "vbb", name: "VBB" },
-        modes: MODES.filter((mode) => all.some((stop) => stop.modes?.includes(mode))),
-        zones: plainZones(inOrder(all.flatMap((stop) => stop.zones))),
+        modes: modesIn(all),
+        zones: zonesIn(all),
       },
       all,
     );
@@ -91,7 +91,7 @@ export const berlin: Source = {
           ),
         })),
       );
-      const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
+      const modes = modesIn(stops);
       return toNetwork({ id, name, modes, zones: ZONES }, stops);
     });
     return [...cities, whole];

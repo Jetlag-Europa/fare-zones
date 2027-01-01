@@ -1,8 +1,7 @@
 import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { plainZones, ticketNetwork, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import { ticketNetwork } from "./files.ts";
 
 export const RENFE_CERCANIAS =
   "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip";

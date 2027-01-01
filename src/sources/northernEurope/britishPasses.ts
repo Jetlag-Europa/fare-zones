@@ -1,4 +1,5 @@
 import { fromGrid } from "../../read/osgb.ts";
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Mode, Network, Source, Stop } from "../../types.ts";
 import { withoutCounty } from "../britishRovers.ts";
 import { SUBWAY } from "./britain.ts";
@@ -179,19 +180,16 @@ const passes: Source = {
   ...{ id: "orr-stations", name: "Office of Rail and Road", url: REGISTER },
   collect: async () => {
     const register = await railRegister();
-    return PASSES.map((pass): Network => {
-      const { id, name } = pass;
-      const stops = passStops(pass, register);
-      return { id, name, modes: RAIL, zones: [{ id: "1", name }], stops, isTicket: true };
-    });
+    return PASSES.map((pass) => ticketNetwork({ ...pass, modes: RAIL }, passStops(pass, register)));
   },
 };
 
 /** One that is valid at the stations of a list written by hand. */
-const ticketOf = (id: string, name: string, modes: readonly Mode[], stops: Stop[]): Network => ({
-  ...{ id, name, modes, zones: [{ id: "1", name }], isTicket: true },
-  stops: stops.map((stop) => ({ ...stop, name: withoutCounty(stop.name) })),
-});
+const ticketOf = (id: string, name: string, modes: readonly Mode[], stops: Stop[]): Network =>
+  ticketNetwork(
+    { id, name, modes },
+    stops.map((stop) => ({ ...stop, name: withoutCounty(stop.name) })),
+  );
 
 /**
  * Where contactless cards are accepted, but Oyster isn't, from the map of 8 March 2026. Its index

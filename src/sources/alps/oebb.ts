@@ -1,6 +1,6 @@
 import { fetchText } from "../../fetch.ts";
 import { type Platform, readGtfs } from "../../read/gtfs.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
 import { NO_STATION } from "./austria.ts";
 
@@ -45,12 +45,9 @@ export const oebbRegional: Source = {
       regionalModeOf(line, route.agency_id ?? ""),
     );
     const name = "Einfach-Raus-Ticket";
-    const network = toNetwork(
-      { id: "einfach-raus-ticket", name, modes: ["rail", "suburban"], zones: [{ id: "1", name }] },
-      toStations(
-        [...platforms.filter(isInAustria), ...RAABERBAHN].map((one) => ({ ...one, zones: ["1"] })),
-      ),
-    );
-    return [{ ...network, isTicket: true }];
+    const stations = [...platforms.filter(isInAustria), ...RAABERBAHN];
+    return [
+      ticketNetwork({ id: "einfach-raus-ticket", name, modes: ["rail", "suburban"] }, stations),
+    ];
   },
 };

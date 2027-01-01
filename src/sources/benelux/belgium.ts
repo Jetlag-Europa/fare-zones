@@ -1,13 +1,14 @@
 import { type Platform, readGtfs, readShared } from "../../read/gtfs.ts";
+import { names } from "../../read/names.ts";
 import { once } from "../../read/once.ts";
 import type { Mode, Source } from "../../types.ts";
-import { namesOf, named, ticketNetwork, withLines } from "./ticket.ts";
+import { named, ticketNetwork } from "./ticket.ts";
 
 const FEEDS = "https://api-management-opendata-production.azure-api.net/api/gtfs/feed";
 
 /** The feed only has French names, also where nobody uses them. */
 const DUTCH = new Map(
-  namesOf(
+  names(
     `Alost=Aalst, Alost Kerrebroek=Aalst Kerrebroek, Anvers-Berchem=Antwerpen-Berchem,
     Anvers-Central=Antwerpen-Centraal, Anvers-Linkeroever=Antwerpen-Linkeroever,
     Anvers-Luchtbal=Antwerpen-Luchtbal, Anvers-Noorderdokken=Antwerpen-Noorderdokken,

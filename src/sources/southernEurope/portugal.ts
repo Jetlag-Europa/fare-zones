@@ -6,8 +6,8 @@ import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
 import { json } from "./files.ts";
 
-export const CP = "https://publico.cp.pt/gtfs/gtfs.zip";
-export const FERTAGUS = "https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip";
+const CP = "https://publico.cp.pt/gtfs/gtfs.zip";
+const FERTAGUS = "https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip";
 export const METRO = "https://www.metrolisboa.pt/google_transit/googleTransit.zip";
 export const CARRIS = "https://gateway.carris.pt/gateway/gtfs/api/v2.11/GTFS";
 
@@ -63,7 +63,7 @@ export const porto: Source = {
  * Where the pass for one town is valid, stations on a border for either. The lists are those of
  * https://documentacao.aml.pt/wp-content/uploads/2023/12/Anexo_I.pdf
  */
-export const LISBON_TRAINS = {
+const LISBON_TRAINS = {
   lisboa: [
     ...["Cais do Sodré", "Santos", "Alcântara-Mar", "Belém", "Alcântara-Terra", "Lisboa Rossio"],
     ...["Campolide", "Sete Rios", "Entrecampos", "Roma-Areeiro", "Marvila", "Braço de Prata"],

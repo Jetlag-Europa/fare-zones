@@ -1,7 +1,7 @@
 import { readShared } from "../../read/gtfs.ts";
 import type { Row } from "../../read/csv.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
+import { ticketAt, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
 import { json } from "./files.ts";
 import {
@@ -314,16 +314,10 @@ const feedOf = (id: string): string => CITIES.find((city) => city.id === id)!.fe
 
 /** A ticket for trains and for the trams, metros and boats of cities, but without buses. */
 const areaTicket = (
-  { id, name, modes }: Pick<Network, "id" | "name" | "modes">,
+  network: Pick<Network, "id" | "name" | "modes">,
   trains: readonly TrainStation[],
   cities: readonly Network["stops"][],
-): Network => ({
-  ...toNetwork({ id, name, modes, zones: [{ id: "1", name }] }, [
-    ...trainStops(trains),
-    ...cities.flat(),
-  ]),
-  isTicket: true,
-});
+): Network => ticketAt(network, [...trainStops(trains), ...cities.flat()]);
 
 /**
  * Trains and trams of Alsace, by the zones of https://mmt.vsct.fr/sites/default/files/swt/CGRE/2025-10/11003%20ALSA%20Plus%203%20volets_Octobre%202025%20-%20impression.pdf

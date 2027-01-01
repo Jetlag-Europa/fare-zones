@@ -23,7 +23,7 @@ async function* unpacked(file: Buffer): AsyncGenerator<string> {
 const nameOf = (xml: string) => (textOf(xml, "Name") ?? "").replaceAll("\uFFFD", "");
 
 /** A stop, with the kinds of trains there: "REG", "RV", "FR", and "BUS". */
-export interface TrenitaliaStop extends Omit<Platform, "modes" | "routes"> {
+interface TrenitaliaStop extends Omit<Platform, "modes" | "routes"> {
   lines: Set<string>;
 }
 

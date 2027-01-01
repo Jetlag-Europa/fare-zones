@@ -1,8 +1,8 @@
 import { readGtfs } from "../../read/gtfs.ts";
 import { once } from "../../read/once.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
-import { toStations } from "../../read/stations.ts";
-import type { Mode, Source, Stop } from "../../types.ts";
+import { ticketAt, ticketNetwork } from "../../read/stations.ts";
+import type { Source, Stop } from "../../types.ts";
 import { json } from "./files.ts";
 
 /** What data.gouv.fr calls a file: this address stays when the file moves. */
@@ -146,9 +146,7 @@ export const frenchRegions: readonly Source[] = Object.entries(REGIONAL_PASSES).
       const all = await trainStations();
       return passes.map(({ id, name, departments, also = [] }) => {
         const own = all.filter((place) => departments.includes(place.department ?? ""));
-        const stops = trainStops([...own, ...named(all, also)]);
-        const zones = [{ id: "1", name }];
-        return { id, name, modes: ["rail"] as const, zones, stops, isTicket: true as const };
+        return ticketAt({ id, name, modes: ["rail"] }, trainStops([...own, ...named(all, also)]));
       });
     },
   }),
@@ -162,14 +160,10 @@ export const corsica: Source = {
   ...{ id: "cfc", name: "Chemins de fer de la Corse", url: "https://cf-corse.corsica/" },
   collect: async () => {
     const platforms = await readGtfs(dataGouv("69c3db8a-a5fd-471f-b59f-46b9faded381"));
-    const stops = toStations(
-      platforms
-        .filter(({ name }) => !TECHNICAL.test(name))
-        // "(PL)" is out on the line.
-        .map((stop) => ({ ...stop, name: stop.name.replace(/ \(PL\)$/, ""), zones: ["1"] })),
-    );
-    const [id, name] = ["pass-liberta", "Pass Libertà"];
-    const modes: Mode[] = ["rail"];
-    return [{ id, name, modes, zones: [{ id: "1", name }], stops, isTicket: true }];
+    const stops = platforms
+      .filter(({ name }) => !TECHNICAL.test(name))
+      // "(PL)" is out on the line.
+      .map((stop) => ({ ...stop, name: stop.name.replace(/ \(PL\)$/, "") }));
+    return [ticketNetwork({ id: "pass-liberta", name: "Pass Libertà", modes: ["rail"] }, stops)];
   },
 };

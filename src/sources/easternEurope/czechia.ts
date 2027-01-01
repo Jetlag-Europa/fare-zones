@@ -2,7 +2,7 @@ import { fetchFile } from "../../fetch.ts";
 import { parseCsv } from "../../read/csv.ts";
 import { parseGtfs, type Platform } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { inOrder, toNetwork, toStations } from "../../read/stations.ts";
+import { inOrder, ticketAt, toNetwork, toStations } from "../../read/stations.ts";
 import { unzip } from "../../read/zip.ts";
 import type { Mode, Network, Source, Stop } from "../../types.ts";
 import { CD_REGIONS, MOSTLY_OTHERS } from "./cdRegions.ts";
@@ -349,10 +349,9 @@ export const czechRegions: Source = {
     ];
     return [
       ...regions,
-      ...tickets.map(({ id, name, stops, modes = ["rail", "suburban"] }): Network => {
-        const zones = [{ id: "1", name }];
-        return { id, name, modes, zones, stops, isTicket: true };
-      }),
+      ...tickets.map(({ id, name, stops, modes = ["rail", "suburban"] }) =>
+        ticketAt({ id, name, modes }, stops),
+      ),
     ];
   },
 };

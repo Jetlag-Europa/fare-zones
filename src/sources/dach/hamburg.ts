@@ -1,7 +1,7 @@
 import { fetchText } from "../../fetch.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
-import { MODES, type Mode, type Source, type Zone } from "../../types.ts";
+import { modesIn, toNetwork, toStations } from "../../read/stations.ts";
+import type { Mode, Source, Zone } from "../../types.ts";
 
 const LAYERS = "https://map.geofox.de/geoserver/geofox_workspace/ows";
 
@@ -65,7 +65,7 @@ export const hamburg: Source = {
     );
     const missing = Object.keys(ADDED).filter((name) => !stops.some((s) => s.name === name));
     if (missing.length > 0) throw new Error(`No ${missing.join()} in the stations`);
-    const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
+    const modes = modesIn(stops);
     return [toNetwork({ id: "hvv", name: "hvv", modes, zones: RINGS }, stops)];
   },
 };

@@ -1,5 +1,6 @@
 import { type EfaStop, readEfa } from "../../read/efa.ts";
-import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { names } from "../../read/names.ts";
+import { plainZones, ticketNetwork, toNetwork, toStations } from "../../read/stations.ts";
 import { type Mode, type Network, type Source, type Zone } from "../../types.ts";
 import { regiosOf } from "./vorarlberg.ts";
 
@@ -36,7 +37,6 @@ export const NO_STATION = /^TP |Tarifpunkt/;
 /** The museum tram in Mariazell, and the underground of Serfaus, which is free. */
 const NO_PUBLIC_TRANSPORT = /^(Serfaus |Erlaufsee Herrenhaus|Mariazell (Freiz|Prom|Sport))/;
 
-const names = (list: string) => list.split(",").map((name) => name.trim());
 /** Railways for tourists with fares of their own: Waldviertelbahn, Reblaus Express and Wachaubahn. */
 const TOURIST_STATIONS = new Set(
   names(`Aalfang Bahnhof, Alt-Nagelberg Bahnhof, Alt-Nagelberg Firma Ergo, Altweitra Bahnhof,
@@ -178,7 +178,7 @@ const inZones = (stops: readonly EfaStop[], zonesOf: (stop: EfaStop) => string[]
   toStations(stops.map((stop) => ({ ...stop, zones: zonesOf(stop) })));
 
 /** All networks, from the stops of the planner. */
-export function toAustria(all: readonly EfaStop[]): Network[] {
+function toAustria(all: readonly EfaStop[]): Network[] {
   const own = all.filter(
     (stop) =>
       stop.station.startsWith("at:") &&
@@ -199,15 +199,7 @@ export function toAustria(all: readonly EfaStop[]): Network[] {
     const stops = withoutTourists.filter(
       (stop) => states.some((state) => stop.station.startsWith(state)) && !without?.(stop),
     );
-    const zones = [{ id: "1", name: network.name }];
-    const valid = [...stops, ...(also ? beyond(also, all) : [])];
-    return {
-      ...toNetwork(
-        { ...network, zones },
-        inZones(valid, () => ["1"]),
-      ),
-      isTicket: true,
-    };
+    return ticketNetwork(network, [...stops, ...(also ? beyond(also, all) : [])]);
   });
 
   const cities = CITIES.map(({ zone, isIn, ...network }) =>

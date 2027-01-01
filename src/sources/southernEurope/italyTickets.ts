@@ -1,9 +1,9 @@
 import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { placeStations } from "../../read/places.ts";
-import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { plainZones, ticketNetwork, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import { json, ticketNetwork } from "./files.ts";
+import { json } from "./files.ts";
 import { regionalTrains } from "./trenitalia.ts";
 import { TPER_STATIONS } from "./trenitaliaTper.ts";
 import { byTown, COTRAL, MILAN_FEED, OUTLINES, townZones, TRENORD } from "./italy.ts";

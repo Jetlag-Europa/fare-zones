@@ -1,7 +1,6 @@
 import { readGtfs, readShared } from "../../read/gtfs.ts";
-import { toStations } from "../../read/stations.ts";
+import { ticketNetwork, toStations } from "../../read/stations.ts";
 import type { Source } from "../../types.ts";
-import { ticketNetwork } from "../benelux/ticket.ts";
 import { networkOf, placesOf, stationsOf, type Table } from "./tables.ts";
 
 const FEEDS = "https://www.transportforireland.ie/transitData/Data";
@@ -58,9 +57,7 @@ export const irishRail: Source = {
     );
     return [
       ticketNetwork(
-        "irish-rail",
-        "Irish Rail",
-        ["rail", "suburban"],
+        { id: "irish-rail", name: "Irish Rail", modes: ["rail", "suburban"] },
         own.map((stop) => ({
           ...stop,
           modes: new Set(["rail", "suburban"] as const),
@@ -91,7 +88,7 @@ export const irishCities: Source = {
     const buses = await readGtfs(`${FEEDS}/GTFS_Bus_Eireann.zip`);
     return Object.entries(CITY_BUSES).map(([id, [name, lines]]) =>
       ticketNetwork(
-        ...([id, name, ["bus"]] as const),
+        { id, name, modes: ["bus"] },
         buses.filter(({ routes }) =>
           routes.some(({ route_short_name = "" }) => lines.test(route_short_name)),
         ),

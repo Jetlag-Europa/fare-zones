@@ -1,8 +1,8 @@
 import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
-import type { Mode, Network, Source, Stop } from "../../types.ts";
-import { names } from "./names.ts";
+import { ticketAt, toStations } from "../../read/stations.ts";
+import type { Mode, Source, Stop } from "../../types.ts";
+import { names } from "../../read/names.ts";
 
 /** From ŽSR's own feed. It is of the timetable before, but stations hardly ever move. */
 export const SLOVAK_TRAINS = "https://github.gtfs.sk/modified-zsr-feed/gtfs.zip";
@@ -110,10 +110,8 @@ export const slovakTrains: Source = {
     );
     if (ofZssk.length < 500) throw new Error("Few stations of ZSSK: does it have another id?");
     const modes: Mode[] = ["rail", "suburban"];
-    const ticket = (id: string, name: string, stops: Stop[]): Network => ({
-      ...toNetwork({ id, name, modes, zones: [{ id: "1", name }] }, stops),
-      isTicket: true,
-    });
+    const ticket = (id: string, name: string, stops: Stop[]) =>
+      ticketAt({ id, name, modes }, stops);
     const listed = (list: readonly string[]) => placeStations({ "1": list }, all, ["rail"]);
     return [
       ticket("zssk", "ZSSK", ofZssk),

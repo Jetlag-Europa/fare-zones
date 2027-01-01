@@ -1,15 +1,8 @@
 import { fetchFile, fetchText } from "../../fetch.ts";
 import { elementsOf, textOf, unzipParts } from "../../read/netex.ts";
-import { toStations } from "../../read/stations.ts";
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import {
-  networkOf,
-  type Place,
-  placesOf,
-  stationsOf,
-  type Table,
-  ticketNetwork,
-} from "./tables.ts";
+import { networkOf, type Place, placesOf, stationsOf, type Table } from "./tables.ts";
 
 const DATASETS = "https://admin.opendatani.gov.uk/api/3/action/package_show?id=";
 
@@ -78,7 +71,7 @@ const buses: Source = {
     return [
       ticketNetwork(
         { id: "belfast-metro", name: "Belfast Metro and Glider", modes: ["bus"] },
-        toStations(stops.map((stop) => ({ ...stop, zones: ["1"], modes: ["bus"] as const }))),
+        stops.map((stop) => ({ ...stop, modes: ["bus"] })),
       ),
     ];
   },

@@ -1,7 +1,6 @@
 import { readGtfs, readShared } from "../../read/gtfs.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
+import { ticketNetwork, toNetwork, toStations } from "../../read/stations.ts";
 import type { Source, Zone } from "../../types.ts";
-import { ticketNetwork } from "../benelux/ticket.ts";
 
 const FEEDS = "https://api-management-opendata-production.azure-api.net/api/gtfs/feed";
 
@@ -64,7 +63,7 @@ export const brussels: Source = {
         [...toStations(trains), ...toStations(city)],
       ),
       // Its own tickets, which are only for its own lines.
-      ticketNetwork("stib", "STIB-MIVB", ["metro", "tram", "bus"], city),
+      ticketNetwork({ id: "stib", name: "STIB-MIVB", modes: ["metro", "tram", "bus"] }, city),
     ];
   },
 };

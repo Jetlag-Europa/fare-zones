@@ -1,6 +1,6 @@
 import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { toNetwork, toStations, zonesIn } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
 import { RENFE_CERCANIAS } from "./spainTickets.ts";
 
@@ -356,7 +356,7 @@ export const cercanias: Source = {
         ...others.flatMap(({ mode, list }) => placeStations(list, own, [mode])),
       ];
       const modes: Mode[] = ["rail", "suburban", ...others.map(({ mode }) => mode)];
-      const zones = plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
+      const zones = zonesIn(stops);
       return toNetwork({ id, name, modes, zones }, others.length > 0 ? toStations(stops) : stops);
     });
   },

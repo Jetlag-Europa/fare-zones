@@ -1,7 +1,8 @@
 import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import { json, ticketNetwork } from "./files.ts";
+import { json } from "./files.ts";
 import { CARRIS, METRO, modeOfCarris, portoFeeds } from "./portugal.ts";
 
 /**
