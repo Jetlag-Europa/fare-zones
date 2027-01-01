@@ -1,6 +1,6 @@
-import { type EfaStop, readEfa } from "../../read/efa.ts";
 import { inOrder } from "../../read/stations.ts";
 import { type Mode, MODES, type Network, type Source, type Stop } from "../../types.ts";
+import { manualLists } from "../manual.ts";
 import { ABROAD } from "../swissPasses.ts";
 import {
   ask,
@@ -13,8 +13,6 @@ import {
   zonesOfStops,
 } from "../switzerland.ts";
 import { STATIONS_ABROAD } from "./abroad.ts";
-import { PLANNER, VORARLBERG } from "./austria.ts";
-import { isKleinwalsertal } from "./vorarlberg.ts";
 
 interface Plan extends Pick<Network, "id" | "name" | "modes" | "isTicket"> {
   /** What NOVA calls it. */
@@ -32,7 +30,7 @@ const PLANS: readonly Plan[] = [
     ...{ id: "bodensee-ticket", name: "Bodensee Ticket" },
     plan: "bodensee-ticket-bahn-bus-fahre/bo-tic-bodensee-ticket",
     modes: WITHOUT_CABLE,
-    without: /^(12\d{5}|8122\d{3}|810[25]\d{3}|81012(?!37|42|43)\d\d|8029189)$/,
+    without: /^(8122\d{3}|810[25]\d{3}|81012(?!37|42|43)\d\d|8029189)$/,
     zones: {
       1001: { id: "ost", name: "Ost" },
       1002: { id: "west", name: "West" },
@@ -138,17 +136,19 @@ export function toBorderNetwork(
   };
 }
 
+/** Stations of `vmobil` that NOVA has, or that are beyond the Arlberg. */
+const NOT_VORARLBERG = /^(Lindau|St\.Margrethen|St\. Anton a\. A)/;
+
 /**
- * What the Bodensee Ticket is valid in since December 2026, and NOVA doesn't have yet: all of
- * Vorarlberg, and a part of the district of Sigmaringen. Of that only its stations with trains every
- * day. From its list of places ("Ortsverzeichnis"), which also has Altshausen in two zones.
+ * What the Bodensee Ticket is valid in since December 2026, and NOVA doesn't have yet: the trains in all
+ * of Vorarlberg, and a part of the district of Sigmaringen. Of that only its stations with trains every
+ * day. From its list of places ("Ortsverzeichnis"), which also has Altshausen in two zones. Buses in
+ * Vorarlberg are those of NOVA, as far as the ticket was valid before.
  */
-export const moreBodensee = (planned: readonly EfaStop[]): Stop[] => [
-  ...planned.flatMap(({ station, name, place, lng, lat, modes }): Stop[] => {
-    const isIn = station.startsWith(VORARLBERG) && !isKleinwalsertal(place);
-    const kinds = (["rail", "suburban", "bus"] as const).filter((mode) => modes.has(mode));
-    return isIn && kinds.length > 0 ? [{ name, lng, lat, zones: ["ost"], modes: kinds }] : [];
-  }),
+export const moreBodensee = (vorarlberg: readonly Stop[]): Stop[] => [
+  ...vorarlberg
+    .filter(({ name }) => !NOT_VORARLBERG.test(name))
+    .map((stop) => ({ ...stop, zones: ["ost"] })),
   { name: "Altshausen", lng: 9.55139, lat: 47.93062, zones: ["ost", "west"], modes: ["rail"] },
   { name: "Bad Saulgau", lng: 9.50125, lat: 48.01361, zones: ["west"], modes: ["rail"] },
   { name: "Mengen", lng: 9.33628, lat: 48.05343, zones: ["west"], modes: ["rail"] },
@@ -166,7 +166,12 @@ export const border: Source = {
       networks.push(toBorderNetwork(own, await ask(linksOf(plan)), places));
     }
     const bodensee = networks.find(({ id }) => id === "bodensee-ticket")!;
-    bodensee.stops.push(...moreBodensee(await readEfa(PLANNER, [9.9, 47.2], 55)));
+    const { stops } = manualLists.find(({ id }) => id === "vmobil")!;
+    bodensee.stops.push(
+      ...moreBodensee(
+        stops.map(([name, lng, lat, zones, modes]) => ({ name, lng, lat, zones, modes })),
+      ),
+    );
     return networks;
   },
 };

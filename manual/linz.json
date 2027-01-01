@@ -10,16 +10,22 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "Linz AG",
-      "url": "https://www.linzag.at/linien",
-      "what": "stops of its lines, by its journey planner: node src/refresh.ts linz",
-      "licence": "none named"
+      "by": "Stadt Linz, Linz AG",
+      "url": "https://www.data.gv.at/katalog/dataset/cc074ef6-bcc9-4c76-815c-81e349ee6a13",
+      "what": "stops of Linz AG, from its journey planner",
+      "licence": "CC BY 4.0"
     },
     {
-      "by": "Bahnland Bayern",
-      "url": "https://bahnland-bayern.de/",
-      "what": "stations in the city, by its journey planner",
-      "licence": "none named"
+      "by": "ÖBB-Personenverkehr AG",
+      "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
+      "what": "stations of all trains in its timetable, and their positions",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "by": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "what": "positions of the stations in src/sources/alps/privateRailways.ts",
+      "licence": "CC0"
     }
   ],
   "zones": [
@@ -98,6 +104,7 @@
 ["Linz Oberer Dießenleitenweg",14.26187,48.33344,["kernzone"],["bus"]],
 ["Linz Schillerpark",14.29172,48.29757,["kernzone"],["bus"]],
 ["Linz Tennishalle Auwiesen",14.30156,48.24514,["kernzone"],["bus"]],
+["Linz Untergaumberg",14.28017,48.28014,["kernzone"],["rail"]],
 ["Linz/Donau Ackerlweg",14.28336,48.33725,["kernzone"],["bus"]],
 ["Linz/Donau Admira Linz",14.27651,48.32503,["kernzone"],["bus"]],
 ["Linz/Donau Aichinger",14.30755,48.34199,["kernzone"],["bus"]],
@@ -156,7 +163,7 @@
 ["Linz/Donau Dornach",14.31282,48.33189,["kernzone"],["tram"]],
 ["Linz/Donau Drosselweg",14.36721,48.24343,["kernzone"],["bus"]],
 ["Linz/Donau Dürerstraße",14.31768,48.25404,["kernzone"],["tram","bus"]],
-["Linz/Donau Ebelsberg Bahnhof",14.34734,48.25202,["kernzone"],["rail","suburban","tram","bus"]],
+["Linz/Donau Ebelsberg Bahnhof",14.34733,48.25201,["kernzone"],["rail","suburban","tram","bus"]],
 ["Linz/Donau Ebelsberg Kaserne",14.33923,48.24496,["kernzone"],["tram","bus"]],
 ["Linz/Donau Ebelsberg",14.32747,48.24609,["kernzone"],["tram","bus"]],
 ["Linz/Donau Ebelsbergschule",14.33426,48.24772,["kernzone"],["bus"]],
@@ -426,7 +433,7 @@
 ["Linz/Donau Traunau",14.31409,48.2472,["kernzone"],["bus"]],
 ["Linz/Donau Turmstraße",14.31256,48.27641,["kernzone"],["tram","bus"]],
 ["Linz/Donau Unionkreuzung",14.2974,48.29035,["kernzone"],["tram","bus"]],
-["Linz/Donau Untergaumberg",14.28062,48.28023,["kernzone"],["suburban","tram","bus"]],
+["Linz/Donau Untergaumberg",14.28066,48.28009,["kernzone"],["tram","bus"]],
 ["Linz/Donau Urfahr Bahnhof",14.27973,48.31189,["kernzone"],["rail"]],
 ["Linz/Donau Urnenhain Urfahr",14.29354,48.32427,["kernzone"],["bus"]],
 ["Linz/Donau Urnenhainweg",14.29595,48.32338,["kernzone"],["bus"]],

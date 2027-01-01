@@ -1,125 +1,147 @@
-import { type EfaStop, readEfa } from "../../read/efa.ts";
+import { fetchFile } from "../../fetch.ts";
+import { readEfa } from "../../read/efa.ts";
+import { readGtfs } from "../../read/gtfs.ts";
+import { readPoints } from "../../read/shapefile.ts";
 import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
-import { type Mode, type Network, type Source, type Zone } from "../../types.ts";
+import { unzip } from "../../read/zip.ts";
+import type { Mode, Network, Source, Zone } from "../../types.ts";
+import { STOPS as STYRIA_FILE } from "../dach/styria.ts";
+import { feedUrl, NO_STATION, trainModeOf } from "./oebb.ts";
+import * as own from "./privateRailways.ts";
 import { regiosOf } from "./vorarlberg.ts";
 
-/** Bavaria's journey planner has all stops of Austria, but doesn't answer when asked for more at once. */
-export const PLANNER = "https://bahnland-bayern.de/efa";
-const AROUND: readonly [center: [lng: number, lat: number], km: number][] = [
-  [[9.9, 47.2], 55],
-  [[11.4, 47.2], 90],
-  [[13, 47.6], 75],
-  [[13.7, 46.75], 85],
-  [[14.2, 48.15], 85],
-  [[14.7, 47.5], 70],
-  [[15.5, 47.1], 100],
-  [[15.9, 48.3], 95],
-  [[12.5, 46.85], 60],
-  [[16.9, 47.8], 60],
-  [[15.2, 48.75], 60],
-];
-/** Only the lines of its own, also beyond the city. */
-const LINZ_PLANNER = "https://www.linzag.at/linz2";
+/** Somewhere trains or trams stop. The id begins with the state: "at:47:" is Tyrol. */
+export interface Station {
+  id: string;
+  name: string;
+  lng: number;
+  lat: number;
+  modes: ReadonlySet<Mode>;
+}
 
-/** The ids of stops begin with their state. */
 const [BURGENLAND, CARINTHIA, LOWER_AUSTRIA, UPPER_AUSTRIA, SALZBURG, STYRIA, TYROL] = [
   ...["at:41:", "at:42:", "at:43:", "at:44:", "at:45:", "at:46:", "at:47:"],
 ] as [string, string, string, string, string, string, string];
-export const VORARLBERG = "at:48:";
-const VIENNA = "at:49:";
+const [VORARLBERG, VIENNA] = ["at:48:", "at:49:"] as const;
 
 const RAIL: readonly Mode[] = ["rail", "suburban"];
-const isRail = ({ modes }: EfaStop) => RAIL.some((mode) => modes.has(mode));
+const RAIL_AND_TRAM: readonly Mode[] = [...RAIL, "tram"];
 
-/** Where fares change at the border of a country, and no train stops. */
-export const NO_STATION = /^TP |Tarifpunkt/;
-/** The museum tram in Mariazell, and the underground of Serfaus, which is free. */
-const NO_PUBLIC_TRANSPORT = /^(Serfaus |Erlaufsee Herrenhaus|Mariazell (Freiz|Prom|Sport))/;
-
-const names = (list: string) => list.split(",").map((name) => name.trim());
-/** Railways for tourists with fares of their own: Waldviertelbahn, Reblaus Express and Wachaubahn. */
-const TOURIST_STATIONS = new Set(
-  names(`Aalfang Bahnhof, Alt-Nagelberg Bahnhof, Alt-Nagelberg Firma Ergo, Altweitra Bahnhof,
-    Brand bei Litschau Bahnhof, Dietmanns/Gmünd Bahnhof, Gmünd Böhmzeil, Heidenreichstein Bahnhof,
-    Langegg Bahnhof, Neunagelberg Bahnhof, Weitra Bahnhof, Drosendorf Bahnhof,
-    Geras-Kottaun Bahnhof, Hessendorf Anglerparadies, Hofern bei Retz Bahnhof, Langau/Horn Bahnhof,
-    Niederfladnitz Bahnhof, Pleissing-Waschbach Bahnhof, Weitersfeld Bahnhof,
-    Zissersdorf/Horn Bahnhof, Aggsbach Markt Bahnhof, Dürnstein-Oberloiben Bahnhof,
-    Emmersdorf/Donau Bahnhof, Grimsing Bahnhof, Krems Campus-Kunstmeile,
-    Schwallenbach Bahnhof, Spitz/Donau Bahnhof, Stein-Mautern Bahnhof, Unterloiben Bahnhof,
-    Weitenegg Bahnhof, Weißenkirchen/Wachau Bahnhof, Willendorf in der Wachau Bhf.,
-    Wösendorf-Joching Bahnhof`),
+/** What ÖBB's timetable doesn't have, each in its state. */
+const PRIVATE: Station[] = (
+  [
+    [LOWER_AUSTRIA, "rail", own.WAIDHOFEN],
+    [BURGENLAND, "rail", own.RAABERBAHN],
+    [UPPER_AUSTRIA, "rail", [...own.LINZER_LOKALBAHN, ...own.STERN_HAFFERL]],
+    [UPPER_AUSTRIA, "suburban", own.SALZBURGER_LOKALBAHN_NORD],
+    [SALZBURG, "suburban", own.SALZBURGER_LOKALBAHN],
+    [SALZBURG, "rail", own.PINZGAUER_LOKALBAHN],
+    [TYROL, "rail", [...own.ZILLERTALBAHN, ...own.AUSSERFERNBAHN]],
+    [TYROL, "tram", [...own.INNSBRUCK_TRAMS, ...own.STUBAI_TRAMS]],
+    ["de:", "rail", own.BORDER],
+  ] as const
+).flatMap(([state, mode, places]) =>
+  places.map((place) => ({ ...place, id: `${state}${place.name}`, modes: new Set<Mode>([mode]) })),
 );
 
-/** Stations that tickets are also valid at, beyond their state or abroad, by their names there. */
+/**
+ * What stops there by the codes of Styria's lines: 36 is Steiermarkbahn and the Murtalbahn, 37 GKB,
+ * 85115 the Mariazellerbahn, and 3300 to 3302 Graz's trams. Buses instead of trains end in a letter. ÖBB's trains are in its timetable.
+ */
+export function styrianModes(lines: string): Set<Mode> {
+  const has = (code: RegExp) => lines.split(",").some((line) => code.test(line));
+  return new Set<Mode>([
+    ...(has(/^(36\d{3}|85115)_$/) ? (["rail"] as const) : []),
+    ...(has(/^(36|37\d?)S\d+_$/) ? (["suburban"] as const) : []),
+    ...(has(/^330[0-2]\d/) ? (["tram"] as const) : []),
+  ]);
+}
+
+const MURTALBAHN_IN_SALZBURG = [
+  ...["Kendlbruck Bahnhof", "Ramingstein Bahnhof", "Ramingstein-Thomatal Bahnhof"],
+  ...["Hintering Bahnhof", "Madling Bahnhof", "Tamsweg-St.Leonhard Bahnhof", "Tamsweg Bahnhof"],
+];
+
+/** Stations that tickets are also valid at, beyond their state or abroad. */
 const BEYOND = {
   /**
    * Shared by two railways, as annex 1 of the conditions has them, and on the way to them. Freilassing
    * is in those of Salzburg (2.1 and annex 7), which say that this ticket is valid in the same area.
    */
-  austria: `Buchs Bahnhof, Schaan Bahnhof, Schaan Forst Hilti Bahnhof, Nendeln Bahnhof,
-    St. Margrethen SG, Lindau-Reutin, Passau Hbf, Simbach (Inn), Tarvisio Boscoverde,
-    San Candido\\, Stazione di San Candido, Brennero/Brenner, Sopron,
-    Freilassing, Freilassing-Hofham`,
-  vor: `Mitterbach am Erlaufsee Bahnhof, Mariazell Bahnhof, Tauchen-Schaueregg Bahnhof,
-    Pinggau Markt Bahnhof, Friedberg Bahnhof, Oberland OÖ Bahnhof, Gaflenz Bahnhst,
-    Weyer/Enns Bahnhof, Steyr-Münichholz Bahnhst, Steyr Bahnhof, Garsten Bahnhof, Sopron`,
+  austria: [
+    ...["Buchs Bahnhof", "Schaan Bahnhof", "Schaan Forst Hilti Bahnhof", "Nendeln Bahnhof"],
+    ...["St.Margrethen Bahnhof", "Lindau-Reutin", "Passau Hauptbahnhof", "Simbach (Inn)"],
+    ...["Tarvisio Boscoverde", "San Candido, Stazione di San Candido"],
+    ...["Brennero, Stazione di Brennero", "Sopron", "Freilassing", "Freilassing-Hofham"],
+  ],
+  vor: [
+    ...["Mitterbach am Erlaufsee Bahnhof", "Mariazell Bahnhof", "Tauchen-Schaueregg Bahnhof"],
+    ...["Pinggau Markt Bahnhof", "Friedberg", "Oberland OÖ Bahnhof", "Gaflenz Bahnhst"],
+    ...["Weyer/Enns Bahnhof", "Steyr-Münichholz Bahnhst", "Steyr Bahnhof", "Garsten Bahnhof"],
+    "Sopron",
+  ],
   /** The weekend tickets are also valid on the railway to Linz, but only as far as Enns. */
-  vorWeekend: `Enns Bahnhof`,
+  vorWeekend: ["Enns Bahnhof"],
   /** In Vienna, but on the border of its core zone, by annex 6: tickets without Vienna end there. */
-  vorVienna: `Wien Liesing, Wien Strebersdorf, Wien Süßenbrunn, Wien Aspern Nord, Wien Kaiserebersdorf`,
-  salzburg: `Freilassing, Freilassing-Hofham, Hochfilzen Bahnhof, Oberhofen-Zell am Moos Bahnhst,
-    Diepoltsdorf S-Bahn, Eiferding S-Bahn, Ostermiething S-Bahn, Riedersbach S-Bahn,
-    St.Pantaleon Reith S-Bahn, Trimmelkam Bahnhof, Wildshut Kirchberg S-Bahn`,
-  tyrol: `Brennero/Brenner, Mittenwald, Pfronten-Steinach, Pfronten-Ried, Pfronten-Weißbach,
-    San Candido\\, Stazione di San Candido, Versciaco\\, Stazione di Versciaco - Elmo`,
-  tyrolCorridor: `Garmisch-Partenkirchen, Griesen (Oberbay), Klais, Kiefersfelden, Oberaudorf`,
-  carinthia: `Nikolsdorf Bahnhof, Dölsach Bahnhof, Lienz-Peggetz Bahnhof, Lienz Bahnhof`,
-  styria: `Mandling Bahnhof, Radstadt Bahnhof, Kendlbruck Bahnhof, Ramingstein Bahnhof,
-    Ramingstein-Thomatal Bahnhof, Madling Bahnhof, Tamsweg-St.Leonhard Bahnhof, Tamsweg Bahnhof,
-    Jennersdorf Bahnhof, Mogersdorf Bahnhof, Szentgotthárd, Semmering Bahnhof`,
-  vorarlberg: `Lindau-Reutin, Lindau Inselbahnhof, St. Margrethen SG, St. Anton a. A. Bahnhof`,
+  vorVienna: [
+    ...["Wien Liesing", "Wien Strebersdorf", "Wien Süßenbrunn", "Wien Aspern Nord"],
+    "Wien Kaiserebersdorf",
+  ],
+  salzburg: [
+    ...[
+      "Freilassing",
+      "Freilassing-Hofham",
+      "Hochfilzen Bahnhof",
+      "Oberhofen-Zell am Moos Bahnhst",
+    ],
+    ...own.SALZBURGER_LOKALBAHN_NORD.map(({ name }) => name),
+  ],
+  tyrol: [
+    ...["Brennero, Stazione di Brennero", "Mittenwald", "Pfronten-Steinach", "Pfronten-Ried"],
+    ...["Pfronten-Weißbach", "San Candido, Stazione di San Candido"],
+    "Versciaco, Stazione di Versciaco - Elmo",
+  ],
+  tyrolCorridor: [
+    ...["Garmisch-Partenkirchen", "Griesen (Oberbay)", "Klais", "Kiefersfelden", "Oberaudorf"],
+  ],
+  carinthia: [
+    ...["Nikolsdorf Bahnhof", "Dölsach Bahnhof", "Lienz-Peggetz Bahnhof", "Lienz Bahnhof"],
+  ],
+  styria: [
+    ...MURTALBAHN_IN_SALZBURG,
+    ...["Mandling Bahnhof", "Radstadt Bahnhof", "Jennersdorf Bahnhof", "Mogersdorf Bahnhof"],
+    ...["Szentgotthárd", "Semmering Bahnhof"],
+  ],
+  vorarlberg: ["Lindau-Reutin", "Lindau-Insel", "St.Margrethen Bahnhof", "St. Anton a. A. Bahnhof"],
 };
 
-/** The stations of a list, each with its trains only. One that isn't there is an error. */
-function beyond(list: string, all: readonly EfaStop[]): EfaStop[] {
-  return list
-    .split(/(?<!\\),/)
-    .map((name) => name.replace("\\", "").trim())
-    .map((name) => {
-      const found = all.filter((stop) => stop.name === name);
-      // Some are there a second time, from another source and without buses.
-      const stop = found.find(isRail) ?? found[0];
-      if (!stop) throw new Error(`Not found: ${name}`);
-      return { ...stop, modes: new Set<Mode>(["rail"]) };
-    });
+/** The stations of these names, each with its trains only. One that isn't there is an error. */
+function named(names: readonly string[], all: readonly Station[]): Station[] {
+  return names.map((name) => {
+    const station = all.find((one) => one.name === name);
+    if (!station) throw new Error(`Not found: ${name}`);
+    return { ...station, modes: new Set<Mode>(["rail"]) };
+  });
 }
 
 interface Ticket extends Pick<Network, "id" | "name" | "modes"> {
   states: readonly string[];
-  also?: string;
-  without?: (stop: EfaStop) => boolean;
+  also?: readonly string[];
+  without?: RegExp;
 }
 
-const LOCAL: readonly Mode[] = ["rail", "suburban", "tram", "bus"];
 /** Where tickets for a whole state are valid. */
 const TICKETS: readonly Ticket[] = [
   {
     ...{ id: "klimaticket-oe", name: "KlimaTicket Ö", also: BEYOND.austria },
-    states: [
-      ...[BURGENLAND, CARINTHIA, LOWER_AUSTRIA, UPPER_AUSTRIA, SALZBURG, STYRIA, TYROL],
-      ...[VORARLBERG, VIENNA],
-    ] as string[],
-    // There are 30,000 stops of buses.
+    states: ["at:"],
     modes: ["rail", "suburban", "metro", "tram"],
   },
   {
-    ...{ id: "noe-burgenland", name: "Niederösterreich, Burgenland", modes: LOCAL },
+    ...{ id: "noe-burgenland", name: "Niederösterreich, Burgenland", modes: RAIL_AND_TRAM },
     states: [LOWER_AUSTRIA, BURGENLAND],
   },
-  {
-    ...{ id: "vor-wien", name: "VOR, Wien", modes: ["metro", ...LOCAL], states: [VIENNA] },
-  },
+  { id: "vor-wien", name: "VOR, Wien", modes: ["metro", ...RAIL_AND_TRAM], states: [VIENNA] },
   { id: "vor-border", name: "VOR, Grenzbahnhöfe", modes: RAIL, states: [], also: BEYOND.vor },
   {
     ...{ id: "vor-weekend-border", name: "VOR, Enns", modes: RAIL, states: [] },
@@ -129,161 +151,158 @@ const TICKETS: readonly Ticket[] = [
     ...{ id: "vor-kernzonengrenze", name: "VOR, Kernzonengrenze Wien", modes: RAIL, states: [] },
     also: BEYOND.vorVienna,
   },
-  { id: "oberoesterreich", name: "Oberösterreich", modes: LOCAL, states: [UPPER_AUSTRIA] },
+  { id: "oberoesterreich", name: "Oberösterreich", modes: RAIL_AND_TRAM, states: [UPPER_AUSTRIA] },
   {
-    ...{ id: "salzburg-land", name: "Salzburg", modes: LOCAL, states: [SALZBURG] },
+    ...{ id: "salzburg-land", name: "Salzburg", modes: RAIL, states: [SALZBURG] },
     also: BEYOND.salzburg,
   },
-  { id: "tirol", name: "Tirol", modes: LOCAL, states: [TYROL], also: BEYOND.tyrol },
+  { id: "tirol", name: "Tirol", modes: RAIL_AND_TRAM, states: [TYROL], also: BEYOND.tyrol },
   {
     ...{ id: "tirol-corridor", name: "Tirol, Korridorzonen", modes: RAIL, states: [] },
     also: BEYOND.tyrolCorridor,
   },
   {
-    ...{ id: "kaernten", name: "Kärnten", modes: ["rail", "suburban", "bus"] },
-    ...{ states: [CARINTHIA], also: BEYOND.carinthia },
+    ...{ id: "kaernten", name: "Kärnten", modes: RAIL, states: [CARINTHIA] },
+    also: BEYOND.carinthia,
   },
   {
-    ...{ id: "steiermark", name: "Steiermark", modes: LOCAL, states: [STYRIA] },
+    ...{ id: "steiermark", name: "Steiermark", modes: RAIL_AND_TRAM, states: [STYRIA] },
     also: BEYOND.styria,
     // The railway from St. Pölten belongs to the network of Lower Austria.
-    without: (stop) =>
-      isRail(stop) && /^(Mariazell|Mitterbach am Erlaufsee) Bahnhof/.test(stop.name),
+    without: /^(Mariazell|Mitterbach am Erlaufsee) Bahnhof/,
   },
 ];
 
-interface City extends Pick<Network, "id" | "name" | "modes"> {
-  zone: Zone;
-  isIn: (stop: EfaStop) => boolean;
-}
-
-/** Stops on the border of the core zone of Salzburg, from annex 9 of its conditions. */
-const SALZBURG_ENDS = new Set(
-  names(`Anif Zoo Salzburg, Bergheim Fischach, Bergheim Ortsmitte, Bergheim Schlachthof S-Bahn,
-    Bergheim Schule, Bergheim S-Bahn, Elsbethen Glasenbach, Himmelreich Outlet, Lengfelden Feuerwehr,
-    Lengfelden Moosfeldstraße, Viehhausen Autobahnweg, Viehhausen Ortsmitte, Viehhausen Schule,
-    Wals Schwarzenbergkaserne, Wals Walserfeld Schule`),
-);
-/** The same for the city fare of Klagenfurt, from annex B.1.1. */
-const KLAGENFURT_ENDS = /^(Ebenthal Schlosswirt|Krumpendorf\/Wörthersee Leinsdorf|Walddorf)$/;
-
 const CORE: Zone = { id: "kernzone", name: "Kernzone" };
-const CITIES: readonly City[] = [
+const names = (places: readonly { name: string }[]) => new Set(places.map(({ name }) => name));
+const INNSBRUCK = names(own.INNSBRUCK_TRAMS);
+/** Trains in the core zones, by name, as far as the stations on their borders. */
+const CITIES = [
   {
-    ...{ id: "innsbruck", name: "Innsbruck", zone: CORE, modes: LOCAL },
-    isIn: ({ station, place }) =>
-      station.startsWith(TYROL) && /^(Innsbruck|Kranebitten)$/.test(place),
+    ...{ id: "innsbruck", name: "Innsbruck", modes: RAIL_AND_TRAM, state: TYROL },
+    isIn: (name: string) => /^(Innsbruck|Kranebitten) /.test(name) || INNSBRUCK.has(name),
   },
   {
-    ...{ id: "salzburg-stadt", name: "Salzburg", zone: CORE },
-    modes: ["rail", "suburban", "bus"],
-    isIn: ({ station, place, name }) =>
-      station.startsWith(SALZBURG) && (/^Salzburg(-Süd)?$/.test(place) || SALZBURG_ENDS.has(name)),
-  },
-  {
-    ...{ id: "klagenfurt", name: "Klagenfurt", modes: ["rail", "suburban", "bus"] },
-    zone: { id: "stadt", name: "Stadtverkehr" },
-    isIn: ({ station, name }) =>
-      station.startsWith(CARINTHIA) && (/^Klagenfurt /.test(name) || KLAGENFURT_ENDS.test(name)),
+    // Annex 9 of its conditions has Bergheim on the border.
+    ...{ id: "salzburg-stadt", name: "Salzburg", modes: RAIL, state: SALZBURG },
+    isIn: (name: string) => /^(Salzburg[ -]|Bergheim)/.test(name),
   },
 ];
 
 /** On line 4, where the core zone of Linz has ended. */
 const BEYOND_LINZ = /^Traun OÖ (Mitterfeldstraße|Traun Hauptplatz|Schloss Traun)$/;
 
-const inZones = (stops: readonly EfaStop[], zonesOf: (stop: EfaStop) => string[]) =>
-  toStations(stops.map((stop) => ({ ...stop, zones: zonesOf(stop) })));
-
-/** All networks, from the stops of the planner. */
-export function toAustria(all: readonly EfaStop[]): Network[] {
-  const own = all.filter(
-    (stop) =>
-      stop.station.startsWith("at:") &&
-      !NO_STATION.test(stop.name) &&
-      !NO_PUBLIC_TRANSPORT.test(stop.name),
+const inZones = (stations: readonly Station[], zonesOf: (station: Station) => string[]) =>
+  toStations(
+    stations.map(({ id, ...place }) => ({
+      ...place,
+      station: id,
+      zones: zonesOf({ id, ...place }),
+    })),
   );
-  const missing = [...TOURIST_STATIONS].filter((name) => !own.some((stop) => stop.name === name));
-  if (missing.length > 0) throw new Error(`Not found: ${missing.join("; ")}`);
-  const noEnd = [...SALZBURG_ENDS].filter((name) => !own.some((stop) => stop.name === name));
-  if (noEnd.length > 0) throw new Error(`Not found: ${noEnd.join("; ")}`);
-  const withoutTourists = own.flatMap((stop): EfaStop[] => {
-    if (!TOURIST_STATIONS.has(stop.name)) return [stop];
-    const modes = new Set([...stop.modes].filter((mode) => !RAIL.includes(mode)));
-    return modes.size > 0 ? [{ ...stop, modes }] : [];
-  });
 
-  const tickets = TICKETS.map(({ states, also, without, ...network }): Network => {
-    const stops = withoutTourists.filter(
-      (stop) => states.some((state) => stop.station.startsWith(state)) && !without?.(stop),
-    );
+/** All networks, from the stations of trains and trams, and all stops of Linz AG. */
+export function toAustria(found: readonly Station[], linz: readonly Station[]): Network[] {
+  const all = [...found, ...PRIVATE].filter(({ name }) => !NO_STATION.test(name));
+  const inState = (state: string) => all.filter(({ id }) => id.startsWith(state));
+  const tickets = TICKETS.map(({ states, also = [], without, ...network }): Network => {
+    const stations = [
+      ...states.flatMap(inState).filter(({ name }) => !without?.test(name)),
+      ...named(also, all),
+    ];
     const zones = [{ id: "1", name: network.name }];
-    const valid = [...stops, ...(also ? beyond(also, all) : [])];
     return {
       ...toNetwork(
         { ...network, zones },
-        inZones(valid, () => ["1"]),
+        inZones(stations, () => ["1"]),
       ),
       isTicket: true,
     };
   });
-
-  const cities = CITIES.map(({ zone, isIn, ...network }) =>
+  const cities = CITIES.map(({ state, isIn, ...network }) =>
     toNetwork(
-      { ...network, zones: [zone] },
-      inZones(own.filter(isIn), () => [zone.id]),
+      { ...network, zones: [CORE] },
+      inZones(
+        inState(state).filter(({ name }) => isIn(name)),
+        () => [CORE.id],
+      ),
     ),
   );
-  const regios = [
-    ...own.filter((stop) => stop.station.startsWith(VORARLBERG)),
-    ...beyond(BEYOND.vorarlberg, all),
+  const inLinz = [
+    ...inState(UPPER_AUSTRIA).filter(({ name }) => /^Linz[ /]/.test(name)),
+    ...linz.filter(({ name }) => !BEYOND_LINZ.test(name)),
   ];
-  const regioOf = ({ station, name, place }: EfaStop): string[] => {
-    if (station.startsWith(VORARLBERG)) return regiosOf(place);
-    return [/^Lindau/.test(name) ? "1" : /^St. Marg/.test(name) ? "3" : "8"];
+  const regioOf = ({ id, name }: Station): string[] => {
+    if (id.startsWith(VORARLBERG)) return regiosOf(name);
+    return [/^Lindau/.test(name) ? "1" : /^St\.Marg/.test(name) ? "3" : "8"];
   };
   return [
     ...tickets,
     ...cities,
     toNetwork(
+      { id: "linz", name: "Linz", modes: [...RAIL_AND_TRAM, "bus"], zones: [CORE] },
+      inZones(inLinz, () => [CORE.id]),
+    ),
+    toNetwork(
       {
-        ...{
-          id: "vmobil",
-          name: "VMOBIL (from February 2027)",
-          modes: ["rail", "suburban", "bus"],
-        },
+        ...{ id: "vmobil", name: "VMOBIL (from February 2027)", modes: RAIL },
         zones: plainZones([..."123456789"]),
       },
-      inZones(regios, regioOf),
+      inZones([...inState(VORARLBERG), ...named(BEYOND.vorarlberg, all)], regioOf),
     ),
   ];
 }
 
+/** Without what nobody asks for. */
+const only = (modes: ReadonlySet<Mode>, kinds: readonly Mode[]): Set<Mode> =>
+  new Set(kinds.filter((mode) => modes.has(mode)));
+const some = (stations: readonly Station[]) => stations.filter(({ modes }) => modes.size > 0);
+
+/**
+ * Austria's stations from open data: ÖBB's timetable, the planners of Wiener Linien and Linz AG, which
+ * both publish as open data, and Styria's stops. Without buses, which are only there with a login.
+ */
 export const austria: Source = {
   id: "austria",
-  name: "Bahnland Bayern",
-  url: "https://bahnland-bayern.de/",
+  name: "ÖBB-Personenverkehr",
+  url: "https://data.oebb.at/",
   collect: async () => {
-    const found = new Map<string, EfaStop>();
-    for (const [center, km] of AROUND) {
-      for (const stop of await readEfa(PLANNER, center, km)) found.set(stop.station, stop);
-    }
-    return toAustria([...found.values()]);
-  },
-};
-
-const IN_LINZ: [lng: number, lat: number] = [14.29, 48.3];
-
-/** The trams and buses of Linz AG, and the trains in the city. Its planner doesn't answer GitHub. */
-export const linz: Source = {
-  ...{ id: "linz", name: "Linz AG", url: "https://www.linzag.at/linien" },
-  collect: async () => {
-    const trains = (await readEfa(PLANNER, IN_LINZ, 15))
-      .filter((stop) => stop.place === "Linz/Donau" && isRail(stop) && !NO_STATION.test(stop.name))
-      .map((stop) => ({ ...stop, modes: new Set(RAIL.filter((mode) => stop.modes.has(mode))) }));
-    const own = (await readEfa(LINZ_PLANNER, IN_LINZ, 40)).filter(
-      ({ name }) => !BEYOND_LINZ.test(name),
+    const trains = (await readGtfs(await feedUrl(), trainModeOf)).map(
+      ({ station, name, lng, lat, modes }): Station => ({
+        // "Pat:43:3318" is a station, and "at:43:3318:0:1" a platform without one.
+        ...{ id: station.replace(/^P/, "").split(":").slice(0, 3).join(":") + ":", name },
+        ...{ lng, lat, modes },
+      }),
     );
-    const stops = inZones([...trains, ...own], () => [CORE.id]);
-    return [toNetwork({ id: "linz", name: "Linz", modes: LOCAL, zones: [CORE] }, stops)];
+    const vienna = (await readEfa("https://www.wienerlinien.at/ogd_routing", [16.35, 48.15], 60))
+      // Beyond the city only the Badner Bahn is missing in ÖBB's timetable.
+      .map(({ station, modes, ...stop }): Station => {
+        const kinds: readonly Mode[] = station.startsWith(VIENNA) ? ["metro", "tram"] : ["tram"];
+        return { ...stop, id: station, modes: only(modes, kinds) };
+      });
+    const file = unzip(await fetchFile(STYRIA_FILE));
+    const styria = readPoints(file("Haltestellen.shp")!, file("Haltestellen.dbf")!).map(
+      ({ HNR, HNAME_LANG = "", LINIE = "", lng, lat }): Station => {
+        // It also has all of the Mariazellerbahn, as "Loich (NÖ) Bahnhof", and of the Murtalbahn.
+        const state = HNAME_LANG.includes("(NÖ)")
+          ? LOWER_AUSTRIA
+          : MURTALBAHN_IN_SALZBURG.includes(HNAME_LANG)
+            ? SALZBURG
+            : STYRIA;
+        const name = HNAME_LANG.replace(" (NÖ)", "").replace(/^St\.P/, "St. P");
+        return {
+          id: `${state}${HNR}:file`,
+          name: HNAME_LANG,
+          lng,
+          lat,
+          modes: styrianModes(LINIE),
+        };
+      },
+    );
+    const linz = (await readEfa("https://www.linzag.at/linz2", [14.29, 48.3], 40)).map(
+      ({ station, modes, ...stop }): Station => ({ ...stop, id: station, modes }),
+    );
+    const trams = linz.map((stop) => ({ ...stop, modes: only(stop.modes, ["tram"]) }));
+    return toAustria([...trains, ...some(vienna), ...some(styria), ...some(trams)], linz);
   },
 };
