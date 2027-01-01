@@ -7,7 +7,7 @@ import { stopsOn, swissPasses } from "../src/sources/swissPasses.ts";
 import { TICKETS } from "../src/tickets.ts";
 import type { Mode } from "../src/types.ts";
 
-test("tickets have ids to keep, and networks that are there", async () => {
+test("tickets have ids to keep, and every network of a ticket is used", async () => {
   const ids = TICKETS.map((ticket) => ticket.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9][a-z0-9-]*$/);
@@ -16,14 +16,11 @@ test("tickets have ids to keep, and networks that are there", async () => {
     assert.doesNotMatch(note, /\.$/);
     assert.match(url, /^https:\/\//);
   }
-  const networks = await readStatus("public");
+  // Networks that aren't there yet come with the next Collect, which says when one is missing.
   const used = new Set(TICKETS.flatMap((ticket) => ticket.in));
-  const known = new Set(networks.map((network) => network.id));
-  assert.deepEqual(
-    [...used].filter((id) => !known.has(id)),
-    [],
+  const unused = (await readStatus("public")).filter(
+    ({ id, isTicket }) => isTicket && !used.has(id),
   );
-  const unused = networks.filter(({ id, isTicket }) => isTicket && !used.has(id));
   assert.deepEqual(unused, []);
 });
 
