@@ -6,6 +6,7 @@ import { parseCsv } from "../src/read/csv.ts";
 import { readGtfs } from "../src/read/gtfs.ts";
 import { once } from "../src/read/once.ts";
 import { areaFinder } from "../src/read/outlines.ts";
+import { placeStations } from "../src/read/places.ts";
 import { modesIn, ticketNetwork, toNetwork, toStations } from "../src/read/stations.ts";
 import { unzip } from "../src/read/zip.ts";
 import type { Mode } from "../src/types.ts";
@@ -147,4 +148,22 @@ test("the network of a ticket has one zone, and only kinds of transport it is fo
     ...{ ...network, zones: [{ id: "1", name: "Pass" }], isTicket: true },
     stops: [{ name: "Zoo", lng: 8, lat: 47, zones: ["1"], modes: ["rail", "tram"] }],
   });
+});
+
+test("stations of a list: however they are spelled, but the very same name first", () => {
+  const places = ["Pohled", "Pohleď", "Alcantara -  Mar"].map((name, lng) => ({
+    name,
+    lng,
+    lat: 49,
+  }));
+  const found = placeStations({ 1: ["Pohled", "Pohleď", "Alcântara-Mar"] }, places, ["rail"]);
+  assert.deepEqual(
+    found.map(({ name, lng }) => [name, lng]),
+    [
+      ["Pohled", 0],
+      ["Pohleď", 1],
+      ["Alcântara-Mar", 2],
+    ],
+  );
+  assert.throws(() => placeStations({ 1: ["Brno"] }, places, ["rail"]), /Not found: Brno/);
 });
