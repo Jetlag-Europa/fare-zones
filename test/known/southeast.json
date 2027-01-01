@@ -12,15 +12,11 @@
         "Záhony: rail",
         "Tiszafüred: rail",
         "Gödöllő: suburban",
-        "Algyő: tram"
+        "Algyő: rail",
+        "Kelebia: rail",
+        "Balatonfenyves GV: rail"
       ],
-      "invalid": [
-        "Pamhagen: rail",
-        "Komárno: rail",
-        "Oradea: rail",
-        "Wien Hbf: rail",
-        "Deák Ferenc tér: metro"
-      ]
+      "invalid": ["Deák Ferenc tér: metro", "Pamhagen: rail", "Hodoš: rail", "Subotica: rail"]
     },
     "orszagberlet": {
       "valid": [
@@ -39,7 +35,9 @@
         "Ilonatelep: suburban",
         "Rákoskert: rail",
         "Nagytétény-Diósd: rail",
-        "Budapest-Kelenföld: rail"
+        "Budapest-Kelenföld: rail",
+        "Kistarcsa, kórház: suburban",
+        "Soroksár: rail"
       ],
       "invalid": [
         "Budaörs: rail",
@@ -49,7 +47,9 @@
         "Gyál felső: rail",
         "Budakalász: suburban",
         "Csömör: suburban",
-        "Gödöllő: suburban"
+        "Gödöllő: suburban",
+        "Kistarcsa: suburban",
+        "Dunaharaszti: rail"
       ]
     },
     "pest-megyeberlet": {
@@ -71,7 +71,8 @@
         "Cegléd: rail",
         "Nagykőrös: rail",
         "Bicske: rail",
-        "Bicske alsó: rail"
+        "Bicske alsó: rail",
+        "Dömsöd: rail"
       ],
       "invalid": [
         "Deák Ferenc tér: metro",
@@ -79,12 +80,13 @@
         "Hatvan: rail",
         "Katonatelep: rail",
         "Székesfehérvár: rail",
-        "Piliscsév: rail"
+        "Piliscsév: rail",
+        "Kunszentmiklós-Tass: rail"
       ]
     },
     "bacs-kiskun-megye24": {
-      "valid": ["Kecskemét: rail", "Baja: rail", "Felsőlajos: rail"],
-      "invalid": ["Nagykőrös: rail", "Táborfalva: rail"]
+      "valid": ["Kecskemét: rail", "Baja: rail", "Felsőlajos: rail", "Kunszentmiklós-Tass: rail"],
+      "invalid": ["Nagykőrös: rail", "Táborfalva: rail", "Dömsöd: rail"]
     },
     "baranya-megye24": {
       "valid": [
@@ -144,7 +146,7 @@
       "invalid": ["Apc-Zagyvaszántó: rail", "Magyarkút: rail"]
     },
     "somogy-megye24": {
-      "valid": ["Kaposvár: rail", "Siófok: rail", "Balatonaliga: rail"],
+      "valid": ["Kaposvár: rail", "Siófok: rail", "Balatonaliga: rail", "Csisztafürdő: rail"],
       "invalid": ["Kisdobsza: rail", "Balatonfőkajár felső: rail"]
     },
     "szabolcs-szatmar-bereg-megye24": {
@@ -166,26 +168,6 @@
     "zala-megye24": {
       "valid": ["Zalaegerszeg: rail", "Nagykanizsa: rail", "Zalalövő: rail"],
       "invalid": ["Felsőjánosfa: rail", "Győrvár: rail"]
-    },
-    "vozovnica-slovenija": {
-      "valid": [
-        "Ljubljana: rail",
-        "Maribor: rail",
-        "Koper: rail",
-        "Jesenice: rail",
-        "Hodoš: rail",
-        "Dobova: rail",
-        "Sežana: rail",
-        "Nova Gorica: rail",
-        "Metlika: rail"
-      ],
-      "invalid": [
-        "Villa Opicina: rail",
-        "Trieste Centrale: rail",
-        "Zagreb Glavni kolodvor: rail",
-        "Spielfeld-Straß: rail",
-        "Čakovec: rail"
-      ]
     },
     "zagreb-zet-hzpp": {
       "valid": [
@@ -285,7 +267,9 @@
       "Rákoskert: rail": ["budapest"],
       "Békásmegyer: suburban": ["budapest"],
       "Budaörs: rail": [],
-      "Budakalász: suburban": []
+      "Budakalász: suburban": [],
+      "Kistarcsa, kórház: suburban": ["budapest"],
+      "Kistarcsa: suburban": []
     },
     "zagreb": {
       "Zagreb Glavni kolodvor: rail": ["zagreb"],
@@ -306,17 +290,6 @@
       "Duga Resa: rail": [],
       "Koprivnica: rail": [],
       "Dubec: tram": ["zagreb"]
-    },
-    "osijek": {
-      "Osijek: rail": ["1"],
-      "Čeminac: rail": ["1"],
-      "Bizovac: rail": ["1"],
-      "Beli Manastir: rail": ["2"],
-      "Cret: rail": ["2"],
-      "Vinkovci: rail": ["2"],
-      "Đakovo: rail": ["2"],
-      "Našice: rail": [],
-      "TVRĐA: tram": ["1"]
     },
     "beograd": {
       "Batajnica: rail": ["beograd"],

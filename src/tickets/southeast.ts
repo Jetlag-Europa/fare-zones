@@ -1,29 +1,34 @@
 import type { Derived } from "../derived.ts";
-import { COUNTY_ZONES } from "../sources/southeasternEurope/hungary.ts";
+import { manualLists } from "../sources/manual.ts";
 import type { Ticket } from "../types.ts";
 
 const HUNGARY = "Hungary";
 const NO_BUSES = "Bus stops aren't included";
+const NO_TRAM_TRAIN = "Stops of the tram-train in Szeged and Hódmezővásárhely are missing";
 const NO_SUPPLEMENT = "Not on trains with a supplement, such as most InterCity";
 
 /** Each county has a day ticket and a monthly pass for the same area. Only for Pest it isn't the same. */
-const COUNTIES = COUNTY_ZONES.map(({ id, name = "" }) => ({
-  zone: id,
-  ticket: `${id}-megye24`,
-  name: id === "pest" ? "Pest" : name,
-}));
+const COUNTIES = manualLists
+  .find(({ id }) => id === "megyeberlet")!
+  .zones.map(({ id, name = "" }) => ({
+    zone: id,
+    ticket: `${id}-megye24`,
+    name: id === "pest" ? "Pest" : name,
+  }));
 
 export const southeastTickets: readonly Ticket[] = [
   {
     ...{ id: "magyarorszag24", name: "Magyarország24", region: HUNGARY, in: ["megyeberlet"] },
     ...{ isNationwide: true, also: ["Hungary24", "Hungarian day ticket"] },
-    note: `${NO_BUSES}. InterCity trains need a supplement. Not on city transport, except Budapest's HÉV`,
+    note: `${NO_BUSES}. InterCity trains need a supplement. Not on city transport, except Budapest's HÉV. ${NO_TRAM_TRAIN}`,
     url: "https://mavapp.hu/magyarorszag24",
   },
   {
     ...{ id: "orszagberlet", name: "Országbérlet", region: HUNGARY },
     ...{ in: ["megyeberlet", "budapest"], isNationwide: true, also: ["Hungary Pass"] },
-    note: "Bus stops outside Budapest aren't included. InterCity trains need a supplement. Not on transport in other cities",
+    note:
+      "Bus stops outside Budapest aren't included. InterCity trains need a supplement. Not on transport in other cities. " +
+      NO_TRAM_TRAIN,
     url: "https://www.ujtarifa.hu/orszagberlet",
   },
   {
@@ -48,17 +53,10 @@ export const southeastTickets: readonly Ticket[] = [
       ],
       note: isPest
         ? `${NO_BUSES}. In Budapest only on trains and the HÉV. ${NO_SUPPLEMENT} outside Budapest`
-        : `${NO_BUSES}. ${NO_SUPPLEMENT}`,
+        : `${NO_BUSES}. ${NO_SUPPLEMENT}${zone === "csongrad-csanad" ? `. ${NO_TRAM_TRAIN}` : ""}`,
       url: `https://www.ujtarifa.hu/${zone}`,
     };
   }),
-  {
-    ...{ id: "vozovnica-slovenija", name: "Vozovnica Slovenija", region: "Slovenia" },
-    ...{ in: ["vozovnica-slovenija"], isNationwide: true },
-    also: ["IJPP", "Slovenia ticket", "Dnevna vozovnica Slovenija"],
-    note: `${NO_BUSES}. InterCity and other faster trains need a supplement`,
-    url: "https://www.dujpp.si/vozovnice.html",
-  },
   {
     ...{ id: "zagreb-zet-hzpp", name: "Zagreb ZET-HŽPP", region: "Croatia" },
     ...{ in: ["zagreb-zet-hzpp"], also: ["Zajednička pretplatna karta ZET-HŽPP"] },
@@ -68,7 +66,7 @@ export const southeastTickets: readonly Ticket[] = [
   {
     ...{ id: "zpcg-k10", name: "Montenegro rail pass (K-10)", region: "Montenegro" },
     ...{ in: ["zpcg-k10"], isNationwide: true, also: ["ŽPCG", "Mjesečna pretplatna karta"] },
-    note: "For 30 days or longer. Not in Serbia",
+    note: "For 30 days or longer. Not in Serbia. The stop Kruševački Potok is missing",
     url: "https://www.zpcg.me/me/lokalni-prevoz/povlastice",
   },
   {
@@ -86,7 +84,7 @@ export const southeastTickets: readonly Ticket[] = [
   {
     ...{ id: "athens", name: "Athens 24-hour and 5-day ticket", region: "Greece", in: ["athens"] },
     also: ["Αθήνα", "OASA", "ΟΑΣΑ", "ATH.ENA"],
-    note: "Not to the airport",
+    note: "Not to the airport. Bus stops aren't included",
     url: "https://www.oasa.gr/en/tickets/prices-of-products/",
   },
   {

@@ -10,8 +10,8 @@ has to be opened before anything is built on it.
 | Country                | Added                                                   |
 | ---------------------- | ------------------------------------------------------- |
 | Hungary                | 19 counties, Budapest, national day ticket and pass     |
-| Slovenia               | national ticket                                         |
-| Croatia                | Zagreb and Osijek with their trains                     |
+| Slovenia               | nothing for now: no list of stations that can be read   |
+| Croatia                | Zagreb with its trains                                  |
 | Serbia                 | Belgrade (free travel)                                  |
 | Bulgaria               | Sofia, BDZ regional ticket                              |
 | Greece                 | Athens                                                  |
@@ -34,57 +34,54 @@ has to be opened before anything is built on it.
 ### Hungary: `megyeberlet`, `budapest`
 
 Tickets: `magyarorszag24`, `orszagberlet`, `budapest`, `pest-megyeberlet` and `<county>-megye24` for all 19.
-Class: weekly, about 8 s.
+Class: counties **manual** (`manual/megyeberlet.json`), Budapest's own lines **weekly**, 6 s.
 
 - Conditions: [MÁV tariff from 2026-10-01](https://www.mavcsoport.hu/sites/default/files/upload/page/helykozi_dijszabas_2026_10_01.pdf),
   pages 47 to 52 (3.1 Megye24, 3.2 Magyarország24, 3.3 Megyebérlet, 3.5 Országbérlet) and section 4.1
   (Budapest-bérlet on trains, page 55).
   [BKK tariff from 2026-01-30](https://bkk.hu/downloads/40783/), pages 10 (7.5, 7.9) and 14 to 16.
 - Area: "Megyehatárok" and the table "További információk" on <https://www.ujtarifa.hu/gyor-moson-sopron>
-  (the same on the page of each county). A pass ends at the border of the county, with these exceptions, which
-  are `BORDERS` in the code: Bicske, Bicske alsó, Szár, Tiszafüred, Gecse-Gyarmat, and Máza-Szászvár to
-  Hidas-Bonyhád. It also holds where a station is called after a village in the other county: that is why
-  Dénesfa, which is on the land of Csánig in Vas, is in two.
-- Data: trains of MÁV and GYSEV from the national access point, by way of <https://jbb.ghsq.de/gtfs/>, which KDE
-  Itinerary and Transitous use. MÁV gives its own feed to anybody for free, but
-  [only after a request](https://www.mavcsoport.hu/gtfs-igenybejelento). The mirror names no licence: **to be
-  decided by the maintainers**. Budapest: [BKK](https://opendata.bkk.hu/data-sources), "Data source: BKK Zrt.,
-  CC BY 4.0" (licence seen in search). Outlines of counties: Eurostat GISCO, NUTS 2024, © EuroGeographics for the administrative
-  boundaries, not for commercial use.
-- Compared: all 82 stations less than 1.35 km from a county border with the municipality that OpenStreetMap's
-  Nominatim has there. All agreed. The stations of Budapest in the same way.
-- Times: 24 hours less a minute for day tickets, 30 days for passes. Supplements: InterCity isn't allowed with a
-  county ticket, but on many sections these trains are free of it. Notes say so.
-- Left out: bus stops outside Budapest. There are 60 000, and the feed doesn't say which lines are local ones,
-  where the tickets don't hold. Pamhagen and other stations abroad aren't included in any of them.
-- `budapest` has BKK's lines to their last stop, as section 7.5 c says, but trains and the HÉV only in the city.
+  (the same on the page of each county). A pass ends at the border of the county, except at Bicske, Bicske alsó,
+  Szár, Tiszafüred, Gecse-Gyarmat, and Máza-Szászvár to Hidas-Bonyhád. It also holds where a station is called
+  after a village in the other county, as Dénesfa, which is on the land of Csánig in Vas. The same page says that
+  the narrow-gauge line of Balatonfenyves is included, and no other.
+- Stations: MÁV's [timetable for 2026/27](https://www.mavcsoport.hu/mav-szemelyszallitas/belfoldi-utazas/2026-2027-evi-belfoldi-kozszolgaltatasi-menetrend),
+  the book of 703 pages with the lines of MÁV and GYSEV, and the separate file for line 150, which opens again on
+  2027-01-09.
+- To do it again: `pdftotext -bbox` gives each word with its place. A station counts when it has a time in a column
+  that isn't a bus: those have the sign that looks like `Ŏ` under the number of the train. `ď` means that a train
+  doesn't stop. Names with a `/`, such as "Makó/autóbusz-állomás", are bus stops. Look at all tables, as
+  some have the stations in the middle (103, 146), and compare the lines with the list on the page above.
+- No train stops at 18 places that are still in the tables, such as Battonya, Taszár and Égerláp. They aren't included.
+- Positions and counties: Wikidata (CC0), by name. All 1141 stations were found. The 45 without a county there are 44 in
+  Budapest by their district, and Látókép, between two stops in Debrecen. Before the list was made from Wikidata
+  alone, it was compared with outlines of the counties from Eurostat: of 1077 stations with a county in both, only
+  Szár differed, which is in two anyway. Nothing of those outlines is in the data.
+- HÉV: stations and positions from BKK's feed. Budapest's tickets end where the fare tables of November 2026 say:
+  [H5](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h5-os_hev-en.pdf),
+  [H6](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h6-os_hev-en.pdf),
+  [H8 and H9](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h8-as_es_a_h9-es_hev-en.pdf). They hold as far as
+  Kistarcsa, kórház, which is outside the city. H7 is all inside.
+- Licence of the feed: [BKK](https://opendata.bkk.hu/data-sources), "Data source: BKK Zrt., CC BY 4.0" (seen in search).
+- Times: 24 hours less a minute for day tickets, 30 days for passes. InterCity isn't allowed with a county
+  ticket, but on many sections these trains are free of a supplement. Notes say so.
+- Left out: bus stops outside Budapest, and the stops of the tram-train inside Szeged and Hódmezővásárhely, which have no
+  position in Wikidata. Stations abroad aren't included in any of the tickets.
 
-### Slovenia: `vozovnica-slovenija`
+### Croatia: `zagreb`
 
-Class: weekly, about a minute, as the feed has 64 MB.
-
-- Conditions: [DUJPP](https://www.dujpp.si/vozovnice.html): at 18 € (day), 22 € (three days), 36 € (week), 70 or 90 €
-  (month) a ticket is valid in all of Slovenia, on trains and intercity buses. IC, MV, EC, EN and ICS need a
-  supplement. [LPP](https://www.lpp.si/vozovnica-slovenija/) has the same prices.
-- Data: national access point (nap.si, CC BY-SA 4.0), which needs a login, by way of <https://jbb.ghsq.de/gtfs/>.
-- Compared: stations at every border, and that none abroad is there.
-- Left out: bus stops. City buses in Ljubljana are included in the ticket, those in other cities aren't all.
-
-### Croatia: `zagreb`, `osijek`
-
-Ticket: `zagreb-zet-hzpp`. Class: weekly, 2 s and about 10 s.
+Ticket: `zagreb-zet-hzpp`. Class: weekly, 2 to 7 s.
 
 - Conditions and stations: [HŽPP](https://www.hzpp.hr/hr/prije-putovanja/karte), changed 2026-12-15, under "Zajedničke
   pretplatne i priključne karte". It lists the stations of six zones around Zagreb by line, and the last one
-  in the city; and all stations of two zones around Osijek.
-- To do it again: take each "zona" of the page. Between the stations it names are four it doesn't (Lubena, Remetinec
+  in the city.
+- To do it again: take each "zona" of the page. Between the stations it names are some it doesn't (Lubena, Remetinec
   Križevački and Haganj before Sveti Ivan Žabno, and those from Cirkvena to Stare Plavnice before Bjelovar).
   They count for the zone of the next one.
-- Data: [HŽPP](https://www.hzpp.hr/GTFS_files.zip) (CC0 according to Transitous); tram stops of
-  [Zagreb](https://data.zagreb.hr/) (open licence of the city); Osijek's trams from the national access point
-  (promet-info.hr) by way of <https://jbb.ghsq.de/gtfs/>.
-- Left out: bus stops in both, and the funicular in Zagreb. The list of bus stops doesn't say which are outside
-  the city, where the ticket doesn't hold. Vrapčana near Osijek has no trains any more.
+- Data: [HŽPP](https://www.hzpp.hr/GTFS_files.zip), which names no licence; tram stops from the open data of
+  [Zagreb](https://data.zagreb.hr/), downloaded from arcgis.com.
+- Left out: bus stops and the funicular. The list of bus stops doesn't say which are outside the city, where the
+  ticket doesn't hold.
 
 ### Serbia: `beograd`
 
@@ -100,37 +97,43 @@ Class: weekly, 9 s.
 
 ### Montenegro: `zpcg-k10`
 
-Class: weekly, 1 s.
+Class: **manual** (`manual/zpcg-k10.json`).
 
 - [ŽPCG](https://www.zpcg.me/me/lokalni-prevoz/povlastice): a pass for 30 days (K-10, 110 €), and longer ones (K-11, K-12), "za sve
   relacije za II razred u svim vozovima na čitavoj pruzi CG".
-- Stations: all between Bar and Bijelo Polje, and Podgorica and Nikšić, in the order of the timetable. Those in Serbia
-  aren't included.
-- Data: <https://jbb.ghsq.de/gtfs/>, © OpenStreetMap contributors.
+- Stations: the list "Polazna stanica" of its [timetable](https://www.zpcg.me/me/red-voznje/lokalni), without those in Serbia. Which
+  are in Montenegro is in the [network statement for 2027](https://beta.zicg.me/wp-content/uploads/network-statement/NETWORK-STATEMENT-2027.pdf).
+- Positions: Wikidata (CC0). It doesn't have Kruševački Potok, so that stop is missing.
 
 ### Bulgaria: `sofia`, `bdz-sofia-region`
 
-Class: weekly, 2 s and 1 s.
+Class: `sofia` weekly, 2 s; `bdz-sofia-region` **manual** (`manual/bdz-sofia-region.json`).
 
 - `bdz-sofia-region`: [Регионален билет](https://www.bdz.bg/bg/a/regionalen-bilet), and article 74 of the
   [tariff of 2026-04-07](https://p.bdz.bg/www/t/a/tarifa-s-kor-km-07042026-4847.pdf), page 32. Passenger and fast trains,
-  Tuesday to Thursday. The page names the stations on the border. Those between were taken from the order of
-  stops in the timetable. Bobov dol has no trains any more.
+  Tuesday to Thursday. The page names the stations on the border. Those between were first taken from the order of
+  stops in the timetable of livetransport.eu, which isn't official, and then compared with BDZ's own file.
+- Positions: Wikidata (CC0). 14 are from BDZ's file at the
+  [national access point](https://sipbg.gov.bg/bgnap/portal/bg/catalog), which names no licence, as Wikidata lacks them or is
+  more than 400 m off.
+- Left out: Bobov dol, on the border, as no train goes there any more, and the stop "ЖП школа - Лакатник", whose
+  position isn't known.
 - `sofia`: cards for all lines, from the [metro](https://www.metropolitan.bg/en/information-for-citizens/trip-cards-sofia-metro).
-  Nothing says that they hold on trains of BDZ, so those aren't there.
-- Data: [Sofia Traffic](https://www.sofiatraffic.bg/bg/info-center/gtfs-danni); positions of stations from
-  <https://gtfs.livetransport.eu/>, as the file of BDZ at the national access point ended in November 2026.
+  Nothing says that they hold on trains of BDZ, so those aren't there. Data:
+  [Sofia Traffic](https://www.sofiatraffic.bg/bg/info-center/gtfs-danni).
 
 ### Greece: `athens`
 
-Class: weekly, 10 s.
+Class: **manual** (`manual/athens.json`).
 
 - [OASA](https://www.oasa.gr/en/tickets/prices-of-products/): the 24-hour and 5-day tickets and the passes hold on buses,
   trolleybuses, trams, the metro to Koropi and the suburban railway Magoula – Piraeus – Koropi. Not to the airport.
-- Data: data.gov.gr, [buses](https://data.gov.gr/dataset/dromologia-odikon-sygkoinonion-leoforeia-trolei) and
-  [metro and trams](https://data.gov.gr/dataset/dromologia-statheron-sygkoinonion-metro-isap-tram) (CC BY 4.0 according to
-  Transitous); trains from <https://jbb.ghsq.de/gtfs/>, © OpenStreetMap contributors.
-- Express buses X93 to X97 are left out. Lines 320 to Lavrio and 861B to Erythres are OASA's own.
+- Metro and trams: OASA's [timetable](https://catalog.growthfund.gr/en/dataset/dromologia-statheron-sygkinonion) in the catalogue of the
+  Growthfund, CC BY 4.0, of 2026-10-06: every stop of its five lines but the airport.
+- Trains: the 23 stations between Magoula, Piraeus and Koropi, with positions from Wikidata (CC0).
+- Left out: bus stops. Their [timetable](https://catalog.growthfund.gr/en/dataset/dromologia-osy) is there, but which lines stop
+  where is in a RAR file, so those of the airport buses can't be told apart.
+- Not used: data.gov.gr, which has the same data. Its robots.txt doesn't allow Claude and other AI agents.
 
 ### Romania: `bucharest`, `timisoara`, `iasi`
 
@@ -145,8 +148,21 @@ Class: weekly, 2 s each.
   Zones are `zone_id` of the feed: compared with the communes AMTPI lists (Aroneanu, Bârnova, Ciurea, Holboca,
   Miroslava, Popricani, Rediu, Tomești, Valea Lupului), for twelve stops.
 
+## Hosts that aren't used
+
+- `jbb.ghsq.de`: a copy of feeds from many countries. Its robots.txt names AI agents, and some feeds have no licence.
+- `files.mobilitydatabase.org` and `api.transitous.org`: their robots.txt says "Disallow: /" to everybody.
+- `data.gov.gr` and `gtfs.livetransport.eu`: their robots.txt names Claude's agents.
+- Outlines of counties from Eurostat's GISCO, which aren't for commercial use.
+
 ## Not added
 
+- **Slovenia, "Vozovnica Slovenija"** – manual, later. The [ticket](https://www.dujpp.si/vozovnice.html) is good: all trains and
+  intercity buses for a day (18 €), three days, a week or a month. But nap.si needs a login, and the railway's sites
+  (potniski.sz.si, infrastruktura.sz.si) answer 403. Somebody with a browser can take the stations from "Priloga 2B" of the network
+  statement for 2027, and positions from Wikidata. The register of stops on podatki.gov.si is of 2017 and names no licence.
+- **Osijek** (HŽPP and GPP) – unavailable. The [zones of trains](https://www.hzpp.hr/hr/prije-putovanja/karte) are known, but the
+  ticket is also valid on trams, and no open source has their stops: the national access point answers 401.
 - **Thessaloniki** – unavailable. [OSETH](https://oseth.com.gr/el/article/i-politiki-komistroy-gia-metro-kai-leoforeia-se-fek) has
   a 24-hour ticket for the metro and another for buses, but none for both. Its
   [zones](https://oseth.com.gr/el/astiki-kai-periastiki-zoni) are only for buses.
@@ -186,6 +202,6 @@ Class: weekly, 2 s each.
 - **Cyprus** – unavailable for now. [Cyprus Public Transport](https://www.publictransport.com.cy/cms/page/cash-tickets) sells
   "Daily for all cities" for 20 €. It doesn't say whether buses between the cities are included. Feeds are at
   motionbuscard.org.cy. Buses only.
-- **Tbilisi** – unavailable: ttc.com.ge answers 403. Passes for a day, a week and a month are only known from travel guides.
-  Data is on <https://jbb.ghsq.de/gtfs/>. Worth adding when somebody has read the conditions.
+- **Tbilisi** – unavailable: ttc.com.ge answers 403. Passes for a day, a week and a month are only known from travel guides. Worth adding when
+  somebody has read the conditions and found an open source.
 - **Yerevan** – unavailable: a 24-hour ticket for metro and buses is known from guides, but there is no feed.

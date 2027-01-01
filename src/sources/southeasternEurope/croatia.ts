@@ -1,6 +1,6 @@
 import { fetchText } from "../../fetch.ts";
 import { parseCsv } from "../../read/csv.ts";
-import { type Platform, readGtfs } from "../../read/gtfs.ts";
+import { readGtfs } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
 import { toNetwork, toStations } from "../../read/stations.ts";
 import type { Source } from "../../types.ts";
@@ -56,7 +56,7 @@ export const tramStop = (name: string): string =>
     .replace(/\s+\d[\d,]*$/, "")
     .trim();
 
-const zagreb: Source = {
+export const zagreb: Source = {
   ...{ id: "zagreb", name: "HŽPP and Grad Zagreb", url: TICKETS },
   collect: async () => {
     // Without lines, trams only pass on their way to the depot.
@@ -83,44 +83,3 @@ const zagreb: Source = {
     ];
   },
 };
-
-/** The same page. Without Vrapčana, where no train stops any more. */
-const OSIJEK = {
-  "1": [
-    ...["Osijek", "Vodovod", "Petrove Gore", "Frigis - Osijek", "Višnjevac", "Višnjevac IPK"],
-    ...["Josipovac", "Osijek Dravski most", "Darda", "Brijest", "Antunovac", "Čepin", "Osijek OLT"],
-    ...["Osijek Donji grad", "Standard", "Osijek Luka", "Samatovci", "Bizovac", "Čeminac"],
-    ...["Ernestinovo", "Laslovo-Korođ", "Vladislavci", "Dopsin", "Hrastovac Vučki", "Sarvaš"],
-    "Bijelo Brdo",
-  ],
-  "2": [
-    ...["Cret", "Normanci", "Beli Manastir", "Markušica-Antin", "Gaboš", "Ostrovo"],
-    ...["Lipovac-Koritna", "Dalj", "Erdut", "Koška", "Niza", "Vinkovci", "Vinkovci Bolnica"],
-    ...["Viškovci", "Đakovo"],
-  ],
-};
-
-const osijek: Source = {
-  ...{ id: "osijek", name: "HŽPP and GPP Osijek", url: TICKETS },
-  collect: async () => {
-    const trains = (await readGtfs(TRAINS)).filter(({ modes }) => modes.has("rail"));
-    const city = await readGtfs("https://jbb.ghsq.de/gtfs/hr-osijekgpp.gtfs.zip");
-    const trams = city
-      .filter(({ modes }) => modes.has("tram"))
-      .map((stop): Platform & { zones: string[] } => ({
-        ...stop,
-        ...{ modes: new Set(["tram"]), zones: ["1"] },
-      }));
-    return [
-      toNetwork(
-        {
-          ...{ id: "osijek", name: "Osijek (GPP-HŽPP)", modes: ["rail", "suburban", "tram"] },
-          zones: ["1", "2"].map((code) => ({ id: code, code })),
-        },
-        [...placeStations(OSIJEK, trains, ["rail", "suburban"]), ...toStations(trams)],
-      ),
-    ];
-  },
-};
-
-export const croatia: readonly Source[] = [zagreb, osijek];
