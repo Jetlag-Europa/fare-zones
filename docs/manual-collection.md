@@ -55,7 +55,7 @@ Some data is easy to read, but doesn't answer GitHub. `src/refresh.ts` writes th
 `checked`:
 
 ```sh
-node src/refresh.ts linz oebb atp
+node src/refresh.ts austria oebb atp
 ```
 
 Look at the changes with `git diff manual/`, compare a few stations on borders with the operator, and
