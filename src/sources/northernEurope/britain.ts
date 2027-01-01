@@ -179,13 +179,13 @@ const westMidlands: Source = {
 };
 
 /**
- * From the map of areas and zones of June 2018, the last with the stations, and Headbolt Lane, which
- * is newer. Tickets are still sold for these zones. Between Kirkby and Huyton, all three hold.
+ * From the map of areas and zones of October 2023. Tickets are still sold for these zones. Between
+ * Kirkby and Huyton, all three hold. Hough Green is in Halton, but in the area for trains.
  */
 const MERSEYSIDE: Table = {
   A1: `Thatto Heath, St Helens Central, Garswood, Lea Green, St Helens Junction, Earlestown,
     Newton-le-Willows`,
-  A2: "Rainford, Eccleston Park, Rainhill, Thatto Heath, St Helens Central",
+  A2: "Rainford, Eccleston Park, Rainhill, Thatto Heath, St Helens Central, Hough Green",
   A3: "Kirkby, Headbolt Lane, Huyton, Prescot, Whiston",
   B1: `New Brighton, Wallasey Grove Road, Wallasey Village, Moreton (Merseyside), Leasowe, Bidston,
     Birkenhead North, Birkenhead Park, Conway Park, Birkenhead Hamilton Square,
@@ -203,7 +203,7 @@ const MERSEYSIDE: Table = {
     Headbolt Lane, Huyton, Prescot, Whiston`,
   D1: "Ainsdale, Hillside, Birkdale, Southport, Meols Cop",
   D2: "Hightown, Formby, Freshfield",
-  F: "Maghull North, Town Green, Aughton Park, Ormskirk",
+  F: "Maghull, Maghull North, Town Green, Aughton Park, Ormskirk",
   G1: "Hooton, Little Sutton, Overpool, Ellesmere Port, Capenhurst",
   G2: "Capenhurst, Bache, Chester",
 };
