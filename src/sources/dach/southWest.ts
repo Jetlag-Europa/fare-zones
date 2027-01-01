@@ -48,10 +48,14 @@ const NALDO_PARTS: Record<string, string> = {
 };
 const naldoZones = zonesBy("tub", (code) => NALDO_PARTS[code] ?? code);
 
-/** Bad Herrenalb is in the network around Karlsruhe, and no ticket is valid to Kaltenbronn. */
+/**
+ * Grey on its map, as the tickets of Stuttgart (6) and Karlsruhe (Dobel, Bad Herrenalb) are valid
+ * there. None is to Kaltenbronn.
+ */
+const CALW_BEYOND = /^(6|9[5-8]|103)$/;
 const calw = within(
   "08235",
-  zonesBy("cw", (code) => (code === "98" || code === "103" ? undefined : code)),
+  zonesBy("cw", (code) => (CALW_BEYOND.test(code) ? undefined : code)),
 );
 
 const badenWuerttemberg = planner({
