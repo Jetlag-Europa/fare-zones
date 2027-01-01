@@ -10,8 +10,8 @@ Checked on 2027-01-01. Coverage before: `navigo` (Paris) and `tcl` (Lyon).
 
 Some sites answer a browser but no program: ter.sncf.com, iledefrance-mobilites.fr, ratp.fr, star.fr,
 twisto.fr, lignesdazur.com, tao-mobilites.fr, lametropolemobilite.fr and others. What is from them was
-only read as extracts in a web search, which is said below as "(extract)". Look at those first when you
-check this.
+only read as extracts in a web search, which is said below as "(extract)". An independent check found
+official sources for most of them: see [review/alps-france.md](review/alps-france.md).
 
 ## Data
 
@@ -37,7 +37,9 @@ All are on regional trains only. Bus stops are left out, with a note where coach
 
 - No new data: all zones of `navigo`, or two of them through `DERIVED`.
 - Conditions: [Navigo Jour](https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/forfait-navigo-jour)
-  (extract: all zones, not to the airports by RER B, metro 14 or Orlyval),
+  (extract: all zones, not to the airports by RER B, metro 14 or Orlyval). Île-de-France Mobilités' open data
+  [titres-et-tarifs](https://data.iledefrance-mobilites.fr/explore/dataset/titres-et-tarifs/) says "toutes zones
+  (hors aéroports)" for it, and "aéroports compris" for Paris Visite,
   [Navigo Semaine](https://www.ratp.fr/en/titres-et-tarifs/weekly-navigo-travel-passes) (extract),
   Paris Visite (extract: since 2025 only for all zones).
 - Weeks for two zones are **not** valid everywhere at weekends, unlike months: answer "Quand ai-je droit au
@@ -86,8 +88,8 @@ All are on regional trains only. Bus stops are left out, with a note where coach
   trains, trams and buses, "Strasbourg-Kehl train route excluded".
 - Compared: the 13 stations around Strasbourg that page 22 of the conditions lists for Europass are those
   found by the outline of the Eurométropole. Graffenstaden is there too, and "Strasbourg Roethig".
-- Less sure: the tram to Kehl. CTS names it for the larger zones (extract) and sells its own day ticket for
-  all of its network, but doesn't name it for the zone of Strasbourg.
+- Left out: the three stops of the tram in Kehl. CTS's page on its own day ticket says "y compris jusqu'à Kehl
+  (Allemagne) avec la ligne D", but those on Alsa+ only that the train there is excluded.
 - Left out: the zones of Colmar, Haguenau, Sélestat and Saint-Louis, which are buses and a station or two.
 
 ### `zou-*`: eight passes of Provence-Alpes-Côte d'Azur
@@ -120,40 +122,40 @@ All are on regional trains only. Bus stops are left out, with a note where coach
 One day ticket is for all of the network, so each is a network with one zone, "1". Trains are only there
 where a source says that a ticket of the city is valid on them, between stations inside the city's area.
 
-| Id                | City             | Day ticket, trains                                                                                                                                                                  | Licence of the feed |
-| ----------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `tisseo`          | Toulouse         | 1 day. Trains only from Saint-Cyprien Arènes to Colomiers: [SNCF](https://www.ter.sncf.com/occitanie/trajet-colomiers-saint-cyprien-arenes) (extract). Not the airport shuttle      | ODbL                |
-| `tbm`             | Bordeaux         | [24 h](https://boutique.infotbm.com/products/9) (extract). Trains only with a pass for a year                                                                                       | Licence Ouverte     |
-| `naolib`          | Nantes           | [24 h](https://data.nantesmetropole.fr/explore/dataset/244400404_transports-en-commun-naolib-tarifs-01072026/). 16 stations: page 56 of the conditions of `aleop-multi`             | Licence Ouverte 2.0 |
-| `ilevia`          | Lille            | 24 h, also on trains in the Métropole with a Pass Pass card: [guide](https://media.ilevia.fr/prod-cms/docs-utiles/guide-tarifs/guide-tarifs.pdf), pages 2 and 3                     | Licence Ouverte 2.0 |
-| `rtm`             | Marseille        | [24 h](https://www.rtm.fr/tarifs/pass-24h) in the blue zone, "hors transports maritimes et TER": stops in Marseille, Allauch, Plan-de-Cuques and Septèmes only                      | Licence Ouverte 2.0 |
-| `lignes-d-azur`   | Nice             | 24 h. Chemins de fer de Provence to Le Chaudan: guide of June 2025 (extract). Nothing about trains of SNCF                                                                          | Licence Ouverte 2.0 |
-| `star-rennes`     | Rennes           | 24 h (extract). Trains only with "Unipass"                                                                                                                                          | ODbL                |
-| `tam-montpellier` | Montpellier      | 24 h (extract of other sites). Nothing about trains. Free for residents                                                                                                             | ODbL                |
-| `m-reso`          | Grenoble         | 1 day, and 8 stations: [rules](https://www.reso-m.fr/cms_viewFile.php?idtf=6644&path=Reglement-utilisation-2026-01.pdf), pages 8 and 9                                              | ODbL                |
-| `cts-strasbourg`  | Strasbourg       | [24H Solo](https://www.cts-strasbourg.eu/fr/acheter/nos-titres/titres-occasionnels/), with the tram to Kehl. For trains see `alsa-plus-strasbourg`                                  | Licence Ouverte 2.0 |
-| `astuce`          | Rouen            | 24 h: [guide 2026/2027](https://media-prd.myastuce.fr/uploads/assets/Guide_des_tarifs_et_des_points_de_vente_2026_2027_web_bd5edcfe26.pdf), page 2. Trains only with a subscription | Licence Ouverte 2.0 |
-| `t2c`             | Clermont-Ferrand | 24 h: [guide](https://inspire-clermontmetropole.fr/wp-content/uploads/2025/11/Guide_nouveau-reseau-T2C.pdf), page 19. Free at weekends                                              | Licence Ouverte 2.0 |
-| `divia`           | Dijon            | [24 h](https://www.divia.fr/en/bus-tram/ticket-purchase-only) (extract). Nothing about trains                                                                                       | Licence Ouverte 2.0 |
-| `fil-bleu`        | Tours            | 24 h. 11 stations: page 70 of the conditions of `pass-remi-decouverte`                                                                                                              | Licence Ouverte 2.0 |
-| `tao-orleans`     | Orléans          | 24 h (extract). 4 stations: page 69 of the same                                                                                                                                     | Licence Ouverte 2.0 |
-| `irigo`           | Angers           | 24 h: [guide of July 2026](https://www.irigo.fr/guide-des-tarifs), page 2. Trains only for pupils                                                                                   | ODbL                |
-| `setram`          | Le Mans          | 24 h. 4 stations: [guide of July 2026](https://www.lachapellesaintaubin.fr/wp-content/uploads/2026/09/Guide_tarifaire-Setram-2026.pdf), page 8 of the file                          | Licence Ouverte 2.0 |
-| `bibus`           | Brest            | 1 day, also on the cable car (extract of other sites). Trains only with a combined pass                                                                                             | Licence Ouverte 2.0 |
-| `twisto`          | Caen             | 24 h. Trains only between Caen and Bretteville - Norrey: page 25 of the conditions of `pass-normandie-decouverte`                                                                   | Licence Ouverte 2.0 |
-| `lia-le-havre`    | Le Havre         | [24 h](https://www.transports-lia.fr/fr/titre-24-heures) on buses, trams and the funicular                                                                                          | ODbL                |
-| `ginko`           | Besançon         | 24 h. Trains only with [a monthly or yearly pass](https://www.ginko.voyage/les-mobilites-ginko/ginko-trains/ginko-ter-mobigo)                                                       | Licence Ouverte 2.0 |
-| `solea`           | Mulhouse         | [24 h](https://www.solea.info/titres-tarifs/ticket-24h), on the tram-train as far as Graffenwald. For trains see `alsa-plus-mulhouse`                                               | Licence Ouverte 2.0 |
-| `grand-reims`     | Reims            | 24 h (extract of other sites). Trains only with [a combined ticket](https://grandreims-mobilites.fr/fr/a/nLAj) (extract)                                                            | Licence Ouverte 2.0 |
-| `transvilles`     | Valenciennes     | 1 day (extract of other sites). Nothing about trains. Without the region's coaches                                                                                                  | Licence Ouverte 2.0 |
-| `orizo`           | Avignon          | [24 or 48 h](https://eboutique.orizo.fr/titre-et-tarifs/titres-de-transport/mon-titre-de-transport). Nothing about trains                                                           | Licence Ouverte 2.0 |
-| `mistral-toulon`  | Toulon           | 1 day on buses and boats (extract). The cable car to Mont Faron costs more                                                                                                          | Licence Ouverte 2.0 |
-| `yelo`            | La Rochelle      | 24 h. 6 stations: [questions and answers](https://yelo.agglo-larochelle.fr/faq/). The "bus de mer" is left out, as it may cost more                                                 | ODbL                |
-| `izilo`           | Lorient          | 1 day on buses and boats (extract)                                                                                                                                                  | Licence Ouverte 2.0 |
-| `stan-nancy`      | Nancy            | 24 h (extract of other sites), buses only. Free at weekends                                                                                                                         | Licence Ouverte 2.0 |
-| `le-met`          | Metz             | 1 day, buses only: [conditions of 2026](https://storage.googleapis.com/is-wp-55-prod/uploads-prod/2026/01/CGU-CGV2026-Grille-tarifaire.pdf), page 3                                 | Licence Ouverte 2.0 |
-| `ametis`          | Amiens           | 24 h, buses only: [guide of July 2025](https://storage.googleapis.com/is-wp-80-prod/uploads-prod/2025/06/Guide-Tarifaire-Ametis.pdf), page 2                                        | Licence Ouverte 2.0 |
-| `tango-nimes`     | Nîmes            | 1 day, buses only: [guide of September 2025](https://www.tangobus.fr/uploads/TCN_2025_Depliant_Guide_Tarifaire_10x21_3_volets_v4_4cf2ae6c69.pdf)                                    | Licence Ouverte 2.0 |
+| Id                | City             | Day ticket, trains                                                                                                                                                                                     | Licence of the feed |
+| ----------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `tisseo`          | Toulouse         | 1 day. Trains only from Saint-Cyprien Arènes to Colomiers: [SNCF](https://www.ter.sncf.com/occitanie/trajet-colomiers-saint-cyprien-arenes) (extract). Not the airport shuttle                         | ODbL                |
+| `tbm`             | Bordeaux         | [24 h](https://boutique.infotbm.com/products/9) (extract). Trains only with a pass for a year                                                                                                          | Licence Ouverte     |
+| `naolib`          | Nantes           | [24 h](https://data.nantesmetropole.fr/explore/dataset/244400404_transports-en-commun-naolib-tarifs-01072026/). 16 stations: page 56 of the conditions of `aleop-multi`                                | Licence Ouverte 2.0 |
+| `ilevia`          | Lille            | 24 h, also on trains in the Métropole with a Pass Pass card: [guide](https://media.ilevia.fr/prod-cms/docs-utiles/guide-tarifs/guide-tarifs.pdf), pages 2 and 3                                        | Licence Ouverte 2.0 |
+| `rtm`             | Marseille        | [24 h](https://www.rtm.fr/tarifs/pass-24h) in the blue zone, "hors transports maritimes et TER": stops in Marseille, Allauch, Plan-de-Cuques and Septèmes only                                         | Licence Ouverte 2.0 |
+| `lignes-d-azur`   | Nice             | 24 h. Chemins de fer de Provence to Le Chaudan: guide of June 2025 (extract). Nothing about trains of SNCF                                                                                             | Licence Ouverte 2.0 |
+| `star-rennes`     | Rennes           | 24 h (extract). Trains only with "Unipass"                                                                                                                                                             | ODbL                |
+| `tam-montpellier` | Montpellier      | 24 h, in `fare_products.txt` of its feed. Nothing about trains. Free for residents                                                                                                                     | ODbL                |
+| `m-reso`          | Grenoble         | 1 day, and 8 stations: [rules](https://www.reso-m.fr/cms_viewFile.php?idtf=6644&path=Reglement-utilisation-2026-01.pdf), pages 8 and 9                                                                 | ODbL                |
+| `cts-strasbourg`  | Strasbourg       | [24H Solo](https://www.cts-strasbourg.eu/fr/acheter/nos-titres/titres-occasionnels/), with the tram to Kehl. For trains see `alsa-plus-strasbourg`                                                     | Licence Ouverte 2.0 |
+| `astuce`          | Rouen            | 24 h: [guide 2026/2027](https://media-prd.myastuce.fr/uploads/assets/Guide_des_tarifs_et_des_points_de_vente_2026_2027_web_bd5edcfe26.pdf), page 2. Trains only with a subscription                    | Licence Ouverte 2.0 |
+| `t2c`             | Clermont-Ferrand | 24 h: [guide](https://inspire-clermontmetropole.fr/wp-content/uploads/2025/11/Guide_nouveau-reseau-T2C.pdf), page 19. Free at weekends                                                                 | Licence Ouverte 2.0 |
+| `divia`           | Dijon            | [24 h](https://static.divia.fr/pdf/documents-voyageurs/guide-bus-tram.pdf). Nothing about trains                                                                                                       | Licence Ouverte 2.0 |
+| `fil-bleu`        | Tours            | 24 h. 11 stations: page 70 of the conditions of `pass-remi-decouverte`                                                                                                                                 | Licence Ouverte 2.0 |
+| `tao-orleans`     | Orléans          | 24 h (extract). 4 stations: page 69 of the same                                                                                                                                                        | Licence Ouverte 2.0 |
+| `irigo`           | Angers           | 24 h: [guide of July 2026](https://www.irigo.fr/guide-des-tarifs), page 2. Trains only for pupils                                                                                                      | ODbL                |
+| `setram`          | Le Mans          | 24 h. 4 stations: [guide of July 2026](https://www.lachapellesaintaubin.fr/wp-content/uploads/2026/09/Guide_tarifaire-Setram-2026.pdf), page 8 of the file                                             | Licence Ouverte 2.0 |
+| `bibus`           | Brest            | 1 day, also on the cable car: [fares of 2026](https://files2.bibus.fr/s3fs-public/documents/Gamme%20tarifaire%202026.pdf?VersionId=jvyeZxGsyy6njxNK_3s_X25F.4lY0yE8). Trains only with a combined pass | Licence Ouverte 2.0 |
+| `twisto`          | Caen             | 24 h. Trains only between Caen and Bretteville - Norrey: page 25 of the conditions of `pass-normandie-decouverte`                                                                                      | Licence Ouverte 2.0 |
+| `lia-le-havre`    | Le Havre         | [24 h](https://www.transports-lia.fr/fr/titre-24-heures) on buses, trams and the funicular                                                                                                             | ODbL                |
+| `ginko`           | Besançon         | 24 h. Trains only with [a monthly or yearly pass](https://www.ginko.voyage/les-mobilites-ginko/ginko-trains/ginko-ter-mobigo)                                                                          | Licence Ouverte 2.0 |
+| `solea`           | Mulhouse         | [24 h](https://www.solea.info/titres-tarifs/ticket-24h), on the tram-train as far as Graffenwald. For trains see `alsa-plus-mulhouse`                                                                  | Licence Ouverte 2.0 |
+| `grand-reims`     | Reims            | [24 h](https://grandreims-mobilites.fr/fr/lbW-Ou-acheter.html). Trains only with [a combined ticket](https://grandreims-mobilites.fr/fr/a/nLAj) (extract)                                              | Licence Ouverte 2.0 |
+| `transvilles`     | Valenciennes     | [Transval journée](https://www.transvilles.com/la-gamme-tarifaire/). Nothing about trains. Without the region's coaches                                                                                | Licence Ouverte 2.0 |
+| `orizo`           | Avignon          | [24 or 48 h](https://eboutique.orizo.fr/titre-et-tarifs/titres-de-transport/mon-titre-de-transport). Nothing about trains                                                                              | Licence Ouverte 2.0 |
+| `mistral-toulon`  | Toulon           | 1 day on buses and boats (extract). The cable car to Mont Faron costs more                                                                                                                             | Licence Ouverte 2.0 |
+| `yelo`            | La Rochelle      | 24 h. 6 stations: [questions and answers](https://yelo.agglo-larochelle.fr/faq/). The "bus de mer" is left out, as it may cost more                                                                    | ODbL                |
+| `izilo`           | Lorient          | 1 day on buses and boats (extract)                                                                                                                                                                     | Licence Ouverte 2.0 |
+| `stan-nancy`      | Nancy            | 24 h, in the [fares of August 2026](https://www.reseau-stan.com/fileadmin/user_upload/10X21_GUIDE_TARIFAIRE_WEB.pdf) (extract), buses only. Free at weekends                                           | Licence Ouverte 2.0 |
+| `le-met`          | Metz             | 1 day, buses only: [conditions of 2026](https://storage.googleapis.com/is-wp-55-prod/uploads-prod/2026/01/CGU-CGV2026-Grille-tarifaire.pdf), page 3                                                    | Licence Ouverte 2.0 |
+| `ametis`          | Amiens           | 24 h, buses only: [guide of July 2025](https://storage.googleapis.com/is-wp-80-prod/uploads-prod/2025/06/Guide-Tarifaire-Ametis.pdf), page 2                                                           | Licence Ouverte 2.0 |
+| `tango-nimes`     | Nîmes            | 1 day, buses only: [guide of September 2025](https://www.tangobus.fr/uploads/TCN_2025_Depliant_Guide_Tarifaire_10x21_3_volets_v4_4cf2ae6c69.pdf)                                                       | Licence Ouverte 2.0 |
 
 ## Not added
 
