@@ -17,12 +17,12 @@ export interface Platform {
   areas: string[];
   /** Kinds of transport that stop there. */
   modes: Set<Mode>;
-  /** All lines that stop there, as in `routes.txt`: some tickets are only for those of one operator. */
+  /** All lines that stop there, as in `routes.txt` and with `agency_name`: some tickets are only for those of one operator. */
   routes: Row[];
 }
 
 /** What `route_type` means: https://gtfs.org/documentation/schedule/reference/#routestxt */
-function modeOf(type: number): Mode | undefined {
+export function modeOf(type: number): Mode | undefined {
   const basic: Mode[] = ["tram", "metro", "rail", "bus", "ferry", "cable", "cable", "cable"];
   if (type < 8) return basic[type];
   if (type === 11) return "bus";
@@ -84,11 +84,15 @@ export async function readGtfs(
   if (stops.length === 0) throw new Error(`No stops in ${url}`);
 
   const agencies = new Map(rows("agency.txt").map((row) => [row.agency_id, row.agency_name!]));
-  const routes = new Map(rows("routes.txt").map((row) => [row.route_id!, row]));
+  const routes = new Map(
+    rows("routes.txt").map((row) => [
+      row.route_id!,
+      { ...row, agency_name: agencies.get(row.agency_id) ?? "" } as Row,
+    ]),
+  );
   const modeOfRoute = new Map(
     [...routes.values()].flatMap((row): [Row, Mode][] => {
-      const agency_name = agencies.get(row.agency_id) ?? "";
-      const own = modeOfLine(row.route_short_name ?? "", { ...row, agency_name });
+      const own = modeOfLine(row.route_short_name ?? "", row);
       const mode = own === undefined ? modeOf(Number(row.route_type)) : own;
       return mode ? [[row, mode]] : [];
     }),

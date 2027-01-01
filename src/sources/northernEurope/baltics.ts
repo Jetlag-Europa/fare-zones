@@ -1,3 +1,4 @@
+import { fetchText } from "../../fetch.ts";
 import { readGtfs } from "../../read/gtfs.ts";
 import type { Source, Zone } from "../../types.ts";
 import { feedSource } from "../feeds.ts";
@@ -77,4 +78,59 @@ const northEstonia = feedSource({
   zonesOf: ({ zone }) => (COUNTY_BUSES.some(({ id }) => id === zone) ? [zone] : []),
 });
 
-export const baltics: readonly Source[] = [riga, tallinn, northEstonia];
+/** Lines of a city with one price for all of them. */
+const city = (
+  feed: Omit<Parameters<typeof feedSource>[0], "zones" | "zonesOf">,
+  zone: Required<Omit<Zone, "code">>,
+) => feedSource({ ...feed, zones: [zone], zonesOf: () => [zone.id] });
+
+const tallinnCity = city(
+  {
+    ...{ id: "tallinn", name: "Tallinn", modes: ["tram", "bus"], by: "Tallinna Linnatransport" },
+    site: "https://www.tallinn.ee/en/transport",
+    url: "https://eu-gtfs.remix.com/tallinn.zip",
+  },
+  { id: "tallinn", name: "Tallinn" },
+);
+const tartuCity = city(
+  {
+    ...{ id: "tartu", name: "Tartu", modes: ["bus"], by: "Tartu linn" },
+    site: "https://tartu.ee/hinnad-ja-soodustused",
+    url: "https://eu-gtfs.remix.com/tartu.zip",
+  },
+  { id: "tartu", name: "Tartu" },
+);
+
+const TIMETABLES =
+  "https://data.gov.lv/dati/api/3/action/package_show?id=6d78358a-0095-4ce3-b119-6cde5d0ac54f";
+/** A new file each month, and nobody says which is the last. */
+async function latestOfRiga(): Promise<string> {
+  const { result } = JSON.parse(await fetchText(TIMETABLES)) as {
+    result: { resources: { url: string; last_modified: string | null; created: string }[] };
+  };
+  const files = result.resources.filter(({ url }) => url.endsWith(".zip"));
+  const dayOf = (file: (typeof files)[number]) => file.last_modified ?? file.created;
+  const latest = files.sort((a, b) => dayOf(a).localeCompare(dayOf(b))).at(-1);
+  if (!latest) throw new Error("No timetables of Riga");
+  return latest.url;
+}
+const rigaCity = city(
+  {
+    ...{ id: "rigas-satiksme", name: "Rīgas satiksme", modes: ["tram", "bus"] },
+    ...{ site: "https://www.rigassatiksme.lv/en/", url: latestOfRiga },
+  },
+  { id: "riga", name: "Rīga" },
+);
+
+const vilnius = city(
+  {
+    ...{ id: "vilnius", name: "Vilnius", modes: ["bus"], by: "JUDU" },
+    ...{ site: "https://judu.lt/", url: "https://www.stops.lt/vilnius/vilnius/gtfs.zip" },
+  },
+  { id: "vilnius", name: "Vilnius" },
+);
+
+export const baltics: readonly Source[] = [
+  ...[riga, tallinn, northEstonia],
+  ...[tallinnCity, tartuCity, rigaCity, vilnius],
+];
