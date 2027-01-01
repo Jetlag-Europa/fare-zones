@@ -108,7 +108,8 @@ test("Regensburg: halves and borders of zones", () => {
 
 test("Styria: trains and trams, by the codes of lines", () => {
   assert.deepEqual(modesOfLines("33001_,38040_"), ["tram", "bus"]);
-  assert.deepEqual(modesOfLines("36250_,36S11a,370S6_,810S1_,8114I_"), ["bus", "suburban", "rail"]);
+  assert.deepEqual(modesOfLines("36250_,370S6_,810S1_,8114I_"), ["rail", "suburban"]);
+  assert.deepEqual(modesOfLines("36630_,36630a"), ["rail", "bus"]);
 });
 
 test("shapefile: points with their row", () => {

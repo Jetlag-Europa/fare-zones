@@ -12,7 +12,8 @@ export const modesOfLines = (lines: string): Mode[] => [
   ...new Set(
     lines.split(",").map((line): Mode => {
       if (/^(81|3[67])\w*S\d/.test(line)) return "suburban";
-      if (/^81/.test(line)) return "rail";
+      // 36 are also the Murtalbahn and regional trains to Übelbach, and 85115 is the Mariazellerbahn.
+      if (/^81|^(36\d{3}|85115)_$/.test(line)) return "rail";
       // Graz has trams up to line 26; buses begin at 30.
       if (/^330[0-2]\d/.test(line)) return "tram";
       return "bus";

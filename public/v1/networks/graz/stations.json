@@ -116,7 +116,7 @@
 ["Graz Wetzelsdorf",15.39238,47.06044,["1"],["tram","bus"]],
 ["Graz Wetzelsdorf S-Bahn",15.40148,47.05124,["1"],["suburban"]],
 ["Graz Zentralfriedhof",15.42974,47.04548,["1"],["tram","bus"]],
-["Judendorf-Straßengel Bahnhof",15.34386,47.11837,["1"],["rail","suburban","bus"]],
+["Judendorf-Straßengel Bahnhof",15.34386,47.11837,["1"],["rail","suburban"]],
 ["Raaba Alter Bahnhof Messendorf",15.48929,47.03156,["1"],["suburban","bus"]],
 ["Raaba Bahnhof",15.49552,47.03019,["1"],["rail","suburban","bus"]],
 ["Südtiroler Platz/Kunsthaus",15.43392,47.07088,["1"],["tram"]]
