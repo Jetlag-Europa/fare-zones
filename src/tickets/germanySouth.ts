@@ -184,6 +184,13 @@ export const germanySouthTickets: readonly Ticket[] = [
     url: "https://www.vgf-info.de/aktuelles/fahrschein/tageskarte",
   },
   {
+    ...{ id: "avv-augsburg", name: "AVV Augsburg Tagesticket, all zones", region: GERMANY },
+    in: ["avv-augsburg"],
+    also: ["Augsburg", "Nördlingen", "Donauwörth", "Dillingen", "10-104"],
+    note: "Trips only between Althegnenberg and Mammendorf need an MVV ticket",
+    url: "https://www.avv-augsburg.de/tickets-und-tarife/ticketuebersicht/tagesticket",
+  },
+  {
     ...{ id: "mvv", name: "MVV Tageskarte, all zones", region: GERMANY, in: ["mvv"] },
     also: ["München", "Munich", "M-14"],
     note: "Also valid in the Ostallgäu and Kaufbeuren, whose stops aren't included yet",

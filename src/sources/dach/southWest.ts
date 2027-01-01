@@ -57,7 +57,6 @@ const calw = within(
 const badenWuerttemberg = planner({
   ...{ id: "efa-bw", name: "NVBW", url: "https://www.efa-bw.de/" },
   planner: "https://www.efa-bw.de/nvbw",
-  hasTwins: true,
   around: [
     [[7.8, 48.0], 75],
     [[8.9, 48.2], 85],
@@ -195,7 +194,6 @@ const VRM_BEYOND = /^(159|16[1-9]|17[0-7]|18[679]|78[12]|680)$/;
 const rhineland = planner({
   ...{ id: "efa-nrw", name: "VRR, for all of Nordrhein-Westfalen", url: "https://efa.vrr.de/" },
   planner: "https://efa.vrr.de/standard",
-  hasTwins: true,
   around: [
     [[7.0, 50.8], 75],
     [[7.9, 51.9], 75],
@@ -255,7 +253,6 @@ const beyondKassel = within("03152 03159 05762", ({ place }) =>
 const nahe = planner({
   ...{ id: "efa-vrn", name: "VRN, also for its neighbours", url: "https://www.vrn.de/" },
   planner: "https://www.vrn.de/mngvrn",
-  hasTwins: true,
   around: [
     [[7.3, 49.6], 85],
     [[8.6, 49.45], 110],
@@ -319,7 +316,6 @@ export const regensburgZones = (codes: readonly string[]): string[] => [
 const regensburg = planner({
   ...{ id: "rvv", name: "RVV", url: "https://www.rvv.de/tarifzonen" },
   planner: "https://efa.rvv.de/efa",
-  hasTwins: true,
   around: [[[12.1, 49.1], 75]],
   networks: [
     {
@@ -341,7 +337,6 @@ const bayerwald = within("09272 09276 09372", () => ["1"]);
 const bavaria = planner({
   ...{ id: "efa-by", name: "Bahnland Bayern", url: "https://bahnland-bayern.de/" },
   planner: "https://bahnland-bayern.de/efa",
-  hasTwins: true,
   around: [
     [[10.0, 49.9], 65],
     [[9.2, 49.9], 35],

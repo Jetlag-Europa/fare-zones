@@ -6,6 +6,7 @@ import { readPoints } from "../src/read/shapefile.ts";
 import { partFinder } from "../src/sources/dach/berlin.ts";
 import { kvvZonesOf } from "../src/sources/dach/karlsruhe.ts";
 import { AACHEN, WESTFALEN } from "../src/sources/dach/municipalities.ts";
+import { augsburgZones } from "../src/sources/dach/planners.ts";
 import { regensburgZones, townIn } from "../src/sources/dach/southWest.ts";
 import { modesOfLines } from "../src/sources/dach/styria.ts";
 
@@ -87,6 +88,15 @@ test("Nordrhein-Westfalen: the town a part of it belongs to", () => {
     ...["60000", "53100", "44260", undefined],
   ]);
   assert.deepEqual(["3100", "3692", "36"].map(townIn(AACHEN)), ["3100", "3690", undefined]);
+});
+
+test("Augsburg: codes beside the real ones are left out, but not unknown ones", () => {
+  const stops = toEfaStops({
+    locations: ["40,46,50,54", "1", "9999", "105"].map((zones) =>
+      answer("Somewhere", "Augsburg", { "STOP_TARIFF_ZONES:avv": zones }),
+    ),
+  });
+  assert.deepEqual(stops.map(augsburgZones), [["40", "50"], ["10"], [], ["105"]]);
 });
 
 test("Regensburg: halves and borders of zones", () => {

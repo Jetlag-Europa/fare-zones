@@ -151,9 +151,6 @@ name and note have to change. `nvv` gets new levels in August 2027, `rmv` in sum
 
 ## Not added
 
-- **AVV Augsburg, Tagesticket** (weekly, later): since January 2027 the network goes up to zone 104, with
-  Donau-Ries and Dillingen. The network here still ends at 98 and has to be extended first:
-  https://www.avv-augsburg.de/tickets-und-tarife/tarifzonen
 - **VGI Ingolstadt** (unavailable): buses only since January 2027, and its GTFS has no zones:
   https://www.vgi.de/tarifhinweise
 - **VVM Mittelschwaben, VDW DonauWald** (unavailable): day tickets for one connection, not an area:
@@ -170,9 +167,31 @@ name and note have to change. `nvv` gets new levels in August 2027, `rmv` in sum
 - **Zones of RMV, NVV, saarVV, NVM, VAB and htv** (unavailable): no data with the numbers on their maps. RMV's
   https://opendata.rmv.de doesn't answer this machine; it may from GitHub.
 
-## Found in existing data
+## Corrected in existing data
 
-- `avv-augsburg` lacks the zones up to 104 (see above). Its source drops unknown codes silently.
-- `vrn` has 35 zones of saarVV with four digits, where VRN tickets aren't valid within a zone.
-- `planners.ts` keeps only one of two stops with the same id, mostly a station and the bus stop in front.
-  The new sources set `hasTwins`; the older ones should, after a look at what changes.
+Checked on 2027-01-01, by running the old and the new code on the same answers of the planners.
+
+- **avv-augsburg**: 17 zones instead of 12. Since January 2027 the network has the Donau-Ries and
+  Dillingen, in new rings 100 to 104. Those up to 98 are the same rings as before, so no id means
+  another area.
+  - The day ticket "Zonen 10-104" is valid in all of them, on buses, trams and regional trains:
+    https://www.avv-augsburg.de/tickets-und-tarife/ticketuebersicht/tagesticket
+  - Map: https://www.avv-augsburg.de/fileadmin/user_upload/Netzplaene_und_Karten/AVV_Tarifzonenplan_Verbundraum_2027.pdf
+  - List of stops: https://www.avv-augsburg.de/fileadmin/user_upload/Anhang_3_Haltestellenverzeichnis_2027.pdf
+    (73 pages, all stops with their zones, also on borders). Of 2087 in it, 1808 were found by name
+    with the same zones, and for 257 the town has a stop in the same zones. Of the other 22, one had
+    other zones, 15 are spelled otherwise, and the planner lacks 6: three in Aussiedlerhof, and one
+    each in Zusum, Illemad and Neuweiler (Buttenwiesen).
+  - Three stops are corrected in the code: in Staufen, Stotzard and Wechingen. The codes 46, 54, 56,
+    63, 65, 66, 67, 72, 73, 77 and 9999 are in no document, and always beside the right ones. Any
+    other unknown code is an error now.
+- **vrn**: 288 zones instead of 322. The 34 with four digits are in the Saarland, such as 5410 for
+  saarVV's 541. "Für den Verkehr im Binnenbereich des saarVV-Verbundgebietes gilt der saarVV-Tarif":
+  part 4, 9.1 of
+  https://www.vrn.de/tickets/tarifsystem/tarifbestimmungen/artikel/000457/index.html. Their ids must
+  not be used again. Einöd stays, as it is on the border of zone 710 (9.4.1).
+- **mvv** and **avv-augsburg**: Xyger is in the planner twice with the same id, once for each network,
+  and each lost it. MVV's own list has it in 4 and 5, AVV's in 60:
+  https://www.mvv-muenchen.de/fileadmin/mediapool/developer/opendata/Haltestellen_Tarifzonen_s26.csv
+- Stops that share an id were lost in `planners.ts`, but hardly any had zones: besides Xyger, only two
+  bus stops of `vrr` changed, which are spelled in another way now.

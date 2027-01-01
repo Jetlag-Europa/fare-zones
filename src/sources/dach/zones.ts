@@ -156,5 +156,7 @@ export const VRB = named([
   ["90", "Bad Harzburg"],
 ]);
 
-/** Rings, and stations further along the railway to the north. */
-export const AUGSBURG = plainZones("10 20 30 40 50 60 70 84 94 95 97 98".split(" "));
+/** Rings. Since January 2027 those in the north are for all of the Donau-Ries and Dillingen. */
+export const AUGSBURG = plainZones(
+  "10 20 30 40 50 60 70 84 94 95 97 98 100 101 102 103 104".split(" "),
+);

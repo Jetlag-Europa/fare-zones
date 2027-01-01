@@ -19,21 +19,19 @@ interface Planner extends Pick<Source, "id" | "name" | "url"> {
   planner: string;
   /** Two, where one answer can't have them all. */
   around: [center: [lng: number, lat: number], km: number][];
-  /**
-   * Keeps the train station and the bus stop in front of it where both have the same id. Without it
-   * only the last is there. The older networks are still to be compared with what that changes.
-   */
-  hasTwins?: true;
   networks: PlannerNetwork[];
 }
 
-export const planner = ({ planner, around, hasTwins, networks, ...source }: Planner): Source => ({
+export const planner = ({ planner, around, networks, ...source }: Planner): Source => ({
   ...source,
   collect: async () => {
     const found = new Map<string, EfaStop>();
     for (const [center, km] of around)
-      for (const stop of await readEfa(planner, center, km))
-        found.set(hasTwins ? `${stop.station} ${stop.name}` : stop.station, stop);
+      for (const stop of await readEfa(planner, center, km)) {
+        // A train station and the bus stop in front can have the same id, and a stop can be there
+        // once for each network it is in.
+        found.set([stop.station, stop.name, ...stop.zones].join(), stop);
+      }
     const all = [...found.values()];
     return networks.map((network) => {
       const { id, name, zonesOf, zones, modes: kinds = MODES, isStadtbahn, isTicket } = network;
@@ -134,9 +132,10 @@ const rhineNeckar = planner({
   networks: [
     {
       ...{ id: "vrn", name: "VRN" },
-      // 60, 901 and those from 300 to 499 belong to the network around Mainz.
+      // 60, 901 and those from 300 to 499 belong to the network around Mainz. Those with four digits
+      // are in the Saarland: within them, only tickets of saarVV are valid.
       zonesOf: zonesBy("vrn", (code) =>
-        /^([34]\d\d|60|901)$/.test(code) ? undefined : code.padStart(2, "0"),
+        /^([34]\d\d|60|901|\d{4})$/.test(code) ? undefined : code.padStart(2, "0"),
       ),
     },
   ],
@@ -196,6 +195,22 @@ const lowerSaxony = planner({
   ],
 });
 
+/** Not on the map nor in the list of stops, which has others for each stop that has these. */
+const AUGSBURG_EXTRA = new Set("46 54 56 63 65 66 67 72 73 77 9999".split(" "));
+const augsburgCodes = zonesBy("avv", (code) => (AUGSBURG_EXTRA.has(code) ? undefined : code));
+/** Where the planner has something else than the list of stops, or nothing. */
+const AUGSBURG_FIXED: Record<string, string[]> = {
+  "Staufen, Hofäcker": ["97"],
+  "Stotzard, Kirchbergstraße": ["40"],
+  "Wechingen, SVE-Kindergarten": ["100"],
+};
+/**
+ * 1 is for stops around the center where trams are free. Any other code that isn't on the map is an
+ * error: somebody has to look at what it is.
+ */
+export const augsburgZones = (stop: EfaStop): string[] =>
+  AUGSBURG_FIXED[stop.name] ?? augsburgCodes(stop).map((code) => (code === "1" ? "10" : code));
+
 const augsburg = planner({
   ...{
     id: "avv",
@@ -203,12 +218,14 @@ const augsburg = planner({
     url: "https://www.avv-augsburg.de/tickets-und-tarife/tarifzonen",
   },
   planner: "https://fahrtauskunft.avv-augsburg.de/efa",
-  around: [[[10.8855, 48.4655], 50]],
+  around: [
+    [[10.8855, 48.4655], 50],
+    [[10.6, 48.85], 50],
+  ],
   networks: [
     {
       ...{ id: "avv-augsburg", name: "AVV Augsburg" },
-      // 1 is for stops around the center where trams are free.
-      zonesOf: zonesBy("avv", (code) => listedIn(lists.AUGSBURG)(code === "1" ? "10" : code)),
+      zonesOf: augsburgZones,
       zones: lists.AUGSBURG,
     },
   ],
