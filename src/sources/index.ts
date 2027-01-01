@@ -1,4 +1,5 @@
 import type { Source } from "../types.ts";
+import { britishRovers } from "./britishRovers.ts";
 import { dach } from "./dach.ts";
 import { london, oyster } from "./london.ts";
 import { northAmerica } from "./northAmerica.ts";
@@ -11,7 +12,7 @@ import { switzerland } from "./switzerland.ts";
 
 /** Everything that is collected. */
 export const SOURCES: readonly Source[] = [
-  ...[london, oyster, switzerland, swissPasses],
+  ...[london, oyster, ...britishRovers, switzerland, swissPasses],
   ...[...northernEurope, ...dach, ...southernEurope, ...easternEurope],
   ...[...northAmerica, ...oceania],
 ];

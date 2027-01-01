@@ -5,8 +5,8 @@ Which public transport stops are in which fare zone, as files the
 
 - **Data:** `public/`, served at https://fare-zones.jl-e.org. Changes of zones are in its Git history.
 - **Updates:** the Collect workflow runs every Monday and commits what is new.
-- **Tickets:** some are valid in more than zones, such as the GA travelcard. They are listed apart,
-  with the stops they are valid at.
+- **Tickets:** some are valid in more than zones, such as the GA travelcard and British rovers and
+  rangers. They are listed apart, with the stops they are valid at.
 - **Covered:** more than 80 networks in Europe, North America, Australia and New Zealand, all
   listed on https://fare-zones.jl-e.org. A region with one ticket for all of it, such as Vienna, is a
   network with one zone.
@@ -112,6 +112,11 @@ updated. The usual reasons:
   "Also take networks that lost many stops or changed their zones".
 - **"96 stops with other zones than before"**: the operator has new zones. When their codes mean other
   areas now, give the zones new ids in the source first.
+- **"Not found"** or **"Far from all others"**, for a British rover: National Rail's page has a station
+  it didn't have before. Correct it in `src/sources/britishRovers.ts`: with another spelling, a place
+  for a new station, or `without` for one that isn't on the ticket.
+- **"No list of stations on the page"**: the rover may not be sold any more. Take it out of `ROVERS`,
+  but keep its ticket in `src/tickets.ts` with its network's files as they are.
 - **"no longer collected"** or an HTTP error: the source has changed or is down.
 
 ## Add a source
@@ -133,6 +138,12 @@ elsewhere and commit the result.
 An entry in `src/tickets.ts`. Is it valid in all of some networks that are there, as with "ZVV, all
 zones"? Then that is all: compare a few stations with what the operator says, as a network can lack
 a kind of transport. Otherwise a source gives it a network of its own, with `isTicket`.
+
+**British rovers and rangers** are entries in `src/sources/britishRovers.ts`. National Rail's page has
+the stations, but many that opened lately are missing, and a few are wrong. So compare the list with
+the operator's map and with railrover.org, and correct it with `with` and `without`. Don't copy
+railrover.org's data. Those for a trip along one line or around a circle aren't there, nor those that
+are also valid on trams, the metro or mostly on buses.
 
 Leave out tickets for more than the data has: one that is also valid on trams would take all trams
 off a map when only its train stations are known.
@@ -156,6 +167,8 @@ links them all. Some want to be named in a certain way:
 - Norway: contains data under the Norwegian licence for open government data (NLOD), made available
   by Entur AS.
 - Great Britain: contains public sector information licensed under the Open Government Licence v3.0.
+- British rovers: stations from the pages of [National Rail](https://www.nationalrail.co.uk/), and
+  their positions from TfL. Some new stations are placed by Wikidata (CC0).
 - Berlin (VBB), Helsinki (HSL), Prague (PID), Styria, Auckland, Montréal (ARTM): CC BY 4.0.
 
 Zones were taken out of the original data, joined into stations, and filled in where some were

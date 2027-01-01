@@ -1,3 +1,4 @@
+import { ROVER_TICKETS } from "./sources/britishRovers.ts";
 import type { Ticket } from "./types.ts";
 
 const SWITZERLAND = "Switzerland";
@@ -29,4 +30,5 @@ export const TICKETS: readonly Ticket[] = [
     note: "Also beyond zone 9, as far as Gatwick, Hertford and Shenfield. Bus stops aren't included",
     url: "https://content.tfl.gov.uk/london-rail-and-tube-services-map.pdf",
   },
+  ...ROVER_TICKETS,
 ];
