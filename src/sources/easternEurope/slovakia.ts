@@ -62,7 +62,7 @@ const IDS_VYCHOD = names(`
 /** What is red on "Tarifné zóny" of 9/2026, but Čremošné, where no trains stop: https://zsr.sk/sluzby-verejnosti/pre-cestujucich/cestovny-poriadok-2026-2027 */
 const IDS_PLUS = names(`
   Čadca, Svrčinovec, Čierne pri Čadci, Čierne pri Čadci zastávka, Čierne-Polesie, Skalité
-    zastávka, Skalité,
+    zastávka, Skalité, Skalité pod Poľanou, Skalité-Kudlov, Skalité-Serafínov,
   Čadca, Čadca zastávka, Raková, Staškov zastávka, Staškov, Podvysoká, Turzovka, Turzovka
     zastávka, Vysoká nad Kysucou, Nižný Kelčov, Makov,
   Čadca, Čadca mesto, Oščadnica, Krásno nad Kysucou, Dunajov, Ochodnica, Kysucké Nové Mesto,
