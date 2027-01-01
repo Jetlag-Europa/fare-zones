@@ -159,8 +159,8 @@ name and note have to change. `nvv` gets new levels in August 2027, `rmv` in sum
   ticket for all of Kelheim was found.
 - **Landshut, Passau, Berchtesgadener Land, Rosenheim** (unavailable): not researched to the end. Landshut
   and Rosenheim are in MVV data; for Passau and Berchtesgaden no network-wide day ticket was confirmed.
-- **DB Regio-Tickets in Bavaria** (manual): Werdenfels, Allgäu-Schwaben, Donau-Isar, Franken-Thüringen. They
-  are for lists of lines, and the current list wasn't found: https://www.wir-entdecken-bayern.de/tickets
+- **DB Regio-Tickets in Bavaria** (unavailable): Werdenfels, Allgäu-Schwaben, Donau-Isar, Franken-Thüringen. Not
+  for trips within one transport association, see `germany-north.md`.
 - **Bayerwald-Tagesticket+CZ, Tageskarte Euregio Bodensee, Regio-Elsass-Ticket** (manual): cross a border, for
   chosen lines or with ferries whose stops aren't here.
 - **badisch24, bwtarif** (unavailable): only with another ticket, and for single trips.
