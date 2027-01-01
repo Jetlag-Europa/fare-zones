@@ -1,0 +1,8 @@
+{"id":"cork-city-bus","name":"Cork city buses",
+"modes":["bus"],
+"zones":[
+{"id":"1","name":"Cork city buses"}
+],
+"stops":[
+
+]}

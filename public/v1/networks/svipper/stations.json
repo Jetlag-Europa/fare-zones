@@ -1,0 +1,21 @@
+{"id":"svipper","name":"Svipper",
+"modes":["bus"],
+"zones":[
+{"id":"54500","name":"Alta"},
+{"id":"54507","name":"Alta vest"},
+{"id":"54025","name":"Astafjord"},
+{"id":"54040","name":"Balsfjord"},
+{"id":"54028","name":"Bardu"},
+{"id":"54020","name":"Harstad"},
+{"id":"54046","name":"Karlsøy og Lyngen"},
+{"id":"54048","name":"Kvænangen"},
+{"id":"54029","name":"Målselv"},
+{"id":"18289","name":"Narvik"},
+{"id":"54047","name":"Nordreisa og Skjervøy"},
+{"id":"54030","name":"Senja og Sørreisa"},
+{"id":"54045","name":"Storfjord og Kåfjord"},
+{"id":"54010","name":"Tromsø"}
+],
+"stops":[
+
+]}

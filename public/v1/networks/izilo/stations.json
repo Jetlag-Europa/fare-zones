@@ -1,0 +1,14 @@
+{"id":"izilo","name":"Lorient (Izilo)",
+"modes":["ferry","bus"],
+"zones":[
+{"id":"1","name":"Lorient"}
+],
+"stops":[
+["Embarcadère",-3.35146,47.70039,["1"],["ferry"]],
+["La Pointe",-3.3563,47.71159,["1"]],
+["Locmalo",-3.34739,47.70524,["1"]],
+["Pen Mané",-3.34741,47.73473,["1"]],
+["Port de Pêche",-3.35947,47.72949,["1"]],
+["Quai des Indes",-3.35659,47.7443,["1"]],
+["Sainte Catherine",-3.35122,47.72431,["1"],["ferry"]]
+]}

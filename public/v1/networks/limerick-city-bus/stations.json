@@ -1,0 +1,8 @@
+{"id":"limerick-city-bus","name":"Limerick city buses",
+"modes":["bus"],
+"zones":[
+{"id":"1","name":"Limerick city buses"}
+],
+"stops":[
+
+]}

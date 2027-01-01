@@ -1,0 +1,15 @@
+{"id":"ilink-north-west","name":"iLink, North West Zone",
+"modes":["rail","suburban","bus"],
+"zones":[
+{"id":"1","name":"iLink, North West Zone"}
+],
+"stops":[
+["Ballymoney",-6.51332,55.06687,["1"],["rail","suburban"]],
+["Bellarena",-6.95127,55.12691,["1"],["rail","suburban"]],
+["Castlerock",-6.78769,55.16544,["1"],["rail","suburban"]],
+["Coleraine",-6.66271,55.13395,["1"],["rail","suburban"]],
+["Derry~Londonderry",-7.31267,54.99356,["1"],["rail","suburban"]],
+["Dhu Varren",-6.66113,55.19629,["1"],["rail","suburban"]],
+["Portrush",-6.65331,55.20262,["1"],["rail","suburban"]],
+["University",-6.66835,55.15026,["1"],["rail","suburban"]]
+]}

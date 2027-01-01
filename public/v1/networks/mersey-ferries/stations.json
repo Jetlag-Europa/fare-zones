@@ -1,0 +1,9 @@
+{"id":"mersey-ferries","name":"Mersey Ferries",
+"modes":["ferry"],
+"zones":[
+{"id":"1","name":"Mersey Ferries"}
+],
+"stops":[
+["Gerry Marsden",-2.99719,53.40466,["1"]],
+["Seacombe",-3.01493,53.41007,["1"]]
+]}

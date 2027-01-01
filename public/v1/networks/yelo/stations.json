@@ -1,0 +1,15 @@
+{"id":"yelo","name":"La Rochelle (Yélo)",
+"modes":["rail","ferry","bus"],
+"zones":[
+{"id":"1","name":"La Rochelle"}
+],
+"stops":[
+["Angoulins sur Mer",-1.11562,46.10779,["1"],["rail"]],
+["Aytré Plage",-1.12829,46.12761,["1"],["rail"]],
+["Châtelaillon",-1.09112,46.07828,["1"],["rail"]],
+["Embarcadère Médiathèque",-1.15437,46.15418,["1"],["ferry"]],
+["Embarcadère Vieux-Port",-1.15403,46.15619,["1"],["ferry"]],
+["La Jarrie",-1.02347,46.12045,["1"],["rail"]],
+["La Rochelle",-1.14585,46.15271,["1"],["rail"]],
+["La Rochelle Porte Dauphine",-1.15187,46.16762,["1"],["rail"]]
+]}

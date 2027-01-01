@@ -1,0 +1,15 @@
+{"id":"mistral-toulon","name":"Toulon (Réseau Mistral)",
+"modes":["ferry","bus"],
+"zones":[
+{"id":"1","name":"Toulon"}
+],
+"stops":[
+["P.E.M.  Pôle Ecoles Méditérranée",5.92995,43.08235,["1"],["ferry"]],
+["Ponton Espace Marine",5.88964,43.10244,["1"],["ferry"]],
+["Ponton Président",5.92508,43.07925,["1"],["ferry"]],
+["Ponton Sablettes",5.89649,43.08052,["1"],["ferry"]],
+["Ponton Seyne",5.8819,43.1023,["1"],["ferry"]],
+["Ponton St Mandrier",5.92809,43.07841,["1"],["ferry"]],
+["Ponton Tamaris",5.90109,43.09097,["1"],["ferry"]],
+["Ponton Toulon",5.93098,43.12035,["1"],["ferry"]]
+]}
