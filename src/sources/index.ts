@@ -8,6 +8,7 @@ import { northernEurope } from "./northernEurope.ts";
 import { oceania } from "./oceania.ts";
 import { southernEurope } from "./southernEurope.ts";
 import { easternEurope } from "./easternEurope.ts";
+import { southeasternEurope } from "./southeasternEurope.ts";
 import { swissPasses } from "./swissPasses.ts";
 import { switzerland } from "./switzerland.ts";
 
@@ -15,6 +16,7 @@ import { switzerland } from "./switzerland.ts";
 export const SOURCES: readonly Source[] = [
   ...[london, oyster, switzerland, ...swissPasses],
   ...[...northernEurope, ...dach, ...southernEurope, ...easternEurope],
+  ...southeasternEurope,
   ...[...northAmerica, ...oceania, ...manual],
   // Last, as they come one after the other: the others don't have to wait for them.
   ...britishRovers,

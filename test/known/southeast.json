@@ -1,0 +1,367 @@
+{
+  "tickets": {
+    "magyarorszag24": {
+      "valid": [
+        "Budapest-Keleti: rail",
+        "Győr: rail",
+        "Sopron: rail",
+        "Szeged: rail",
+        "Debrecen: rail",
+        "Hegyeshalom: rail",
+        "Szentgotthárd: rail",
+        "Záhony: rail",
+        "Tiszafüred: rail",
+        "Gödöllő: suburban",
+        "Algyő: tram"
+      ],
+      "invalid": [
+        "Pamhagen: rail",
+        "Komárno: rail",
+        "Oradea: rail",
+        "Wien Hbf: rail",
+        "Deák Ferenc tér: metro"
+      ]
+    },
+    "orszagberlet": {
+      "valid": [
+        "Debrecen: rail",
+        "Budapest-Déli: rail",
+        "Deák Ferenc tér: metro",
+        "Gödöllő: suburban"
+      ],
+      "invalid": ["Pamhagen: rail"]
+    },
+    "budapest": {
+      "valid": [
+        "Deák Ferenc tér: metro",
+        "Békásmegyer: suburban",
+        "Csepel: suburban",
+        "Ilonatelep: suburban",
+        "Rákoskert: rail",
+        "Nagytétény-Diósd: rail",
+        "Budapest-Kelenföld: rail"
+      ],
+      "invalid": [
+        "Budaörs: rail",
+        "Vecsés: rail",
+        "Érdliget: rail",
+        "Dunakeszi alsó: rail",
+        "Gyál felső: rail",
+        "Budakalász: suburban",
+        "Csömör: suburban",
+        "Gödöllő: suburban"
+      ]
+    },
+    "pest-megyeberlet": {
+      "valid": [
+        "Deák Ferenc tér: metro",
+        "Szentendre: suburban",
+        "Szob: rail",
+        "Cegléd: rail",
+        "Bicske: rail"
+      ],
+      "invalid": ["Kecskemét: rail", "Hatvan: rail", "Székesfehérvár: rail"]
+    },
+    "pest-megye24": {
+      "valid": [
+        "Szentendre: suburban",
+        "Ráckeve: suburban",
+        "Budapest-Keleti: rail",
+        "Szob: rail",
+        "Cegléd: rail",
+        "Nagykőrös: rail",
+        "Bicske: rail",
+        "Bicske alsó: rail"
+      ],
+      "invalid": [
+        "Deák Ferenc tér: metro",
+        "Szár: rail",
+        "Hatvan: rail",
+        "Katonatelep: rail",
+        "Székesfehérvár: rail",
+        "Piliscsév: rail"
+      ]
+    },
+    "bacs-kiskun-megye24": {
+      "valid": ["Kecskemét: rail", "Baja: rail", "Felsőlajos: rail"],
+      "invalid": ["Nagykőrös: rail", "Táborfalva: rail"]
+    },
+    "baranya-megye24": {
+      "valid": [
+        "Pécs: rail",
+        "Mohács: rail",
+        "Máza-Szászvár: rail",
+        "Hidas-Bonyhád: rail",
+        "Váralja: rail",
+        "Nagymányok: rail"
+      ],
+      "invalid": ["Dombóvár: rail", "Cikó: rail"]
+    },
+    "bekes-megye24": {
+      "valid": ["Békéscsaba: rail", "Orosháza: rail", "Tótkomlós: rail", "Mezőhegyes: rail"],
+      "invalid": ["Pitvaros: rail", "Nagyér: rail"]
+    },
+    "borsod-abauj-zemplen-megye24": {
+      "valid": ["Miskolc-Tiszai: rail", "Tokaj: rail", "Sátoraljaújhely: rail"],
+      "invalid": ["Szilvásvárad: rail", "Rakamaz: rail"]
+    },
+    "csongrad-csanad-megye24": {
+      "valid": ["Szeged: rail", "Nagyér: rail", "Pitvaros: rail"],
+      "invalid": ["Tótkomlós: rail", "Orosháza: rail"]
+    },
+    "fejer-megye24": {
+      "valid": ["Székesfehérvár: rail", "Bicske: rail", "Szár: rail"],
+      "invalid": ["Tatabánya: rail", "Szárliget: rail", "Herceghalom: rail"]
+    },
+    "gyor-moson-sopron-megye24": {
+      "valid": [
+        "Győr: rail",
+        "Sopron: rail",
+        "Gecse-Gyarmat: rail",
+        "Dénesfa: rail",
+        "Vinye: rail"
+      ],
+      "invalid": ["Répcelak: rail", "Pápa: rail", "Pamhagen: rail"]
+    },
+    "hajdu-bihar-megye24": {
+      "valid": ["Debrecen: rail", "Tiszafüred: rail", "Püspökladány: rail"],
+      "invalid": ["Karcag: rail", "Újfehértó: rail"]
+    },
+    "heves-megye24": {
+      "valid": ["Eger: rail", "Hatvan: rail", "Tiszafüred: rail"],
+      "invalid": ["Jobbágyi: rail", "Jászdózsa: rail"]
+    },
+    "jasz-nagykun-szolnok-megye24": {
+      "valid": ["Szolnok: rail", "Tiszafüred: rail", "Karcag: rail"],
+      "invalid": ["Püspökladány: rail", "Kisköre-Tiszahíd: rail", "Abony: rail"]
+    },
+    "komarom-esztergom-megye24": {
+      "valid": ["Komárom: rail", "Esztergom: rail", "Szár: rail", "Bicske: rail"],
+      "invalid": ["Pilisjászfalu: rail", "Székesfehérvár: rail"]
+    },
+    "nograd-megye24": {
+      "valid": ["Salgótarján: rail", "Balassagyarmat: rail", "Jobbágyi: rail"],
+      "invalid": ["Apc-Zagyvaszántó: rail", "Magyarkút: rail"]
+    },
+    "somogy-megye24": {
+      "valid": ["Kaposvár: rail", "Siófok: rail", "Balatonaliga: rail"],
+      "invalid": ["Kisdobsza: rail", "Balatonfőkajár felső: rail"]
+    },
+    "szabolcs-szatmar-bereg-megye24": {
+      "valid": ["Nyíregyháza: rail", "Záhony: rail", "Rakamaz: rail"],
+      "invalid": ["Tokaj: rail", "Téglás: rail"]
+    },
+    "tolna-megye24": {
+      "valid": ["Szekszárd: rail", "Dombóvár: rail", "Máza-Szászvár: rail", "Pörböly: rail"],
+      "invalid": ["Vásárosdombó: rail", "Szászvár: rail"]
+    },
+    "vas-megye24": {
+      "valid": ["Szombathely: rail", "Szentgotthárd: rail", "Dénesfa: rail", "Boba: rail"],
+      "invalid": ["Zalalövő: rail", "Külsővat: rail"]
+    },
+    "veszprem-megye24": {
+      "valid": ["Veszprém: rail", "Pápa: rail", "Gecse-Gyarmat: rail", "Külsővat: rail"],
+      "invalid": ["Boba: rail", "Balatonaliga: rail"]
+    },
+    "zala-megye24": {
+      "valid": ["Zalaegerszeg: rail", "Nagykanizsa: rail", "Zalalövő: rail"],
+      "invalid": ["Felsőjánosfa: rail", "Győrvár: rail"]
+    },
+    "vozovnica-slovenija": {
+      "valid": [
+        "Ljubljana: rail",
+        "Maribor: rail",
+        "Koper: rail",
+        "Jesenice: rail",
+        "Hodoš: rail",
+        "Dobova: rail",
+        "Sežana: rail",
+        "Nova Gorica: rail",
+        "Metlika: rail"
+      ],
+      "invalid": [
+        "Villa Opicina: rail",
+        "Trieste Centrale: rail",
+        "Zagreb Glavni kolodvor: rail",
+        "Spielfeld-Straß: rail",
+        "Čakovec: rail"
+      ]
+    },
+    "zagreb-zet-hzpp": {
+      "valid": [
+        "Zagreb Glavni kolodvor: rail",
+        "Sesvetski Kraljevec: rail",
+        "Odra: rail",
+        "Mavračići: rail",
+        "Podsused Stajalište: rail",
+        "Dubec: tram",
+        "Črnomerec: tram"
+      ],
+      "invalid": ["Dugo Selo: rail", "Velika Gorica: rail", "Zdenčina: rail", "Zaprešić: rail"]
+    },
+    "bdz-sofia-region": {
+      "valid": [
+        "София: rail",
+        "Драгоман: rail",
+        "Мездра: rail",
+        "Копривщица: rail",
+        "Септември: rail",
+        "Благоевград: rail",
+        "Кюстендил: rail",
+        "Банкя: rail",
+        "Перник: rail"
+      ],
+      "invalid": [
+        "Враца: rail",
+        "Роман: rail",
+        "Пазарджик: rail",
+        "Благоевград - спирка: rail",
+        "Клисура: rail",
+        "Гюешево: rail",
+        "Пловдив: rail"
+      ]
+    },
+    "sofia": {
+      "valid": ["СЕРДИКА: metro", "ЛЕТИЩЕ СОФИЯ: metro", "ОБЕЛЯ: metro", "ПЛ. МАКЕДОНИЯ: tram"],
+      "invalid": ["София: rail", "Банкя: rail"]
+    },
+    "athens": {
+      "valid": [
+        "ΣΥΝΤΑΓΜΑ: metro",
+        "ΚΟΡΩΠΙ: metro",
+        "ΠΕΙΡΑΙΑΣ: metro",
+        "ΚΗΦΙΣΙΑ: metro",
+        "Βούλα: tram",
+        "Μαγούλα: rail",
+        "Κορωπί: rail",
+        "Πειραιάς: rail",
+        "Άνω Λιόσια: rail"
+      ],
+      "invalid": [
+        "ΕΛ. ΒΕΝΙΖΕΛΟΣ: metro",
+        "Αεροδρόμιο: rail",
+        "Νέα Πέραμος: rail",
+        "Μέγαρα: rail",
+        "Αφίδνες: rail"
+      ]
+    },
+    "bucharest": {
+      "valid": [
+        "Piața Unirii: metro",
+        "Pipera: metro",
+        "Tudor Arghezi: metro",
+        "Străulești: metro",
+        "Bd. Preciziei: tram"
+      ],
+      "invalid": ["București Nord: rail", "Aeroport Henri Coandă: rail"]
+    },
+    "zpcg-k10": {
+      "valid": [
+        "Bar: rail",
+        "Podgorica: rail",
+        "Nikšić: rail",
+        "Kolašin: rail",
+        "Bijelo Polje: rail"
+      ],
+      "invalid": ["Brodarevo: rail", "Prijepolje: rail", "Priboj: rail", "Beograd Centar: rail"]
+    }
+  },
+  "networks": {
+    "megyeberlet": {
+      "Bicske: rail": ["fejer", "komarom-esztergom", "pest"],
+      "Szár: rail": ["fejer", "komarom-esztergom"],
+      "Tiszafüred: rail": ["hajdu-bihar", "heves", "jasz-nagykun-szolnok"],
+      "Gecse-Gyarmat: rail": ["gyor-moson-sopron", "veszprem"],
+      "Dénesfa: rail": ["gyor-moson-sopron", "vas"],
+      "Máza-Szászvár: rail": ["baranya", "tolna"],
+      "Tatabánya: rail": ["komarom-esztergom"],
+      "Hatvan: rail": ["heves"],
+      "Budapest-Keleti: rail": ["pest"],
+      "Szilvásvárad: rail": ["heves"],
+      "Balatonaliga: rail": ["somogy"]
+    },
+    "budapest": {
+      "Deák Ferenc tér: metro": ["budapest"],
+      "Rákoskert: rail": ["budapest"],
+      "Békásmegyer: suburban": ["budapest"],
+      "Budaörs: rail": [],
+      "Budakalász: suburban": []
+    },
+    "zagreb": {
+      "Zagreb Glavni kolodvor: rail": ["zagreb"],
+      "Sesvetski Kraljevec: rail": ["zagreb"],
+      "Podsused Stajalište: rail": ["zagreb"],
+      "Dugo Selo: rail": ["1"],
+      "Turopolje: rail": ["1"],
+      "Zdenčina: rail": ["1"],
+      "Luka: rail": ["2"],
+      "Jastrebarsko: rail": ["2"],
+      "Zabok: rail": ["3"],
+      "Vrbovec: rail": ["3"],
+      "Karlovac: rail": ["4"],
+      "Sisak: rail": ["4"],
+      "Krapina: rail": ["5"],
+      "Sveti Ivan Žabno: rail": ["5"],
+      "Bjelovar: rail": ["6"],
+      "Duga Resa: rail": [],
+      "Koprivnica: rail": [],
+      "Dubec: tram": ["zagreb"]
+    },
+    "osijek": {
+      "Osijek: rail": ["1"],
+      "Čeminac: rail": ["1"],
+      "Bizovac: rail": ["1"],
+      "Beli Manastir: rail": ["2"],
+      "Cret: rail": ["2"],
+      "Vinkovci: rail": ["2"],
+      "Đakovo: rail": ["2"],
+      "Našice: rail": [],
+      "TVRĐA: tram": ["1"]
+    },
+    "beograd": {
+      "Batajnica: rail": ["beograd"],
+      "Ovča: rail": ["beograd"],
+      "Resnik: rail": ["beograd"],
+      "Banovo brdo: tram": ["beograd"],
+      "Nova Pazova: rail": [],
+      "Pančevo glavna: rail": [],
+      "Lazarevac: rail": ["beograd"],
+      "Stepojevac: rail": ["beograd"]
+    },
+    "sofia": {
+      "СЕРДИКА: metro": ["sofia"],
+      "ЛЕТИЩЕ СОФИЯ: metro": ["sofia"],
+      "София: rail": []
+    },
+    "athens": {
+      "ΚΟΡΩΠΙ: metro": ["urban"],
+      "ΕΛ. ΒΕΝΙΖΕΛΟΣ: metro": [],
+      "Μαγούλα: rail": ["urban"],
+      "Νέα Πέραμος: rail": [],
+      "Κορωπί: rail": ["urban"]
+    },
+    "bucharest": {
+      "Piața Unirii: metro": ["bucharest"],
+      "Pipera: metro": ["bucharest"]
+    },
+    "timisoara": {
+      "Catedrala Mitropolitană: tram": ["timisoara"],
+      "Gara de Nord: tram": ["timisoara"],
+      "Centru (Cruceni): bus": ["timisoara"]
+    },
+    "iasi": {
+      "Podu Roș (1): tram": ["city"],
+      "Gară: tram": ["city"],
+      "Copou: bus": ["city"],
+      "Aeroport: bus": ["city"],
+      "Blocuri Dancu: tram": ["city", "metro"],
+      "Dancu: tram": ["metro"],
+      "Primaria Rediu: bus": ["metro"],
+      "Primaria Miroslava: bus": ["metro"],
+      "Primaria Tomesti: bus": ["metro"],
+      "Rond Aroneanu: bus": ["metro"],
+      "Primaria Holboca: bus": ["metro"],
+      "Blocuri Ciurea: bus": ["metro"]
+    }
+  }
+}
