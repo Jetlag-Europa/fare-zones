@@ -11,8 +11,10 @@ export type Place = Pick<Stop, "name" | "lng" | "lat">;
 /** The stations of a table. One that no feed knows the place of is an error: it has a new name. */
 export function stationsOf(table: Table, modes: readonly Mode[], placeOf: Places): Stop[] {
   const zonesOf = new Map<string, string[]>();
+  // A line of the table can end within a name.
   for (const [zone, names] of Object.entries(table))
-    for (const name of names.split(/,\s*/)) zonesOf.set(name, [...(zonesOf.get(name) ?? []), zone]);
+    for (const name of names.replace(/\s+/g, " ").split(/, ?/))
+      zonesOf.set(name, [...(zonesOf.get(name) ?? []), zone]);
   const lost = [...zonesOf.keys()].filter((name) => !placeOf(name));
   if (lost.length > 0) throw new Error(`No place for ${lost.join(", ")}`);
   return toStations(

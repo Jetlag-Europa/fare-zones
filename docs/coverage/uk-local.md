@@ -248,3 +248,10 @@ Nothing added. Trains have zones in `tfw` and the Explore tickets already.
 1. Woodside, when ferries stop there. Henbury, Portishead and Pill, when they open.
 2. The Bee Network ticket at Glossop, Hadfield and Dinting.
 3. South Yorkshire becomes the "People's Network" in September 2027, with other tickets.
+
+## Balgray and the Glasgow ZoneCard
+
+Balgray, open since 2026-09-27 between Patterton and Neilston, isn't in `zonecard`. Both of its
+neighbours are in zone 2, but on [SPT's map of May 2024](https://www.spt.co.uk/media/glxbvjnd/zonecard-area-map_a3.pdf)
+the line between them runs through zone 5. The map is older than the station. Add it once SPT says which
+zone it is in: NaPTAN has its position (9100BLGRY).
