@@ -4,20 +4,37 @@
       "valid": [
         "København H: rail",
         "Lufthavnen: metro",
-        "Vanløse: metro",
+        "Hellerup: suburban",
+        "Hvidovre: suburban",
+        "Åmarken: suburban",
+        "DR Byen-Universitetet: metro",
         "Operaen (Københavns Havn): ferry"
       ],
-      "invalid": ["Roskilde: rail", "Helsingør: rail", "Lyngby: rail"]
+      "invalid": [
+        "Gentofte: suburban",
+        "Charlottenlund: suburban",
+        "Rødovre: suburban",
+        "Friheden: suburban",
+        "Glostrup: tram",
+        "Lyngby: rail"
+      ]
     },
     "city-pass-large": {
       "valid": [
-        "København H: rail",
         "Roskilde: rail",
         "Helsingør: rail",
-        "Hillerød: rail",
+        "Hundested Havn: rail",
+        "Rødvig: rail",
+        "Tureby: rail",
+        "Borup: rail",
+        "Hvalsø: rail",
+        "Frederikssund: suburban",
+        "Lundtofte: tram",
+        "Anker Engelunds Vej: tram",
+        "Ishøj Strand: tram",
         "Operaen (Københavns Havn): ferry"
       ],
-      "invalid": ["Ringsted: rail", "Næstved: rail", "Kalundborg: rail"]
+      "invalid": ["Ringsted: rail", "Haslev: rail", "Tølløse: rail", "Næstved: rail"]
     },
     "nt-travel-pass": {
       "valid": [
@@ -25,9 +42,18 @@
         "Hobro St.: rail",
         "Skagen St.: rail",
         "Hirtshals St.: rail",
-        "Frederikshavn St.: rail"
+        "Frederikshavn St.: rail",
+        "Kvissel St.: rail",
+        "Skalborg St.: rail"
       ],
-      "invalid": ["Randers St.: rail", "Thisted St.: rail", "Hurup Thy St.: rail"]
+      "invalid": [
+        "Randers St.: rail",
+        "Thisted St.: rail",
+        "Hurup Thy St.: rail",
+        "Viborg Rtb.: bus",
+        "Holstebro Trafikterminal: bus",
+        "Skive Trafikterminal: bus"
+      ]
     },
     "bat": {
       "valid": ["Gudhjem v. Gudhjem Museum (Bornholm): bus", "Nexø - Skibet (Bornholm): bus"],
@@ -45,9 +71,18 @@
         "Årnes stasjon: rail",
         "Lunner stasjon: rail",
         "Spikkestad stasjon: rail",
-        "Vestby stasjon: rail"
+        "Vestby stasjon: rail",
+        "Roa stasjon: rail",
+        "Skotbu stasjon: rail"
       ],
-      "invalid": ["Moss stasjon: rail", "Drammen stasjon: rail", "Jaren stasjon: rail"]
+      "invalid": [
+        "Moss stasjon: rail",
+        "Drammen stasjon: rail",
+        "Jaren stasjon: rail",
+        "Jevnaker stasjon: rail",
+        "Smutterud stasjon: rail",
+        "Brakerøya stasjon: rail"
+      ]
     },
     "oslo-pass": {
       "valid": [
@@ -95,7 +130,8 @@
         "Stavanger stasjon: rail",
         "Egersund stasjon: rail",
         "Hommersåk hurtigbåtkai: ferry",
-        "Vassøy ferjekai: ferry"
+        "Vassøy ferjekai: ferry",
+        "Moi stasjon: rail"
       ],
       "invalid": [
         "Flekkefjord rutebilstasjon: bus",
@@ -110,22 +146,30 @@
         "Voss stasjon: rail",
         "Kleppestø båtkai: ferry",
         "Knarvik båtkai: ferry",
-        "Kinn kai: ferry"
+        "Kinn kai: ferry",
+        "Trengereid stasjon: rail"
       ],
-      "invalid": ["Myrdal stasjon: rail", "Flåm stasjon: rail", "Rosendal båtkai: ferry"]
+      "invalid": [
+        "Myrdal stasjon: rail",
+        "Flåm stasjon: rail",
+        "Rosendal båtkai: ferry",
+        "Garnes stasjon: rail"
+      ]
     },
     "fram": {
       "valid": [
         "Moa trafikkterminal: bus",
         "Molde trafikkterminal: bus",
         "Rindal rutebilstasjon: bus",
-        "Langevåg hurtigbåtkai: ferry"
+        "Langevåg hurtigbåtkai: ferry",
+        "Eidsdal ferjekai: ferry",
+        "Seivika ferjekai: ferry"
       ],
       "invalid": [
         "Åndalsnes stasjon: rail",
-        "Solavågen ferjekai: ferry",
         "Oppdal skysstasjon: bus",
-        "Stryn rutebilstasjon: bus"
+        "Stryn rutebilstasjon: bus",
+        "Trondheim hurtigbåtterminal: ferry"
       ]
     },
     "atb": {
@@ -133,12 +177,15 @@
         "Trondheim S: rail",
         "Lundamo stasjon: rail",
         "Skatval stasjon: rail",
-        "Trondheim hurtigbåtterminal: bus"
+        "Trondheim hurtigbåtterminal: bus",
+        "Hovin stasjon: rail",
+        "Hegra stasjon: rail"
       ],
       "invalid": [
         "Levanger stasjon: rail",
         "Støren stasjon: rail",
-        "Trondheim hurtigbåtterminal: ferry"
+        "Trondheim hurtigbåtterminal: ferry",
+        "Løkken stasjon: rail"
       ]
     },
     "travel-pass-nordland": {
@@ -205,8 +252,14 @@
       "valid": ["Kauppatori A1: bus", "Naantali: bus"],
       "invalid": ["Salo: rail", "Turku: rail"]
     },
-    "osl": { "valid": ["Kempele E: bus"], "invalid": ["Raahe: bus", "Oulu: rail"] },
-    "lsl": { "valid": ["Heinolan tori E: bus"], "invalid": ["Lahti: rail", "Kouvola: bus"] },
+    "osl": {
+      "valid": ["Kempele E: bus"],
+      "invalid": ["Raahe: bus", "Oulu: rail"]
+    },
+    "lsl": {
+      "valid": ["Heinolan tori E: bus"],
+      "invalid": ["Lahti: rail", "Kouvola: bus"]
+    },
     "straeto": {
       "valid": ["Mjódd A: bus", "Háholt: bus", "Fjörður: bus"],
       "invalid": ["Keflavíkurflugvöllur: bus", "Akranes: bus"]
@@ -250,7 +303,13 @@
       "Hokksund stasjon: bus": ["124"],
       "Mjøndalen stasjon: bus": ["125"],
       "Lierbyen bussterminal: bus": ["126"],
-      "Svelvik ferjekai: bus": ["711"]
+      "Svelvik ferjekai: bus": ["711"],
+      "Geilo stasjon: bus": ["120"],
+      "Ål stasjon: bus": ["119"],
+      "Hemsedal sentrum: bus": ["118"],
+      "Noresund: bus": ["122"],
+      "Lampeland: bus": ["131"],
+      "Rødberg: bus": ["133"]
     },
     "fram": {
       "Volda rutebilstasjon: bus": ["1002"],
@@ -264,7 +323,11 @@
       "Bruhagen: bus": ["1007"],
       "Smøla skole: bus": ["1008"],
       "Rindal rutebilstasjon: bus": ["1008"],
-      "Halsa ferjekai: bus": ["1008"]
+      "Halsa ferjekai: bus": ["1008"],
+      "Hellesylt ferjekai: bus": ["1003"],
+      "Åfarnes ferjekai: bus": ["1006"],
+      "Kvanne ferjekai: bus": ["1008"],
+      "Brattvåg ferjekai: bus": ["1004"]
     },
     "svipper": {
       "Narvik bussterminal: bus": ["18289"],
@@ -277,18 +340,77 @@
       "Lyngseidet ferjekai: bus": ["54046"],
       "Storslett terminal: bus": ["54047"],
       "Burfjord skole: bus": ["54048"],
-      "Alta rådhus: bus": ["54500"]
+      "Alta rådhus: bus": ["54500"],
+      "Setermoen: bus": ["54028"],
+      "Sjøvegan sentrum: bus": ["54025"],
+      "Hansnes ferjekai: bus": ["54046"],
+      "Birtavarre: bus": ["54045"],
+      "Gryllefjord ferjekai: bus": ["54030"]
     },
-    "vkt": { "Larvik stasjon: bus": ["702"], "Sande stasjon: bus": ["702"] },
-    "foli": { "Kauppatori A1: bus": ["turku"], "Naantali: bus": ["turku"] },
-    "osl": { "Kempele E: bus": ["oulu"] },
-    "lsl": { "Heinolan tori E: bus": ["lahti"] },
-    "straeto": { "Mjódd A: bus": ["capital"], "Háholt: bus": ["capital"] },
-    "tallinn": { "Kadriorg: tram": ["tallinn"], "Viru keskus 1: bus": ["tallinn"] },
-    "tartu": { "Kesklinn: bus": ["tartu"] },
-    "rigas-satiksme": { "Jugla: tram": ["riga"], "Imantas stacija: bus": ["riga"] },
-    "vilnius": { "Oro uostas: bus": ["vilnius"] },
-    "nuup-bussii": { "Illorput (Nuuk): bus": ["nuuk"] },
-    "bat": { "Gudhjem v. Gudhjem Museum (Bornholm): bus": ["bornholm"] }
+    "vkt": {
+      "Larvik stasjon: bus": ["702"],
+      "Sande stasjon: bus": ["702"]
+    },
+    "foli": {
+      "Kauppatori A1: bus": ["turku"],
+      "Naantali: bus": ["turku"]
+    },
+    "osl": {
+      "Kempele E: bus": ["oulu"]
+    },
+    "lsl": {
+      "Heinolan tori E: bus": ["lahti"]
+    },
+    "straeto": {
+      "Mjódd A: bus": ["capital"],
+      "Háholt: bus": ["capital"]
+    },
+    "tallinn": {
+      "Kadriorg: tram": ["tallinn"],
+      "Viru keskus 1: bus": ["tallinn"]
+    },
+    "tartu": {
+      "Kesklinn: bus": ["tartu"]
+    },
+    "rigas-satiksme": {
+      "Jugla: tram": ["riga"],
+      "Imantas stacija: bus": ["riga"]
+    },
+    "vilnius": {
+      "Oro uostas: bus": ["vilnius"]
+    },
+    "nuup-bussii": {
+      "Illorput (Nuuk): bus": ["nuuk"]
+    },
+    "bat": {
+      "Gudhjem v. Gudhjem Museum (Bornholm): bus": ["bornholm"]
+    },
+    "dot": {
+      "Nærum: rail": ["50", "51", "60", "61"],
+      "Glostrup Ejby: tram": ["31", "32"],
+      "Buddinge: tram": ["31", "41"],
+      "Buddinge: suburban": ["41"],
+      "Lyngby: tram": ["41", "51"],
+      "Herlev Hospital: tram": ["31"],
+      "Hellerup: suburban": ["2", "30"],
+      "DR Byen-Universitetet: metro": ["1", "3"]
+    },
+    "elron": {
+      "Tallinn: rail": ["I"],
+      "Vesse: rail": ["I", "II"],
+      "Valdeku: rail": ["I", "II"],
+      "Laagri: rail": ["I", "II"],
+      "Kulli: rail": ["II", "III"],
+      "Kasemetsa: rail": ["II", "III"],
+      "Valingu: rail": ["II", "III"],
+      "Parila: rail": ["III", "IV"],
+      "Lohu: rail": ["III", "IV"],
+      "Kulna: rail": ["III", "IV"],
+      "Niitvälja: rail": ["III", "IV"],
+      "Aegviidu: rail": ["IV", "V"],
+      "Riisipere: rail": ["IV", "V"],
+      "Rapla: rail": ["IV"],
+      "Tapa: rail": ["V"]
+    }
   }
 }
