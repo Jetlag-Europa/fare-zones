@@ -10,13 +10,7 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "Verbund Linie",
-      "url": "https://www.verbundlinie.at/de/tickets-tarif/standard-tickets/klimaticket-steiermark",
-      "what": "area",
-      "licence": "facts only"
-    },
-    {
-      "by": "ÖBB-Personenverkehr AG",
+      "by": "ÖBB-Personenverkehr AG, Land Steiermark",
       "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
       "what": "stations of all trains in its timetable, and their positions",
       "licence": "CC BY 4.0"
@@ -26,6 +20,12 @@
       "url": "https://www.data.gv.at/katalog/dataset/3042359b-f241-49fc-bca3-46410b81bcbf",
       "what": "stops of Steiermarkbahn, GKB, Murtalbahn, Mariazellerbahn and Graz's trams",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "Verbund Linie",
+      "url": "https://www.verbundlinie.at/de/tickets-tarif/standard-tickets/klimaticket-steiermark",
+      "what": "area",
+      "licence": "facts only"
     }
   ],
   "zones": [

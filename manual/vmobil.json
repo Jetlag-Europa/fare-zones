@@ -8,16 +8,16 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "VMOBIL",
-      "url": "https://www.vmobil.at/sites/default/files/2026-12/%C3%9Cbersichtskarten%20erweiterte%20REGIOs%20ab%201.2.2027.pdf",
-      "what": "maps of the nine zones",
-      "licence": "facts only"
-    },
-    {
       "by": "ÖBB-Personenverkehr AG",
       "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
       "what": "stations of all trains in its timetable, and their positions",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "VMOBIL",
+      "url": "https://www.vmobil.at/sites/default/files/2026-12/%C3%9Cbersichtskarten%20erweiterte%20REGIOs%20ab%201.2.2027.pdf",
+      "what": "maps of the nine zones",
+      "licence": "facts only"
     }
   ],
   "zones": [

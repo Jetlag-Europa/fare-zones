@@ -9,16 +9,16 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "Kärntner Linien",
-      "url": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen",
-      "what": "2.2.1",
-      "licence": "facts only"
-    },
-    {
       "by": "ÖBB-Personenverkehr AG",
       "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
       "what": "stations of all trains in its timetable, and their positions",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "Kärntner Linien",
+      "url": "https://webshop.kaerntner-linien.at/datei/tarifbestimmungen",
+      "what": "2.2.1",
+      "licence": "facts only"
     }
   ],
   "zones": [

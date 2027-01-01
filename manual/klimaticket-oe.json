@@ -11,13 +11,7 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "Republik Österreich",
-      "url": "https://www.klimaticket.at/agb/klimaticket-oe/",
-      "what": "annexes 1 and 2",
-      "licence": "facts only"
-    },
-    {
-      "by": "ÖBB-Personenverkehr AG",
+      "by": "ÖBB-Personenverkehr AG, Land Steiermark, Stadt Wien, Stadt Linz, gtfs.de",
       "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
       "what": "stations of all trains in its timetable, and their positions",
       "licence": "CC BY 4.0"
@@ -41,16 +35,22 @@
       "licence": "CC BY 4.0"
     },
     {
-      "by": "Wikidata",
-      "url": "https://www.wikidata.org/",
-      "what": "positions of the stations in src/sources/alps/privateRailways.ts",
-      "licence": "CC0"
-    },
-    {
       "by": "gtfs.de",
       "url": "https://gtfs.de/de/feeds/",
       "what": "positions of stations in Bavaria",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "Republik Österreich",
+      "url": "https://www.klimaticket.at/agb/klimaticket-oe/",
+      "what": "annexes 1 and 2",
+      "licence": "facts only"
+    },
+    {
+      "by": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "what": "positions of the stations in src/sources/alps/privateRailways.ts",
+      "licence": "CC0"
     }
   ],
   "zones": [

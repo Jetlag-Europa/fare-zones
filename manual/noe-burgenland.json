@@ -10,13 +10,7 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "VOR",
-      "url": "https://www.vor.at/fileadmin/CONTENT/Downloads/Footer/Tarifbestimmungen/VOR-Tarifbestimmungen_v5.2_PRODUKTIV__@2026-11-01.pdf",
-      "what": "1.1.1, area",
-      "licence": "facts only"
-    },
-    {
-      "by": "ÖBB-Personenverkehr AG",
+      "by": "ÖBB-Personenverkehr AG, Land Steiermark, Stadt Wien",
       "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
       "what": "stations of all trains in its timetable, and their positions",
       "licence": "CC BY 4.0"
@@ -32,6 +26,12 @@
       "url": "https://www.data.gv.at/katalog/dataset/9c203fec-dc0d-412c-a7a3-7fd77d0346f1",
       "what": "stops of the metro, trams and Badner Bahn, from its routing service",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "VOR",
+      "url": "https://www.vor.at/fileadmin/CONTENT/Downloads/Footer/Tarifbestimmungen/VOR-Tarifbestimmungen_v5.2_PRODUKTIV__@2026-11-01.pdf",
+      "what": "1.1.1, area",
+      "licence": "facts only"
     },
     {
       "by": "Wikidata",

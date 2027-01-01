@@ -9,16 +9,16 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "VVT",
-      "url": "https://www.vvt.at/tickets/tariffolder",
-      "what": "1.17 and annex 1, part 9",
-      "licence": "facts only"
-    },
-    {
       "by": "gtfs.de",
       "url": "https://gtfs.de/de/feeds/",
       "what": "positions of stations in Bavaria",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "VVT",
+      "url": "https://www.vvt.at/tickets/tariffolder",
+      "what": "1.17 and annex 1, part 9",
+      "licence": "facts only"
     }
   ],
   "zones": [

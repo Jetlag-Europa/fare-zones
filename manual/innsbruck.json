@@ -9,16 +9,16 @@
   "checked": "2027-01-01",
   "sources": [
     {
-      "by": "VVT",
-      "url": "https://www.vvt.at/tickets/tariffolder",
-      "what": "1.12, core zone",
-      "licence": "facts only"
-    },
-    {
       "by": "ÖBB-Personenverkehr AG",
       "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
       "what": "stations of all trains in its timetable, and their positions",
       "licence": "CC BY 4.0"
+    },
+    {
+      "by": "VVT",
+      "url": "https://www.vvt.at/tickets/tariffolder",
+      "what": "1.12, core zone",
+      "licence": "facts only"
     },
     {
       "by": "Wikidata",
