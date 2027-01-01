@@ -5,10 +5,11 @@ Which public transport stops are in which fare zone, as files the
 
 - **Data:** `public/`, served at https://fare-zones.jl-e.org. Changes of zones are in its Git history.
 - **Updates:** the Collect workflow runs every Monday and commits what is new.
-- **Tickets:** some are valid in more than zones, such as the GA travelcard and British rovers and
-  rangers. They are listed apart, with the stops they are valid at.
-- **Covered:** more than 80 networks in Europe, North America, Australia and New Zealand, all
-  listed on https://fare-zones.jl-e.org. A region with one ticket for all of it, such as Vienna, is a
+- **Tickets:** passes, day tickets and rovers, such as the GA travelcard, the Länder-Tickets or the
+  KlimaTickets. They are listed apart, with the stops they are valid at.
+- **Covered:** more than 200 networks and 350 tickets, most of them in Europe, all
+  listed on https://fare-zones.jl-e.org. What was looked at in each country, and why some of it isn't
+  here, is in [docs/coverage](docs/coverage/README.md). A region with one ticket for all of it, such as Vienna, is a
   network with one zone.
 
 ## Format
@@ -124,7 +125,8 @@ or main has moved, nothing is pushed. Review the log and rerun on the latest mai
 
 A change of source for an existing network needs the same review as a large change in coverage.
 Two writers for the same id always fail the run. A reference stop failure blocks the release too.
-If a stop was renamed, check the operator, update `KNOWN` in `test/public.test.ts` and rerun.
+If a stop was renamed, check the operator, update its file in `test/known/` and rerun. Those of a
+network or ticket that was never collected are skipped.
 When the new spelling is only in the next release, allow both spellings during the transition.
 
 The usual reasons include the following.
@@ -159,17 +161,21 @@ The usual reasons include the following.
 Then run `node src/main.ts <id>`, look at the files in `public/v1/networks/`, and compare some
 stations with the operator's own map, also on borders.
 
-The Map Creator needs no change. For a source that doesn't answer GitHub, run that same command
-elsewhere and commit the result.
+The Map Creator needs no change. Read a host's robots.txt and terms first, and leave out what they don't
+allow.
+
+**What Collect can't read** is a list kept by hand in `manual/`: from a PDF or a map, or from data that
+doesn't answer GitHub. How to make one, check it and refresh it about once a month is in
+[docs/manual-collection.md](docs/manual-collection.md). Nothing does that by itself.
 
 ## Add a ticket
 
-An entry in `src/tickets.ts`. Is it valid in all of some networks that are there, as with "ZVV, all
+An entry in the file of its region in `src/tickets/`. Is it valid in all of some networks that are there, as with "ZVV, all
 zones"? Then that is all: compare a few stations with what the operator says, as a network can lack
 a kind of transport. Otherwise a source gives it a network of its own, with `isTicket`.
 
 **Some zones of a network** can be reused without fetching anything else. Add an entry to
-`DERIVED` in `src/tickets.ts` and reference its id in a ticket's `in` list. For example, a
+the `Derived` list there and reference its id in a ticket's `in` list. For example, a
 hypothetical product covering London zones 1 and 2 would use
 
 ```ts
@@ -180,7 +186,7 @@ Collect uses the accepted base files after all downloads finish. A station on a 
 when any of its zones matches. Buses stay separate. A missing zone holds the previous result for
 review. Do not use this for restrictions on lines, operators, time or modes. Check those against
 the operator and leave out products that a stop list would misrepresent. Add positive and negative
-reference stops in `test/public.test.ts` once a new ticket has been collected.
+reference stops in `test/known/`, from what the operator publishes and not from the collected files.
 
 **British rovers and rangers** are entries in `src/sources/britishRovers.ts`. National Rail's page has
 the stations, but many that opened lately are missing, and a few are wrong. So compare the list with
@@ -214,6 +220,24 @@ links them all. Some want to be named in a certain way:
   their positions from TfL. Some new stations are placed by Wikidata (CC0).
 - Rome: Roma Servizi per la Mobilità, CC BY-SA, and so are the stops of Rome here.
 - Berlin (VBB), Helsinki (HSL), Prague (PID), Styria, Auckland, Montréal (ARTM): CC BY 4.0.
+- Germany: [gtfs.de](https://gtfs.de/) (CC BY 4.0), NAH.SH (CC BY 4.0), VRR (CC BY). States and districts:
+  © BKG 2026, dl-de/by-2-0, VG250.
+- Austria: ÖBB-Personenverkehr AG, CC BY 4.0.
+- France: under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/), and so are the stops taken
+  from them here: SNCF, Tisséo, STAR, TaM, M réso, Irigo, LiA, Yélo and the outlines of departments. The other
+  networks and Chemins de fer de la Corse: Licence Ouverte 2.0.
+- Belgium: SNCB-NMBS, De Lijn, LETEC and STIB-MIVB, CC BY 4.0. "Source: [operator] – Open Data – [the day in
+  "Updated"]".
+- Ireland: National Transport Authority, CC BY 4.0. Netherlands: NDOV Loket by OVapi (CC0), Kadaster.
+- Luxembourg: Administration des transports publics, CC BY 4.0.
+- Denmark: Rejseplanen, CC BY 4.0. Finland: Föli, Waltti, CC BY 4.0. Iceland: based on data from ASHB.
+  Vilnius: [Susisiekimo paslaugos](https://www.vilniustransport.lt/).
+- Italy: openpolis (outlines of towns), Regione Lombardia and Trenord, CC BY 4.0. Spain: Renfe, CC BY 4.0.
+- Hungary: BKK Zrt., CC BY 4.0. Greece: Growthfund (OASA), CC BY 4.0. Poland: ZTM (GZM), Gdańsk, CC BY 4.0.
+- Northern Ireland: Translink, by OpenDataNI, Open Government Licence v3.0. Jersey: Open Government
+  Licence – Jersey v1.0.
+- Lists kept by hand: where each is from is in `sources` of its file in `manual/`. Most positions there are
+  from Wikidata (CC0).
 
 Zones were taken out of the original data, joined into stations, and filled in where some were
 missing. None of the operators has anything to do with this.
