@@ -30,9 +30,73 @@ Draßburg|16.49469|47.74783
 Baumgarten-Schattendorf|16.51787|47.72778
 `);
 
-/** In the core zone of Linz. */
+/** Kirnberg, Rufling and Schurrerprambach are missing. */
 export const LINZER_LOKALBAHN = placesOf(`
 Linz Untergaumberg|14.28017|48.28014
+Leonding Lokalbahn|14.25457|48.27449
+Leonding Straßfeld|14.24579|48.27464
+Bergham|14.23987|48.27394
+Bergham Am Dürrweg|14.23115|48.2741
+Dörnbach-Hitzing|14.20122|48.27127
+Thurnharting|14.18531|48.26912
+Kirchberg-Thürnau|14.16596|48.27507
+Straßham-Schönering|14.14791|48.28368
+Straßham Wehrgasse|14.14393|48.28892
+Alkoven|14.11663|48.28817
+Alkoven Schule|14.1038|48.28634
+Straß-Emling|14.08178|48.28783
+Fraham|14.04015|48.28761
+Unterhillinglah|14.02843|48.29278
+Eferding Gewerbegebiet|14.0218|48.30208
+Eferding|14.01538|48.30263
+Sperneck|13.99378|48.2913
+Wackersbach|13.98006|48.29641
+Gstocket|13.9556|48.30628
+Gschnarret|13.93896|48.31164
+Prattsdorf-Dachsberg|13.92911|48.31511
+Prambachkirchen-Bad Weinberg|13.90129|48.31499
+Manzing-Prambach|13.88865|48.33181
+Hochscharten|13.85959|48.33395
+Waizenkirchen|13.8538|48.33079
+Willersdorf/Aschach|13.83212|48.32553
+Niederspaching|13.81014|48.323
+Itzling|13.79487|48.31295
+Stefansdorf|13.79078|48.30686
+Peuerbach|13.77052|48.33774
+Prambeckenhof|13.78198|48.29124
+Pötting im Hausruckkreis|13.76789|48.28517
+Oberaschach|13.75781|48.27902
+Straßhof/Aschach|13.75347|48.27742
+`);
+
+/** Vorchdorferbahn, Traunseetram and Atterseebahn. About nine stops in and near Gmunden are missing, and
+ * ten on the Atterseebahn. */
+export const STERN_HAFFERL = placesOf(`
+Stadl-Paura|13.88339|48.08426
+Bad Wimsbach-Neydharting|13.90331|48.06499
+Bad Wimsbach-Neydharting Steinfeld|13.90515|48.06173
+Au bei Bad Wimsbach|13.90708|48.04743
+Mittlere Au|13.91047|48.03868
+Blankenberg|13.90784|48.03307
+Waldl|13.9078|48.02759
+Kößlwang|13.9088|48.02298
+Feldham|13.91247|48.01459
+Vorchdorf Gewerbegebiet|13.91422|48.01013
+Vorchdorf Schule|13.9173|48.004
+Gmunden Seebahnhof|13.80553|47.9164
+Gmunden Schloss Weyer|13.81109|47.9154
+Gmunden Engelhof|13.81923|47.92319
+Gschwandt Schule|13.84803|47.93565
+Neuhub|13.86147|47.94105
+Karl z'Neuhub|13.87117|47.94449
+Eisengattern|13.88049|47.95255
+Kirchham|13.89885|47.9753
+Falkenohren|13.90365|47.98742
+Vorchdorf Schloss Eggenberg|13.91848|47.99415
+Vorchdorf-Eggenberg|13.92135|47.99745
+Walsberg|13.47278|47.95694
+St. Georgen im Attergau|13.48817|47.93725
+Attersee|13.53427|47.9143
 `);
 
 /** In Salzburg. */

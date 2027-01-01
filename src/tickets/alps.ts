@@ -5,11 +5,19 @@ const [AUSTRIA, SWITZERLAND] = ["Austria", "Switzerland"] as const;
 
 const LOCAL_TRAINS = "Local trains only, not Railjet, IC or Westbahn";
 const NO_BUSES = "Bus stops aren't included";
+const OOE_GAPS =
+  "Bus stops and about 25 small stations around Gmunden and the Attersee aren't included";
 const SALZBURG_GAPS = "Bus stops and 17 request stops of the Pinzgauer Lokalbahn aren't included";
 const TYROL_GAPS = "Bus stops and nine small stations in the Zillertal aren't included";
 const SEASONAL = "Some mountain railways, ships and buses across passes only run in summer";
 
 const austria: readonly Ticket[] = [
+  {
+    ...{ id: "klimaticket-oe", name: "KlimaTicket Ö", region: AUSTRIA, in: ["klimaticket-oe"] },
+    ...{ also: ["Klimaticket Österreich", "Climate Ticket", "KTÖ"], isNationwide: true },
+    note: "Bus stops and about 50 small stations of local railways aren't included",
+    url: "https://www.klimaticket.at/agb/klimaticket-oe/",
+  },
   {
     ...{ id: "einfach-raus-ticket", name: "Einfach-Raus-Ticket", region: AUSTRIA },
     ...{ in: ["einfach-raus-ticket"], isNationwide: true },
@@ -49,6 +57,12 @@ const austria: readonly Ticket[] = [
     also: ["Vienna", "24 Stunden Wien", "Jahreskarte Wien", "Wiener Linien"],
     note: "Some stops of regional buses at the border aren't included",
     url: "https://www.wienerlinien.at/tickets/kernzone-wien",
+  },
+  {
+    ...{ id: "klimaticket-ooe", name: "KlimaTicket OÖ Gesamt", region: AUSTRIA },
+    ...{ in: ["oberoesterreich"], also: ["Oberösterreich", "Upper Austria", "OÖVV"] },
+    note: `${OOE_GAPS}, nor stations beyond the state border, though it may be valid as far as some, such as Passau`,
+    url: "https://www.ooevv.at/de/tickets-preise/klimaticket.html",
   },
   {
     ...{ id: "klimaticket-salzburg", name: "KlimaTicket Salzburg", region: AUSTRIA },

@@ -32,7 +32,7 @@ const PRIVATE: Station[] = (
   [
     [LOWER_AUSTRIA, "rail", own.WAIDHOFEN],
     [BURGENLAND, "rail", own.RAABERBAHN],
-    [UPPER_AUSTRIA, "rail", own.LINZER_LOKALBAHN],
+    [UPPER_AUSTRIA, "rail", [...own.LINZER_LOKALBAHN, ...own.STERN_HAFFERL]],
     [UPPER_AUSTRIA, "suburban", own.SALZBURGER_LOKALBAHN_NORD],
     [SALZBURG, "suburban", own.SALZBURGER_LOKALBAHN],
     [SALZBURG, "rail", own.PINZGAUER_LOKALBAHN],
@@ -72,6 +72,16 @@ const VOR_BORDER = [
 
 /** Stations that tickets are also valid at, beyond their state or abroad. */
 const BEYOND = {
+  /**
+   * Shared by two railways, as annex 1 of the conditions has them, and on the way to them. Freilassing
+   * is in those of Salzburg (2.1 and annex 7), which say that this ticket is valid in the same area.
+   */
+  austria: [
+    ...["Buchs Bahnhof", "Schaan Bahnhof", "Schaan Forst Hilti Bahnhof", "Nendeln Bahnhof"],
+    ...["St.Margrethen Bahnhof", "Lindau-Reutin", "Passau Hauptbahnhof", "Simbach (Inn)"],
+    ...["Tarvisio Boscoverde", "San Candido, Stazione di San Candido"],
+    ...["Brennero, Stazione di Brennero", "Sopron", "Freilassing", "Freilassing-Hofham"],
+  ],
   vor: VOR_BORDER,
   /** The weekend tickets are also valid on the railway to Linz, but only as far as Enns. */
   vorWeekend: [...VOR_BORDER, "Enns Bahnhof"],
@@ -126,6 +136,11 @@ interface Ticket extends Pick<Network, "id" | "name" | "modes"> {
 /** Where tickets for a whole state are valid. */
 const TICKETS: readonly Ticket[] = [
   {
+    ...{ id: "klimaticket-oe", name: "KlimaTicket Ö", also: BEYOND.austria },
+    states: ["at:"],
+    modes: ["rail", "suburban", "metro", "tram"],
+  },
+  {
     ...{ id: "noe-burgenland", name: "Niederösterreich, Burgenland", modes: RAIL_AND_TRAM },
     states: [LOWER_AUSTRIA, BURGENLAND],
   },
@@ -144,6 +159,7 @@ const TICKETS: readonly Ticket[] = [
     ...{ id: "vor-kernzonengrenze", name: "VOR, Kernzonengrenze Wien", modes: RAIL, states: [] },
     also: BEYOND.vorVienna,
   },
+  { id: "oberoesterreich", name: "Oberösterreich", modes: RAIL_AND_TRAM, states: [UPPER_AUSTRIA] },
   {
     ...{ id: "salzburg-land", name: "Salzburg", modes: RAIL, states: [SALZBURG] },
     also: BEYOND.salzburg,
