@@ -80,8 +80,11 @@ const CITY_BUSES: Record<string, [name: string, lines: RegExp]> = {
   ],
   // Those of City Direct (410 to 412) have other tickets: https://about.leapcard.ie/galway
   "galway-city-bus": ["Galway city buses", /^40[1-9]$/],
-  "limerick-city-bus": ["Limerick city buses", /^(30[1-6]|304A|305A|310)$/i],
-  "waterford-city-bus": ["Waterford city buses", /^W[1-5]$/],
+  // All that Bus Éireann calls its city services: https://www.buseireann.ie/routes-pages/limerick-city-services
+  "limerick-city-bus": ["Limerick city buses", /^(30[1-6]|304A|305A|31[03])$/i],
+  // The Red Zone goes as far as Tramore:
+  // https://www.taxsaver.ie/en-ie/ticket-types/bus-eireann-point-to-point/monthly-waterford-city
+  "waterford-city-bus": ["Waterford city buses", /^(W[1-5]|360A?)$/i],
 };
 
 export const irishCities: Source = {
