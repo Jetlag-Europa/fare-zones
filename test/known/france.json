@@ -1,0 +1,582 @@
+{
+  "tickets": {
+    "navigo-jour": {
+      "valid": [
+        "Châtelet: metro",
+        "Versailles Chantiers: rail",
+        "Provins: rail",
+        "Marne-la-Vallée - Chessy: rail"
+      ],
+      "invalid": ["Chartres: rail"]
+    },
+    "navigo-semaine": {
+      "valid": [
+        "Châtelet: metro",
+        "Aéroport Charles de Gaulle 1 (Terminal 3): rail",
+        "Aéroport d'Orly: metro",
+        "Provins: rail"
+      ],
+      "invalid": ["Chartres: rail"]
+    },
+    "navigo-semaine-2-3": {
+      "valid": [
+        "Château de Vincennes: metro",
+        "Antony: rail",
+        "Noisy-le-Sec: rail",
+        "Nanterre - Ville: rail"
+      ],
+      "invalid": [
+        "Charles de Gaulle - Étoile: metro",
+        "Versailles Chantiers: rail",
+        "Provins: rail"
+      ]
+    },
+    "navigo-semaine-3-4": {
+      "valid": ["Antony: rail", "Versailles Chantiers: rail", "Orly Ville: rail"],
+      "invalid": ["Château de Vincennes: metro", "Provins: rail"]
+    },
+    "navigo-semaine-4-5": {
+      "valid": [
+        "Versailles Chantiers: rail",
+        "Provins: rail",
+        "Aéroport Charles de Gaulle 1 (Terminal 3): rail"
+      ],
+      "invalid": ["Antony: rail", "Charles de Gaulle - Étoile: metro"]
+    },
+    "paris-visite": {
+      "valid": [
+        "Châtelet: metro",
+        "Aéroport Charles de Gaulle 2 (Terminal 2): rail",
+        "Aéroport d'Orly: metro"
+      ],
+      "invalid": ["Chartres: rail"]
+    },
+    "pass-breizhgo": {
+      "valid": [
+        "Brest: rail",
+        "Quimper: rail",
+        "Rennes: rail",
+        "Redon: rail",
+        "Vitré: rail",
+        "Saint-Malo: rail",
+        "Paimpol: rail"
+      ],
+      "invalid": [
+        "Nantes: rail",
+        "Laval: rail",
+        "Pontorson - Mont-Saint-Michel: rail",
+        "Châteaubriant: rail",
+        "Massérac: rail"
+      ]
+    },
+    "pass-normandie-decouverte": {
+      "valid": [
+        "Caen: rail",
+        "Cherbourg: rail",
+        "Le Havre: rail",
+        "Le Tréport - Mers-les-Bains: rail",
+        "Vernon - Giverny: rail",
+        "Alençon: rail",
+        "Pontorson - Mont-Saint-Michel: rail"
+      ],
+      "invalid": [
+        "Paris Saint-Lazare: rail",
+        "Le Mans: rail",
+        "Dreux: rail",
+        "Abancourt: rail",
+        "Dol-de-Bretagne: rail",
+        "Nogent-le-Rotrou: rail"
+      ]
+    },
+    "pass-remi-decouverte": {
+      "valid": [
+        "Orléans: rail",
+        "Tours: rail",
+        "Bourges: rail",
+        "Chartres: rail",
+        "Dreux: rail",
+        "Nogent-le-Rotrou: rail",
+        "Montargis: rail",
+        "Argenton-sur-Creuse: rail"
+      ],
+      "invalid": [
+        "Paris Austerlitz: rail",
+        "Rambouillet: rail",
+        "Nevers: rail",
+        "Le Mans: rail",
+        "Saumur: rail",
+        "Poitiers: rail"
+      ]
+    },
+    "aleop-multi": {
+      "valid": [
+        "Nantes: rail",
+        "Le Mans: rail",
+        "Redon: rail",
+        "Vitré: rail",
+        "Alençon: rail",
+        "Nogent-le-Rotrou: rail",
+        "La Rochelle: rail",
+        "Bressuire: rail",
+        "Thouars: rail",
+        "Saumur: rail",
+        "Les Sables-d'Olonne: rail"
+      ],
+      "invalid": [
+        "Rennes: rail",
+        "Tours: rail",
+        "Niort: rail",
+        "Chartres: rail",
+        "Poitiers: rail",
+        "Aytré Plage: rail"
+      ]
+    },
+    "pass-groupe-week-end": {
+      "valid": [
+        "Strasbourg: rail",
+        "Reims: rail",
+        "Metz: rail",
+        "Nancy: rail",
+        "Troyes: rail",
+        "Givet: rail",
+        "Paris Est: rail",
+        "Wissembourg: rail",
+        "Lauterbourg: rail"
+      ],
+      "invalid": [
+        "Basel SBB: rail",
+        "Luxembourg: rail",
+        "Sarrebruck: rail",
+        "Kehl: rail",
+        "Belfort-Ville: rail",
+        "Laon: rail"
+      ]
+    },
+    "alsa-plus": {
+      "valid": [
+        "Strasbourg: rail",
+        "Mulhouse: rail",
+        "Colmar: rail",
+        "Saint-Louis: rail",
+        "Wissembourg: rail",
+        "Lauterbourg: rail",
+        "Saales: rail",
+        "Kruth: rail",
+        "Kehl Rathaus: tram",
+        "Homme de Fer: tram",
+        "Porte Jeune: tram"
+      ],
+      "invalid": [
+        "Kehl: rail",
+        "Basel SBB: rail",
+        "Sarrebourg: rail",
+        "Belfort-Ville: rail",
+        "Saint-Dié-des-Vosges: rail"
+      ]
+    },
+    "alsa-plus-bas-rhin": {
+      "valid": [
+        "Strasbourg: rail",
+        "Sélestat: rail",
+        "Haguenau: rail",
+        "Wissembourg: rail",
+        "Saverne: rail",
+        "Homme de Fer: tram"
+      ],
+      "invalid": ["Colmar: rail", "Kehl: rail", "Sarrebourg: rail", "Porte Jeune: tram"]
+    },
+    "alsa-plus-haut-rhin": {
+      "valid": [
+        "Colmar: rail",
+        "Mulhouse: rail",
+        "Saint-Louis: rail",
+        "Kruth: rail",
+        "Thann: rail",
+        "Porte Jeune: tram"
+      ],
+      "invalid": ["Sélestat: rail", "Basel SBB: rail", "Belfort-Ville: rail", "Homme de Fer: tram"]
+    },
+    "alsa-plus-strasbourg": {
+      "valid": [
+        "Strasbourg: rail",
+        "Vendenheim: rail",
+        "La Wantzenau: rail",
+        "Entzheim Aéroport: rail",
+        "Fegersheim - Lipsheim: rail",
+        "Geispolsheim: rail",
+        "Hoenheim Tram: rail",
+        "Krimmeri Meinau: rail",
+        "Homme de Fer: tram"
+      ],
+      "invalid": [
+        "Kehl: rail",
+        "Brumath: rail",
+        "Limersheim: rail",
+        "Duppigheim: rail",
+        "Kilstett: rail"
+      ]
+    },
+    "alsa-plus-mulhouse": {
+      "valid": [
+        "Mulhouse: rail",
+        "Lutterbach: rail",
+        "Rixheim: rail",
+        "Zillisheim: rail",
+        "Habsheim: rail",
+        "Porte Jeune: tram",
+        "Graffenwald: tram"
+      ],
+      "invalid": [
+        "Cernay: rail",
+        "Thann: rail",
+        "Altkirch: rail",
+        "Sierentz: rail",
+        "Merxheim: rail",
+        "THANN CENTRE: tram"
+      ]
+    },
+    "zou-alpes-maritimes": {
+      "valid": [
+        "Nice-Ville: rail",
+        "Cannes: rail",
+        "Grasse: rail",
+        "Menton Garavan: rail",
+        "Tende: rail",
+        "Théoule-sur-Mer: rail"
+      ],
+      "invalid": ["Saint-Raphaël Valescure: rail", "VENTIMIGLIA: rail", "Monaco-Monte-Carlo: rail"]
+    },
+    "zou-bouches-du-rhone": {
+      "valid": [
+        "Marseille Saint-Charles: rail",
+        "Arles: rail",
+        "Aix-en-Provence: rail",
+        "Miramas: rail",
+        "Tarascon-sur-Rhône: rail"
+      ],
+      "invalid": [
+        "Avignon Centre: rail",
+        "Saint-Cyr Les Lecques - La Cadière: rail",
+        "Pertuis: rail",
+        "Beaucaire: rail"
+      ]
+    },
+    "zou-var": {
+      "valid": [
+        "Toulon: rail",
+        "Hyères: rail",
+        "Les Arcs - Draguignan: rail",
+        "Saint-Cyr Les Lecques - La Cadière: rail"
+      ],
+      "invalid": ["Cannes: rail", "Théoule-sur-Mer: rail", "La Ciotat-Ceyreste: rail"]
+    },
+    "zou-vaucluse": {
+      "valid": [
+        "Avignon Centre: rail",
+        "Avignon TGV: rail",
+        "Orange: rail",
+        "Carpentras: rail",
+        "Pertuis: rail",
+        "Bollène la Croisière: rail"
+      ],
+      "invalid": ["Tarascon-sur-Rhône: rail", "Pierrelatte: rail", "Meyrargues: rail"]
+    },
+    "zou-alpes-du-sud": {
+      "valid": [
+        "Gap: rail",
+        "Briançon: rail",
+        "Sisteron: rail",
+        "Manosque - Gréoux-les-Bains: rail"
+      ],
+      "invalid": ["Meyrargues: rail", "Lus-la-Croix-Haute: rail", "Die: rail"]
+    },
+    "zou-cote-d-azur": {
+      "valid": [
+        "Nice-Ville: rail",
+        "Toulon: rail",
+        "Les Arcs - Draguignan: rail",
+        "Menton Garavan: rail"
+      ],
+      "invalid": ["La Ciotat-Ceyreste: rail", "VENTIMIGLIA: rail"]
+    },
+    "zou-provence": {
+      "valid": [
+        "Marseille Saint-Charles: rail",
+        "Toulon: rail",
+        "Briançon: rail",
+        "Avignon Centre: rail",
+        "Saint-Raphaël Valescure: rail"
+      ],
+      "invalid": ["Théoule-sur-Mer: rail", "Nice-Ville: rail", "Beaucaire: rail"]
+    },
+    "zou-regional": {
+      "valid": [
+        "Nice-Ville: rail",
+        "Marseille Saint-Charles: rail",
+        "Briançon: rail",
+        "Avignon Centre: rail",
+        "Tarascon-sur-Rhône: rail"
+      ],
+      "invalid": [
+        "VENTIMIGLIA: rail",
+        "Beaucaire: rail",
+        "Lus-la-Croix-Haute: rail",
+        "Pierrelatte: rail"
+      ]
+    },
+    "pass-sudazur-explore": {
+      "valid": [
+        "Théoule-sur-Mer: rail",
+        "Menton Garavan: rail",
+        "Grasse: rail",
+        "Tende: rail",
+        "Monaco-Monte-Carlo: rail",
+        "Puget-Théniers - Gare: rail",
+        "Jean Médecin: tram"
+      ],
+      "invalid": ["VENTIMIGLIA: rail", "Saint-Raphaël Valescure: rail", "Entrevaux - Gare: rail"]
+    },
+    "pass-integral": {
+      "valid": [
+        "Marseille Saint-Charles: rail",
+        "La Barasse: rail",
+        "Aix-en-Provence: rail",
+        "Pertuis: rail",
+        "Miramas: rail",
+        "La Ciotat-Ceyreste: rail",
+        "Salon: rail",
+        "Vieux-Port: metro",
+        "Ile d'If: ferry",
+        "Mairie: ferry"
+      ],
+      "invalid": [
+        "Arles: rail",
+        "Tarascon-sur-Rhône: rail",
+        "Saint-Cyr Les Lecques - La Cadière: rail",
+        "Orgon: rail",
+        "Saint-Martin-de-Crau: rail"
+      ]
+    },
+    "pass-liberta": {
+      "valid": [
+        "Bastia: rail",
+        "Aiacciu: rail",
+        "Calvi: rail",
+        "Corti: rail",
+        "L'ISULA ROSSA: rail",
+        "Vizzavona: rail"
+      ],
+      "invalid": ["Ajaccio C2501: rail"]
+    }
+  },
+  "networks": {
+    "tisseo": {
+      "Jean Jaurès: metro": ["1"],
+      "Arènes: tram": ["1"],
+      "Université Paul Sabatier: cable": ["1"],
+      "Saint-Cyprien Arènes: rail": ["1"],
+      "Lardenne: rail": ["1"],
+      "Colomiers: rail": ["1"],
+      "Toulouse Matabiau: rail": [],
+      "Pibrac: rail": [],
+      "Colomiers Lycée International: rail": [],
+      "Portet Saint-Simon: rail": []
+    },
+    "tbm": {
+      "Quinconces: tram": ["1"],
+      "Stalingrad (Parlier): ferry": ["1"],
+      "Bordeaux Saint-Jean: rail": [],
+      "Pessac: rail": []
+    },
+    "naolib": {
+      "Commerce: tram": ["1"],
+      "Trentemoult Sablières: ferry": ["1"],
+      "Nantes: rail": ["1"],
+      "Vertou: rail": ["1"],
+      "Mauves-sur-Loire: rail": ["1"],
+      "Couëron: rail": ["1"],
+      "Bouaye: rail": ["1"],
+      "Babinière: rail": ["1"],
+      "La Chapelle - Aulnay: rail": ["1"],
+      "Rezé Pont-Rousseau: rail": ["1"],
+      "Sucé-sur-Erdre: rail": [],
+      "Le Cellier: rail": [],
+      "Cordemais: rail": [],
+      "La Haie-Fouassière: rail": [],
+      "Port-Saint-Père - Saint-Mars: rail": []
+    },
+    "ilevia": {
+      "Wazemmes: metro": ["1"],
+      "Botanique: tram": ["1"],
+      "Lille Flandres: rail": ["1"],
+      "Tourcoing: rail": ["1"],
+      "Armentières: rail": ["1"],
+      "Baisieux: rail": ["1"],
+      "Don - Sainghin: rail": ["1"],
+      "Seclin: rail": ["1"],
+      "Mouscron: rail": [],
+      "Tournai: rail": [],
+      "Douai: rail": [],
+      "Lens: rail": [],
+      "Bailleul: rail": [],
+      "Phalempin: rail": [],
+      "Ostricourt: rail": []
+    },
+    "rtm": {
+      "Vieux-Port: metro": ["1"],
+      "Castellane: metro": ["1"],
+      "Canebière Capucins: tram": ["1"],
+      "Gare de L'Estaque: bus": ["1"],
+      "Mairie: ferry": [],
+      "Marseille Saint-Charles: rail": []
+    },
+    "lignes-d-azur": {
+      "Jean Médecin: tram": ["1"],
+      "Nice - Gare des Chemins de fer de Provence: rail": ["1"],
+      "Le Chaudan: rail": ["1"],
+      "Nice-Ville: rail": [],
+      "Malaussene-Massoins: rail": []
+    },
+    "star-rennes": {
+      "Cesson - Viasilva: metro": ["1"],
+      "Villejean-Université: metro": ["1"],
+      "Triangle: metro": ["1"],
+      "Rennes: rail": [],
+      "Bruz: rail": []
+    },
+    "tam-montpellier": {
+      "Agropolis: tram": ["1"],
+      "Albert 1er - Saint-Charles: tram": ["1"],
+      "Montpellier Saint-Roch: rail": []
+    },
+    "m-reso": {
+      "Échirolles, Marie Curie: tram": ["1"],
+      "Fontaine, Charles Michels: tram": ["1"],
+      "Grenoble: rail": ["1"],
+      "Grenoble Universités - Gières: rail": ["1"],
+      "Saint-Égrève Saint-Robert: rail": ["1"],
+      "Vif: rail": ["1"],
+      "Saint-Georges-de-Commiers: rail": ["1"],
+      "Jarrie - Vizille: rail": ["1"],
+      "Voiron: rail": [],
+      "Brignoud: rail": [],
+      "Moirans: rail": [],
+      "Voreppe: rail": []
+    },
+    "cts-strasbourg": {
+      "Homme de Fer: tram": ["1"],
+      "Kehl Rathaus: tram": ["1"],
+      "Baggersee: tram": ["1"],
+      "Strasbourg: rail": [],
+      "Kehl: rail": []
+    },
+    "astuce": {
+      "Boulingrin: metro": ["1"],
+      "Georges Braque: metro": ["1"],
+      "Ponton Ile Lacroix: ferry": ["1"],
+      "Rouen Rive Droite: rail": []
+    },
+    "t2c": {
+      "Clermont-Ferrand Champratel: tram": ["1"],
+      "Aubière UCA - Campus Cézeaux: tram": ["1"],
+      "Clermont-Ferrand: rail": []
+    },
+    "divia": { "DIJON Gare: tram": ["1"], "CHENÔVE Centre: tram": ["1"], "Dijon: rail": [] },
+    "fil-bleu": {
+      "Tours: rail": ["1"],
+      "Saint-Pierre-des-Corps: rail": ["1"],
+      "Druye: rail": ["1"],
+      "Notre-Dame-d'Oé: rail": ["1"],
+      "La Membrolle-sur-Choisille: rail": ["1"],
+      "Ballan: rail": ["1"],
+      "Savonnières: rail": ["1"],
+      "Montlouis: rail": [],
+      "Monts: rail": [],
+      "Azay-le-Rideau: rail": [],
+      "Amboise: rail": [],
+      "Monnaie: rail": []
+    },
+    "tao-orleans": {
+      "Orléans: rail": ["1"],
+      "Les Aubrais: rail": ["1"],
+      "La Chapelle-Saint-Mesmin: rail": ["1"],
+      "Saint-Cyr-en-Val: rail": ["1"],
+      "Chaingy Fourneaux Plage: rail": [],
+      "Cercottes: rail": [],
+      "La Ferté-Saint-Aubin: rail": []
+    },
+    "irigo": {
+      "Berges de Maine: tram": ["1"],
+      "Élysée: tram": ["1"],
+      "Angers Saint-Laud: rail": []
+    },
+    "setram": {
+      "Le Mans: rail": ["1"],
+      "Le Mans Hôpital-Université: rail": ["1"],
+      "Arnage: rail": ["1"],
+      "Champagné: rail": ["1"],
+      "Laigné - Saint-Gervais: rail": [],
+      "La Guierche: rail": [],
+      "Voivres: rail": [],
+      "Saint-Mars-la-Brière: rail": []
+    },
+    "bibus": {
+      "Ateliers: cable": ["1"],
+      "Fort Montbarey: tram": ["1"],
+      "Brest: rail": [],
+      "Kerhuon: rail": []
+    },
+    "twisto": {
+      "Caen: rail": ["1"],
+      "Bretteville - Norrey: rail": ["1"],
+      "Frénouville - Cagny: rail": [],
+      "Audrieu: rail": [],
+      "Bayeux: rail": []
+    },
+    "lia-le-havre": {
+      "La Plage: tram": ["1"],
+      "Lycée C. Monet: cable": ["1"],
+      "Le Havre: rail": [],
+      "Harfleur: rail": []
+    },
+    "ginko": { "Chalezeule - Marnières: tram": ["1"], "Besançon Viotte: rail": [] },
+    "solea": {
+      "Porte Jeune: tram": ["1"],
+      "Graffenwald: tram": ["1"],
+      "Châtaignier: tram": ["1"],
+      "Gare de Thann: tram": [],
+      "Saint-Jacques: tram": [],
+      "Mulhouse: rail": []
+    },
+    "grand-reims": { "COMEDIE: tram": ["1"], "HOPITAL DEBRE: tram": ["1"], "Reims: rail": [] },
+    "transvilles": {
+      "VALENCIENNES GARE: tram": ["1"],
+      "CAMPUS MONT HOUY: tram": ["1"],
+      "Valenciennes: rail": []
+    },
+    "orizo": { "St Roch: tram": ["1"], "St Chamand: tram": ["1"], "Avignon Centre: rail": [] },
+    "mistral-toulon": {
+      "Ponton Toulon: ferry": ["1"],
+      "Ponton Seyne: ferry": ["1"],
+      "Ponton St Mandrier: ferry": ["1"],
+      "Toulon: rail": []
+    },
+    "yelo": {
+      "Embarcadère Vieux-Port: ferry": ["1"],
+      "La Rochelle: rail": ["1"],
+      "La Rochelle Porte Dauphine: rail": ["1"],
+      "Aytré Plage: rail": ["1"],
+      "Angoulins sur Mer: rail": ["1"],
+      "Châtelaillon: rail": ["1"],
+      "La Jarrie: rail": ["1"],
+      "Saint-Laurent-de-la-Prée - Fouras: rail": [],
+      "Aigrefeuille Le Thou: rail": [],
+      "Embarcadère des Minimes: ferry": []
+    },
+    "izilo": { "Quai des Indes: ferry": ["1"], "Embarcadère: ferry": ["1"], "Lorient: rail": [] },
+    "stan-nancy": { "Gare de Nancy: bus": ["1"], "Nancy: rail": [] },
+    "le-met": { "GARE DE WOIPPY: bus": ["1"], "Metz: rail": [] },
+    "ametis": { "Gare du Nord quai A: bus": ["1"], "Amiens: rail": [] },
+    "tango-nimes": { "GARE FEUCHERES: bus": ["1"], "Nîmes Centre: rail": [] }
+  }
+}
