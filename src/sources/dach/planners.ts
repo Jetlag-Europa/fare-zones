@@ -211,10 +211,10 @@ const lowerSaxony = planner({
       zones: letters("ABC"),
     },
     { id: "vrb", name: "VRB", zonesOf: zonesBy("bs", (code) => code), zones: lists.VRB },
-    // 999 isn't on the map.
+    // Between two stops in one of the grey zones on its map, other tickets are valid. 999 isn't there.
     {
       ...{ id: "rosa", name: "ROSA (Hildesheim)" },
-      zonesOf: zonesBy("hi", (code) => (code === "999" ? undefined : code)),
+      zonesOf: zonesBy("hi", (code) => (/^9(?!2[0-2])/.test(code) ? undefined : code)),
       // Of the trains only those through the valley of the Lamme.
       isFor: (mode, { name }) => mode === "bus" || (mode === "rail" && LAMMETAL.test(name)),
     },

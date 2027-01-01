@@ -493,7 +493,9 @@
       "Banteln Bahnhof: bus": ["220", "222"],
       "Barnten/Bahnhof: bus": ["130", "150"],
       "Sarstedt Bahnhof: bus": ["130"],
-      "Algermissen Bahnhof: bus": ["120"]
+      "Algermissen Bahnhof: bus": ["120"],
+      "Seesen, Bahnhof: bus": [],
+      "Delligsen Bürgerpark: bus": ["921"]
     },
     "oeffis": {
       "Hameln, Bahnhof: bus": ["hm"],
