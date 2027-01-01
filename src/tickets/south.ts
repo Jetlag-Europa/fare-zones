@@ -1,11 +1,10 @@
 import type { Derived } from "../derived.ts";
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const ITALY = "Italy";
 const SPAIN = "Spain";
 const PORTUGAL = "Portugal";
-
-const NO_BUSES = "Bus stops aren't included";
 
 /** Of southern Europe. What was compared and what was left out is in docs/coverage/south.md. */
 export const southTickets: readonly Ticket[] = [

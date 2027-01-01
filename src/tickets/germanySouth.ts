@@ -125,7 +125,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "ostalbmobil", name: "OstalbMobil TagesTicket", region: GERMANY, in: ["ostalbmobil"] },
     also: ["Ostalbkreis", "Aalen", "Schwäbisch Gmünd"],
-    note: "From 9:00 on working days. Regional trains only, not IC",
+    note: "Valid from 9:00 on weekdays. Regional trains only, not IC",
     url: "https://www.ostalbmobil.de/tagesticket/",
   },
   {
@@ -184,7 +184,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "vgf", name: "vgf Tageskarte", region: GERMANY, in: ["vgf"] },
     also: ["Freudenstadt", "Horb"],
-    note: "From 9:00 on working days. Not valid in shared taxis",
+    note: "Valid from 9:00 on weekdays. Not valid in shared taxis",
     url: "https://www.vgf-info.de/aktuelles/fahrschein/tageskarte",
   },
   {
@@ -208,7 +208,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "rvv", name: "RVV Tages-Ticket, all zones", region: GERMANY, in: ["rvv"] },
     also: ["Regensburg"],
-    note: "From 9:00 on working days. At its edges only for trips that go further in, such as from Neumarkt or Cham",
+    note: "Valid from 9:00 on weekdays. At its edges only for trips that go further in, such as from Neumarkt or Cham",
     url: "https://www.rvv.de/tages-ticket",
   },
   {
@@ -241,7 +241,7 @@ export const germanySouthTickets: readonly Ticket[] = [
       in: ["bayerwald-ticket"],
     },
     also: ["BWTT", "Bayerischer Wald", "Bavarian Forest"],
-    note: "From 8:00 on working days. Also valid on bus 58 to Bogen",
+    note: "Valid from 8:00 on weekdays. Also valid on bus 58 to Bogen",
     url: "https://www.bayerwald-ticket.com/guti-und-bayerwald-tagesticket/",
   },
 ];

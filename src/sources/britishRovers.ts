@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { fetchText, TemporaryOutage } from "../fetch.ts";
+import { NO_BUSES } from "../tickets/notes.ts";
 import type { Network, Source, Stop, Ticket } from "../types.ts";
 import { type StopPoint, stopPoints } from "./london.ts";
 
@@ -21,8 +22,6 @@ const PAGES =
 const SCOTRAIL = "ScotRail trains only";
 const SOUTHEASTERN = "Southeastern trains only";
 const TFW = "Transport for Wales trains only";
-/** For tickets that some buses take, too. */
-const NO_BUSES = "Bus stops aren't included";
 
 // The pages are seldom updated: most are missing the stations that opened in the last ten years.
 // These lines are on several tickets.
