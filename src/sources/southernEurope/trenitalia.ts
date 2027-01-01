@@ -22,7 +22,7 @@ async function* unpacked(file: Buffer): AsyncGenerator<string> {
 const nameOf = (xml: string) => (textOf(xml, "Name") ?? "").replaceAll("\uFFFD", "");
 
 /** A stop, with the kinds of trains there: "REG", "RV", "FR", and "BUS". */
-export interface TrenitaliaStop extends Omit<Platform, "modes"> {
+export interface TrenitaliaStop extends Omit<Platform, "modes" | "routes"> {
   lines: Set<string>;
 }
 
@@ -77,13 +77,13 @@ const trenitaliaStops = () => (all ??= collectStops());
 const REGIONAL = ["REG", "RV", "FL", "SFM", "MET", "EXP"];
 
 /** Stations where its regional trains stop. */
-export const regionalTrains = async (): Promise<Platform[]> =>
+export const regionalTrains = async (): Promise<Omit<Platform, "routes">[]> =>
   (await trenitaliaStops())
     .filter(({ lines }) => REGIONAL.some((line) => lines.has(line)))
     .map((stop) => ({ ...stop, modes: new Set<Mode>(["rail"]) }));
 
 /** Stops of all its trains and buses. */
-export const trenitalia = async (): Promise<Platform[]> =>
+export const trenitalia = async (): Promise<Omit<Platform, "routes">[]> =>
   (await trenitaliaStops()).map((stop) => ({
     ...stop,
     modes: new Set<Mode>([...stop.lines].map((line) => (line === "BUS" ? "bus" : "rail"))),

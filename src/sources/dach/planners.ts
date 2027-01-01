@@ -99,7 +99,8 @@ const munich = planner({
 const rhineRuhr = planner({
   ...{ id: "vrr", name: "VRR" },
   url: "https://www.vrr.de/tickets-tarife/tarifgebiete-regionen-preisstufen/",
-  planner: "https://efa.vrr.de/standard",
+  // VRR doesn't let programs ask its own. This one has the same zones, but lacks some bus stops in Hagen.
+  planner: "https://www.westfalenfahrplan.de/nwl-efa",
   around: [[[6.85, 51.45], 80]],
   networks: [
     {
