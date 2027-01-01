@@ -252,7 +252,8 @@ const ZONECARD: Table = {
     Gourock, Greenock Central, Greenock West, IBM (Greenock), Inverkip, Langbank, Largs,
     Port Glasgow, Wemyss Bay, West Kilbride, Whinhill, Woodhall`,
 };
-const SUBWAY: Table = {
+/** All of the Subway in Glasgow. */
+export const SUBWAY: Table = {
   "1": `Bridge Street, Buchanan Street, Cessnock, Cowcaddens, Govan, Hillhead, Ibrox, Kelvinbridge,
     Kelvinhall, Kinning Park, Partick, Shields Road, St Enoch, St Georges Cross, West Street`,
 };

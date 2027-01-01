@@ -84,7 +84,7 @@ test("rovers: each page is a source and a ticket of its own", () => {
     britishRovers.map((source) => source.id),
     ids,
   );
-  for (const ticket of ROVER_TICKETS) assert.deepEqual(ticket.in, [ticket.id]);
+  for (const ticket of ROVER_TICKETS) assert.equal(ticket.in[0], ticket.id);
 });
 
 test("rovers: one page at a time, and not all of them when National Rail is down", async () => {

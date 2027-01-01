@@ -4,6 +4,7 @@ import { alpsDerived, alpsTickets } from "./tickets/alps.ts";
 import { franceDerived, franceTickets } from "./tickets/france.ts";
 import { germanySouthTickets } from "./tickets/germanySouth.ts";
 import { ukLocalDerived, ukLocalTickets } from "./tickets/ukLocal.ts";
+import { ukRailTickets } from "./tickets/ukRail.ts";
 import type { Ticket } from "./types.ts";
 
 const SWITZERLAND = "Switzerland";
@@ -40,6 +41,7 @@ export const TICKETS: readonly Ticket[] = [
   ...franceTickets,
   ...germanySouthTickets,
   ...ukLocalTickets,
+  ...ukRailTickets,
 ];
 
 /** Extra datasets for tickets that cover only selected zones. Reference their ids in TICKETS. */
