@@ -111,6 +111,36 @@ test("lists tickets with the networks they are valid in", async () => {
   assert.equal((await read("tickets")).tickets[0].stations, 6);
 });
 
+test("a network that gets a well-known stop wrong keeps its files, and the others go on", async () => {
+  const tickets: Ticket[] = [
+    { id: "t", name: "T", region: "Somewhere", in: ["a", "b"], url: "https://example.org" },
+  ];
+  const known = [
+    { tickets: { t: { valid: ["Stop 1: rail"], invalid: ["Castle: rail"] } } },
+    { networks: { c: { "Stop 0: rail": ["1"] } } },
+  ];
+  const named = (id: string, name: string) =>
+    net(id, [...stopsIn(10).slice(2), { ...stopsIn(1)[0]!, name }]);
+  const first = [net("a", stopsIn(10)), named("b", "B"), net("c", stopsIn(10))];
+  const run = (networks: Network[], trust: string[] = []) =>
+    collect([source(() => networks)], dir, { today, tickets, known, trust });
+  assert.deepEqual(await run(first), []);
+  const second = [named("a", "Stop One"), named("b", "New"), named("c", "Zero")];
+  assert.deepEqual(await run(second), [
+    "A: well-known stops are wrong: no Stop 1: rail, which is on T",
+    'C: well-known stops are wrong: Stop 0: rail in zones "" instead of "1"',
+  ]);
+  assert.equal((await file("a")).stops.length, 10);
+  assert.ok((await file("b")).stops.some(([name]: [string]) => name === "New"));
+  // Somebody has to change the reference, not only trust the network. The other one can have the stop.
+  assert.match(
+    (await run([named("a", "Castle"), ...first.slice(1)], ["a"])).join(),
+    /Castle: rail/,
+  );
+  assert.deepEqual(await run([first[0]!, net("b", stopsIn(10)), first[2]!]), []);
+  assert.deepEqual(await run([named("a", "Stop One"), net("b", stopsIn(10)), first[2]!]), []);
+});
+
 test("a list kept by hand has the day it was checked, and a warning once that is long ago", async () => {
   const warnings: string[] = [];
   const byHand: Source = { ...source(() => [net("a", stopsIn(3))]), checked: "2026-12-01" };

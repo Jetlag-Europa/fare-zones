@@ -112,7 +112,8 @@ fails on its first outage. Dates are UTC calendar days in `status.json`. Failed 
 the dates and files alone. A successful collection resets the age even if the stops did not change.
 
 Temporary failures include DNS and connection errors, timeouts, HTTP 408, 425, 429 and 5xx, and
-rover requests skipped after repeated failures or a time limit. Other HTTP failures, certificate
+rover requests skipped after repeated failures or a time limit. After 25 minutes, Collect asks no more
+sources, and those left count as such, too. Other HTTP failures, certificate
 errors, parser errors and rejected changes are problems immediately. The workflow summary lists
 warnings and problems separately. Look in the Collect log for the method, host and path, attempt
 number, elapsed time, underlying error codes or HTTP response details. Request query strings
@@ -124,7 +125,8 @@ checks the generated files, indexes and a few known ticket boundaries with
 or main has moved, nothing is pushed. Review the log and rerun on the latest main.
 
 A change of source for an existing network needs the same review as a large change in coverage.
-Two writers for the same id always fail the run. A reference stop failure blocks the release too.
+Two writers for the same id always fail the run. A network that gets a stop of `test/known/` wrong keeps
+its last files, also when it is trusted, and the others go on.
 If a stop was renamed, check the operator, update its file in `test/known/` and rerun. Those of a
 network or ticket that was never collected are skipped.
 When the new spelling is only in the next release, allow both spellings during the transition.
@@ -138,6 +140,7 @@ The usual reasons include the following.
   **network ids** in Collect's optional input, separated by commas. Locally use
   `node src/main.ts --trust=zvv nova` to review a change to ZVV within Switzerland.
   This skips historical comparisons for those ids only. Invalid data still fails.
+- **"well-known stops are wrong"**: a stop was renamed, or the data is wrong. Check the operator first.
 - **"can't compare with"** means a previous file is missing or damaged. Restore the last
   good version from Git before rerunning. Trust does not bypass unreadable files.
 - **"96 stops with other zones than before"**: the operator has new zones. When their codes mean other

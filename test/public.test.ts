@@ -5,6 +5,7 @@ import { test } from "node:test";
 
 import { problemsOf } from "../src/check.ts";
 import { boundsOf, KINDS, readStatus } from "../src/files.ts";
+import { readKnown } from "../src/known.ts";
 import { type Bounds, type Mode, MODES, type Stop, type Zone } from "../src/types.ts";
 
 // What is in public/ right now, as apps get it. Collect runs this before it commits, so it must
@@ -170,20 +171,8 @@ test("nothing that was there in the last commit is gone", () => {
   assert.deepEqual(gone(before("v1/tickets.json").tickets, tickets), []);
 });
 
-/** Of a ticket or a network, each stop as "name: kind of transport". */
-interface Known {
-  tickets?: Record<string, { valid: string[]; invalid: string[] }>;
-  /** The zones of a stop, such as `{ "Letňany: metro": ["P"] }`. */
-  networks?: Record<string, Record<string, string[]>>;
-}
-
-// Well-known stations, borders and exceptions, by region. They are spelled as in the sources, or
-// those a ticket isn't valid at would never be found.
-const known: Known[] = await Promise.all(
-  (await readdir("test/known")).map(async (file) =>
-    JSON.parse(await readFile(`test/known/${file}`, "utf8")),
-  ),
-);
+// Collect already keeps a network back that gets one of these wrong.
+const known = readKnown();
 
 /**
  * One whose source was down the first time mustn't hold up all others. Collect says what it couldn't

@@ -9,7 +9,9 @@ import {
   readZones,
   writeIndex,
   writeNetwork,
+  writtenOf,
 } from "./files.ts";
+import { type Known, wrongPlaces } from "./known.ts";
 import type { Listed, Network, Source, Ticket } from "./types.ts";
 
 interface Options {
@@ -19,6 +21,8 @@ interface Options {
   warn?: (warning: string) => void;
   tickets?: readonly Ticket[];
   derived?: readonly Derived[];
+  /** Stops that a network has to have right. */
+  known?: readonly Known[];
   /** No source is asked any more after that. */
   longestMs?: number;
 }
@@ -49,6 +53,7 @@ export async function collect(
     today = new Date().toISOString().slice(0, 10),
     tickets = [],
     derived = [],
+    known = [],
     longestMs = LONGEST_MS,
   }: Options = {},
 ): Promise<string[]> {
@@ -74,6 +79,14 @@ export async function collect(
     try {
       const old = before && (await readZones(dir, id));
       wrong = trust.includes(id) ? problemsOf(network) : problemsOf(network, before, old);
+      const others = (ids: readonly string[]) =>
+        Promise.all(ids.filter((one) => index.has(one)).map((one) => readZones(dir, one)));
+      const places = await wrongPlaces(id, writtenOf(network), old, known, tickets, others);
+      // All of them would fill the log when a source writes its names in another way.
+      if (places.length > 0) {
+        const more = places.length > 3 ? ` and ${places.length - 3} more` : "";
+        wrong.push(`well-known stops are wrong: ${places.slice(0, 3).join("; ")}${more}`);
+      }
     } catch (err) {
       return report(`${name}: ${message(err)}`);
     }

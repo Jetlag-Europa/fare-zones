@@ -2,6 +2,7 @@ import { appendFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 
 import { collect } from "./collect.ts";
+import { readKnown } from "./known.ts";
 import { SOURCES } from "./sources/index.ts";
 import { DERIVED, TICKETS } from "./tickets.ts";
 
@@ -27,6 +28,7 @@ const problems = await collect(sources, "public", {
   trust,
   tickets: TICKETS,
   derived: DERIVED,
+  known: readKnown(),
   warn: (warning) => {
     warnings.push(warning);
     // Escape workflow commands even when an upstream response contains special characters.
