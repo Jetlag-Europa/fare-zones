@@ -57,10 +57,10 @@ export const germanySouthTickets: readonly Ticket[] = [
     url: "https://www.vrt-info.de/tickets/tagesticket",
   },
   {
-    ...{ id: "rnn", name: "RNN Tageskarte, whole network", region: GERMANY, in: ["rnn"] },
-    also: ["Rhein-Nahe", "Bad Kreuznach", "Bingen"],
-    note: "Also valid in Mainz and Wiesbaden when they are part of the trip",
-    url: "https://www.rnn.info/tickets-preise/tarife/",
+    ...{ id: "rnn", name: "RNN Tageskarte, whole network", region: GERMANY },
+    in: ["rnn", "rnn-mainz-worms"],
+    also: ["Rhein-Nahe", "Bad Kreuznach", "Bingen", "Mainz", "Wiesbaden", "Worms"],
+    url: "https://www.rnn.info/tickets-preise/tarife/tarifbestimmungen/",
   },
   {
     ...{ id: "saarvv", name: "saarVV Tageskarte Netz", region: GERMANY, in: ["saarvv"] },

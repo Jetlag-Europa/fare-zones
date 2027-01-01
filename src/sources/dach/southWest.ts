@@ -209,6 +209,15 @@ const beyondKassel = within("03152 03159 05762", ({ place }) =>
   KASSEL_BEYOND.test(place) ? ["1"] : [],
 );
 
+const naheZones = zonesBy("vrn", (code) => (/^([34]\d\d|901)$/.test(code) ? code : undefined));
+/**
+ * Where only its tickets for all of the network are valid within a zone, and else those of Frankfurt
+ * (300 and 901: Mainz, Wiesbaden) or Mannheim. Of 350 that is all but Albig, in none of the VRN's.
+ */
+const isNaheShared = (code: string, { zones }: EfaStop) =>
+  code === "350" ? (zones.get("vrn") ?? []).includes("12") : /^(300|901|3[6-9]\d)$/.test(code);
+const mainz = within("07315 06414", () => ["1"]);
+
 const nahe = planner({
   ...{ id: "efa-vrn", name: "VRN, also for its neighbours", url: "https://www.vrn.de/" },
   planner: "https://www.vrn.de/mngvrn",
@@ -234,6 +243,28 @@ const nahe = planner({
         ),
         VRT_DISTRICTS,
       ),
+    },
+    {
+      ...{ id: "vrm", name: "VRM", modes: LAND, isTicket: true },
+      // The planner doesn't have its zones, but it is made of whole districts.
+      zonesOf: within("07111 07131 07132 07135 07137 07138 07140 07141 07143", ({ name }) =>
+        // A narrow-gauge railway for tourists.
+        name === "Brohl(Brohltalbahn)" ? [] : ["1"],
+      ),
+      zones: [{ id: "1", name: "VRM" }],
+    },
+    {
+      ...{ id: "rnn", name: "RNN", modes: LAND },
+      zonesOf: (stop) => naheZones(stop).filter((code) => !isNaheShared(code, stop)),
+    },
+    {
+      ...{ id: "rnn-mainz-worms", name: "RNN, Mainz and Worms", modes: LAND, isTicket: true },
+      // Some stops in Mainz and Wiesbaden have no zone.
+      zonesOf: (stop) =>
+        naheZones(stop).some((code) => isNaheShared(code, stop)) || mainz(stop).length > 0
+          ? ["1"]
+          : [],
+      zones: [{ id: "1", name: "Mainz, Wiesbaden, Alzey, Worms" }],
     },
     {
       ...{ id: "vrn-tages-ticket", name: "VRN", modes: LAND, isTicket: true },
