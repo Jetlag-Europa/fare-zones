@@ -72,7 +72,8 @@
         "Nagykőrös: rail",
         "Bicske: rail",
         "Bicske alsó: rail",
-        "Dömsöd: rail"
+        "Dömsöd: rail",
+        "Acsa-Erdőkürt: rail"
       ],
       "invalid": [
         "Deák Ferenc tér: metro",
@@ -142,7 +143,12 @@
       "invalid": ["Pilisjászfalu: rail", "Székesfehérvár: rail"]
     },
     "nograd-megye24": {
-      "valid": ["Salgótarján: rail", "Balassagyarmat: rail", "Jobbágyi: rail"],
+      "valid": [
+        "Salgótarján: rail",
+        "Balassagyarmat: rail",
+        "Jobbágyi: rail",
+        "Acsa-Erdőkürt: rail"
+      ],
       "invalid": ["Apc-Zagyvaszántó: rail", "Magyarkút: rail"]
     },
     "somogy-megye24": {

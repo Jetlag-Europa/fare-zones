@@ -42,12 +42,13 @@ Class: counties **manual** (`manual/megyeberlet.json`), Budapest's own lines **w
   [BKK tariff from 2026-01-30](https://bkk.hu/downloads/40783/), pages 10 (7.5, 7.9) and 14 to 16.
 - Area: "Megyehatárok" and the table "További információk" on <https://www.ujtarifa.hu/gyor-moson-sopron>
   (the same on the page of each county). A pass ends at the border of the county, except at Bicske, Bicske alsó,
-  Szár, Tiszafüred, Gecse-Gyarmat, and Máza-Szászvár to Hidas-Bonyhád. It also holds where a station is called
+  Szár, Tiszafüred, Gecse-Gyarmat, and Máza-Szászvár to Hidas-Bonyhád. Where a station is called after two
+  villages in different counties, both passes hold: besides Gecse-Gyarmat that is Acsa-Erdőkürt (Pest and Nógrád). It also holds where a station is called
   after a village in the other county, as Dénesfa, which is on the land of Csánig in Vas. The same page says that
   the narrow-gauge line of Balatonfenyves is included, and no other.
 - Stations: MÁV's [timetable for 2026/27](https://www.mavcsoport.hu/mav-szemelyszallitas/belfoldi-utazas/2026-2027-evi-belfoldi-kozszolgaltatasi-menetrend),
-  the book of 703 pages with the lines of MÁV and GYSEV, and the separate file for line 150, which opens again on
-  2027-01-09.
+  the book of 709 pages from 2027-01-09 with the lines of MÁV and GYSEV, among them line 150, which opens again that
+  day. Each line also has its own file there.
 - To do it again: `pdftotext -bbox` gives each word with its place. A station counts when it has a time in a column
   that isn't a bus: those have the sign that looks like `Ŏ` under the number of the train. `ď` means that a train
   doesn't stop. Names with a `/`, such as "Makó/autóbusz-állomás", are bus stops. Look at all tables, as
@@ -57,6 +58,8 @@ Class: counties **manual** (`manual/megyeberlet.json`), Budapest's own lines **w
   Budapest by their district, and Látókép, between two stops in Debrecen. Before the list was made from Wikidata
   alone, it was compared with outlines of the counties from Eurostat: of 1077 stations with a county in both, only
   Szár differed, which is in two anyway. Nothing of those outlines is in the data.
+- Wikidata has Óbög and Újbög the wrong way round (line 145 calls at Tiszakécske, Újbög, Óbög, Tiszajenő alsó), and Látókép
+  1.9 km too far west. Látókép is placed by OpenStreetMap.
 - HÉV: stations and positions from BKK's feed. Budapest's tickets end where the fare tables of November 2026 say:
   [H5](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h5-os_hev-en.pdf),
   [H6](https://www.mavcsoport.hu/sites/default/files/upload/page/viteldijak_a_h6-os_hev-en.pdf),
