@@ -5,6 +5,8 @@ import { hamburg } from "./dach/hamburg.ts";
 import { planners } from "./dach/planners.ts";
 import { southWest } from "./dach/southWest.ts";
 import { styria } from "./dach/styria.ts";
+import { schleswigHolstein } from "./germany/schleswigHolstein.ts";
+import { germanPasses } from "./germany/tickets.ts";
 
 export const dach: readonly Source[] = [
   berlin,
@@ -13,4 +15,6 @@ export const dach: readonly Source[] = [
   ...southWest,
   styria,
   brussels,
+  schleswigHolstein,
+  ...germanPasses,
 ];

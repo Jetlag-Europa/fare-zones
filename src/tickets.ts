@@ -2,6 +2,7 @@ import type { Derived } from "./derived.ts";
 import { ROVER_TICKETS } from "./sources/britishRovers.ts";
 import { alpsDerived, alpsTickets } from "./tickets/alps.ts";
 import { franceDerived, franceTickets } from "./tickets/france.ts";
+import { germanyNorthDerived, germanyNorthTickets } from "./tickets/germanyNorth.ts";
 import { germanySouthTickets } from "./tickets/germanySouth.ts";
 import { ukLocalDerived, ukLocalTickets } from "./tickets/ukLocal.ts";
 import { ukRailTickets } from "./tickets/ukRail.ts";
@@ -39,10 +40,16 @@ export const TICKETS: readonly Ticket[] = [
   ...ROVER_TICKETS,
   ...alpsTickets,
   ...franceTickets,
+  ...germanyNorthTickets,
   ...germanySouthTickets,
   ...ukLocalTickets,
   ...ukRailTickets,
 ];
 
 /** Extra datasets for tickets that cover only selected zones. Reference their ids in TICKETS. */
-export const DERIVED: readonly Derived[] = [...alpsDerived, ...franceDerived, ...ukLocalDerived];
+export const DERIVED: readonly Derived[] = [
+  ...alpsDerived,
+  ...franceDerived,
+  ...germanyNorthDerived,
+  ...ukLocalDerived,
+];

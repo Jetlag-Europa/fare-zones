@@ -68,8 +68,9 @@ function modesByStop(times: Buffer, modeOfTrip: ReadonlyMap<string, Mode>): Map<
 
 /**
  * Every platform of a feed where something stops. Where an operator calls all of its lines buses,
- * `modeOfLine` tells by their number what they are. It gets all of `routes.txt` there is of a line, and
- * `null` leaves one out: trains of an operator whose tickets aren't valid.
+ * `modeOfLine` tells by their number what they are. It gets all of `routes.txt` there is of a line, with
+ * the `agency_name` of who runs it, and `null` leaves one out: trains of an operator whose tickets
+ * aren't valid.
  */
 export async function readGtfs(
   url: string,
@@ -80,9 +81,11 @@ export async function readGtfs(
   const stops = rows("stops.txt");
   if (stops.length === 0) throw new Error(`No stops in ${url}`);
 
+  const agencies = new Map(rows("agency.txt").map((row) => [row.agency_id, row.agency_name!]));
   const modeOfRoute = new Map(
     rows("routes.txt").map((row) => {
-      const mode = modeOfLine(row.route_short_name ?? "", row);
+      const agency_name = agencies.get(row.agency_id) ?? "";
+      const mode = modeOfLine(row.route_short_name ?? "", { ...row, agency_name });
       return [row.route_id!, mode === undefined ? modeOf(Number(row.route_type)) : mode];
     }),
   );

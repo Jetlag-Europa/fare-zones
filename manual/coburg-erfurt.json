@@ -1,0 +1,17 @@
+{
+  "id": "coburg-erfurt",
+  "name": "Coburg – Erfurt",
+  "modes": ["rail"],
+  "isTicket": true,
+  "checked": "2027-01-01",
+  "sources": [
+    {"by": "Deutschlandtarifverbund", "url": "https://www.deutschlandtarifverbund.de/wp-content/uploads/2026/12/20261217_I_9_GB-DT_Geltungsbereiche_Aktionsang_Dez2026.pdf", "what": "area, Teil I, page 73", "licence": "facts only"},
+    {"by": "gtfs.de", "url": "https://gtfs.de/de/feeds/de_rv/", "what": "positions and the stations between those named", "licence": "CC BY 4.0"}
+  ],
+  "zones": [{"id": "1", "name": "Coburg – Erfurt"}],
+  "stops": [
+    ["Coburg", 10.95733, 50.26292, ["1"], ["rail"]],
+    ["Dörfles-Esbach", 10.99776, 50.28275, ["1"], ["rail"]],
+    ["Erfurt, Hauptbahnhof", 11.0373, 50.97206, ["1"], ["rail"]]
+  ]
+}
