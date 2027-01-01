@@ -47,6 +47,9 @@ const NEW: readonly Omit<RailStation, "lng" | "lat">[] = [
   { name: "Butetown", region: "Wales", county: "Cardiff", owner: "TfW Rail" },
 ];
 
+/** Until further notice, as its bridge has to be repaired: northernrailway.co.uk/stations/stanlow-thornton. */
+const CLOSED = ["Stanlow and Thornton"];
+
 const text = (xml: string) =>
   xml
     .replace(/<[^>]+>/g, "")
@@ -106,5 +109,5 @@ export async function railRegister(): Promise<RailStation[]> {
     if (!place) throw new Error(`No place for ${station.name}`);
     return { ...station, lng: place.lng, lat: place.lat };
   });
-  return [...stations, ...added];
+  return [...stations.filter(({ name }) => !CLOSED.includes(name)), ...added];
 }

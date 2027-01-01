@@ -39,6 +39,8 @@ const VALLEYS = [
 ];
 /** No train has stopped there since the steelworks closed. */
 const CLOSED = ["Redcar British Steel"];
+/** Until further notice, as its bridge has to be repaired. */
+const STANLOW = "Stanlow & Thornton";
 /** Between Stoke and Stone, where only buses have stopped since 2004. */
 const BUSES = ["Barlaston", "Wedgwood"];
 
@@ -61,7 +63,7 @@ export const ROVERS: readonly Rover[] = [
       ...["Denton", "Reddish South", "Rose Hill Marple"],
     ],
     // Its line to Wigan isn't on the ticket: St Helens Junction is.
-    without: ["St Helens Central"],
+    without: ["St Helens Central", STANLOW],
   },
   {
     ...{ id: "coast-and-peaks-rover", name: "Coast & Peaks Rover" },
@@ -71,7 +73,7 @@ export const ROVERS: readonly Rover[] = [
       ...["Bolton", "Clifton (Manchester)", "Farnworth", "Kearsley", "Moses Gate", "Westhoughton"],
       ...["Cheadle Hulme", "Headbolt Lane", "Liverpool South Parkway", "Warrington West"],
     ],
-    without: BUSES,
+    without: [...BUSES, STANLOW],
   },
   { id: "cornwall-ranger", name: "Cornwall Ranger", page: "cornwall-ranger" },
   {
@@ -174,8 +176,8 @@ export const ROVERS: readonly Rover[] = [
       ...["Guide Bridge", "Headbolt Lane", "Maghull North", "Mauldeth Road", "Ribblehead"],
       ...["Runcorn", "Runcorn East", "Sankey for Penketh", "Warrington West", "Widnes"],
     ],
-    // In Sussex.
-    without: ["Lancing"],
+    // Lancing is in Sussex.
+    without: ["Lancing", STANLOW],
   },
   {
     ...{ id: "freedom-of-the-south-west", name: "Freedom of the South West" },
