@@ -336,6 +336,22 @@
     "vgn": {
       "valid": ["Ansbach Bahnhof: rail", "Bamberg Bahnhof: rail"],
       "invalid": ["Regensburg Hbf: rail", "Kitzingen: rail"]
+    },
+    "avv-augsburg": {
+      "valid": [
+        "Augsburg Hbf: rail",
+        "Nördlingen: rail",
+        "Wassertrüdingen: rail",
+        "Gundelfingen (Bay): rail",
+        "Otting-Weilheim: rail",
+        "Feuchtwangen Mooswiese: bus"
+      ],
+      "invalid": [
+        "Buchloe: rail",
+        "Günzburg: rail",
+        "Treuchtlingen Bahnhof: rail",
+        "Nersingen Bahnhof: rail"
+      ]
     }
   },
   "networks": {
@@ -441,6 +457,34 @@
       "Aalen, Hauptbahnhof: rail": ["1000"],
       "Oberkochen, Bahnhof: rail": ["1163"],
       "Lorch-Waldhausen, Bahnhof: rail": ["2118"]
+    },
+    "avv-augsburg": {
+      "Augsburg Hbf: tram": ["10"],
+      "Aichach: rail": ["50", "60"],
+      "Dillingen (Donau): rail": ["84", "94"],
+      "Donauwörth: rail": ["94"],
+      "Gundelfingen (Bay): rail": ["95"],
+      "Harburg (Schwab): rail": ["95"],
+      "Otting-Weilheim: rail": ["98"],
+      "Nördlingen: rail": ["100"],
+      "Oettingen (Bay): rail": ["101"],
+      "Wassertrüdingen: rail": ["104"],
+      "Rain: rail": ["84"],
+      "Mering: rail": ["40"],
+      "Schwabmünchen: rail": ["50", "60"],
+      "Ehingen, Lindenstraße: bus": ["101"],
+      "Staufen, Hofäcker: bus": ["97"],
+      "Xyger: bus": ["60"]
+    },
+    "vrn": {
+      "Einöd (Saar): rail": ["710"],
+      "Einöd, Globus: bus": ["709", "710"],
+      "Homburg (Saar) Hbf: rail": [],
+      "Bexbach: rail": [],
+      "Limbach (b Homburg,Saar): rail": []
+    },
+    "mvv": {
+      "Xyger: bus": ["4", "5"]
     }
   }
 }
