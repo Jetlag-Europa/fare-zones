@@ -1,4 +1,5 @@
 import { fetchText } from "../fetch.ts";
+import { once } from "../read/once.ts";
 import { placeStations } from "../read/places.ts";
 import type { Source, Stop } from "../types.ts";
 
@@ -47,17 +48,11 @@ export function toStops(points: readonly StopPoint[]): Stop[] {
   return stops;
 }
 
-const answers = new Map<string, Promise<StopPoint[]>>();
 /** Every stop of this type in Great Britain. Large, so it is only asked for once. */
-export function stopPoints(type: string): Promise<StopPoint[]> {
-  const known = answers.get(type);
-  if (known) return known;
-  const answer = fetchText(`https://api.tfl.gov.uk/StopPoint/Type/${type}`).then(
-    (text) => JSON.parse(text) as StopPoint[],
-  );
-  answers.set(type, answer);
-  return answer;
-}
+export const stopPoints = once(
+  async (type: string): Promise<StopPoint[]> =>
+    JSON.parse(await fetchText(`https://api.tfl.gov.uk/StopPoint/Type/${type}`)),
+);
 
 /** Zones 1 to 9 from Transport for London. */
 export const london: Source = {

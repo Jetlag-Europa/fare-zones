@@ -1,5 +1,6 @@
 import { fetchText } from "../../fetch.ts";
-import { type Platform, readGtfs } from "../../read/gtfs.ts";
+import { type Platform, readGtfs, readShared } from "../../read/gtfs.ts";
+import { once } from "../../read/once.ts";
 import { placeStations } from "../../read/places.ts";
 import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
@@ -18,7 +19,7 @@ const ANDANTE_ZONES = [
 ];
 
 /** Platforms of Metro do Porto and of STCP. */
-export async function portoFeeds(): Promise<Platform[]> {
+export const portoFeeds = once(async (): Promise<Platform[]> => {
   // Both put new files at other addresses.
   const page = await fetchText("https://www.metrodoporto.pt/pages/337");
   const metro = /href="([^"]*google_transit[^"]*\.zip)"/.exec(page)?.[1];
@@ -41,7 +42,7 @@ export async function portoFeeds(): Promise<Platform[]> {
     ...(await readGtfs(new URL(metro, "https://www.metrodoporto.pt/").href)),
     ...(await readGtfs(buses)),
   ];
-}
+});
 
 export const porto: Source = {
   id: "andante",
@@ -152,8 +153,8 @@ export const lisbon: Source = {
     const buses = await json<
       { name: string; lon: string; lat: string; municipality_name: string }[]
     >("https://api.carrismetropolitana.pt/stops");
-    const metro = await readGtfs(METRO);
-    const carris = await readGtfs(CARRIS, modeOfCarris);
+    const metro = await readShared(METRO);
+    const carris = await readShared(CARRIS, modeOfCarris);
     const almada = await readGtfs("https://mts.pt/imt/MTS-20240129.zip");
     const stops = [
       ...placeStations(LISBON_TRAINS, await readGtfs(CP), ["rail"]),

@@ -1,4 +1,4 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
 import type { Mode, Source } from "../../types.ts";
 import { json, ticketNetwork } from "./files.ts";
@@ -178,8 +178,8 @@ export const lisbonTickets: Source = {
   url: "https://www.metrolisboa.pt/en/2026/12/18/new-fares-2027/",
   collect: async () => {
     const city = [
-      ...(await readGtfs(METRO, () => "metro")),
-      ...(await readGtfs(CARRIS, modeOfCarris)),
+      ...(await readShared(METRO, () => "metro")),
+      ...(await readShared(CARRIS, modeOfCarris)),
     ];
     const trains = placeStations({ 1: LISBON_URBAN }, await connections("train"), ["rail"]);
     const boats = placeStations({ 1: LISBON_BOATS }, await connections("boat"), ["ferry"]);

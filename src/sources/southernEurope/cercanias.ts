@@ -1,4 +1,4 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
@@ -346,7 +346,7 @@ export const cercanias: Source = {
   name: "Renfe Cercanías",
   url: "https://data.renfe.com/dataset/horarios-cercanias",
   collect: async () => {
-    const places = await readGtfs(RENFE_CERCANIAS);
+    const places = await readShared(RENFE_CERCANIAS);
     return CERCANIAS.map(({ id, name, within: [west, south, east, north], list, others = [] }) => {
       const own = places.filter(
         ({ lng, lat }) => lng > west && lng < east && lat > south && lat < north,

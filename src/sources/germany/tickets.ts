@@ -1,6 +1,7 @@
 import { fetchText } from "../../fetch.ts";
 import type { Row } from "../../read/csv.ts";
-import { type Platform, readGtfs } from "../../read/gtfs.ts";
+import { type Platform, readGtfs, readShared } from "../../read/gtfs.ts";
+import { once } from "../../read/once.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { metersBetween, toNetwork, toStations } from "../../read/stations.ts";
 import { MODES, type Mode, type Network, type Source } from "../../types.ts";
@@ -255,7 +256,7 @@ const named = (platforms: readonly Platform[], toName = trainStation): Spot[] =>
     return name ? [{ ...platform, name }] : [];
   });
 
-const placer = async () => {
+const placer = once(async () => {
   const { features }: { features: { properties: { ags: string }; geometry: Area }[] } = JSON.parse(
     await fetchText(DISTRICTS),
   );
@@ -263,7 +264,7 @@ const placer = async () => {
     features.map(({ properties, geometry }) => ({ id: properties.ags, geometry })),
   );
   return (platform: Spot): Placed => ({ ...platform, district: districtsAt(platform)[0] ?? "" });
-};
+});
 
 const GTFS_DE = { name: "gtfs.de, BKG", url: "https://gtfs.de/de/feeds/" };
 
@@ -272,7 +273,7 @@ const passes: Source = {
   ...{ id: "gtfs-de", ...GTFS_DE },
   collect: async () => {
     const place = await placer();
-    const trains = withClosed(named(await readGtfs(TRAINS, modeOfTrain)));
+    const trains = withClosed(named(await readShared(TRAINS, modeOfTrain)));
     // Hundreds of megabytes: the trains' feed is done with by then.
     const all = [...trains, ...named(await readGtfs(LOCAL, modeOfLocal), stopName)].map(place);
     return PASSES.map((pass) => networkOf(pass, platformsOf(pass, all)));
@@ -289,7 +290,7 @@ const acrossTheCountry: Source = {
   ...{ id: "gtfs-de-trains", ...GTFS_DE },
   collect: async () => {
     const place = await placer();
-    const platforms = await readGtfs(TRAINS, (line, route) => {
+    const platforms = await readShared(TRAINS, (line, route) => {
       const mode = NOT_ACROSS.test(route.agency_name ?? "") ? null : modeOfTrain(line, route);
       return mode === "tram" ? null : mode;
     });

@@ -1,6 +1,5 @@
-import { fetchFile } from "../../fetch.ts";
 import { parseCsv } from "../../read/csv.ts";
-import { parseGtfs, type Platform, readGtfs } from "../../read/gtfs.ts";
+import { parseGtfs, type Platform, readShared, sharedFeed } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
 import { toNetwork, toStations } from "../../read/stations.ts";
 import { unzip } from "../../read/zip.ts";
@@ -52,7 +51,7 @@ const polishTrains: Source = {
   name: "PKP Polskie Linie Kolejowe, GTFS: Mikołaj Kuranowski",
   url: `${KURANOWSKI}/`,
   collect: async () => {
-    const zip = await fetchFile(POLISH_TRAINS);
+    const zip = await sharedFeed(POLISH_TRAINS);
     const polish = new Set(
       parseCsv(unzip(zip)("stops.txt")?.toString("utf8") ?? "").flatMap((row) =>
         row.country === "PL" ? [row.stop_id] : [],
@@ -98,7 +97,7 @@ const polishTrains: Source = {
       ),
       ticketNetwork(
         ...(["wkd", "Warszawska Kolej Dojazdowa", TRAINS] as const),
-        inOne(await readGtfs(`${KURANOWSKI}/wkd.zip`)),
+        inOne(await readShared(`${KURANOWSKI}/wkd.zip`)),
       ),
     ];
   },
@@ -135,7 +134,7 @@ const citySource = ({
       .map((spot) => (hasNumbers ? { ...spot, name: spot.name.replace(/ \d\d$/, "") } : spot));
     const stations =
       trains.length > 0
-        ? placeStations({ "1": trains }, await readGtfs(POLISH_TRAINS), ["rail"])
+        ? placeStations({ "1": trains }, await readShared(POLISH_TRAINS), ["rail"])
         : [];
     return [ticketNetwork(id, name, [...modes], [...toStations(stops), ...stations])];
   },

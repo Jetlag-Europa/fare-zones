@@ -1,4 +1,4 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { toStations } from "../../read/stations.ts";
 import type { Source } from "../../types.ts";
 import { ticketNetwork } from "../benelux/ticket.ts";
@@ -30,7 +30,7 @@ export const dublin: Source = {
   ...{ id: "tfi", name: "Transport for Ireland" },
   url: "https://www.irishrail.ie/en-ie/rail-fares-and-tickets/fares-info/dublin-city-commuter",
   collect: async () => {
-    const trains = await readGtfs(`${FEEDS}/GTFS_Irish_Rail.zip`);
+    const trains = await readShared(`${FEEDS}/GTFS_Irish_Rail.zip`);
     const trams = await readGtfs(`${FEEDS}/GTFS_LUAS.zip`);
     const stops = [
       ...stationsOf(STATIONS, ["rail", "suburban"], placesOf(trains)),
@@ -52,7 +52,7 @@ export const irishRail: Source = {
   ...{ id: "irish-rail", name: "Transport for Ireland" },
   url: "https://www.irishrail.ie/en-ie/rail-fares-and-tickets/tickets-explained",
   collect: async () => {
-    const trains = await readGtfs(`${FEEDS}/GTFS_Irish_Rail.zip`);
+    const trains = await readShared(`${FEEDS}/GTFS_Irish_Rail.zip`);
     const own = trains.filter(
       ({ name, modes }) => modes.has("rail") && !NORTHERN_IRELAND.includes(name),
     );

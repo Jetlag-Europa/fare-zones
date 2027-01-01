@@ -1,4 +1,5 @@
 import { readGtfs } from "../../read/gtfs.ts";
+import { once } from "../../read/once.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { toStations } from "../../read/stations.ts";
 import type { Mode, Source, Stop } from "../../types.ts";
@@ -21,17 +22,17 @@ export interface TrainStation {
   department?: string;
 }
 
-let departments: Promise<ReturnType<typeof areaFinder>> | undefined;
+const departments = once(async () => {
+  const { features } = await json<{
+    features: { properties: { code: string }; geometry: Area }[];
+  }>(DEPARTMENTS);
+  return areaFinder(features.map(({ properties: { code: id }, geometry }) => ({ id, geometry })));
+});
 /** SNCF's own list of stations has a few in the wrong town, so their place decides. */
 async function inDepartments(
   places: Iterable<Pick<TrainStation, "name" | "lng" | "lat">>,
 ): Promise<TrainStation[]> {
-  departments ??= json<{ features: { properties: { code: string }; geometry: Area }[] }>(
-    DEPARTMENTS,
-  ).then(({ features }) =>
-    areaFinder(features.map(({ properties: { code: id }, geometry }) => ({ id, geometry }))),
-  );
-  const departmentsAt = await departments;
+  const departmentsAt = await departments();
   return [...places].map(({ name, lng, lat }) => {
     const [department] = departmentsAt({ lng, lat });
     return { name, lng, lat, ...(department && { department }) };
@@ -45,7 +46,8 @@ const REGIONAL = new Set(["Train TER", "TramTrain"]);
 /** Stops in the streets of Mulhouse, where the tram-train to Thann is a tram of the city. */
 const IN_STREETS = /^8753[34]/;
 
-async function load(): Promise<TrainStation[]> {
+/** All tickets need the same. */
+export const trainStations = once(async (): Promise<TrainStation[]> => {
   const byNumber = new Map(
     (await readGtfs(SNCF_FEED)).flatMap((platform) => {
       const [, kind = "", number = ""] = STOP.exec(platform.id) ?? [];
@@ -54,13 +56,10 @@ async function load(): Promise<TrainStation[]> {
   );
   if (byNumber.size === 0) throw new Error("No regional trains in the feed of SNCF");
   return inDepartments(byNumber.values());
-}
+});
 
-let stations: Promise<TrainStation[]> | undefined;
-/** Read once, as all tickets need the same. */
-export const trainStations = (): Promise<TrainStation[]> => (stations ??= load());
-
-const loadPignes = async (): Promise<TrainStation[]> => {
+/** Chemins de fer de Provence, from Nice to Digne, whose trains aren't those of SNCF. */
+export const provenceHalts = once(async (): Promise<TrainStation[]> => {
   // "49" is the railway, among the coaches of the region and trains of SNCF.
   const platforms = await readGtfs(
     dataGouv("1164d75b-4a9f-4c5a-b765-31d861b34fda"),
@@ -68,11 +67,7 @@ const loadPignes = async (): Promise<TrainStation[]> => {
   );
   if (platforms.length === 0) throw new Error("No trains of the Chemins de fer de Provence");
   return inDepartments(new Map(platforms.map((platform) => [platform.name, platform])).values());
-};
-
-let halts: Promise<TrainStation[]> | undefined;
-/** Chemins de fer de Provence, from Nice to Digne, whose trains aren't those of SNCF. */
-export const provenceHalts = (): Promise<TrainStation[]> => (halts ??= loadPignes());
+});
 
 /** Those stations by name, as the feed has them. One that isn't there is an error. */
 export function named(all: readonly TrainStation[], names: readonly string[]): TrainStation[] {

@@ -1,10 +1,8 @@
-import { fetchText } from "../../fetch.ts";
-import { parseCsv } from "../../read/csv.ts";
 import { fromGrid } from "../../read/osgb.ts";
 import type { Mode, Network, Source, Stop } from "../../types.ts";
 import { withoutCounty } from "../britishRovers.ts";
 import { SUBWAY } from "./britain.ts";
-import { railStations, tramStops } from "./naptan.ts";
+import { railStations, register, tramStops } from "./naptan.ts";
 import { railRegister, type RailStation, REGISTER } from "./railRegister.ts";
 import { stationsOf, type Table } from "./tables.ts";
 
@@ -296,13 +294,9 @@ const windermere: Source = {
   ...{ id: "windermere", name: "National Public Transport Access Nodes, piers in Cumbria" },
   url: "https://beta-naptan.dft.gov.uk/",
   collect: async () => {
-    const register = parseCsv(
-      await fetchText(
-        "https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv&atcoAreaCodes=090",
-      ),
-    );
+    const cumbria = await register("090");
     const stops = Object.entries(PIERS).map(([code, name]): Stop => {
-      const pier = register.find((row) => row.ATCOCode === code && row.Status === "active");
+      const pier = cumbria.find((row) => row.ATCOCode === code);
       if (!pier) throw new Error(`${name} isn't in the register`);
       const place = fromGrid(Number(pier.Easting), Number(pier.Northing));
       return { name, ...place, zones: ["1"], modes: ["ferry"] };

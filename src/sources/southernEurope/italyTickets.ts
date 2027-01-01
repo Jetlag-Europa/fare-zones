@@ -1,4 +1,4 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { placeStations } from "../../read/places.ts";
 import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
@@ -6,7 +6,7 @@ import type { Mode, Source } from "../../types.ts";
 import { json, ticketNetwork } from "./files.ts";
 import { regionalTrains } from "./trenitalia.ts";
 import { TPER_STATIONS } from "./trenitaliaTper.ts";
-import { byTown, MILAN_FEED, OUTLINES, townZones, TRENORD } from "./italy.ts";
+import { byTown, COTRAL, MILAN_FEED, OUTLINES, townZones, TRENORD } from "./italy.ts";
 
 const tperTrains = TPER_STATIONS.map(([name, lng, lat]) => ({
   ...{ name, lng, lat, modes: ["rail"] as const },
@@ -176,12 +176,12 @@ export const lombardy: Source = {
   url: "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/trasporto-pubblico/biglietti-e-agevolazioni/red-biglietti-ioviaggio-giornalieri",
   collect: async () => {
     const isLombardy = await within("regions", "reg_name", "Lombardia");
-    const trenord = await readGtfs(TRENORD, (_, { route_type }) =>
+    const trenord = await readShared(TRENORD, (_, { route_type }) =>
       route_type === "2" ? "rail" : null,
     );
     const inside = trenord.filter(isLombardy);
     const withoutBuses = async (url: string) =>
-      (await readGtfs(url)).flatMap((stop) => {
+      (await readShared(url)).flatMap((stop) => {
         const modes = [...stop.modes].filter((mode) => mode !== "bus");
         return modes.length > 0 ? [{ ...stop, modes }] : [];
       });
@@ -383,9 +383,6 @@ export const romagna: Source = {
   },
 };
 
-/** Buses of Cotral, and its railways to the sea and to Viterbo. */
-const COTRAL = "http://travel.mob.cotralspa.it:7777/GTFS";
-
 /** Where line C of Rome's metro ends, outside of the city. */
 const PANTANO = {
   name: "Monte Compatri - Pantano",
@@ -472,7 +469,7 @@ export const lazio: Source = {
     const railways = await readGtfs(`${COTRAL}/GTFS_FERRO.zip`);
     const stops = [
       ...(await regionalTrains()),
-      ...(await readGtfs(`${COTRAL}/GTFS_COTRAL.zip`)),
+      ...(await readShared(`${COTRAL}/GTFS_COTRAL.zip`)),
       ...[...railways, PANTANO].map((stop) => ({ ...stop, station: stop.name })),
     ]
       // No ticket by zones is valid at the airport, and the other one is in Campania.

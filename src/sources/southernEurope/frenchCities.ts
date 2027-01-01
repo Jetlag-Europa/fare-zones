@@ -1,4 +1,4 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readShared } from "../../read/gtfs.ts";
 import type { Row } from "../../read/csv.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { toNetwork, toStations } from "../../read/stations.ts";
@@ -287,7 +287,7 @@ const citySource = (spec: City): Source => ({
   collect: async () => {
     const { id, name, city, feed, modes, modeOfLine, towns, beyond, trains = [] } = spec;
     const isIn = towns ? await within(...towns) : () => true;
-    const platforms = (await readGtfs(addressOf(feed), modeOfLine))
+    const platforms = (await readShared(addressOf(feed), modeOfLine))
       .filter((platform) => isIn(platform) && !beyond?.test(platform.name))
       .map((platform) => ({ ...platform, zones: ["1"] }));
     const stations =
@@ -305,7 +305,7 @@ const citySource = (spec: City): Source => ({
 /** Stops of a city's feed but those of buses, for a ticket that is also valid there. */
 const withoutBuses = async (feed: string) =>
   toStations(
-    (await readGtfs(addressOf(feed)))
+    (await readShared(addressOf(feed)))
       .filter(({ modes }) => [...modes].some((mode) => mode !== "bus"))
       .map((platform) => ({ ...platform, zones: ["1"] })),
   );

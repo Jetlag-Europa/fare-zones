@@ -1,5 +1,4 @@
-import { parseGtfs } from "../../read/gtfs.ts";
-import { fetchFile } from "../../fetch.ts";
+import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
 import { toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Source, Stop } from "../../types.ts";
@@ -101,11 +100,10 @@ export const slovakTrains: Source = {
   name: "Železnice Slovenskej republiky, gtfs.sk",
   url: "https://github.com/gtfs-sk/modified-zsr-feed",
   collect: async () => {
-    const zip = await fetchFile(SLOVAK_TRAINS);
-    const all = parseGtfs(zip, SLOVAK_TRAINS);
+    const all = await readShared(SLOVAK_TRAINS);
     // Trains of ZSSK, which is the first in the feed.
     const ofZssk = toStations(
-      parseGtfs(zip, SLOVAK_TRAINS, (_, route) => (route.agency_id === "0" ? "rail" : null))
+      (await readShared(SLOVAK_TRAINS, (_, route) => (route.agency_id === "0" ? "rail" : null)))
         // Numbers of stations start with that of the country.
         .filter(({ station }) => station.startsWith("56"))
         .map((platform) => ({ ...platform, zones: ["1"] })),
