@@ -32,25 +32,47 @@ type Kind = (typeof KINDS)[number];
 export const kindOf = ({ modes }: Stop): Kind =>
   modes?.length && modes.every((mode) => mode === "bus") ? "buses" : "stations";
 
-/** A network's stops of this kind as lines, each once and always in the same order. */
-export function linesOf({ modes, zones, stops }: Network, kind: Kind): string[] {
+/** A network's stops of this kind as they are written, by their lines: each once. */
+function rowsOf({ modes, zones, stops }: Network, kind: Kind): Map<string, Row> {
   const place = new Map(zones.map((zone, i) => [zone.id, i]));
   const isBuses = kind === "buses";
-  return stops
-    .filter((stop) => kindOf(stop) === kind)
-    .map((stop): Row => {
-      const kinds = MODES.filter((mode) => stop.modes?.includes(mode));
-      const isAll = isBuses || kinds.length === 0 || modes.every((mode) => kinds.includes(mode));
-      return [
-        ...([stop.name, degrees(stop.lng), degrees(stop.lat)] as const),
-        [...new Set(stop.zones)].sort((a, b) => place.get(a)! - place.get(b)!),
-        ...(isAll ? ([] as const) : ([kinds] as const)),
-      ];
-    })
-    .map((row) => ({ row, line: JSON.stringify(row) }))
-    .sort((a, b) => compare(a.row[0], b.row[0]) || compare(a.line, b.line))
-    .map(({ line }) => line)
-    .filter((line, i, all) => line !== all[i - 1]);
+  const rows = new Map<string, Row>();
+  for (const stop of stops) {
+    if (kindOf(stop) !== kind) continue;
+    const kinds = MODES.filter((mode) => stop.modes?.includes(mode));
+    const isAll = isBuses || kinds.length === 0 || modes.every((mode) => kinds.includes(mode));
+    const row: Row = [
+      ...([stop.name, degrees(stop.lng), degrees(stop.lat)] as const),
+      [...new Set(stop.zones)].sort((a, b) => place.get(a)! - place.get(b)!),
+      ...(isAll ? ([] as const) : ([kinds] as const)),
+    ];
+    rows.set(JSON.stringify(row), row);
+  }
+  return rows;
+}
+
+/** A network's stops of this kind as lines, each once and always in the same order. */
+export const linesOf = (network: Network, kind: Kind): string[] =>
+  [...rowsOf(network, kind)]
+    .sort(([line, row], [other, next]) => compare(row[0], next[0]) || compare(line, other))
+    .map(([line]) => line);
+
+/**
+ * Stops as the Map Creator gets them: each once, and with all modes where none are written. Apart
+ * like the files, as modes alone don't tell: a stop of a network of only buses can lack them.
+ */
+export type Written = Readonly<Record<Kind, readonly Required<Stop>[]>>;
+const stopOf = ([name, lng, lat, zones, modes]: Row, all: readonly Mode[]): Required<Stop> => ({
+  ...{ name, lng, lat, zones, modes: modes ?? [...all] },
+});
+
+/** What `readZones` will find once this network is written. */
+export function writtenOf(network: Network): Written {
+  const read = (kind: Kind) =>
+    [...rowsOf(network, kind).values()].map((row) =>
+      stopOf(row, kind === "buses" ? ["bus"] : network.modes),
+    );
+  return { stations: read("stations"), buses: read("buses") };
 }
 
 /**
@@ -70,9 +92,16 @@ export function networkFile(network: Network, kind: Kind): string {
 }
 
 export function boundsOf(stops: readonly Stop[]): Bounds {
-  const lngs = stops.map((s) => degrees(s.lng));
-  const lats = stops.map((s) => degrees(s.lat));
-  return [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
+  // One by one: a function can't take a hundred thousand arguments.
+  const bounds: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const stop of stops) {
+    const [lng, lat] = [degrees(stop.lng), degrees(stop.lat)];
+    bounds[0] = Math.min(bounds[0], lng);
+    bounds[1] = Math.min(bounds[1], lat);
+    bounds[2] = Math.max(bounds[2], lng);
+    bounds[3] = Math.max(bounds[3], lat);
+  }
+  return bounds;
 }
 
 /** A kilometer more is no harm, and shorter. */
@@ -94,32 +123,68 @@ export async function readStatus(dir: string): Promise<Listed[]> {
   }
 }
 
-type Zones = ReadonlyMap<string, readonly string[]>;
-/** The zones of every stop that a network had the last time, by its name and place. */
-export async function readZones(dir: string, id: string): Promise<Zones> {
-  const files = KINDS.map(async (kind): Promise<Row[]> => {
-    const text = await readFile(join(dir, "v1/networks", id, `${kind}.json`), "utf8");
-    return JSON.parse(text).stops;
-  });
-  const rows = await Promise.all(files).catch(() => []);
-  return new Map(
-    rows
-      .flat()
-      .map(([name, lng, lat, zones, modes]) => [
-        placeKey({ name, lng, lat, ...(modes && { modes }) }),
-        zones,
-      ]),
-  );
+/** The stops in a file, or an error when it isn't as `networkFile` writes it. */
+function readPayload(text: string, id: string): Omit<Network, "stops"> & { stops: Row[] } {
+  const file = JSON.parse(text);
+  if (file?.id !== id) throw new Error("it is of another network");
+  const { modes, zones, stops } = file;
+  if (![modes, zones, stops].every(Array.isArray)) throw new Error("something is missing");
+  const ids = new Set(zones.map((zone: { id?: unknown } | null) => zone?.id));
+  const areIn = (values: unknown, has: (value: unknown) => boolean) =>
+    Array.isArray(values) && values.length > 0 && values.every(has);
+  const isRow = (row: unknown): boolean =>
+    Array.isArray(row) &&
+    typeof row[0] === "string" &&
+    Number.isFinite(row[1]) &&
+    Number.isFinite(row[2]) &&
+    areIn(row[3], (zone) => ids.has(zone)) &&
+    areIn(row[4] ?? modes, (mode) => modes.includes(mode));
+  const odd = stops.findIndex((row: unknown) => !isRow(row));
+  if (odd >= 0) throw new Error(`stop ${odd + 1} is broken`);
+  return file;
 }
 
-export const placeKey = ({ name, lng, lat, modes = [] }: Omit<Stop, "zones">): string =>
-  [name, lng.toFixed(3), lat.toFixed(3), ...modes].join();
+/**
+ * The stops that a network had the last time. Only for one that is there: without its files nobody
+ * could tell what changed, so it is an error when they are missing or broken.
+ */
+export async function readNetworkFiles(dir: string, id: string) {
+  const read = async (kind: Kind) => {
+    const path = join(dir, "v1/networks", id, `${kind}.json`);
+    try {
+      return readPayload(await readFile(path, "utf8"), id);
+    } catch (err) {
+      const why = err instanceof Error ? err.message : String(err);
+      throw new Error(`can't compare with ${path}: ${why}`, { cause: err });
+    }
+  };
+  const [stations, buses] = await Promise.all([read("stations"), read("buses")]);
+  return { stations, buses };
+}
+
+export async function readZones(dir: string, id: string): Promise<Written> {
+  const files = await readNetworkFiles(dir, id);
+  const expand = (kind: Kind) => files[kind].stops.map((row) => stopOf(row, files[kind].modes));
+  return { stations: expand("stations"), buses: expand("buses") };
+}
 
 export async function writeNetwork(dir: string, network: Network): Promise<void> {
   const folder = join(dir, "v1/networks", network.id);
   await mkdir(folder, { recursive: true });
-  for (const kind of KINDS) {
-    await writeFile(join(folder, `${kind}.json`), networkFile(network, kind));
+  const files = KINDS.map((kind) => ({ kind, data: networkFile(network, kind) }));
+  for (const { kind, data } of files) await writeFile(join(folder, `${kind}.json`), data);
+}
+
+/** Restore a previously published product if a new dependency is unavailable. */
+export async function readTickets(dir: string): Promise<Ticket[]> {
+  try {
+    const { tickets }: { tickets: (Ticket & { nationwide?: true })[] } = JSON.parse(
+      await readFile(join(dir, "v1/tickets.json"), "utf8"),
+    );
+    return tickets.map((t) => (t.nationwide ? { ...t, isNationwide: true } : t));
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw err;
   }
 }
 

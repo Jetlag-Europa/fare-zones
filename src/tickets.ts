@@ -1,3 +1,4 @@
+import type { Derived } from "./derived.ts";
 import { ROVER_TICKETS } from "./sources/britishRovers.ts";
 import type { Ticket } from "./types.ts";
 
@@ -32,3 +33,6 @@ export const TICKETS: readonly Ticket[] = [
   },
   ...ROVER_TICKETS,
 ];
+
+/** Extra datasets for tickets that cover only selected zones. Reference their ids in TICKETS. */
+export const DERIVED: readonly Derived[] = [];

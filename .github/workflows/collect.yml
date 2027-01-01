@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       trust:
-        description: Also take networks that lost many stops or changed their zones
-        type: boolean
-        default: false
+        description: Reviewed network ids to accept despite changes (comma-separated)
+        type: string
+        default: ""
 permissions:
   contents: write
 concurrency: collect
@@ -22,10 +22,14 @@ jobs:
         with:
           node-version: 24
       - name: Collect
-        run: node src/main.ts ${{ inputs.trust && '--trust' || '' }}
+        id: collect
+        env:
+          TRUST: ${{ inputs.trust }}
+        run: node src/main.ts --trust="$TRUST"
+      - name: Verify release
+        run: node --test test/public.test.ts
       # What went well is worth keeping when something else didn't.
       - name: Commit
-        if: ${{ !cancelled() }}
         run: |
           git add public
           if git diff --cached --quiet; then
@@ -35,5 +39,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update fare zones"
-          git pull --rebase
           git push
+      - name: Report collection problems
+        if: steps.collect.outputs.problems != '0'
+        run: exit 1

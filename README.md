@@ -105,11 +105,27 @@ many zones and stops it has, and where they are from.
 
 ## When Collect fails
 
-GitHub sends an email. The log ends with what was wrong; that network stays as it was, all others are
-updated. The usual reasons:
+Open the workflow summary for the rejected sources. Healthy updates can still ship. The runner
+checks the generated files, indexes and a few known ticket boundaries with
+`node --test test/public.test.ts` before committing. If that check fails, a file cannot be written
+or main has moved, nothing is pushed. Review the log and rerun on the latest main.
 
-- **"5 stops instead of 10"**, or "5 stops without those of buses": look at the source. When it is right, run Collect again with
-  "Also take networks that lost many stops or changed their zones".
+A change of source for an existing network needs the same review as a large change in coverage.
+Two writers for the same id always fail the run. A reference stop failure blocks the release too.
+If a stop was renamed, check the operator, update `KNOWN` in `test/public.test.ts` and rerun.
+When the new spelling is only in the next release, allow both spellings during the transition.
+
+The usual reasons include the following.
+
+- **"5 stops instead of 10"**, or "5 stops without those of buses". Compare the operator's
+  current data with the last good files. Comparisons use unique rows after rounding, as served.
+  Unexpected growth, large losses by mode, disappearing border memberships or many stops moving
+  elsewhere can also hold a network. If you have verified the change, enter only the affected
+  **network ids** in Collect's optional input, separated by commas. Locally use
+  `node src/main.ts --trust=zvv nova` to review a change to ZVV within Switzerland.
+  This skips historical comparisons for those ids only. Invalid data still fails.
+- **"can't compare with"** means a previous file is missing or damaged. Restore the last
+  good version from Git before rerunning. Trust does not bypass unreadable files.
 - **"96 stops with other zones than before"**: the operator has new zones. When their codes mean other
   areas now, give the zones new ids in the source first.
 - **"Not found"** or **"Far from all others"**, for a British rover: National Rail's page has a station
@@ -139,6 +155,20 @@ elsewhere and commit the result.
 An entry in `src/tickets.ts`. Is it valid in all of some networks that are there, as with "ZVV, all
 zones"? Then that is all: compare a few stations with what the operator says, as a network can lack
 a kind of transport. Otherwise a source gives it a network of its own, with `isTicket`.
+
+**Some zones of a network** can be reused without fetching anything else. Add an entry to
+`DERIVED` in `src/tickets.ts` and reference its id in a ticket's `in` list. For example, a
+hypothetical product covering London zones 1 and 2 would use
+
+```ts
+{ id: "example", name: "Example", network: "london", zones: ["1", "2"] }
+```
+
+Collect uses the accepted base files after all downloads finish. A station on a border counts
+when any of its zones matches. Buses stay separate. A missing zone holds the previous result for
+review. Do not use this for restrictions on lines, operators, time or modes. Check those against
+the operator and leave out products that a stop list would misrepresent. Add positive and negative
+reference stops in `test/public.test.ts` once a new ticket has been collected.
 
 **British rovers and rangers** are entries in `src/sources/britishRovers.ts`. National Rail's page has
 the stations, but many that opened lately are missing, and a few are wrong. So compare the list with

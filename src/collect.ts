@@ -1,83 +1,142 @@
 import { problemsOf } from "./check.ts";
-import { boundsOf, linesOf, readStatus, readZones, writeIndex, writeNetwork } from "./files.ts";
+import { derive, type Derived } from "./derived.ts";
+import {
+  boundsOf,
+  linesOf,
+  readStatus,
+  readTickets,
+  readZones,
+  writeIndex,
+  writeNetwork,
+} from "./files.ts";
 import type { Listed, Network, Source, Ticket } from "./types.ts";
 
 interface Options {
-  /** Also takes networks that lost many stops, after somebody had a look at why. */
-  isTrusted?: boolean;
+  /** Only these network ids may bypass historical comparisons after manual review. */
+  trust?: readonly string[];
   today?: string;
-  /** What is listed of the networks there are. */
   tickets?: readonly Ticket[];
+  derived?: readonly Derived[];
 }
 
 /** Most of the time goes into waiting, but some need a gigabyte of memory. */
 const AT_ONCE = 3;
+const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
 /**
- * Collects these sources into `dir`. A network that looks wrong, or didn't come, stays as it
- * was, and those of other sources aren't touched. Resolves to what is wrong.
+ * Bad sources keep their last good data. Errors writing the release are fatal: the runner
+ * must never commit a half-written network, even when other sources succeeded.
  */
 export async function collect(
   sources: readonly Source[],
   dir: string,
-  { isTrusted = false, today = new Date().toISOString().slice(0, 10), tickets = [] }: Options = {},
+  {
+    trust = [],
+    today = new Date().toISOString().slice(0, 10),
+    tickets = [],
+    derived = [],
+  }: Options = {},
 ): Promise<string[]> {
-  const index = new Map((await readStatus(dir)).map((network) => [network.id, network]));
+  const previous = await readStatus(dir);
+  const index = new Map(previous.map((network) => [network.id, network]));
+  if (index.size !== previous.length) throw new Error("Duplicate network in status");
+  const oldTickets = await readTickets(dir);
   const problems: string[] = [];
   const report = (problem: string) => {
     problems.push(problem);
     console.log(`✗ ${problem}`);
   };
+  const writing = new Set<string>();
+  const accept = async (network: Network, source: Listed["source"], updated: string) => {
+    const { id, name, zones, stops, isTicket } = network;
+    const before = index.get(id);
+    if (writing.has(id)) throw new Error(`Conflicting sources for ${id}`);
+    writing.add(id);
+    if (before && before.source.id !== source.id && !trust.includes(id)) {
+      return report(`${id}: source changed from ${before.source.id} to ${source.id}`);
+    }
+    let wrong: string[];
+    try {
+      const old = before && (await readZones(dir, id));
+      wrong = trust.includes(id) ? problemsOf(network) : problemsOf(network, before, old);
+    } catch (err) {
+      return report(`${name}: ${message(err)}`);
+    }
+    if (wrong.length > 0) {
+      console.log(`Holding network ${id}`);
+      return report(`${name}: ${wrong.join(", ")}`);
+    }
+    const buses = linesOf(network, "buses").length;
+    const listed: Listed = {
+      ...{ id, name, bounds: boundsOf(stops) },
+      ...{ zones: zones.length, stops: linesOf(network, "stations").length + buses, buses },
+      updated,
+      ...(isTicket && { isTicket }),
+      source,
+    };
+    await writeNetwork(dir, network);
+    index.set(id, listed);
+  };
   const waiting = [...sources];
   const next = async (): Promise<void> => {
-    const source = waiting.shift();
-    if (!source) return;
-    await collectOne(source).catch((err: unknown) =>
-      report(`${source.name}: ${err instanceof Error ? err.message : String(err)}`),
-    );
-    return next();
-  };
-  const collectOne = async ({ id: sourceId, name: sourceName, url, collect }: Source) => {
-    const start = Date.now();
-    const networks: Network[] = await collect();
-    const seconds = Math.round((Date.now() - start) / 1e3);
-    const stopCount = networks.reduce((sum, { stops }) => sum + stops.length, 0);
-    const count = networks.length === 1 ? "1 network" : `${networks.length} networks`;
-    console.log(`${sourceName}: ${count}, ${stopCount} stops, ${seconds} s`);
-    for (const network of networks) {
-      const { id, name, zones, stops, isTicket } = network;
-      const wrong = isTrusted
-        ? problemsOf(network)
-        : problemsOf(network, index.get(id), await readZones(dir, id));
-      if (wrong.length > 0) {
-        report(`${name}: ${wrong.join(", ")}`);
+    for (let source; (source = waiting.shift()); ) {
+      const { id, name, url } = source;
+      const start = Date.now();
+      let networks: Network[];
+      try {
+        networks = await source.collect();
+      } catch (err) {
+        report(`${name}: ${message(err)}`);
         continue;
       }
-      await writeNetwork(dir, network);
-      const buses = linesOf(network, "buses").length;
-      const listed: Listed = {
-        ...{ id, name, bounds: boundsOf(stops) },
-        ...{ zones: zones.length, stops: linesOf(network, "stations").length + buses, buses },
-        updated: today,
-        ...(isTicket && { isTicket }),
-        source: { id: sourceId, name: sourceName, url },
-      };
-      index.set(id, listed);
-    }
-    for (const { id, name, source } of index.values()) {
-      const isGone = source.id === sourceId && !networks.some((network) => network.id === id);
-      if (isGone) report(`${name}: no longer collected`);
+      const seconds = Math.round((Date.now() - start) / 1e3);
+      const stopCount = networks.reduce((sum, { stops }) => sum + stops.length, 0);
+      console.log(`${name}: ${networks.length} networks, ${stopCount} stops, ${seconds} s`);
+      for (const network of networks) await accept(network, { id, name, url }, today);
+      for (const old of previous) {
+        if (old.source.id === id && !networks.some((n) => n.id === old.id)) {
+          report(`${old.name}: no longer collected`);
+        }
+      }
     }
   };
   await Promise.all(Array.from({ length: AT_ONCE }, next));
-  for (const { name, in: ids } of tickets) {
-    const missing = ids.filter((id) => !index.has(id));
-    if (missing.length > 0) report(`${name}: there is no ${missing.join(", ")}`);
+
+  // Only use the accepted files, even when this week's attempt was rejected.
+  for (const spec of derived) {
+    const base = index.get(spec.network);
+    if (!base || base.isTicket) {
+      report(`${spec.name}: missing zone network ${spec.network}`);
+      continue;
+    }
+    let network: Network;
+    try {
+      network = await derive(dir, spec);
+    } catch (err) {
+      report(message(err));
+      continue;
+    }
+    await accept(network, { ...base.source, id: `derived-${spec.id}` }, base.updated);
+  }
+  for (const id of trust) {
+    if (!writing.has(id)) report(`${id}: no network by this id was collected for review`);
+  }
+  const listed: Ticket[] = [];
+  for (const ticket of tickets) {
+    const missing = ticket.in.filter((id) => !index.has(id));
+    if (!missing.length) listed.push(ticket);
+    else report(`${ticket.name}: there is no ${missing.join(", ")}`);
+  }
+  for (const old of oldTickets) {
+    if (listed.some((t) => t.id === old.id)) continue;
+    if (!old.in.every((id) => index.has(id))) throw new Error(`Cannot restore ticket ${old.id}`);
+    if (!tickets.some((t) => t.id === old.id)) report(`${old.name}: no longer listed`);
+    listed.push(old);
   }
   await writeIndex(
     dir,
     [...index.values()].sort((a, b) => (a.id < b.id ? -1 : 1)),
-    tickets,
+    listed,
   );
   return problems;
 }

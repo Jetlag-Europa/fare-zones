@@ -1,0 +1,214 @@
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import { test } from "node:test";
+
+import { problemsOf } from "../src/check.ts";
+import { boundsOf, KINDS, readStatus } from "../src/files.ts";
+import { type Bounds, type Mode, MODES, type Stop, type Zone } from "../src/types.ts";
+
+// What is in public/ right now, as apps get it. Collect runs this before it commits, so it must
+// not expect networks or tickets that were added to the code and not collected yet.
+
+type Row = [name: string, lng: number, lat: number, zones: string[], modes?: Mode[] | null];
+interface File {
+  id: string;
+  name: string;
+  modes: Mode[];
+  zones: Zone[];
+  stops: Row[];
+}
+interface Entry {
+  id: string;
+  bounds: Bounds;
+  buses?: true;
+}
+interface TicketEntry extends Entry {
+  name: string;
+  region: string;
+  in: string[];
+  stations: number;
+  nationwide?: true;
+  url: string;
+}
+
+const read = async (path: string) => JSON.parse(await readFile(`public/v1/${path}.json`, "utf8"));
+const status = await readStatus("public");
+const listed = new Map(status.map((network) => [network.id, network]));
+const networks = new Map<string, Record<(typeof KINDS)[number], File>>();
+for (const { id } of status) {
+  const [stations, buses] = await Promise.all(KINDS.map((kind) => read(`networks/${id}/${kind}`)));
+  networks.set(id, { stations, buses });
+}
+const index: Entry[] = (await read("networks")).networks;
+const tickets: TicketEntry[] = (await read("tickets")).tickets;
+
+const idsOf = (entries: readonly { id: string }[]) => entries.map(({ id }) => id);
+const assertUnique = (values: readonly string[], where: string) =>
+  assert.deepEqual(
+    values.filter((value, i) => values.indexOf(value) !== i),
+    [],
+    `${where}: there twice`,
+  );
+/** Rounded outwards to two digits, so up to a hundredth of a degree larger on each side. */
+function assertAround(box: Bounds, inner: readonly Bounds[], where: string) {
+  const sides = [Math.min, Math.min, Math.max, Math.max] as const;
+  assert.equal(box.length, 4, where);
+  for (const [i, pick] of sides.entries()) {
+    const exact = pick(...inner.map((bounds) => bounds[i]!));
+    const more = i < 2 ? exact - box[i]! : box[i]! - exact;
+    assert.ok(more > -1e-9 && more < 0.01 + 1e-9, `${where}: bounds ${box}, but ${exact} is there`);
+  }
+}
+
+test("every network is listed once and has its files", async () => {
+  assert.ok(status.length > 0);
+  assertUnique(idsOf(status), "status.json");
+  assert.deepEqual((await readdir("public/v1/networks")).sort(), idsOf(status).sort());
+  for (const { id, name, updated, source } of status) {
+    assert.ok(name, id);
+    assert.match(updated, /^\d{4}-\d\d-\d\d$/, id);
+    assert.ok(source.id && source.name, id);
+    assert.match(source.url, /^https?:\/\//, id);
+  }
+});
+
+test("stations and buses are complete and agree with status.json", () => {
+  for (const [id, { stations, buses }] of networks) {
+    const { name, zones, stops, buses: busCount, bounds, isTicket } = listed.get(id)!;
+    for (const file of [stations, buses]) assert.deepEqual([file.id, file.name], [id, name]);
+    assertUnique(stations.modes, id);
+    assert.ok(
+      stations.modes.every((mode) => MODES.includes(mode)),
+      `${id}: modes ${stations.modes}`,
+    );
+    assert.deepEqual(buses.modes, ["bus"], id);
+
+    for (const { stops: rows } of [stations, buses]) {
+      assert.equal(new Set(rows.map((row) => JSON.stringify(row))).size, rows.length, id);
+      for (const row of rows) {
+        const [stop, lng, lat, own] = row;
+        const isRow = typeof stop === "string" && Number.isFinite(lng) && Number.isFinite(lat);
+        assert.ok(isRow && Array.isArray(own), `${id}: ${JSON.stringify(row)}`);
+      }
+    }
+    // Apps that don't load buses would miss what else stops there, and the other way round.
+    const isOnlyBus = (modes?: Mode[] | null) => modes?.length === 1 && modes[0] === "bus";
+    assert.deepEqual(
+      [...stations.stops.filter((r) => isOnlyBus(r[4])), ...buses.stops.filter((r) => r[4])],
+      [],
+      `${id}: stops in the wrong file`,
+    );
+
+    const toStop = ([stop, lng, lat, own, modes]: Row): Stop => ({
+      ...{ name: stop, lng, lat, zones: own },
+      ...(modes && { modes }),
+    });
+    const all = [...stations.stops, ...buses.stops].map(toStop);
+    // Ids, places, names and modes, and that stops and zones belong together.
+    assert.deepEqual(problemsOf({ ...stations, stops: all }), [], id);
+    const used = new Set(buses.stops.flatMap((row) => row[3]));
+    assert.deepEqual(
+      buses.zones,
+      stations.zones.filter((zone) => used.has(zone.id)),
+      `${id}: zones of buses`,
+    );
+
+    assert.deepEqual(
+      [stations.zones.length, stations.stops.length, buses.stops.length],
+      [zones, stops - busCount, busCount],
+      `${id}: zones, stations and buses`,
+    );
+    assert.deepEqual(boundsOf(all), bounds, id);
+    if (isTicket) assert.equal(zones, 1, id);
+  }
+});
+
+test("networks.json has all networks but those of tickets", () => {
+  assert.deepEqual(idsOf(index), idsOf(status.filter((network) => !network.isTicket)));
+  for (const { id, bounds, buses } of index) {
+    assertAround(bounds, [listed.get(id)!.bounds], id);
+    assert.equal(buses, listed.get(id)!.buses > 0 || undefined, id);
+  }
+});
+
+test("tickets.json only has tickets whose networks are there", () => {
+  assertUnique(idsOf(tickets), "tickets.json");
+  for (const { id, name, region, in: ids, bounds, stations, buses, nationwide, url } of tickets) {
+    assert.match(id, /^[a-z0-9][a-z0-9-]*$/);
+    assert.ok(name && region && ids.length > 0, id);
+    assert.match(url, /^https:\/\//, id);
+    assert.ok(nationwide === undefined || nationwide === true, id);
+    assertUnique(ids, id);
+    const own = ids.map((network) => {
+      assert.ok(listed.has(network), `${id}: there is no ${network}`);
+      return listed.get(network)!;
+    });
+    assertAround(
+      bounds,
+      own.map((network) => network.bounds),
+      id,
+    );
+    const count = own.reduce((sum, network) => sum + network.stops - network.buses, 0);
+    assert.equal(stations, count, id);
+    assert.equal(buses, own.some((network) => network.buses > 0) || undefined, id);
+  }
+});
+
+/**
+ * Well-known stations, borders and exceptions of a ticket, as "name: kind of transport". They are
+ * spelled as in the sources, or those a ticket isn't valid at would never be found.
+ */
+const KNOWN: Record<string, { valid: string[]; invalid: string[] }> = {
+  ga: {
+    valid: [
+      ...["Zürich HB: rail", "Zermatt: rail", "Domodossola: rail", "Lausanne, gare: metro"],
+      ...["Zürich, Bahnhofquai/HB: tram", "Luzern Bahnhofquai: ferry", "Aadorf, Bahnhof: bus"],
+      // Not on the Swiss Travel Pass.
+      ...["Rochers-de-Naye: rail", "Bettmeralp: cable", "Eischoll (Bergstation): cable"],
+    ],
+    invalid: ["Gornergrat: rail", "Jungfraujoch: rail", "Pilatus Kulm: rail"],
+  },
+  "swiss-travel-pass": {
+    valid: [
+      ...["Zürich HB: rail", "Zermatt: rail", "Domodossola: rail", "Lausanne, gare: metro"],
+      ...["Zürich, Bahnhofquai/HB: tram", "Luzern Bahnhofquai: ferry", "Stanserhorn: cable"],
+      // Only with the bus, not with the cable car.
+      "Eischoll (Bergstation): bus",
+    ],
+    invalid: [
+      ...["Gornergrat: rail", "Jungfraujoch: rail", "Pilatus Kulm: rail"],
+      ...["Rochers-de-Naye: rail", "Bettmeralp: cable", "Eischoll (Bergstation): cable"],
+    ],
+  },
+  "kent-rover": {
+    valid: [
+      ...["Ashford International: rail", "Canterbury West: rail", "Dover Priory: rail"],
+      ...["Margate: rail", "Sevenoaks: rail", "Swanley: rail", "Tunbridge Wells: rail"],
+    ],
+    invalid: ["Bat & Ball: rail", "Dartford: rail", "Orpington: rail"],
+  },
+  oyster: {
+    valid: [
+      ...["Baker Street: metro", "Dartford: rail", "East Croydon: rail", "East Croydon: tram"],
+      ...["Gatwick Airport: rail", "Hertford East: rail", "Shenfield: rail"],
+    ],
+    // Trains take contactless cards there, but not Oyster.
+    invalid: ["Reading: rail", "Slough: rail"],
+  },
+};
+
+for (const [id, { valid, invalid }] of Object.entries(KNOWN)) {
+  test(`${id} is valid where people know it is, and not where it isn't`, () => {
+    const ticket = tickets.find((one) => one.id === id);
+    assert.ok(ticket, `There is no ${id}`);
+    const files = ticket.in.flatMap((network) => Object.values(networks.get(network)!));
+    const found = new Set(
+      files.flatMap(({ modes, stops }) =>
+        stops.flatMap(([name, , , , own]) => (own ?? modes).map((mode) => `${name}: ${mode}`)),
+      ),
+    );
+    const missing = valid.filter((place) => !found.has(place));
+    const tooMany = invalid.filter((place) => found.has(place));
+    assert.deepEqual({ missing, tooMany }, { missing: [], tooMany: [] });
+  });
+}

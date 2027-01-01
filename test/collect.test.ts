@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
@@ -119,7 +119,7 @@ test("keeps a network that lost many stops, but updates the others", async () =>
     ["b", "2027-01-30"],
   ]);
   // Somebody had a look: it is right.
-  assert.deepEqual(await collect(later, dir, { isTrusted: true }), []);
+  assert.deepEqual(await collect(later, dir, { trust: ["a"] }), []);
   assert.equal((await file("a")).stops.length, 5);
 });
 
@@ -193,7 +193,7 @@ test("never takes what is broken, trusted or not", async () => {
     },
     net("boat", [...good, { name: "X", lng: 8, lat: 47, zones: ["1"], modes: ["ferry"] }]),
   ];
-  const problems = await collect([source(() => bad)], dir, { isTrusted: true });
+  const problems = await collect([source(() => bad)], dir, { trust: bad.map((n) => n.id) });
   assert.equal(problems.length, bad.length);
   assert.deepEqual(await readStatus(dir), []);
 });
@@ -204,4 +204,78 @@ test("writes the same files for the same data in another order", async () => {
   const before = await readFile(join(dir, "v1/networks/a/stations.json"), "utf8");
   await collect([source(() => [net("a", stops.toReversed())])], dir, { today });
   assert.equal(await readFile(join(dir, "v1/networks/a/stations.json"), "utf8"), before);
+});
+
+test("trust is limited to the reviewed network", async () => {
+  const both = (n: number) => [source(() => [net("a", stopsIn(n)), net("b", stopsIn(n))])];
+  await collect(both(100), dir);
+  assert.deepEqual(await collect(both(10), dir, { trust: ["a"] }), ["B: 10 stops instead of 100"]);
+  assert.equal((await file("a")).stops.length, 10);
+  assert.equal((await file("b")).stops.length, 100);
+});
+
+test("a missing dependency keeps the published ticket and its nationwide flag", async () => {
+  const ticket: Ticket = {
+    id: "pass",
+    name: "Pass",
+    region: "Here",
+    in: ["a"],
+    url: "https://example.org",
+    isNationwide: true,
+  };
+  await collect([source(() => [net("a", stopsIn(5))])], dir, { tickets: [ticket] });
+  const before = await read("tickets");
+  assert.deepEqual(await collect([], dir, { tickets: [{ ...ticket, in: ["a", "missing"] }] }), [
+    "Pass: there is no missing",
+  ]);
+  assert.deepEqual(await read("tickets"), before);
+});
+
+test("zone tickets use the accepted base including its border stops", async () => {
+  const ticket: Ticket = {
+    id: "pass",
+    name: "Pass",
+    region: "Here",
+    in: ["part"],
+    url: "https://example.org",
+  };
+  const options = {
+    tickets: [ticket],
+    derived: [{ id: "part", name: "Part", network: "a", zones: ["1"] }],
+    today,
+  };
+  const stops = stopsIn(3).map((s, i) => ({ ...s, zones: [["1"], ["1", "2"], ["2"]][i]! }));
+  const base = {
+    ...net("a", stops),
+    zones: [
+      { id: "1", code: "1" },
+      { id: "2", code: "2" },
+    ],
+  };
+  assert.deepEqual(await collect([source(() => [base])], dir, options), []);
+  assert.equal((await read("tickets")).tickets[0].stations, 2);
+  assert.equal((await read("networks")).networks.length, 1);
+  assert.equal((await file("part")).stops.length, 2);
+  assert.deepEqual(await collect([source(() => [{ ...base, stops: [] }])], dir, options), [
+    "A: no stops",
+  ]);
+  assert.equal((await file("part")).stops.length, 2);
+});
+
+test("a write failure prevents a successful collection result", async () => {
+  await mkdir(join(dir, "v1/networks/a/buses.json"), { recursive: true });
+  await assert.rejects(collect([source(() => [net("a", stopsIn(3))])], dir), { code: "EISDIR" });
+  assert.deepEqual(await readStatus(dir), []);
+});
+
+test("a change of owner needs review, and two writers are always an error", async () => {
+  const first = source(() => [net("a", stopsIn(3))]);
+  const other = source(() => [net("a", stopsIn(4)), net("b", stopsIn(5))], "other");
+  await collect([first], dir);
+  assert.deepEqual(await collect([other], dir), ["a: source changed from s to other"]);
+  assert.equal((await file("a")).stops.length, 3);
+  assert.equal((await file("b")).stops.length, 5);
+  assert.deepEqual(await collect([other], dir, { trust: ["a"] }), []);
+  assert.equal((await file("a")).stops.length, 4);
+  await assert.rejects(collect([first, other], dir, { trust: ["a"] }), /Conflicting sources/);
 });
