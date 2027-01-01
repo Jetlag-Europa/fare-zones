@@ -6,6 +6,8 @@ const NATIONAL_RAIL =
 const BRITRAIL = "https://www.britrail.com/britrail-passes/";
 /** BritRail's passes aren't for people who live in the United Kingdom. */
 const VISITORS = "Only for visitors from abroad";
+/** But on the lines to the far north and west, and to Stranraer. */
+const SCOTLAND_TIMES = "Most trains only after 9:15 on weekdays";
 const NO_BUSES = "Bus stops aren't included";
 
 /** Passes for trains in England, Scotland and Wales, apart from those in `ROVERS`. */
@@ -41,14 +43,21 @@ export const ukRailTickets: readonly Ticket[] = [
   },
   {
     ...{ id: "britrail-spirit-of-scotland", name: "BritRail Spirit of Scotland Pass" },
-    ...{ region: GREAT_BRITAIN, in: ["scotland-rail"], note: `${VISITORS}. ${NO_BUSES}` },
+    ...{ region: GREAT_BRITAIN, in: ["scotland-rail"] },
+    note: `${VISITORS}. ${SCOTLAND_TIMES}. ${NO_BUSES}`,
     url: `${BRITRAIL}britrail-spirit-of-scotland-pass/`,
   },
   {
     ...{ id: "spirit-of-scotland", name: "Spirit of Scotland Travelpass", region: GREAT_BRITAIN },
     in: ["scotland-rail", "spirit-of-scotland-subway-and-trams"],
-    note: NO_BUSES,
+    note: `${SCOTLAND_TIMES}. ${NO_BUSES}`,
     url: `${NATIONAL_RAIL}spirit-of-scotland-travelpass/`,
+  },
+  {
+    ...{ id: "central-scotland-rover", name: "Central Scotland Rover", region: GREAT_BRITAIN },
+    ...{ in: ["central-scotland-rover", "glasgow-subway"], also: ["Glasgow", "Edinburgh"] },
+    note: "ScotRail trains only. Not valid before 9:15 on weekdays, nor on trams",
+    url: `${NATIONAL_RAIL}central-scotland-rover/`,
   },
   {
     ...{ id: "northern-explorer", name: "Northern Explorer", region: GREAT_BRITAIN },
@@ -58,7 +67,7 @@ export const ukRailTickets: readonly Ticket[] = [
   {
     ...{ id: "southern-daysave", name: "Southern DaySave", region: GREAT_BRITAIN },
     in: ["southern-daysave"],
-    note: "Southern trains only, not Gatwick Express or Thameslink",
+    note: "Southern trains only, not Gatwick Express or Thameslink. On weekdays not before 10:00, nor on trains that leave London from 16:15 to 19:15",
     url: "https://www.southernrailway.com/tickets/daysave",
   },
   {
@@ -71,17 +80,19 @@ export const ukRailTickets: readonly Ticket[] = [
   {
     ...{ id: "ride-cornwall", name: "Ride Cornwall Ranger", region: GREAT_BRITAIN },
     // The same trains as the Cornwall Ranger, and buses.
-    ...{ in: ["cornwall-ranger"], note: NO_BUSES, url: `${NATIONAL_RAIL}ride-cornwall/` },
+    in: ["cornwall-ranger"],
+    note: `Most trains only after 8:45 on weekdays. ${NO_BUSES}`,
+    url: `${NATIONAL_RAIL}ride-cornwall/`,
   },
   {
     ...{ id: "great-west-way-discoverer-west", name: "Great West Way Discoverer West" },
     ...{ region: GREAT_BRITAIN, in: ["great-west-way-discoverer-west"] },
-    note: `Great Western Railway and South Western Railway trains only. ${NO_BUSES}`,
+    note: `Off-peak, on trains of Great Western Railway and South Western Railway only. ${NO_BUSES}`,
     url: "https://www.gwr.com/your-tickets/ways-to-save/offers/great-west-way",
   },
   {
     ...{ id: "east-suffolk-day-ranger", name: "East Suffolk Day Ranger", region: GREAT_BRITAIN },
-    in: ["east-suffolk-day-ranger"],
+    ...{ in: ["east-suffolk-day-ranger"], note: "Not valid before 8:45 on weekdays" },
     url: `${NATIONAL_RAIL}east-suffolk-day-ranger/`,
   },
 ];
