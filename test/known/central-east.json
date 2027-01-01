@@ -384,7 +384,8 @@
         "Rajec: rail",
         "Makov: rail",
         "Skalité: rail",
-        "Sklené pri Handlovej: rail"
+        "Sklené pri Handlovej: rail",
+        "Skalité-Serafínov: rail"
       ],
       "invalid": [
         "Púchov: rail",
@@ -571,7 +572,8 @@
         "Sędziszów: rail",
         "Brzeszcze Jawiszowice: rail",
         "Wola Rzędzińska: rail",
-        "Jaworzno Szczakowa: rail"
+        "Jaworzno Szczakowa: rail",
+        "Oświęcim: rail"
       ],
       "invalid": [
         "Katowice: rail",
@@ -625,6 +627,23 @@
     "torun": {
       "valid": [],
       "invalid": ["Toruń Główny: rail"]
+    },
+    "labe-elbe": {
+      "valid": [
+        "Děčín hlavní nádraží: rail",
+        "Ústí nad Labem hlavní nádraží: rail",
+        "Mělník: rail",
+        "Rakovník: rail",
+        "Dresden Hauptbahnhof: rail",
+        "Schöna: rail",
+        "Riesa Busbahnhof / Bahnhof: rail"
+      ],
+      "invalid": [
+        "Liberec: rail",
+        "Praha hlavní nádraží: rail",
+        "Karlovy Vary: rail",
+        "Freiberg Bahnhof: rail"
+      ]
     }
   },
   "networks": {

@@ -82,7 +82,7 @@ const czech: readonly Ticket[] = [
   {
     ...{ id: "idpk", name: "Turista v Plzeňském kraji (IDPK)", region: CZECHIA, in: ["idpk"] },
     also: ["Plzeň", "Pilsen", "Turista Plzeňskem"],
-    note: "City transport in Plzeň only with the dearer version",
+    note: "City transport in Plzeň only with the dearer version. Also on some lines around Strakonice and Prachatice, whose stops aren't included",
     url: "https://www.idpk.cz/turista-v-plzenskem-kraji/",
   },
   {
@@ -101,6 +101,12 @@ const czech: readonly Ticket[] = [
     also: ["Ústí nad Labem", "Ústecký kraj", "síťová jízdenka"],
     note: "Also on its ships in summer, whose stops aren't included",
     url: "https://www.kr-ustecky.cz/tarif-duk-od-1-1-2027",
+  },
+  {
+    ...{ id: "labe-elbe", name: "Labe-Elbe (Elbe-Labe-Ticket)", region: CZECHIA },
+    ...{ in: ["duk", "vvo"], also: ["Ústí nad Labem", "Dresden", "Böhmische Schweiz", "VVO"] },
+    note: "Not on EC or railjet, nor on the Kirnitzschtalbahn, the narrow-gauge railways and the funiculars in Dresden",
+    url: "https://www.vvo-online.de/de/tarif-tickets/tickets/elbe-labe-129.cshtml",
   },
   {
     ...{ id: "vdv-vysocina", name: "VDV, whole network", region: CZECHIA, in: ["vdv-vysocina"] },
@@ -154,6 +160,10 @@ const slovak: readonly Ticket[] = [
 const POLREGIO_NOTE =
   "Also on regional trains of Arriva, Koleje Wielkopolskie, Koleje Małopolskie and ŁKA, but not on those of other regions or IC. Stations with few of them aren't listed";
 
+/** Not "jednorazowe": https://warszawa19115.pl/en/-/wspolny-bilet-ztm-km-wkd */
+const WARSAW_NOTE =
+  "Tickets for a day or longer, also on trains of Koleje Mazowieckie and WKD in these zones, not on IC";
+
 const polish: readonly Ticket[] = [
   {
     ...{ id: "bilet-turystyczny", name: "Bilet turystyczny (POLREGIO)", region: POLAND },
@@ -171,7 +181,7 @@ const polish: readonly Ticket[] = [
     ...{ id: "mazobilet", name: "Mazobilet", region: POLAND },
     in: ["koleje-mazowieckie", "ztm-warszawa", "wkd"],
     also: ["Koleje Mazowieckie", "Warszawa", "Warsaw", "WKD"],
-    note: "Weekends only. Not on IC or POLREGIO",
+    note: "From Friday at 19:00 to Monday at 8:00, and on some holidays. Not on IC or POLREGIO",
     url: "https://www.mazowieckie.com.pl/pl/strefa-podroznych/mazobilet-jeden-bilet-i-wiele-mozliwosci-podrozowania",
   },
   {
@@ -182,11 +192,13 @@ const polish: readonly Ticket[] = [
   },
   {
     ...{ id: "warszawa", name: "Warszawa, zones 1 and 2", region: POLAND, in: ["ztm-warszawa"] },
-    ...{ also: ["Warsaw", "WTP", "ZTM", "bilet dobowy"], url: "https://www.wtp.waw.pl/en/" },
+    ...{ also: ["Warsaw", "WTP", "ZTM", "bilet dobowy"], note: WARSAW_NOTE },
+    url: "https://www.wtp.waw.pl/en/",
   },
   {
     ...{ id: "warszawa-1", name: "Warszawa, zone 1", region: POLAND, in: ["warszawa-1"] },
-    ...{ also: ["Warsaw", "WTP", "ZTM", "bilet dobowy"], url: "https://www.wtp.waw.pl/en/" },
+    ...{ also: ["Warsaw", "WTP", "ZTM", "bilet dobowy"], note: WARSAW_NOTE },
+    url: "https://www.wtp.waw.pl/en/",
   },
   {
     ...{ id: "silesia-24", name: "Silesia 24 (Koleje Śląskie)", region: POLAND },
@@ -230,6 +242,11 @@ const polish: readonly Ticket[] = [
     url: "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/",
   },
   {
+    ...{ id: "poznan-a", name: "Poznań, zone A", region: POLAND, in: ["poznan-a"] },
+    ...{ also: ["ZTM Poznań", "bilet 24-godzinny"], note: "Trams and buses, not trains" },
+    url: "https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/",
+  },
+  {
     ...{ id: "szczecin", name: "Szczecin, 24 hours", region: POLAND, in: ["szczecin"] },
     ...{ also: ["ZDiTM", "bilet dobowy"], note: "Trams and buses, not trains" },
     url: "https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe",
@@ -269,5 +286,6 @@ export const centralEastDerived: readonly Derived[] = [
     ],
   },
   { id: "ids-bk-bratislava", name: "Bratislava", network: "ids-bk", zones: ["100", "101"] },
+  { id: "poznan-a", name: "Poznań, zone A", network: "ztm-poznan", zones: ["A"] },
   { id: "warszawa-1", name: "Warszawa, zone 1", network: "ztm-warszawa", zones: ["1"] },
 ];
