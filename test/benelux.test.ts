@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import type { Platform } from "../src/read/gtfs.ts";
-import { withoutCapitals } from "../src/sources/benelux/belgium.ts";
+import { withoutCapitals, withoutPlatform } from "../src/sources/benelux/belgium.ts";
 import { cleaned } from "../src/sources/benelux/euregio.ts";
 import { newestOf } from "../src/sources/benelux/luxembourg.ts";
+import { withNames } from "../src/sources/benelux/netherlands.ts";
 import { named, withLines } from "../src/sources/benelux/ticket.ts";
 
 const platform = (name: string, lat = 52, ...lines: string[]): Platform => ({
@@ -43,10 +44,20 @@ test("Luxembourg: the newest timetable is the one that came last", () => {
   assert.throws(() => newestOf('{"resources":[]}'), /No timetable/);
 });
 
+test("stations without a name get theirs, and others are an error", () => {
+  const unknown = { ...platform("Onbekend", 51.9033), lng: 4.3438 };
+  const names = withNames([platform("Beurs"), unknown]).map(({ name }) => name);
+  assert.deepEqual(names, ["Beurs", "Vlaardingen Centrum"]);
+  assert.throws(() => withNames([platform("Onbekend")]), /No name for the stop at 52, 5/);
+});
+
 test("names of stops as people write them", () => {
   assert.equal(withoutCapitals("GILLY Gazomètre (M)"), "Gilly Gazomètre");
   assert.equal(withoutCapitals("LIEGE Opéra (Tram)"), "Liège Opéra");
   assert.equal(withoutCapitals("FONTAINE-L'EVEQUE Paradis (M)"), "Fontaine-L'Eveque Paradis");
+  assert.equal(withoutPlatform("Antwerpen Roosevelt perron A1"), "Antwerpen Roosevelt");
+  assert.equal(withoutPlatform("Knokke Station Tramperron (aankomst)"), "Knokke Station");
+  assert.equal(withoutPlatform("Liège Liège Expo quai 0"), "Liège Liège Expo");
   assert.equal(cleaned("Zülpich, Bahnhof"), "Zülpich");
   assert.equal(cleaned("Dalheim Gleis 1"), "Dalheim");
   assert.equal(cleaned("Stolberg-Mühlener Bahnhof"), "Stolberg-Mühlener Bahnhof");
