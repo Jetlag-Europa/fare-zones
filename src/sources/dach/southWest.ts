@@ -166,46 +166,20 @@ export const townIn = (towns: readonly Zone[]) => {
 };
 const westphalian = KEYS.map((key) => zonesBy(key, townIn(WESTFALEN)));
 
-/** Towns the planner has in no zone of the VRM, with that of the list on its map. */
-const VRM_TOWNS: Record<string, string> = {
-  227: "Bruchhausen|Erpel|Orsberg|Rheinbreitbach|Unkel",
-  240: "Krankel|Oberplag|Rauenhahn",
-  242: "Windhagen",
-  243: "Asbach|Jungeroth",
-  244: "Germscheid|Griesenbach|Rindhausen",
-  503: "Dausenau",
-  509: "Kaub",
-  521: "Fachingen",
-  598: "Nievern",
-};
-const vrmZones = zonesBy("vrm", (code) => (VRM_BEYOND.test(code) ? undefined : code));
-function vrmZonesOf(stop: EfaStop): string[] {
-  if (stop.zones.has("vrm")) return vrmZones(stop);
-  return Object.keys(VRM_TOWNS).filter((zone) =>
-    new RegExp(`^(${VRM_TOWNS[zone]})( |$)`).test(stop.place),
-  );
-}
-
 const VRT_DISTRICTS = "07211 07231 07232 07233 07235";
-const VRM_DISTRICTS = "07111 07131 07132 07135 07137 07138 07140 07141 07143";
-/** Belong to the networks around Trier, Mainz and Frankfurt. */
-const VRM_BEYOND = /^(159|16[1-9]|17[0-7]|18[679]|78[12]|680)$/;
-
-const rhineland = planner({
-  ...{ id: "efa-nrw", name: "VRR, for all of Nordrhein-Westfalen", url: "https://efa.vrr.de/" },
-  planner: "https://efa.vrr.de/standard",
+// Not VRR's planner, though it has more: its robots.txt and the terms of its API forbid this.
+const westphalia = planner({
+  ...{ id: "efa-nwl", name: "Westfalenfahrplan", url: "https://www.westfalenfahrplan.de/" },
+  planner: "https://www.westfalenfahrplan.de/nwl-efa",
   around: [
     [[7.0, 50.8], 75],
     [[7.9, 51.9], 75],
     [[8.7, 51.6], 75],
-    [[7.3, 50.0], 80],
     // What is between those circles and the border.
     [[6.2, 51.0], 30],
     [[6.75, 51.85], 30],
     [[8.35, 51.0], 40],
     [[8.95, 52.35], 30],
-    [[8.0, 50.6], 25],
-    [[6.45, 49.6], 25],
   ],
   networks: [
     {
@@ -223,21 +197,6 @@ const rhineland = planner({
       ...{ id: "westfalentarif", name: "WestfalenTarif", modes: LAND },
       zonesOf: (stop) => [...new Set(westphalian.flatMap((zonesOf) => zonesOf(stop)))],
       zones: WESTFALEN,
-    },
-    {
-      ...{ id: "vrm", name: "VRM", modes: LAND },
-      zonesOf: withStations(within(VRM_DISTRICTS, vrmZonesOf), VRM_DISTRICTS),
-    },
-    {
-      ...{ id: "vrt", name: "VRT", modes: LAND },
-      zonesOf: withStations(
-        within(
-          VRT_DISTRICTS,
-          // Not on the map: 9 is all of Trier, which also has 1 to 4.
-          zonesBy("swt", (code) => (/^(9|294|298)$/.test(code) ? undefined : code)),
-        ),
-        VRT_DISTRICTS,
-      ),
     },
   ],
 });
@@ -260,13 +219,20 @@ const nahe = planner({
     [[8.3, 50.7], 35],
     [[9.9, 50.5], 35],
     [[9.5, 51.1], 75],
+    // Trier and Koblenz.
+    [[6.7, 49.95], 60],
+    [[7.5, 50.4], 65],
   ],
   networks: [
     {
-      ...{ id: "rnn", name: "RNN", modes: LAND },
-      // 300 is Mainz, where the planner doesn't know its trams. Those from 340 on belong to the VRN.
-      zonesOf: zonesBy("vrn", (code) =>
-        isBetween(code, 301, 339) || isBetween(code, 400, 499) || code === "901" ? code : undefined,
+      ...{ id: "vrt", name: "VRT", modes: LAND },
+      zonesOf: withStations(
+        within(
+          VRT_DISTRICTS,
+          // Not on the map: 9 is all of Trier, which also has 1 to 4.
+          zonesBy("swt", (code) => (/^(9|294|298)$/.test(code) ? undefined : code)),
+        ),
+        VRT_DISTRICTS,
       ),
     },
     {
@@ -377,5 +343,5 @@ const bavaria = planner({
 });
 
 export const southWest: readonly Source[] = [
-  ...[badenWuerttemberg, rhineland, nahe, regensburg, bavaria],
+  ...[badenWuerttemberg, westphalia, nahe, regensburg, bavaria],
 ];

@@ -23,12 +23,14 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{
       id: "westfalentarif",
-      name: "WestfalenTarif TagesTicket24, whole network",
+      name: "WestfalenTarif 24-hour ticket, whole network",
       region: GERMANY,
       in: ["westfalentarif"],
     },
-    also: ["Westfalen", "Münster", "Bielefeld", "10W"],
-    note: "Until March 2027. Also valid on some lines beyond, such as to Dortmund and Osnabrück",
+    also: ["TagesTicket24", "24 StundenTicket", "Westfalen", "Münster", "Bielefeld", "10W"],
+    note:
+      "TagesTicket24 until March 2027, then 24 StundenTicket. " +
+      "Also valid on trips to some towns beyond, such as Dortmund and Osnabrück",
     url: "https://www.westfalentarif.de/tickets-abonnements/gelegenheitsfahrer/tagesticket24",
   },
   {
