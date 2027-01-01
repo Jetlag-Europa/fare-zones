@@ -1,9 +1,14 @@
 import { fetchText } from "../../fetch.ts";
-import { readGtfs } from "../../read/gtfs.ts";
+import { type Platform, readGtfs } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
 import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
 import { json } from "./files.ts";
+
+export const CP = "https://publico.cp.pt/gtfs/gtfs.zip";
+export const FERTAGUS = "https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip";
+export const METRO = "https://www.metrolisboa.pt/google_transit/googleTransit.zip";
+export const CARRIS = "https://gateway.carris.pt/gateway/gtfs/api/v2.11/GTFS";
 
 /** By town, from Porto outwards. */
 const ANDANTE_ZONES = [
@@ -12,24 +17,41 @@ const ANDANTE_ZONES = [
   ...["VCD3", "VCD8", "VCD9", "PV_VC"],
 ];
 
+/** Platforms of Metro do Porto and of STCP. */
+export async function portoFeeds(): Promise<Platform[]> {
+  // Both put new files at other addresses.
+  const page = await fetchText("https://www.metrodoporto.pt/pages/337");
+  const metro = /href="([^"]*google_transit[^"]*\.zip)"/.exec(page)?.[1];
+  if (!metro) throw new Error("No feed of Metro do Porto on its page");
+  // The page lists every feed there was: "GTFS STCP 10-03-2026", then its address. Its API isn't for programs.
+  const list = await fetchText(
+    "https://dadosabertos.cm-porto.pt/dataset/horarios-paragens-e-rotas-stcp",
+  );
+  const feeds = list
+    .split(/(?=GTFS STCP \d)/)
+    .flatMap((part) => {
+      const [, day, month, year] = /^GTFS STCP (\d\d)-(\d\d)-(\d{4})/.exec(part) ?? [];
+      const url = /href="([^"]+\.zip)"/.exec(part)?.[1];
+      return year && url ? [{ date: `${year}-${month}-${day}`, url }] : [];
+    })
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
+  const buses = feeds[0]?.url;
+  if (!buses) throw new Error("No feed of STCP on its page");
+  return [
+    ...(await readGtfs(new URL(metro, "https://www.metrodoporto.pt/").href)),
+    ...(await readGtfs(buses)),
+  ];
+}
+
 export const porto: Source = {
   id: "andante",
   name: "Andante",
   url: "https://andante.pt/",
   collect: async () => {
-    // Both put new files at other addresses.
-    const page = await fetchText("https://www.metrodoporto.pt/pages/337");
-    const metro = /href="([^"]*google_transit[^"]*\.zip)"/.exec(page)?.[1];
-    if (!metro) throw new Error("No feed of Metro do Porto on its page");
-    const { result } = await json<{ result: { resources: { created: string; url: string }[] } }>(
-      "https://dadosabertos.cm-porto.pt/api/3/action/package_show?id=horarios-paragens-e-rotas-stcp",
-    );
-    const buses = result.resources.sort((a, b) => (a.created < b.created ? 1 : -1))[0]!.url;
-    const stops = [
-      ...(await readGtfs(new URL(metro, "https://www.metrodoporto.pt/").href)),
-      ...(await readGtfs(buses)),
-      // Four stops in the centre are in "PRT".
-    ].map((stop) => ({ ...stop, zones: [stop.zone === "PRT" ? "PRT1" : stop.zone] }));
+    // Four stops in the centre are in "PRT".
+    const stops = (await portoFeeds()).map((stop) => ({
+      ...{ ...stop, zones: [stop.zone === "PRT" ? "PRT1" : stop.zone] },
+    }));
     const modes: Mode[] = ["rail", "suburban", "metro", "tram", "cable", "bus"];
     const network = { id: "andante", name: "Porto (Andante)", modes };
     return [toNetwork({ ...network, zones: plainZones(ANDANTE_ZONES) }, toStations(stops))];
@@ -40,7 +62,7 @@ export const porto: Source = {
  * Where the pass for one town is valid, stations on a border for either. The lists are those of
  * https://documentacao.aml.pt/wp-content/uploads/2023/12/Anexo_I.pdf
  */
-const LISBON_TRAINS = {
+export const LISBON_TRAINS = {
   lisboa: [
     ...["Cais do Sodré", "Santos", "Alcântara-Mar", "Belém", "Alcântara-Terra", "Lisboa Rossio"],
     ...["Campolide", "Sete Rios", "Entrecampos", "Roma-Areeiro", "Marvila", "Braço de Prata"],
@@ -85,7 +107,7 @@ const LISBON_METRO: Record<string, string[]> = {
 };
 
 /** "28E" is a tram, and from 51E on they are funiculars. The feed has all of them as buses. */
-const modeOfCarris = (line: string): Mode | undefined =>
+export const modeOfCarris = (line: string): Mode | undefined =>
   /^5\dE$/.test(line) ? "cable" : /^\d+E$/.test(line) ? "tram" : undefined;
 
 /** Beyond where the pass for Almada is valid. */
@@ -130,21 +152,12 @@ export const lisbon: Source = {
     const buses = await json<
       { name: string; lon: string; lat: string; municipality_name: string }[]
     >("https://api.carrismetropolitana.pt/stops");
-    const metro = await readGtfs("https://www.metrolisboa.pt/google_transit/googleTransit.zip");
-    const carris = await readGtfs(
-      "https://gateway.carris.pt/gateway/gtfs/api/v2.11/GTFS",
-      modeOfCarris,
-    );
+    const metro = await readGtfs(METRO);
+    const carris = await readGtfs(CARRIS, modeOfCarris);
     const almada = await readGtfs("https://mts.pt/imt/MTS-20240129.zip");
     const stops = [
-      ...placeStations(LISBON_TRAINS, await readGtfs("https://publico.cp.pt/gtfs/gtfs.zip"), [
-        "rail",
-      ]),
-      ...placeStations(
-        LISBON_FERTAGUS,
-        await readGtfs("https://www.fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip"),
-        ["rail"],
-      ),
+      ...placeStations(LISBON_TRAINS, await readGtfs(CP), ["rail"]),
+      ...placeStations(LISBON_FERTAGUS, await readGtfs(FERTAGUS), ["rail"]),
       ...metro.map(({ name, lng, lat }) => ({
         ...{ name, lng, lat, modes: ["metro"] as const },
         zones: LISBON_METRO[name] ?? ["lisboa"],

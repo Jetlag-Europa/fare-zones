@@ -4,7 +4,8 @@ import { readGtfs } from "../../read/gtfs.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import { copyOf, json } from "./files.ts";
+import { json } from "./files.ts";
+import { trenitalia } from "./trenitalia.ts";
 
 const TPER = "https://solweb.tper.it/web/tools/open-data";
 
@@ -85,13 +86,13 @@ const STIBM_TOWNS: Record<string, string> = {
   Mi9: "Castano Primo, Magnago, Nosate, Robecchetto con Induno, Turbigo, Vanzaghello",
 };
 
-const OUTLINES = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson";
+export const OUTLINES = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson";
 
 /**
  * Finds the zone of the town a place is in, for fares that go by towns. Provinces are those the
  * towns are in, by their numbers.
  */
-async function townZones(
+export async function townZones(
   zoneOf: ReadonlyMap<string, string>,
   provinces: readonly number[],
 ): Promise<(place: { lng: number; lat: number }) => string[]> {
@@ -111,15 +112,16 @@ async function townZones(
   return areaFinder(areas);
 }
 
-const TRENITALIA = 3569;
-
 /** From the lists of towns for each zone. */
-const byTown = (lists: Record<string, string>) =>
+export const byTown = (lists: Record<string, string>) =>
   new Map(
     Object.entries(lists).flatMap(([zone, towns]) =>
       towns.split(/,\s+/).map((town): [string, string] => [town.replace(/\s+/g, " ").trim(), zone]),
     ),
   );
+
+export const MILAN_FEED = "https://dati.comune.milano.it/gtfs.zip";
+export const TRENORD = "https://www.dati.lombardia.it/download/3z4k-mxz9/application%2Fzip";
 
 export const milan: Source = {
   id: "stibm",
@@ -127,10 +129,7 @@ export const milan: Source = {
   url: "https://www.agenziatpl.it/",
   collect: async () => {
     const zonesAt = await townZones(byTown(STIBM_TOWNS), [12, 13, 15, 16, 18, 97, 98, 108]);
-    const stops = [
-      ...(await readGtfs("https://dati.comune.milano.it/gtfs.zip")),
-      ...(await readGtfs("https://www.dati.lombardia.it/download/3z4k-mxz9/application%2Fzip")),
-    ].map((stop) => ({
+    const stops = [...(await readGtfs(MILAN_FEED)), ...(await readGtfs(TRENORD))].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },
       // The one place where a ticket for either is valid, by https://www.agenziatpl.it/open-data
       zones: /^rho fiera/i.test(stop.name) ? ["Mi3", "Mi4"] : zonesAt(stop),
@@ -198,7 +197,7 @@ export const turin: Source = {
     const zonesAt = await townZones(byTown(FORMULA_TOWNS), [1, 2, 4, 5]);
     const stops = [
       ...(await readGtfs("https://www.gtt.to.it/open_data/gtt_gtfs.zip")),
-      ...(await readGtfs(copyOf(TRENITALIA))),
+      ...(await trenitalia()),
     ].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },
       zones: zonesAt(stop),
@@ -227,8 +226,8 @@ export const rome: Source = {
     const stops = [
       ...(await readGtfs(ROME_FEED)),
       // Regional buses.
-      ...(await readGtfs(copyOf(3386))),
-      ...(await readGtfs(copyOf(TRENITALIA))),
+      ...(await readGtfs("http://travel.mob.cotralspa.it:7777/GTFS/GTFS_COTRAL.zip")),
+      ...(await trenitalia()),
     ].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },
       zones: zonesAt(stop),
