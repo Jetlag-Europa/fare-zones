@@ -21,9 +21,10 @@ Netherlands, Belgium, Luxembourg, Ireland, and tickets across their borders.
 **OVapi** limits downloads: after about five of its feed within two hours it answered with HTTP 429. Collect
 asks once in a run, for `ovapi` and `euregio` together.
 
-**Luxembourg:** data.public.lu didn't answer from the machine this was written on (connection
-timeout), while download.data.public.lu did. So the collector was only run with its answer replaced by
-the address of the newest file, of 2026-12-31. Look at the first run on GitHub.
+**Luxembourg:** data.public.lu, which tells the address of the newest file, answered neither here nor on
+GitHub on 2027-01-01 (connection timeout), while download.data.public.lu did. So `luxembourg` and
+`regiozone` are in `manual/`, from the file of 2026-12-31. `node src/refresh.ts atp` makes them again once
+the portal answers. Should it answer GitHub reliably, the source can go back to those of each week.
 
 ## Added: Netherlands
 

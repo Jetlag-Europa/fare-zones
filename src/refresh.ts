@@ -4,13 +4,14 @@ import { problemsOf } from "./check.ts";
 import { writtenOf } from "./files.ts";
 import { linz } from "./sources/alps/austria.ts";
 import { oebbRegional } from "./sources/alps/oebb.ts";
+import { luxembourg } from "./sources/benelux/luxembourg.ts";
 import type { ManualList } from "./sources/manual.ts";
 import type { Source } from "./types.ts";
 
 // Writes the lists in manual/ that come from data which doesn't answer GitHub, or takes too long there:
 // node src/refresh.ts linz. Run it where they do, look at the changes, and commit them.
 
-const SOURCES: readonly Source[] = [linz, oebbRegional];
+const SOURCES: readonly Source[] = [linz, oebbRegional, luxembourg];
 
 const ids = process.argv.slice(2);
 const unknown = ids.filter((id) => !SOURCES.some((source) => source.id === id));
