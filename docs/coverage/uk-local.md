@@ -25,9 +25,8 @@ documents below, and have to be compared with them again when those change.
 - Zones and prices: [TfL's adult fares 2026](https://content.tfl.gov.uk/adult-fares.pdf), page 1. Day
   Travelcards for zones 1 to 3 cost as much as for zones 1 to 4. Those for 7 days come in all sizes.
 - Trams: a Travelcard that has zone 3, 4, 5 or 6 is valid on all of them
-  ([conditions of TfL, older copy](https://appealservice.co.uk/Documents/tfl-conditions-of-carriage-1.pdf),
-  [TfL](https://par.tfl.gov.uk/fares/how-to-pay-and-where-to-buy-tickets-and-oyster/travelcards-and-group-tickets)).
-  I only saw both of these quoted in search results, not the current edition.
+  ([TfL's conditions of carriage of 24 September 2026](https://content.tfl.gov.uk/tfl-conditions-of-carriage.pdf),
+  appendix 1).
 - All have a note: also valid on all London buses, and not on Heathrow Express or Southeastern
   high-speed trains (foot of the fares table).
 - Other sizes (2-3, 4-6 …) can be picked as zones of `london`.
@@ -65,9 +64,13 @@ documents below, and have to be compared with them again when those change.
   [Travelcard guide, September 2019](https://systemonetravel.co.uk/assets/public/downloads/System_One_Travelcard_Guide_Sept_19.pdf).
   Denton and Reddish South aren't drawn, but are well inside. That makes 96, as many as TfGM wants to have
   in the Bee Network.
-- **Not certain:** Glossop, Hadfield and Dinting are in Derbyshire. They are inside the area on the map, but
-  nobody says that the new ticket is valid there. The note says so. tfgm.com doesn't answer programs, so
-  its own page on the ticket wasn't read.
+- National Rail's page on the older
+  [DaySaver for train, bus and tram](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/greater-manchester-area-day-saver-tbm-train-bus-metrolink-tram/)
+  has 90 of them. It lacks six inside the county (Denton, Reddish South, Urmston, Walkden, Woodley, Woodsmoor), and
+  has Upholland, which is outside the line on the map.
+- **Not certain:** Glossop, Hadfield and Dinting are in Derbyshire. They are inside the area on the map and on
+  National Rail's list, but nobody says that the new ticket is valid there. The note says so. tfgm.com doesn't
+  answer programs, so its own page on the ticket wasn't read.
 
 ### Saveaway (Merseyside)
 
@@ -76,6 +79,10 @@ documents below, and have to be compared with them again when those change.
   [terms, 3.1 to 3.4](https://www.merseytravel.gov.uk/tickets-and-pricing/ticket-types/terms-and-conditions/)
   and [map](https://merseytravel.adidocdn.dev/Content/Tickets%20and%20Pricing/Ticketing%20Maps/Saveaway-Map-2019.png).
 - Only the one for all areas goes to Chester, Ellesmere Port and Ormskirk, and on ferries.
+- Zones: Merseytravel's [map of October 2023](https://merseytravel.adidocdn.dev/Content/Bus/Route%20Maps/Zone-Map.pdf).
+  Hooton is on the border of B2 and G1, and Maghull at the end of F. Hough Green is in Halton, but has a piece of zone
+  A2 for trains only. It is also on National Rail's [list](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/merseytravel-pte-saveaway/) and inside the area on
+  the [rail map of September 2024](https://merseytravel.s3.amazonaws.com/Content/Bus/Route%20Maps/MerseyrailNetworkMap.pdf).
 - Ferries (`mersey-ferries`): Seacombe and Liverpool. Woodside is closed for works.
 
 ### TravelMaster (South Yorkshire)
@@ -87,6 +94,8 @@ documents below, and have to be compared with them again when those change.
   [local rail network](https://projectmapping.co.uk/Reviews/Resources/Local-train-network-map1.pdf), "TravelMaster
   tickets are valid at these stations": 32, with Denby Dale, Moorthorpe and South Elmsall in West Yorkshire.
   The map is from 2009. Newer ones have moved and can't be downloaded.
+- National Rail's [page on SYConnect+](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/sy-connect/) has the 29 in South Yorkshire, which are all there are in the
+  county, but not the three in West Yorkshire. They stay, as the authority's own map has them. The note says to ask.
 - CityWide "is not valid for tram travel to or from Rotherham Central and Parkgate". Magna, which is newer
   and between them, is left out, too.
 
@@ -95,7 +104,10 @@ documents below, and have to be compared with them again when those change.
 - Network `mcard`, zones 1 to 5, and tickets for zones 1-3, 1-4, 1-5 and 2-5.
 - Stations by zone: "Guide to the MetroCard rail zones", page 4 of a
   [form of the University of Leeds](https://hr.leeds.ac.uk/download/downloads/id/899/mcard-application-june-2021-onwards.pdf).
-  They are the same 70 as of the West Yorkshire Train DaySaver.
+  They are the same 70 as of the West Yorkshire Train DaySaver, and all on National Rail's
+  [page on the MCard](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/wyca-mcard/) but the three that opened since December 2015.
+- Zones 2-5 aren't for trains to or through Leeds: in the `note`. From the card's page on corporate travel, also only
+  seen quoted in search results.
 - Tickets on sale: [MCard](https://www.m-card.co.uk/the-cards/day-tickets/). That site turns programs away, so
   I only saw it quoted in search results. Zones 6 and 7 are in North Yorkshire, and no day ticket is valid there.
 
@@ -114,6 +126,8 @@ documents below, and have to be compared with them again when those change.
 - [Conditions](https://ticketing.tfwm.org.uk/Home/ShowTicket/39). National Rail's
   [list](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/west-midlands-daytripper/)
   has the same 70 stations. The five others opened in 2026.
+- `west-midlands-anytrain`: one day on all trains in zones 1 to 5, without trams and buses, since October 2025.
+  [National Rail](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/west-midlands-any-train-ata/). There is a cheaper one from 9:30.
 
 ### Robin Hood and NET (Nottingham)
 
@@ -129,16 +143,22 @@ documents below, and have to be compared with them again when those change.
 
 - [TravelMaster](https://www.sytravelmaster.com/derbyshire): all stations within Derbyshire, and Sheffield, Burton
   and Uttoxeter.
-- Stations: the dark lines on the county's [map of 2003](https://projectmapping.co.uk/Reviews/Resources/Derbyshire%20railmap.pdf),
-  and Ilkeston, which opened later. National Rail's
-  [page](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/derbyshire-wayfarer-ranger/)
-  only has 23 of the 39: it lacks Buxton, the Hope Valley and Dronfield.
-- The map doesn't have the line to Glossop as valid. The note says so.
+- Stations: National Rail's [conditions of the ticket](https://www.nationalrail.co.uk/ticket-types/tickets/way/) name
+  nine lines, from New Mills (Newtown and Central) to Uttoxeter, Burton and Whitwell. They are the dark lines on the
+  county's [map of 2003](https://projectmapping.co.uk/Reviews/Resources/Derbyshire%20railmap.pdf). Ilkeston opened
+  later: it is the next station after Langley Mill, and in Derbyshire.
+- The list on National Rail's [other page](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/derbyshire-wayfarer-ranger/)
+  only has 23 of the 39: it lacks Buxton, the Hope Valley and Dronfield, which the conditions name.
+- The line to Glossop isn't among the nine, and
+  [Peak District by Train](https://peakdistrictbytrain.org/tickets-timetables/travel-for-less/) says that it isn't
+  valid. The note says so.
 
 ### Blackpool Day Saver
 
-- `blackpool-day-saver`: all tram stops. [Fares](https://www.blackpooltransport.com/our-fares-and-tickets), only seen
-  quoted in search results, as the site turns programs away.
+- `blackpool-day-saver`: all tram stops, but not heritage trams:
+  [Visit Blackpool](https://www.visitblackpool.com/detail/blackpool-buses-and-trams-780530/), the site of the council.
+  [Fares](https://www.blackpooltransport.com/our-fares-and-tickets) of March 2026 were only seen quoted in search
+  results, as the site turns programs away.
 
 ## Added in Scotland
 
@@ -166,37 +186,40 @@ documents below, and have to be compared with them again when those change.
   [Validity](https://www.translink.co.uk/tickets/travel-cards/ilink), "iLink zone information". The last stations of each
   zone are named there.
 - `belfast-visitor-pass`: [the same trains as zone 1](https://www.translink.co.uk/tickets/travel-cards/belfast-visitor-pass).
-- `belfast-metro-day`: all stops of Metro and Glider, a bus. Translink has no page with its conditions that I found. The
-  ticket and its price of £4 are from guides of 2026.
+- `belfast-metro-day`: all stops of Metro and Glider, a bus: "unlimited travel for one day on Metro and Glider services",
+  £4, on Translink's [list of tickets](https://www.translink.co.uk/our-apps/mlink-ticketing-app/ticket-types).
 - `sunday-day-tracker`: [unlimited trains on Sundays](https://www.translink.co.uk/tickets/offers/sunday-day-tracker).
   Nothing says that it is valid in the Republic, so stations there are left out.
 - A station that isn't in the table is an error, so a new one can't be missed.
 
 ## Added in Jersey
 
-- `discover-jersey`: all bus stops. [Passes for 1, 2, 3 and 7 days](https://libertybus.je/explore-jersey).
+- `discover-jersey`: all bus stops. [Passes for 1, 2, 3 and 7 days](https://libertybus.je/explore-jersey), also in the
+  [timetable from May 2026](https://tower-transit-storage.s3.eu-west-2.amazonaws.com/uploads/file_upload/file/567/LibertyBus_Summer_timetable__web_PDF.pdf).
   The service is slow and sometimes answers 503. Collecting took 18 and 52 seconds.
 
 ## Not added
 
 ### England
 
-| Candidate                                                                                                                                                         | Class       | Why                                                                                                                           |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| TfGM Wayfarer                                                                                                                                                     | manual      | Far beyond Manchester, with trams. I couldn't confirm that it is still sold, nor its border: tfgm.com doesn't answer programs |
-| System One bus and train, train and tram                                                                                                                          | manual      | Same stations as `bee-network-day`. Whether they are still sold beside it isn't confirmed                                     |
-| [Trio, Solo, Railpass](https://www.merseytravel.gov.uk/tickets-and-pricing/ticket-types/) (Merseyside)                                                            | weekly      | For a week or longer, in zones of `merseytravel` that can be picked. Solo is for buses                                        |
-| Merseyrail Day Saver                                                                                                                                              | manual      | Merseyrail's trains only. Its site turns programs away, so the area isn't confirmed                                           |
-| Network One Explorer and All Zones Plus                                                                                                                           | unavailable | Mostly buses, from Berwick to Richmond. Needs the stops of the operators that take part                                       |
-| West Midlands Daytripper Plus and Add-on                                                                                                                          | manual      | Single stations beyond zone 5, some along one line                                                                            |
-| MCard zones 6 and 7                                                                                                                                               | manual      | The only map is on a site that turns programs away                                                                            |
-| CityBus, SYBus, AnyBus, nBus, MCard for buses, Solo, [BristolRider](https://travelwest.info/tickets-travelcards/multi-operator-rider-tickets/)                    | unavailable | Buses only. See below                                                                                                         |
-| [Oxford SmartZone](https://oxford-smartzone.co.uk/tickets/), [MyBus Oxfordshire](https://www.mybusoxfordshire.org.uk/post/mybus-ticket-price-changes-on-1-august) | unavailable | Buses only                                                                                                                    |
-| Cambridge Multibus, Solent Go, Southern Vectis                                                                                                                    | unavailable | Buses, and a ferry for Solent Go. I found no current conditions                                                               |
-| [PLUSBUS](https://www.plusbus.info/)                                                                                                                              | unavailable | Only with a train ticket, for buses in one town. Each area is a map of its own                                                |
-| London cable car, Woolwich Ferry                                                                                                                                  | unavailable | One line each. Travelcards aren't valid on the cable car                                                                      |
-| DLR                                                                                                                                                               | –           | Already in `london`                                                                                                           |
-| [Island Line Day Ranger](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/island-line-day-ranger/) (Isle of Wight)             | weekly      | National Rail has all 8 stations. Left to the research of rangers                                                             |
+| Candidate                                                                                                                                                                                                                                           | Class       | Why                                                                                                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [TfGM Wayfarer](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/greater-manchester-wayfarer/)                                                                                                                   | unavailable | Still on National Rail's site, but with the stations of Greater Manchester only. It is also valid in parts of Cheshire, Derbyshire, Lancashire and Staffordshire, and programs can't read where that ends |
+| [System One bus and train, train and tram](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/greater-manchester-area-day-saver-tm-train-metrolink-tram/)                                                          | manual      | Same stations as `bee-network-day`                                                                                                                                                                        |
+| [Trio, Solo, Railpass](https://www.merseytravel.gov.uk/tickets-and-pricing/ticket-types/) (Merseyside)                                                                                                                                              | weekly      | For a week or longer, in zones of `merseytravel` that can be picked. Solo is for buses                                                                                                                    |
+| [Merseyrail Day Saver](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/off-peak-day-saver-merseyrail/)                                                                                                          | manual      | "Across Merseyrail's Wirral and Northern line services". Nobody says whether that includes Chester and Ormskirk                                                                                           |
+| Network One Explorer and All Zones Plus                                                                                                                                                                                                             | unavailable | Mostly buses, from Berwick to Richmond. Needs the stops of the operators that take part                                                                                                                   |
+| West Midlands Daytripper Plus and Add-on                                                                                                                                                                                                            | manual      | Single stations beyond zone 5, some along one line                                                                                                                                                        |
+| [MCard zones 6 and 7](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/wy-m-card-zones-1-5-6-harrogate-1-5-7-skipton/)                                                                                           | manual      | Weeton to Harrogate, and Cononley and Skipton. For a week or longer, and each is a few stations on one line                                                                                               |
+| CityBus, SYBus, AnyBus, nBus, MCard for buses, Solo, [BristolRider](https://travelwest.info/tickets-travelcards/multi-operator-rider-tickets/)                                                                                                      | unavailable | Buses only. See below                                                                                                                                                                                     |
+| [Oxford SmartZone](https://oxford-smartzone.co.uk/tickets/), [MyBus Oxfordshire](https://www.mybusoxfordshire.org.uk/post/mybus-ticket-price-changes-on-1-august)                                                                                   | unavailable | Buses only                                                                                                                                                                                                |
+| Cambridge Multibus, Solent Go, Southern Vectis                                                                                                                                                                                                      | unavailable | Buses, and a ferry for Solent Go. I found no current conditions                                                                                                                                           |
+| [PLUSBUS](https://www.plusbus.info/)                                                                                                                                                                                                                | unavailable | Only with a train ticket, for buses in one town. Each area is a map of its own                                                                                                                            |
+| [RailMaster](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/rail-master/)                                                                                                                                      | –           | Trains and trams in South Yorkshire for a month: the stations of `syconnect-plus`                                                                                                                         |
+| Unizones of [Brighton](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/unizone-brighton/) and [Worthing](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/unizone-worthing/) | –           | For students and children                                                                                                                                                                                 |
+| London cable car, Woolwich Ferry                                                                                                                                                                                                                    | unavailable | One line each. Travelcards aren't valid on the cable car                                                                                                                                                  |
+| DLR                                                                                                                                                                                                                                                 | –           | Already in `london`                                                                                                                                                                                       |
+| [Island Line Day Ranger](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/island-line-day-ranger/) (Isle of Wight)                                                                                               | –           | Eight stations on one line                                                                                                                                                                                |
 
 **Tickets for all buses of a county.** NaPTAN has every stop, but also those where nothing stops any more, and not who
 stops there. [BODS](https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/yorkshire/) has timetables without a key,
@@ -253,5 +276,6 @@ Nothing added. Trains have zones in `tfw` and the Explore tickets already.
 
 Balgray, open since 2026-09-27 between Patterton and Neilston, isn't in `zonecard`. Both of its
 neighbours are in zone 2, but on [SPT's map of May 2024](https://www.spt.co.uk/media/glxbvjnd/zonecard-area-map_a3.pdf)
-the line between them runs through zone 5. The map is older than the station. Add it once SPT says which
-zone it is in: NaPTAN has its position (9100BLGRY).
+the line between them runs through zone 5. Measured between its neighbours, the station is next to the
+eastern border of that piece, by less than the width of the border as drawn. No page of SPT, ScotRail or the
+council that a search finds says its zone. Add it once SPT does: NaPTAN has its position (9100BLGRY).
