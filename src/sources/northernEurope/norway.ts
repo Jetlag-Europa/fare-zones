@@ -112,6 +112,9 @@ const ALSO_2V = [
   ...["Avløs", "Valler", "Gjettum", "Hauger", "Kolsås"],
 ];
 
+/** Still in the register, but no timetable has a train there. */
+const CLOSED = ["Jevnaker stasjon", "Nordtangen stasjon", "Tuen stasjon"];
+
 const isCode = (name: string) => /^\d?[A-ZØ\d]{1,2}$/.test(name);
 
 /** Called "2Ø" on the map, or "Nord-Jæren": then the number that ticket machines have is the id. */
@@ -125,6 +128,9 @@ export function stopOf(xml: string): Spot | undefined {
   const name = textOf(xml, "Name")!;
   const mode = MODES[textOf(xml, "StopPlaceType") ?? ""];
   if (!mode) return undefined;
+  // Old trains for visitors have tickets of their own.
+  if (textOf(xml, "RailSubmode") === "touristRailway") return undefined;
+  if (mode === "rail" && CLOSED.includes(name)) return undefined;
   return {
     ...{ name, lng: Number(textOf(xml, "Longitude")), lat: Number(textOf(xml, "Latitude")) },
     station: /<ParentSiteRef ref="([^"]+)/.exec(xml)?.[1],
@@ -201,8 +207,9 @@ const BOATS: readonly {
     isValid: (route) => ["800", "898"].includes(route.route_short_name!),
   },
   {
-    ...{ id: "fram-boats", name: "FRAM, express boats", feed: "mor" },
-    isValid: (route) => route.route_type === EXPRESS,
+    ...{ id: "fram-boats", name: "FRAM, boats and ferries", feed: "mor" },
+    // Ferries are free without a car: https://frammr.no/billettar/billettar-og-prisar/ferje/
+    isValid: (route) => route.route_type === EXPRESS || route.route_type === FERRY,
   },
   {
     ...{ id: "nordland-boats", name: "Nordland, boats and ferries", feed: "nor" },

@@ -36,15 +36,20 @@ const riga: Source = {
   },
 };
 
-/** From the map on Elron's price list of January 2026. The feed has the zones of the buses there. */
+/**
+ * From Elron's map: https://cdn.ridango.com/64/web/files/elron_zone_map.pdf. Where a color ends at a
+ * station, that is in both zones. The feed has the zones of the buses there.
+ */
 const TALLINN: Table = {
   I: `Tallinn, Kitseküla, Ülemiste, Vesse, Tallinn-Väike, Liiva, Valdeku, Lilleküla, Tondi, Järve,
     Rahumäe, Nõmme, Hiiu, Kivimäe, Pääsküla, Laagri`,
-  II: "Lagedi, Kulli, Männiku, Saku, Kasemetsa, Urda, Padula, Saue, Valingu",
-  III: `Aruküla, Raasiku, Parila, Kiisa, Roobuka, Vilivere, Kohila, Lohu, Keila, Kulna, Niitvälja`,
-  IV: `Kehra, Lahinguvälja, Mustjõe, Aegviidu, Hagudi, Rapla, Vasalemma, Kibuna, Laitse, Jaanika,
-    Riisipere, Klooga, Klooga aedlinn, Põllküla, Laoküla, Paldiski, Kloogaranna`,
-  V: "Aegviidu, Nelijärve, Jäneda, Lehtse, Tapa, Turba",
+  II: `Vesse, Lagedi, Kulli, Valdeku, Männiku, Saku, Kasemetsa, Laagri, Urda, Padula, Saue, Valingu`,
+  III: `Kulli, Aruküla, Raasiku, Parila, Kasemetsa, Kiisa, Roobuka, Vilivere, Kohila, Lohu, Valingu,
+    Keila, Kulna, Niitvälja`,
+  IV: `Parila, Kehra, Lahinguvälja, Mustjõe, Aegviidu, Lohu, Hagudi, Rapla, Kulna, Vasalemma, Kibuna,
+    Laitse, Jaanika, Riisipere, Niitvälja, Klooga, Klooga aedlinn, Põllküla, Laoküla, Paldiski,
+    Kloogaranna`,
+  V: "Aegviidu, Nelijärve, Jäneda, Lehtse, Tapa, Riisipere, Turba",
   Tartu: "Tartu, Kirsi, Ülenurme, Uhti, Aardla, Ropka",
 };
 

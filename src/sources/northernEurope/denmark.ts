@@ -1,4 +1,5 @@
 import { modeOf, readGtfs } from "../../read/gtfs.ts";
+import { once } from "../../read/once.ts";
 import { toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
 
@@ -11,6 +12,9 @@ const DSB = [
   ...["Sindal", "Tolne", "Kvissel", "Frederikshavn"],
 ];
 const stationOf = (name: string) => name.replace(/ St\..*$/, "");
+/** Towns beyond North Jutland that some buses of NT go on to. Its pass is only valid within. */
+const BEYOND =
+  /^(Holstebro|Skive|Viborg) (?!Landevej)|\((Holstebro|Randers|Skive|Struer|Viborg) kom/i;
 
 interface Place {
   name: string;
@@ -20,11 +24,14 @@ interface Place {
   kinds: ReadonlySet<string>;
 }
 
+/** Everywhere something stops in Denmark and Nuuk. */
+export const danishStops = once(() => readGtfs(DENMARK));
+
 /** Tickets and zones of whole regions, by who runs what there. */
 export const denmark: Source = {
   ...{ id: "rejseplanen", name: "Rejseplanen", url: "https://www.rejseplanen.dk/" },
   collect: async () => {
-    const places = (await readGtfs(DENMARK)).map(({ routes, ...place }) => ({
+    const places = (await danishStops()).map(({ routes, ...place }) => ({
       ...place,
       kinds: new Set(routes.map((r) => `${r.agency_name}|${modeOf(Number(r.route_type))}`)),
     }));
@@ -55,7 +62,7 @@ export const denmark: Source = {
         (place) => {
           return [
             ...(isTrain(place) ? (["rail"] as const) : []),
-            ...(place.kinds.has("NT|bus") ? (["bus"] as const) : []),
+            ...(place.kinds.has("NT|bus") && !BEYOND.test(place.name) ? (["bus"] as const) : []),
           ];
         },
       ),

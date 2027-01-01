@@ -23,6 +23,11 @@ test("Norway: elements of a file in parts, wherever it is cut", async () => {
       ["FareZone", '<FareZone id="z"><Name>1</Name></FareZone>'.length],
     ]);
   }
+  const museum = STOP.replace(
+    "</StopPlace>",
+    "<RailSubmode>touristRailway</RailSubmode></StopPlace>",
+  );
+  assert.equal(stopOf(museum), undefined);
   assert.deepEqual(stopOf(STOP), {
     ...{ name: "Kolsås & co", lng: 10.5, lat: 59.9, station: "NSR:StopPlace:2" },
     ...{ modes: ["metro"], zones: ["RUT:FareZone:4"] },

@@ -1,6 +1,8 @@
 import { fetchText } from "../../fetch.ts";
 import { toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
+import { danishStops } from "./denmark.ts";
+import { placesOf, stationsOf, type Table } from "./tables.ts";
 
 /** Movia runs the buses, but its maps have the stations of all operators. */
 const MAPS = "https://geoservices.moviatrafik.dk/arcgis/rest/services";
@@ -18,7 +20,19 @@ const TRAINS: Record<string, Mode> = {
  */
 const ON_BORDER: Record<string, string> = {
   ...{ "Søborg St.": "10, 16", "Dronningmølle St.": "11, 16", "Horneby Sand St.": "11, 14" },
-  ...{ "Dyssekilde St.": "6, 68", "Nærum St.": "51, 60", "Lyngby Lokal St.": "41, 51" },
+  ...{ "Dyssekilde St.": "6, 68", "Nærum St.": "50, 51, 60, 61", "Lyngby Lokal St.": "41, 51" },
+  "Glostrup Ejby St.": "31, 32",
+};
+
+/**
+ * Light rail that opened in August 2026, which Movia's maps don't have yet. The list of stations is
+ * on https://dinoffentligetransport.dk/media/yejh4xfo/dot_zonekort_800x1205_print-komprimeret.pdf
+ */
+const LIGHT_RAIL: Table = {
+  31: `Dynamovej, Gladsaxe Rådhus, Gladsaxe Trafikplads, Gladsaxevej, Herlev, Herlev Bymidte,
+    Herlev Hospital, Buddinge`,
+  41: "Buddinge, Gammelmosevej, Lyngby, Lyngby Centrum, Fortunbyen",
+  51: "Lyngby, Akademivej, Anker Engelunds Vej, Rævehøjvej",
 };
 
 type Properties = Record<string, string | undefined>;
@@ -70,8 +84,14 @@ export const copenhagen: Source = {
     const stations = spotsOf(await ask(STATIONS, "Name,Takstzone,Stationsty"), (own) => {
       const mode = TRAINS[own.Stationsty!];
       if (!mode) throw new Error(`Trains called "${own.Stationsty}" at ${own.Name}`);
-      return { name: own.Name!, zones: own.Takstzone!, mode };
+      return { name: own.Name!, zones: ON_BORDER[own.Name!] ?? own.Takstzone!, mode };
     });
+    const known = new Set(stations.flatMap(({ name, modes }) => (modes[0] === "tram" ? name : [])));
+    const lightRail = (await danishStops()).filter(({ routes }) =>
+      routes.some(({ agency_name }) => agency_name === "Hovedstadens Letbane"),
+    );
+    const placeOf = placesOf(lightRail, (name) => name.replace(/ St\.$/, ""));
+    const added = stationsOf(LIGHT_RAIL, ["tram"], placeOf).filter(({ name }) => !known.has(name));
     // Those of local trains are among the stops, one for each direction.
     const stops = spotsOf(await ask(STOPS, "Name,TariffZoneNr,Transportform"), (own) => {
       const mode = own.Transportform === "TOG" ? "rail" : "bus";
@@ -82,6 +102,6 @@ export const copenhagen: Source = {
       ...{ id: "dot", name: "DOT", zones },
       modes: ["rail", "suburban", "metro", "tram", "bus"] as const,
     };
-    return [toNetwork(network, toStations([...stations, ...stops]))];
+    return [toNetwork(network, toStations([...stations, ...added, ...stops]))];
   },
 };

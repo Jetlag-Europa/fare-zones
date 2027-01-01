@@ -25,18 +25,19 @@ export const nordicsBalticsTickets: readonly Ticket[] = [
   {
     ...{ id: "nt-travel-pass", name: "NT Travel Pass", region: DENMARK, in: ["nt-travel-pass"] },
     also: ["North Jutland", "Nordjylland", "Nordjyllands Trafikselskab"],
-    note: "Not on trains of GoCollective, nor on those of DSB when it is for 8 days. Only within the region, though some of its buses go on a little",
+    note: "Only within the region. Not on trains to Thisted, and on those of DSB only when it is for 1 or 3 days",
     url: "https://www.en.ntrejse.dk/tickets-and-cards/special-tickets/travel-pass",
   },
   {
     ...{ id: "bat", name: "BAT Bornholm", region: DENMARK, in: ["bat"] },
-    also: ["1-dags kort", "7-dages kort"],
+    also: ["Pendlerkort"],
+    note: "For 30 days or longer. Tickets for 1, 4 or 7 days end on 16 January 2027",
     url: "https://bat.dk/priser-og-billetter/priser",
   },
   {
     ...{ id: "nuup-bussii", name: "Nuup Bussii", region: "Greenland", in: ["nuup-bussii"] },
     also: ["Nuuk", "Månedskort"],
-    note: "For 30 days",
+    note: "For 30 days, with a photo on the card",
     url: "https://bus.gl/en",
   },
 
@@ -79,20 +80,21 @@ export const nordicsBalticsTickets: readonly Ticket[] = [
     ...{ id: "kolumbus", name: "Kolumbus, all of Rogaland", region: NORWAY },
     in: ["kolumbus-rogaland", "kolumbus-boats"],
     also: ["Stavanger", "Haugesund"],
-    note: "On boats only to Byøyene, Hommersåk and Vassøy. Regional trains only with 7 days or more",
+    note: "On boats only to Byøyene, Hommersåk and Vassøy. To Moi, and on other regional trains, only with 7 days or more",
     url: "https://www.kolumbus.no/Billetter/-priser-og-produkter/7-dagersbillett/",
   },
   {
-    ...{ id: "skyss", name: "Skyss, all zones", region: NORWAY, in: ["skyss", "skyss-boats"] },
+    ...{ id: "skyss", name: "Skyss 7-day ticket, all zones", region: NORWAY },
+    in: ["skyss", "skyss-boats"],
     also: ["Bergen", "Vestland", "Bybanen"],
-    note: "On trains beyond Trengereid, as far as Voss, only with 7 days or more. On some boats",
-    url: "https://www.skyss.no/billett-og-pris/Billettar/24-timarsbillett/",
+    note: "Also for 30 days. Not on trains to Oslo, and only on some boats. 24-hour tickets aren't valid on trains beyond Trengereid",
+    url: "https://www.skyss.no/billett-og-pris/Billettar/periodebillett---buss-bybanen-enkelte-batar/",
   },
   {
     ...{ id: "fram", name: "FRAM, all of Møre og Romsdal", region: NORWAY },
     in: ["fram", "fram-boats"],
     also: ["FRAM Vaksen", "Ålesund", "Molde", "Kristiansund"],
-    note: "For 30 days, on buses and express boats, not on car ferries",
+    note: "For 30 days, on buses, express boats and ferries, but not on the boat to Trondheim",
     url: "https://frammr.no/billettar/billettar-og-prisar/buss/",
   },
   {
@@ -153,8 +155,8 @@ export const nordicsBalticsTickets: readonly Ticket[] = [
   {
     ...{ id: "foli", name: "Föli day ticket", region: FINLAND, in: ["foli"] },
     also: ["Turku", "Åbo"],
-    note: "Water buses in summer aren't included",
-    url: "https://www.foli.fi/en",
+    note: "Also valid on water buses in summer, whose stops aren't included",
+    url: "https://www.foli.fi/en/tickets",
   },
   {
     ...{ id: "osl", name: "OSL day ticket", region: FINLAND, in: ["osl"], also: ["Oulu"] },
@@ -162,13 +164,14 @@ export const nordicsBalticsTickets: readonly Ticket[] = [
   },
   {
     ...{ id: "lsl", name: "LSL day ticket", region: FINLAND, in: ["lsl"], also: ["Lahti"] },
+    note: "Not on trains",
     url: "https://www.lsl.fi/liput-ja-hinnat/hinnasto/",
   },
 
   {
     ...{ id: "straeto", name: "Strætó, capital area", region: "Iceland", in: ["straeto"] },
     also: ["Reykjavík", "Reykjavík City Card", "Klapp"],
-    note: "Not on lines from 50 on. The City Card is also valid on the ferry to Viðey",
+    note: "For 30 days, or for 1 to 3 with the City Card, which is also valid on the ferry to Viðey. Not on lines from 50 on",
     url: "https://www.straeto.is/en",
   },
 
@@ -198,7 +201,8 @@ export const nordicsBalticsTickets: readonly Ticket[] = [
   {
     ...{ id: "vilnius", name: "Vilnius public transport", region: "Lithuania", in: ["vilnius"] },
     also: ["JUDU", "Vilniečio kortelė"],
-    url: "https://judu.lt/",
+    note: "Not on trains or river boats",
+    url: "https://judu.lt/viesojo-transporto-keleiviams/bilietu-rusys-ir-kainos/",
   },
 ];
 

@@ -11,18 +11,23 @@ Svalbard has no public transport with zones or passes.
 
 ### Denmark and Greenland
 
-**Data**: [Rejseplanen GTFS](https://www.rejseplanen.info/labs/GTFS.zip), all operators, no zones. Free to
-use when Rejseplanen is named. [Movia's map service](https://geoservices.moviatrafik.dk/arcgis/rest/services)
+**Data**: [Rejseplanen GTFS](https://www.rejseplanen.info/labs/GTFS.zip), all operators, no zones. CC BY 4.0
+by the [guidelines of Rejseplan Labs](https://labs.rejseplan.dk/hc/en-us/articles/21553298043165-Retningslinjer-for-Labs)
+(read through a search engine; the site denies access to programs). [Movia's map service](https://geoservices.moviatrafik.dk/arcgis/rest/services)
 for the zones of DOT, as before.
 
 - `city-pass-small`, `city-pass-large`: zones 1 to 4, and 1 to 99, of `dot`, with the harbour buses 991 to 993
-  (`havnebus`). [Conditions](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass). The page
-  needs a browser to show its text, so it was read through a search engine. The
+  (`havnebus`). [Conditions](https://dinoffentligetransport.dk/en/find-tickets/day-tickets/city-pass): the text is in
+  the data within the page. Zones are compared with the list of stations on
+  [DOT's map of August 2026](https://dinoffentligetransport.dk/media/yejh4xfo/dot_zonekort_800x1205_print-komprimeret.pdf).
+  Movia's data lacks the light rail that opened that month, so those stations are a table in the code. The
   [Copenhagen Card Discover](https://copenhagencard.com/transportation) has the same zones 1 to 99.
 - `nt-travel-pass`: all NT buses, and trains of Nordjyske Jernbaner and DSB in North Jutland, 1 or 3 days.
   [Conditions](https://www.en.ntrejse.dk/tickets-and-cards/special-tickets/travel-pass). GoCollective's line
-  to Thisted isn't valid, nor are DSB's trains with the one for 8 days: both are in the `note`. Stations of DSB are a list in the code, from Hobro north. All of NT's buses are in, also about 130 of 5100 platforms just beyond the region.
-- `bat`: Bornholm. Day tickets hold on the whole island, and
+  to Thisted isn't valid, nor are DSB's trains with the one for 8 days: both are in the `note`. Stations of DSB are a list in the code, from Hobro north. Stops of NT's buses in Viborg, Holstebro, Skive, Randers and Struer are left out: the
+  [Danish page](https://www.ntrejse.dk/billetter-and-kort/specialbilletter/travel-pass) says "i Region Nordjylland".
+- `bat`: Bornholm. Day tickets end on 16 January 2027; after that the shortest is a Pendlerkort for 30 days. All hold on
+  the whole island, and
   [its 17 zones become one](https://bat.dk/%C3%A9n-oe-en-zone) on 17 January 2027, so it is a network with one
   zone. [Prices](https://bat.dk/priser-og-billetter/priser).
 - `nuup-bussii`: Nuuk, one price. [Prices](https://bus.gl/en).
@@ -47,6 +52,7 @@ Tickets for a whole county. Prices stop rising at some number of zones, so that 
   `vkt` (always all). The links are in `src/tickets/nordics-baltics.ts`.
 - `oslo-pass`: [zones 1, 2, 3, 4V and 4N](https://www.visitoslo.com/en/activities-and-attractions/oslo-pass/whats-included/free-public-transport).
 - `fram`: "periodebillett for heile fylket", buses and express boats.
+  [Ferries are free](https://frammr.no/billettar/billettar-og-prisar/ferje/) without a car, so they are in, too.
 - `farte`: [Periodebillett Telemark](https://www.farte.no/reise/billetter-og-priser/periodebilletter/).
 - `travel-pass-nordland`: [7 days](https://www.reisnordland.no/travel-pass-nordland), buses and express boats.
   [Ferries are free](https://www.reisnordland.no/ferge) without a car, so they are in, too. The same for Finnmark.
@@ -54,8 +60,8 @@ Tickets for a whole county. Prices stop rising at some number of zones, so that 
 
 ### Finland
 
-**Data**: as before, and the feeds of Waltti, as for `linkki` (its licence page didn't load; a directory says
-CC BY 4.0) and [Föli](https://data.foli.fi/)
+**Data**: as before, and the feeds of Waltti, as for `linkki`
+([CC BY 4.0, says Lahti](https://www.lsl.fi/in-english/open-data/); the same for Oulu by Oulu's data portal) and [Föli](https://data.foli.fi/)
 (CC BY 4.0).
 
 - `hsl-ab`, `hsl-abc`, `hsl-bc`, `hsl-abcd`, `hsl`: [day tickets](https://www.hsl.fi/en/tickets-and-fares). The
@@ -69,18 +75,22 @@ CC BY 4.0) and [Föli](https://data.foli.fi/)
 
 - `straeto`: one price for the capital area, 30 days, and the Reykjavík City Card.
   [Prices 2027](https://www.straeto.is/frettir/breytingar-a-gjaldskra-straeto-4-januar-2027). Data:
-  [Strætó GTFS](https://opendata.straeto.is/data/gtfs/gtfs.zip), lines up to 36, at night and on demand.
+  [Strætó GTFS](https://opendata.straeto.is/data/gtfs/gtfs.zip), under
+  [its own licence](https://www.straeto.is/en/open-data): name it as "Based on data from ASHB". Lines up to 36, at night and on demand.
 
 ### Estonia, Latvia, Lithuania
 
 - `tallinn`: trams and city buses, 24, 72 or 120 hours. [Rules](https://www.riigiteataja.ee/akt/431032020040). Data:
-  the [city's part](https://eu-gtfs.remix.com/tallinn.zip) of the national feed.
+  the [city's part](https://eu-gtfs.remix.com/tallinn.zip) of the national feed,
+  [free for everybody to use](https://agri.ee/regionaalareng-uhistransport/uhistransport-ja-reisimine/uhistranspordiregistri-avaandmed), without a named licence.
 - `pohja-eesti`: joint ticket for 1 to 30 days on Elron in zones I to V, in Tallinn and on buses of four counties,
   [since March 2026](https://agri.ee/uudised/pohja-eestis-tuli-kasutusele-uuenenud-uhispilet).
 - `tartu`: [city buses](https://tartu.ee/hinnad-ja-soodustused).
 - `rigas-satiksme`: [24 hours, 3 or 5 days](https://www.rigassatiksme.lv/lv/biletes/). Data:
   [data.gov.lv](https://data.gov.lv/dati/lv/dataset/marsrutu-saraksti-rigas-satiksme-sabiedriskajam-transportam), CC0.
 - `vilnius`: [24 or 72 hours](https://judu.lt/). Data: [stops.lt](https://www.stops.lt/vilnius/vilnius/gtfs.zip).
+  [Its terms](https://judu.lt/wp-content/uploads/2022/03/Duomenu-naudojimo-salygos-lt.pdf) allow to publish and change it,
+  if "Susisiekimo paslaugos" is named with a link, and ask users to send an address for questions to info@vilniustransport.lt.
 
 ## Not added
 
@@ -128,8 +138,10 @@ CC BY 4.0) and [Föli](https://data.foli.fi/)
 - **Rīgas vienotā biļete**: for one trip by train, and a trial until the end of 2026.
 - **Strætó outside the capital**: priced by distance, in zones without a list.
 
-## To look at in existing data
+## Corrected in existing data
 
-- `elron`: on [the map](https://elron.ee/sites/default/files/inline-images/Tsoonikaart.jpg) Valdeku, Laagri, Kasemetsa,
-  Valingu, Lohu, Niitvälja and Riisipere have two colors, as Aegviidu does, which is in both of its zones here. So
-  they may be on borders, too. Rapla is half gray: prices by station begin there.
+- `elron`: where a color of [the map](https://cdn.ridango.com/64/web/files/elron_zone_map.pdf) ends at a station, that is
+  in both zones. That is so for 11 more: Vesse, Valdeku, Laagri, Kulli, Kasemetsa, Valingu, Parila, Lohu, Kulna,
+  Niitvälja and Riisipere. Collect needs `--trust=elron` once, as 11 of 64 stations change.
+- `dot`: the light rail from Herlev to Lundtofte, and Nærum and Glostrup Ejby in all their zones.
+- `ruter`, `skyss`, `atb`: without stations of museum railways, and three that are closed.
