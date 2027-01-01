@@ -241,7 +241,11 @@ export function toAustria(all: readonly EfaStop[], linz: readonly EfaStop[]): Ne
     ]),
     toNetwork(
       {
-        ...{ id: "vmobil", name: "VMOBIL", modes: ["rail", "suburban", "bus"] },
+        ...{
+          id: "vmobil",
+          name: "VMOBIL (from February 2027)",
+          modes: ["rail", "suburban", "bus"],
+        },
         zones: plainZones([..."123456789"]),
       },
       inZones(regios, regioOf),
