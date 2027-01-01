@@ -1,5 +1,4 @@
 import type { Platform } from "../../read/gtfs.ts";
-import { names } from "../../read/names.ts";
 import { metersBetween, ticketNetwork as networkOfTicket } from "../../read/stations.ts";
 import type { Mode, Network } from "../../types.ts";
 
@@ -24,6 +23,9 @@ export const withLines = (
     return routes.length > 0 ? [{ ...platform, routes, modes: new Set(routes.map(modeOf)) }] : [];
   });
 
+/** Names split by commas, as in the tables of stations. */
+export const namesOf = (list: string) => list.split(/,\s*/);
+
 /** A junction can have several stations of one name, but not in two places. */
 const APART_METERS = 2_000;
 
@@ -35,9 +37,9 @@ export function named(
   platforms: readonly Platform[],
   list: string | readonly string[],
 ): Platform[] {
-  const wanted = new Set(typeof list === "string" ? names(list) : list);
-  const found = platforms.filter(({ name }) => wanted.has(name));
-  const lost = [...wanted].filter((name) => !found.some((platform) => platform.name === name));
+  const names = new Set(typeof list === "string" ? namesOf(list) : list);
+  const found = platforms.filter(({ name }) => names.has(name));
+  const lost = [...names].filter((name) => !found.some((platform) => platform.name === name));
   if (lost.length > 0) throw new Error(`Not found: ${lost.join(", ")}`);
   const first = new Map(found.toReversed().map((platform) => [platform.name, platform]));
   const twice = found.find(
