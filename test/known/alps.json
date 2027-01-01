@@ -1,0 +1,39 @@
+{
+  "tickets": {
+    "ga": {
+      "valid": [
+        "Zürich HB: rail",
+        "Zermatt: rail",
+        "Domodossola: rail",
+        "Lausanne, gare: metro",
+        "Zürich, Bahnhofquai/HB: tram",
+        "Luzern Bahnhofquai: ferry",
+        "Aadorf, Bahnhof: bus",
+        "Rochers-de-Naye: rail",
+        "Bettmeralp: cable",
+        "Eischoll (Bergstation): cable"
+      ],
+      "invalid": ["Gornergrat: rail", "Jungfraujoch: rail", "Pilatus Kulm: rail"]
+    },
+    "swiss-travel-pass": {
+      "valid": [
+        "Zürich HB: rail",
+        "Zermatt: rail",
+        "Domodossola: rail",
+        "Lausanne, gare: metro",
+        "Zürich, Bahnhofquai/HB: tram",
+        "Luzern Bahnhofquai: ferry",
+        "Stanserhorn: cable",
+        "Eischoll (Bergstation): bus"
+      ],
+      "invalid": [
+        "Gornergrat: rail",
+        "Jungfraujoch: rail",
+        "Pilatus Kulm: rail",
+        "Rochers-de-Naye: rail",
+        "Bettmeralp: cable",
+        "Eischoll (Bergstation): cable"
+      ]
+    }
+  }
+}

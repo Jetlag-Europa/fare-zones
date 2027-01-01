@@ -52,9 +52,7 @@ if (process.env.GITHUB_OUTPUT) {
         : "";
     await appendFile(
       process.env.GITHUB_STEP_SUMMARY,
-      `### ${counts}\n` +
-        section("Needs attention", problems) +
-        section("Temporary outages", warnings),
+      `### ${counts}\n` + section("Needs attention", problems) + section("Warnings", warnings),
     );
   }
 } else if (problems.length) process.exitCode = 1;

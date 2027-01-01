@@ -107,6 +107,17 @@ test("lists tickets with the networks they are valid in", async () => {
   assert.equal((await read("tickets")).tickets[0].stations, 6);
 });
 
+test("a list kept by hand has the day it was checked, and a warning once that is long ago", async () => {
+  const warnings: string[] = [];
+  const byHand: Source = { ...source(() => [net("a", stopsIn(3))]), checked: "2026-12-01" };
+  const warn = (warning: string) => void warnings.push(warning);
+  assert.deepEqual(await collect([byHand], dir, { today: "2027-01-01", warn }), []);
+  assert.equal((await readStatus(dir))[0]!.updated, "2026-12-01");
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(await collect([byHand], dir, { today: "2027-07-01", warn }), []);
+  assert.match(warnings.join(), /last checked by hand on 2026-12-01/);
+});
+
 test("keeps a network that lost many stops, but updates the others", async () => {
   await collect([source(() => [net("a", stopsIn(10)), net("b", stopsIn(10))])], dir, { today });
   const later = [source(() => [net("a", stopsIn(5)), net("b", stopsIn(9))])];

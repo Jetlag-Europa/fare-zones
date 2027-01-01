@@ -24,6 +24,8 @@ interface Options {
 /** Most of the time goes into waiting, but some need a gigabyte of memory. */
 const AT_ONCE = 3;
 const STALE_DAYS = 14;
+/** Lists kept by hand are to be looked at every month. Half a year later, Collect says so. */
+const UNCHECKED_DAYS = 180;
 const DAY_MS = 86_400_000;
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
@@ -85,7 +87,7 @@ export async function collect(
   const waiting = [...sources];
   const next = async (): Promise<void> => {
     for (let source; (source = waiting.shift()); ) {
-      const { id, name, url } = source;
+      const { id, name, url, checked } = source;
       const start = Date.now();
       let networks: Network[];
       try {
@@ -115,7 +117,10 @@ export async function collect(
       const seconds = Math.round((Date.now() - start) / 1e3);
       const stopCount = networks.reduce((sum, { stops }) => sum + stops.length, 0);
       console.log(`${name}: ${networks.length} networks, ${stopCount} stops, ${seconds} s`);
-      for (const network of networks) await accept(network, { id, name, url }, today);
+      if (checked && (Date.parse(today) - Date.parse(checked)) / DAY_MS > UNCHECKED_DAYS) {
+        warn(`${name} [${id}]: last checked by hand on ${checked}. See docs/manual-collection.md`);
+      }
+      for (const network of networks) await accept(network, { id, name, url }, checked ?? today);
       for (const old of previous) {
         if (old.source.id === id && !networks.some((n) => n.id === old.id)) {
           report(`${old.name}: no longer collected`);

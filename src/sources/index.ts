@@ -2,6 +2,7 @@ import type { Source } from "../types.ts";
 import { britishRovers } from "./britishRovers.ts";
 import { dach } from "./dach.ts";
 import { london, oyster } from "./london.ts";
+import { manual } from "./manual.ts";
 import { northAmerica } from "./northAmerica.ts";
 import { northernEurope } from "./northernEurope.ts";
 import { oceania } from "./oceania.ts";
@@ -14,7 +15,7 @@ import { switzerland } from "./switzerland.ts";
 export const SOURCES: readonly Source[] = [
   ...[london, oyster, switzerland, ...swissPasses],
   ...[...northernEurope, ...dach, ...southernEurope, ...easternEurope],
-  ...[...northAmerica, ...oceania],
+  ...[...northAmerica, ...oceania, ...manual],
   // Last, as they come one after the other: the others don't have to wait for them.
   ...britishRovers,
 ];

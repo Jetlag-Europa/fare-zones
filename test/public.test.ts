@@ -154,61 +154,55 @@ test("tickets.json only has tickets whose networks are there", () => {
   }
 });
 
-/**
- * Well-known stations, borders and exceptions of a ticket, as "name: kind of transport". They are
- * spelled as in the sources, or those a ticket isn't valid at would never be found.
- */
-const KNOWN: Record<string, { valid: string[]; invalid: string[] }> = {
-  ga: {
-    valid: [
-      ...["Zürich HB: rail", "Zermatt: rail", "Domodossola: rail", "Lausanne, gare: metro"],
-      ...["Zürich, Bahnhofquai/HB: tram", "Luzern Bahnhofquai: ferry", "Aadorf, Bahnhof: bus"],
-      // Not on the Swiss Travel Pass.
-      ...["Rochers-de-Naye: rail", "Bettmeralp: cable", "Eischoll (Bergstation): cable"],
-    ],
-    invalid: ["Gornergrat: rail", "Jungfraujoch: rail", "Pilatus Kulm: rail"],
-  },
-  "swiss-travel-pass": {
-    valid: [
-      ...["Zürich HB: rail", "Zermatt: rail", "Domodossola: rail", "Lausanne, gare: metro"],
-      ...["Zürich, Bahnhofquai/HB: tram", "Luzern Bahnhofquai: ferry", "Stanserhorn: cable"],
-      // Only with the bus, not with the cable car.
-      "Eischoll (Bergstation): bus",
-    ],
-    invalid: [
-      ...["Gornergrat: rail", "Jungfraujoch: rail", "Pilatus Kulm: rail"],
-      ...["Rochers-de-Naye: rail", "Bettmeralp: cable", "Eischoll (Bergstation): cable"],
-    ],
-  },
-  "kent-rover": {
-    valid: [
-      ...["Ashford International: rail", "Canterbury West: rail", "Dover Priory: rail"],
-      ...["Margate: rail", "Sevenoaks: rail", "Swanley: rail", "Tunbridge Wells: rail"],
-    ],
-    invalid: ["Bat & Ball: rail", "Dartford: rail", "Orpington: rail"],
-  },
-  oyster: {
-    valid: [
-      ...["Baker Street: metro", "Dartford: rail", "East Croydon: rail", "East Croydon: tram"],
-      ...["Gatwick Airport: rail", "Hertford East: rail", "Shenfield: rail"],
-    ],
-    // Trains take contactless cards there, but not Oyster.
-    invalid: ["Reading: rail", "Slough: rail"],
-  },
-};
+/** Of a ticket or a network, each stop as "name: kind of transport". */
+interface Known {
+  tickets?: Record<string, { valid: string[]; invalid: string[] }>;
+  /** The zones of a stop, such as `{ "Letňany: metro": ["P"] }`. */
+  networks?: Record<string, Record<string, string[]>>;
+}
 
-for (const [id, { valid, invalid }] of Object.entries(KNOWN)) {
+// Well-known stations, borders and exceptions, by region. They are spelled as in the sources, or
+// those a ticket isn't valid at would never be found.
+const known: Known[] = await Promise.all(
+  (await readdir("test/known")).map(async (file) =>
+    JSON.parse(await readFile(`test/known/${file}`, "utf8")),
+  ),
+);
+
+/** The zones of each stop for each kind of transport, by "name: kind of transport". */
+function zonesAt(files: readonly File[]): Map<string, Set<string>> {
+  const found = new Map<string, Set<string>>();
+  for (const { modes, stops } of files) {
+    for (const [name, , , zones, own] of stops) {
+      for (const mode of own ?? modes) {
+        const key = `${name}: ${mode}`;
+        const all = found.get(key) ?? new Set();
+        for (const zone of zones) all.add(zone);
+        found.set(key, all);
+      }
+    }
+  }
+  return found;
+}
+
+for (const [id, { valid, invalid }] of known.flatMap((k) => Object.entries(k.tickets ?? {}))) {
   test(`${id} is valid where people know it is, and not where it isn't`, () => {
     const ticket = tickets.find((one) => one.id === id);
     assert.ok(ticket, `There is no ${id}`);
-    const files = ticket.in.flatMap((network) => Object.values(networks.get(network)!));
-    const found = new Set(
-      files.flatMap(({ modes, stops }) =>
-        stops.flatMap(([name, , , , own]) => (own ?? modes).map((mode) => `${name}: ${mode}`)),
-      ),
-    );
+    const found = zonesAt(ticket.in.flatMap((network) => Object.values(networks.get(network)!)));
     const missing = valid.filter((place) => !found.has(place));
     const tooMany = invalid.filter((place) => found.has(place));
     assert.deepEqual({ missing, tooMany }, { missing: [], tooMany: [] });
+  });
+}
+
+for (const [id, stops] of known.flatMap((k) => Object.entries(k.networks ?? {}))) {
+  test(`${id} has well-known stops in the zones they are in`, () => {
+    const files = networks.get(id);
+    assert.ok(files, `There is no ${id}`);
+    const found = zonesAt(Object.values(files));
+    const own = Object.keys(stops).map((stop) => [stop, [...(found.get(stop) ?? [])].sort()]);
+    const expected = Object.entries(stops).map(([stop, zones]) => [stop, zones.toSorted()]);
+    assert.deepEqual(own, expected);
   });
 }
