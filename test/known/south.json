@@ -30,6 +30,10 @@
         "CANDIA LOMELLINA: rail",
         "Tirano: rail",
         "POGGIO RUSCO: rail",
+        "MANTOVA: rail",
+        "Brunate: cable",
+        "Bergamo San Vigilio: cable",
+        "Monteviasco: cable",
         "Suzzara: rail",
         "Rolo-Novi-Fabbrico: rail",
         "DUOMO M1: metro",
@@ -62,7 +66,8 @@
         "Portomaggiore: rail",
         "PALERMO CENTRALE: rail",
         "CAGLIARI: rail",
-        "VENTIMIGLIA: rail"
+        "VENTIMIGLIA: rail",
+        "Casalnuovo: rail"
       ],
       "invalid": [
         "MONTEROSSO: rail",

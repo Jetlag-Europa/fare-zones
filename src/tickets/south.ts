@@ -18,7 +18,7 @@ export const southTickets: readonly Ticket[] = [
   {
     ...{ id: "ivol", name: "Io viaggio ovunque in Lombardia", region: ITALY, in: ["ivol"] },
     also: ["IVOL", "Lombardy", "1, 2, 3, 7 giorni"],
-    note: "Regional trains only, not to Malpensa airport. Some funiculars and cable cars are also valid, but they and bus stops aren't included",
+    note: "Regional trains only, not to Malpensa airport. Cable cars close at times for maintenance. Bus stops aren't included",
     url: "https://www.regione.lombardia.it/infrastrutture-trasporti-e-mobilita/trasporto-pubblico/biglietti-e-agevolazioni/red-biglietti-ioviaggio-giornalieri",
   },
   {
@@ -87,7 +87,7 @@ export const southTickets: readonly Ticket[] = [
     ...{ id: "italia-in-tour", name: "Italia in Tour", region: ITALY, in: ["italia-in-tour"] },
     ...{ isNationwide: true },
     also: ["Trenitalia", "treni regionali"],
-    note: "Regional trains of Trenitalia and Trenitalia Tper. Not within Lombardy or the Cinque Terre, nor to or from South Tyrol",
+    note: "Regional trains of Trenitalia and Trenitalia Tper, not the Leonardo Express. Not within Lombardy or the Cinque Terre, nor to or from South Tyrol",
     url: "https://www.trenitalia.com/it/offerte/promo-italia-in-tour.html",
   },
   {

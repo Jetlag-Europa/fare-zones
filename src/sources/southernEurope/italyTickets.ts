@@ -81,6 +81,8 @@ const LOMBARDY_BEYOND = [
   ...["Rottofreno", "S.Nicolo'", "Piacenza", "Peschiera Del Garda"],
 ];
 const LOMBARDY_TRENITALIA = [
+  // Trenord only has buses to Mantova while its line is being rebuilt.
+  "MANTOVA",
   ...["ROVERBELLA", "S.ANTONIO MANTOVANO", "MOZZECANE", "VILLAFRANCA DI VERONA"],
   ...["MANTOVA FRASSINE", "GAZZO DI BIGARELLO", "CASTEL D'ARIO", "BONFERRARO", "NOGARA"],
   ...["OSTIGLIA", "POGGIO RUSCO", "CANDIA LOMELLINA", "CASALE MONFERRATO"],
@@ -170,6 +172,34 @@ const ISEO_BOATS = (
   ] as const
 ).map(([name, lng, lat]) => ({ name, lng, lat, modes: ["ferry"] as const }));
 
+/** The eleven lines on the page of IVOL, in no feed. Placed by OpenStreetMap (ODbL). */
+const LOMBARDY_CABLE = (
+  [
+    ["Margno", 9.38317, 46.03141],
+    ["Pian delle Betulle", 9.39943, 46.02837],
+    ["Malnago (Funivia Piani d'Erna)", 9.42848, 45.86322],
+    ["Piani d'Erna", 9.44756, 45.86467],
+    ["Albino (Funivia Selvino)", 9.78466, 45.7688],
+    ["Selvino", 9.75817, 45.7863],
+    ["Campodolcino (Sky Express)", 9.34869, 46.41077],
+    ["Alpe Motta", 9.35316, 46.4216],
+    ["Argegno", 9.13003, 45.94659],
+    ["Pigra", 9.12903, 45.95487],
+    ["Ponte di Piero", 8.81603, 46.07362],
+    ["Monteviasco", 8.82728, 46.07175],
+    ["Bergamo Bassa (funicolare)", 9.66514, 45.701],
+    ["Bergamo Alta (funicolare)", 9.66529, 45.70284],
+    ["Bergamo Colle Aperto", 9.65746, 45.70649],
+    ["Bergamo San Vigilio", 9.65071, 45.70837],
+    ["Como (funicolare Brunate)", 9.08329, 45.81795],
+    ["Brunate", 9.09535, 45.81882],
+    ["Moggio", 9.49159, 45.92966],
+    ["Piani di Artavaggio", 9.52393, 45.93311],
+    ["Varese Vellone", 8.78783, 45.85844],
+    ["Varese Sacro Monte", 8.79089, 45.86073],
+  ] as const
+).map(([name, lng, lat]) => ({ name, lng, lat, modes: ["cable"] as const }));
+
 export const lombardy: Source = {
   id: "ivol",
   name: "Regione Lombardia",
@@ -185,14 +215,14 @@ export const lombardy: Source = {
         const modes = [...stop.modes].filter((mode) => mode !== "bus");
         return modes.length > 0 ? [{ ...stop, modes }] : [];
       });
-    const modes: Mode[] = ["rail", "suburban", "metro", "tram", "ferry"];
+    const modes: Mode[] = ["rail", "suburban", "metro", "tram", "ferry", "cable"];
     return [
       ticketNetwork({ id: "ivol", name: "Io viaggio ovunque in Lombardia", modes }, [
         // Never to the airport.
         ...without(inside, ["Malpensa Aeroporto T1", "Malpensa Aeroporto T2"]),
         ...placeStations({ 1: LOMBARDY_BEYOND }, trenord, ["rail"]),
         ...placeStations({ 1: LOMBARDY_TRENITALIA }, await regionalTrains(), ["rail"]),
-        ...[...LOMBARDY_TPER, ...BERGAMO_TRAM, ...ISEO_BOATS],
+        ...[...LOMBARDY_TPER, ...BERGAMO_TRAM, ...ISEO_BOATS, ...LOMBARDY_CABLE],
         ...(await withoutBuses(MILAN_FEED)),
         ...BRESCIA_METRO,
       ]),
