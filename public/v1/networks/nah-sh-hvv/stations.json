@@ -10,6 +10,7 @@
 ["Bad Bramstedt Kurhaus",9.89031,53.90289,["1"],["rail"]],
 ["Bad Oldesloe",10.3825,53.8052,["1"],["rail"]],
 ["Bad Segeberg",10.30836,53.93372,["1"],["rail"]],
+["Bargteheide Bahnhof",10.2685,53.72807,["1"]],
 ["Barmstedt",9.77201,53.79298,["1"],["rail"]],
 ["Barmstedt Bahnhof",9.77371,53.79255,["1"],["rail"]],
 ["Barmstedt Brunnenstraße",9.76189,53.79262,["1"],["rail"]],
@@ -37,7 +38,10 @@
 ["Müssen",10.56113,53.49946,["1"],["rail"]],
 ["Nützen",9.91675,53.86366,["1"],["rail"]],
 ["Ratzeburg",10.74062,53.69825,["1"],["rail"]],
+["Reinfeld (Holst) Bahnhof",10.49243,53.82987,["1"]],
 ["Rickling",10.16832,53.99905,["1"],["rail"]],
+["S Aumühle",10.31491,53.52913,["1"]],
+["Sattenfelde Bahnhof Kupfermühle",10.32876,53.76239,["1"]],
 ["Schwarzenbek",10.48474,53.50373,["1"],["rail"]],
 ["Sparrieshoop",9.68521,53.78129,["1"],["rail"]],
 ["Tornesch",9.71583,53.69655,["1"],["rail"]],
@@ -46,5 +50,6 @@
 ["Voßloch",9.73587,53.7906,["1"],["rail"]],
 ["Wahlstedt",10.22958,53.96121,["1"],["rail"]],
 ["Wakendorf",10.36596,53.86627,["1"],["rail"]],
-["Wiemersdorf",9.91648,53.95463,["1"],["rail"]]
+["Wiemersdorf",9.91648,53.95463,["1"],["rail"]],
+["Wohltorf",10.27789,53.52062,["1"],["rail"]]
 ]}
