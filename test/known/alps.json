@@ -41,21 +41,21 @@
         "Graz Jakominiplatz: tram",
         "Sillian Bahnhof: rail",
         "Pamhagen Bahnhof: rail",
-        "Mayrhofen Bahnhof: rail",
+        "Mayrhofen: rail",
         "Mariazell Bahnhof: rail",
-        "Passau Hbf: rail",
+        "Passau Hauptbahnhof: rail",
         "Simbach (Inn): rail",
         "Lindau-Reutin: rail",
-        "St. Margrethen SG: rail",
+        "St.Margrethen Bahnhof: rail",
         "Buchs Bahnhof: rail",
-        "Brennero/Brenner: rail",
+        "Brennero, Stazione di Brennero: rail",
         "Tarvisio Boscoverde: rail",
         "Sopron: rail",
         "Freilassing: rail",
         "Freilassing-Hofham: rail"
       ],
       "invalid": [
-        "Lindau Inselbahnhof: rail",
+        "Lindau-Insel: rail",
         "Kiefersfelden: rail",
         "Mittenwald: rail",
         "Spitz/Donau Bahnhof: rail",
@@ -73,15 +73,15 @@
         "Sillian Bahnhof: rail",
         "Summerau Bahnhof: rail",
         "Pamhagen Bahnhof: rail",
-        "Draßburg Bahnhof: rail",
+        "Draßburg: rail",
         "Bad Gastein Bahnhof: rail"
       ],
       "invalid": [
-        "Mayrhofen Bahnhof: rail",
-        "Lamprechtshausen Bahnhof: suburban",
+        "Mayrhofen: rail",
+        "Lamprechtshausen: suburban",
         "Mariazell Bahnhof: rail",
-        "Köflach Bahnhof: rail",
-        "Reutte Bahnhof: suburban",
+        "Köflach Bahnhof: suburban",
+        "Reutte: rail",
         "Freilassing Bahnhof: rail",
         "Marchegg Tarifpunkt: rail"
       ]
@@ -93,7 +93,7 @@
         "Baden Josefsplatz: tram",
         "Jennersdorf Bahnhof: rail",
         "Mariazell Bahnhof: rail",
-        "Friedberg Bahnhof: rail",
+        "Friedberg: rail",
         "Garsten Bahnhof: rail",
         "Weyer/Enns Bahnhof: rail",
         "Sopron: rail"
@@ -132,7 +132,7 @@
         "Neusiedl am See Bahnhof: rail",
         "St. Valentin Bahnhof: rail",
         "Mariazell Bahnhof: rail",
-        "Friedberg Bahnhof: rail",
+        "Friedberg: rail",
         "Weyer/Enns Bahnhof: rail",
         "Garsten Bahnhof: rail",
         "Sopron: rail",
@@ -154,7 +154,7 @@
         "Wien Stephansplatz: metro",
         "St. Valentin Bahnhof: rail",
         "Mariazell Bahnhof: rail",
-        "Friedberg Bahnhof: rail",
+        "Friedberg: rail",
         "Weyer/Enns Bahnhof: rail",
         "Garsten Bahnhof: rail",
         "Sopron: rail",
@@ -169,8 +169,8 @@
     "klimaticket-ooe": {
       "valid": [
         "Linz/Donau Hauptbahnhof: rail",
-        "Linz/Donau Hauptplatz: tram",
-        "Gmunden Rathausplatz: rail",
+        "Hauptplatz: tram",
+        "Gmunden Seebahnhof: rail",
         "Summerau Bahnhof: rail",
         "Enns Bahnhof: rail",
         "Obertraun-Dachsteinhöhlen Bahnhof: rail"
@@ -188,7 +188,7 @@
         "Freilassing-Hofham: rail",
         "Hochfilzen Bahnhof: rail",
         "Oberhofen-Zell am Moos Bahnhst: rail",
-        "Ostermiething S-Bahn: rail",
+        "Ostermiething: rail",
         "Tamsweg Bahnhof: rail",
         "Bad Gastein Bahnhof: rail"
       ],
@@ -208,7 +208,7 @@
         "Freilassing-Hofham: rail",
         "Hochfilzen Bahnhof: rail",
         "Oberhofen-Zell am Moos Bahnhst: rail",
-        "Ostermiething S-Bahn: rail",
+        "Ostermiething: rail",
         "Tamsweg Bahnhof: rail",
         "Bad Gastein Bahnhof: rail"
       ],
@@ -224,8 +224,8 @@
     "tagesticket-tirol": {
       "valid": [
         "Innsbruck Hauptbahnhof: rail",
-        "Mayrhofen Bahnhof: rail",
-        "Brennero/Brenner: rail",
+        "Mayrhofen: rail",
+        "Brennero, Stazione di Brennero: rail",
         "Mittenwald: rail",
         "Pfronten-Steinach: rail",
         "Lienz Bahnhof: rail",
@@ -262,12 +262,12 @@
       "valid": [
         "Bregenz Bahnhof: rail",
         "Lindau-Reutin: rail",
-        "Lindau Inselbahnhof: rail",
-        "St. Margrethen SG: rail",
+        "Lindau-Insel: rail",
+        "St.Margrethen Bahnhof: rail",
         "St. Anton a. A. Bahnhof: rail",
         "Schruns Bahnhof: suburban"
       ],
-      "invalid": ["Riezlern Breitachbrücke: bus", "Pettneu a. A. Dorf: bus", "Schaan Bahnhof: rail"]
+      "invalid": ["Schaan Bahnhof: rail", "Landeck-Zams Bahnhof: rail", "Lindau-Aeschach: rail"]
     },
     "kaernten-ticket": {
       "valid": [
@@ -315,7 +315,7 @@
         "Tamsweg Bahnhof: rail",
         "Szentgotthárd: rail",
         "Murau Bahnhof: rail",
-        "Köflach Bahnhof: rail",
+        "Köflach Bahnhof: suburban",
         "Bad Aussee Bahnhof: rail"
       ],
       "invalid": [
@@ -336,7 +336,7 @@
         "Tamsweg Bahnhof: rail",
         "Szentgotthárd: rail",
         "Murau Bahnhof: rail",
-        "Köflach Bahnhof: rail",
+        "Köflach Bahnhof: suburban",
         "Bad Aussee Bahnhof: rail"
       ],
       "invalid": [
@@ -369,15 +369,15 @@
     "linz": {
       "valid": [
         "Linz/Donau Hauptbahnhof: rail",
-        "Linz/Donau Hauptplatz: tram",
-        "Leonding Meixnerkreuzung: tram",
-        "Pasching b.Linz PlusCity: tram",
-        "Traun OÖ Trauner Kreuzung: tram",
-        "Linz/Donau Pöstlingberg: tram"
+        "Hauptplatz: tram",
+        "Meixnerkreuzung: tram",
+        "PlusCity: tram",
+        "Trauner Kreuzung: tram",
+        "Pöstlingberg: tram"
       ],
       "invalid": [
-        "Traun OÖ Mitterfeldstraße: tram",
-        "Traun OÖ Schloss Traun: tram",
+        "Mitterfeldstraße: tram",
+        "Schloss Traun: tram",
         "Leonding Bahnhst: rail",
         "Steyregg Bahnhof: suburban"
       ]
@@ -387,32 +387,26 @@
         "Salzburg Hauptbahnhof: rail",
         "Salzburg-Süd S-Bahn: rail",
         "Salzburg Kasern S-Bahn: rail",
-        "Bergheim S-Bahn: suburban",
-        "Anif Zoo Salzburg: bus",
-        "Salzburg Weidenstraße: bus",
-        "Elsbethen Glasenbach: bus",
-        "Viehhausen Ortsmitte: bus",
-        "Wals Walserfeld Schule: bus"
+        "Bergheim: suburban"
       ],
       "invalid": [
         "Elsbethen S-Bahn: rail",
         "Hallwang-Elixhausen S-Bahn: rail",
-        "Muntigl S-Bahn: suburban",
-        "Freilassing: rail",
-        "Viehhausen Grödiger Weg: bus"
+        "Muntigl: suburban",
+        "Freilassing: rail"
       ]
     },
     "innsbruck": {
       "valid": [
         "Innsbruck Hauptbahnhof: rail",
-        "Kranebitten Bahnhof: rail",
-        "Innsbruck Igls Waldbahnhof: tram",
-        "Innsbruck Sonnenburgerhof: tram"
+        "Kranebitten Bahnhof: suburban",
+        "Innsbruck Igls Bahnhof: tram",
+        "Innsbruck Sonnenburgerhof/Tirol Panorama: tram"
       ],
       "invalid": [
         "Völs Bahnhof: rail",
         "Rum Bahnhof: rail",
-        "Natters Bahnhof: tram",
+        "Natters: tram",
         "Innsbruck Station Hungerburg: cable"
       ]
     },
@@ -714,9 +708,9 @@
       "Schruns Bahnhof: suburban": ["9"],
       "Langen a. A. Bahnhof: rail": ["8"],
       "Lustenau Bahnhof: rail": ["3", "4"],
-      "St. Margrethen SG: rail": ["3"],
       "Lindau-Reutin: rail": ["1"],
-      "St. Anton a. A. Bahnhof: rail": ["8"]
+      "St. Anton a. A. Bahnhof: rail": ["8"],
+      "St.Margrethen Bahnhof: rail": ["3"]
     },
     "bodensee-ticket": {
       "Konstanz: rail": ["west"],
@@ -737,22 +731,17 @@
       "Genève-Pâquis (lac): ferry": ["10"]
     },
     "linz": {
-      "Linz/Donau Hauptplatz: tram": ["kernzone"],
-      "Traun OÖ Trauner Kreuzung: tram": ["kernzone"]
+      "Hauptplatz: tram": ["kernzone"],
+      "Trauner Kreuzung: tram": ["kernzone"]
     },
     "salzburg-stadt": {
       "Salzburg Hauptbahnhof: rail": ["kernzone"],
-      "Lengfelden Feuerwehr: bus": ["kernzone"]
+      "Bergheim: suburban": ["kernzone"]
     },
     "innsbruck": {
       "Innsbruck Hauptbahnhof: rail": ["kernzone"],
-      "Kranebitten Bahnhof: rail": ["kernzone"]
-    },
-    "klagenfurt": {
-      "Klagenfurt Hauptbahnhof: rail": ["stadt"],
-      "Klagenfurt Annabichl Bahnhst: rail": ["stadt"],
-      "Ebenthal Schlosswirt: bus": ["stadt"],
-      "Walddorf: bus": ["stadt"]
+      "Kranebitten Bahnhof: suburban": ["kernzone"],
+      "Innsbruck Igls Bahnhof: tram": ["kernzone"]
     }
   }
 }

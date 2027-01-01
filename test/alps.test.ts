@@ -1,17 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import type { EfaStop } from "../src/read/efa.ts";
+import { readLinz, styrianModes, toAustria } from "../src/sources/alps/austria.ts";
 import { moreBodensee, toBorderNetwork } from "../src/sources/alps/border.ts";
-import { regionalModeOf } from "../src/sources/alps/oebb.ts";
+import { regionalModeOf, trainModeOf } from "../src/sources/alps/oebb.ts";
 import { regiosOf } from "../src/sources/alps/vorarlberg.ts";
 import type { Mode } from "../src/types.ts";
 
-test("VMOBIL: villages follow their municipality, and a new one is an error", () => {
-  assert.deepEqual(regiosOf("Bludenz"), ["7", "8", "9"]);
-  assert.deepEqual(regiosOf("Au (Vorarlberg)"), ["5"]);
-  assert.deepEqual(regiosOf("Gisingen (Feldkirch)"), regiosOf("Feldkirch"));
-  assert.deepEqual(regiosOf("Mittelberg (Kleinwalsertal)"), []);
+test("VMOBIL: stations are in the zones of their place, and a new place is an error", () => {
+  assert.deepEqual(regiosOf("Bludenz Moos Bahnhof"), ["7", "8", "9"]);
+  assert.deepEqual(regiosOf("Gisingen Bahnhof"), regiosOf("Feldkirch Bahnhof"));
+  assert.deepEqual(regiosOf("St. Anton im Montafon Bahnhof"), ["7", "8", "9"]);
   assert.throws(() => regiosOf("Atlantis"), /no zone for Atlantis/);
 });
 
@@ -54,18 +53,60 @@ test("Across the Swiss border: stations and piers the register lacks, and unknow
   assert.throws(() => toBorderNetwork(plan, [row("1", "1", "2")], known), /2 of 2 stops/);
 });
 
-test("Bodensee Ticket: all of Vorarlberg, but not the Kleinwalsertal nor its ships", () => {
-  const stop = (station: string, name: string, place: string, ...modes: Mode[]): EfaStop => ({
-    ...{ station, name, place, lng: 9.8, lat: 47.3, modes: new Set(modes), zones: new Map() },
+test("Bodensee Ticket: the trains in Vorarlberg, but not beyond the Arlberg nor those NOVA has", () => {
+  const stop = (name: string) => ({
+    ...{ name, lng: 9.8, lat: 47.3, zones: ["9"], modes: ["rail"] as Mode[] },
   });
-  const found = moreBodensee([
-    stop("at:48:1", "Schruns Bahnhof", "Schruns", "rail", "bus"),
-    stop("at:48:2", "Riezlern Post", "Riezlern", "bus"),
-    stop("at:48:3", "Bregenz Hafen", "Bregenz", "ferry"),
-    stop("at:47:4", "St. Anton a. A. Bahnhof", "St. Anton am Arlberg", "rail"),
-  ]);
-  assert.deepEqual(
-    found.map(({ name }) => name),
-    ["Schruns Bahnhof", "Altshausen", "Bad Saulgau", "Mengen"],
+  const found = moreBodensee(
+    [
+      "Schruns Bahnhof",
+      "St. Anton a. A. Bahnhof",
+      "Lindau-Insel",
+      "St. Anton im Montafon Bahnhof",
+    ].map(stop),
   );
+  assert.deepEqual(
+    found.map(({ name, zones }) => [name, ...zones]),
+    [
+      ["Schruns Bahnhof", "ost"],
+      ["St. Anton im Montafon Bahnhof", "ost"],
+      ["Altshausen", "ost", "west"],
+      ["Bad Saulgau", "west"],
+      ["Mengen", "west"],
+    ],
+  );
+});
+
+test("Austria: no cars, buses or the airport train, and Styria's own railways without their buses", () => {
+  const mode = (line: string, agency_id = "01") => trainModeOf(line, { agency_id });
+  assert.deepEqual(
+    ["S1", "REX3", "A10", "SV220", "220-A"].map((line) => mode(line)),
+    ["suburban", "rail", "rail", null, null],
+  );
+  assert.equal(mode("CAT", "08"), null);
+  assert.deepEqual([...styrianModes("36630_,87885_")], ["rail"]);
+  assert.deepEqual([...styrianModes("370S7_,94701_")], ["suburban"]);
+  assert.deepEqual([...styrianModes("36S31a,33001_")], ["tram"]);
+  assert.deepEqual([...styrianModes("81S31_,94701_")], []);
+});
+
+test("Linz: trams and buses by their lines, without what has none", () => {
+  const stop = (name: string, lines: string) =>
+    `<gml:featureMember><ogdlinz:HSTNAME>${name}</ogdlinz:HSTNAME>${lines && `<ogdlinz:LINIEN>${lines}</ogdlinz:LINIEN>`}<gml:pos>48.3 14.2</gml:pos></gml:featureMember>`;
+  const xml = [
+    stop("Hauptplatz", "1 | 50 | N82"),
+    stop("Parkbad", "12 | 25"),
+    stop("tim-Stadion", ""),
+  ];
+  assert.deepEqual(
+    readLinz(xml.join("\n")).map(({ name, lng, lat, modes }) => [name, lng, lat, ...modes]),
+    [
+      ["Hauptplatz", 14.2, 48.3, "tram", "bus"],
+      ["Parkbad", 14.2, 48.3, "bus"],
+    ],
+  );
+});
+
+test("Austria: an area with its stations beyond, and a name that isn't there is an error", () => {
+  assert.throws(() => toAustria([], []), /Not found/);
 });

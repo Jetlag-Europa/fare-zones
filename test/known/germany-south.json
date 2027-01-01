@@ -294,13 +294,7 @@
         "Uffenheim: rail",
         "Markt Bibart: rail"
       ],
-      "invalid": [
-        "Heigenbrücken: rail",
-        "Wertheim, Bahnhof: rail",
-        "Wittighausen, Bahnhof: rail",
-        "Sinntal-Jossa Bahnhof: rail",
-        "Fladungen: rail"
-      ]
+      "invalid": ["Heigenbrücken: rail", "Wertheim: rail", "Wittighausen: rail", "Jossa: rail"]
     },
     "vab-aufachse": {
       "valid": [
@@ -309,13 +303,13 @@
         "Heigenbrücken: rail",
         "Amorbach: rail",
         "Faulbach (Main): rail",
-        "Wertheim, Bahnhof: rail"
+        "Wertheim: rail"
       ],
       "invalid": ["Großkrotzenburg Bahnhof: rail", "Wiesthal: rail"]
     },
     "oberallgaeu-tages-ticket": {
       "valid": [
-        "Kempten (Allgäu) Hbf: rail",
+        "Kempten, Hauptbahnhof: rail",
         "Oberstdorf: rail",
         "Oberstaufen: rail",
         "Maria Rain: rail"
