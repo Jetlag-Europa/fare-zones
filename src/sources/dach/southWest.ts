@@ -45,6 +45,8 @@ const HNV_BEYOND = /^([45]\d\d|6[56]|72[89]|734|763|611)$/;
 /** The planner has some parts of zones under numbers that aren't on the map. */
 const NALDO_PARTS: Record<string, string> = {
   ...{ 121: "112", 199: "111", 252: "225", 272: "227", 282: "228", 299: "220", 464: "446" },
+  // Around Ostrach, where bodo is valid as well.
+  ...{ 499: "449" },
 };
 const naldoZones = zonesBy("tub", (code) => NALDO_PARTS[code] ?? code);
 
@@ -77,8 +79,11 @@ const badenWuerttemberg = planner({
     },
     {
       ...{ id: "ding", name: "DING", modes: LAND },
-      // From 201 on they belong to its neighbours.
-      zonesOf: zonesBy("din", (code) => (isBetween(code, 10, 177) ? code : undefined)),
+      // From 201 on they belong to its neighbours, and so does the part of 66 around Wiesensteig.
+      zonesOf: within(
+        "08421 08425 08426 08436 09775",
+        zonesBy("din", (code) => (isBetween(code, 10, 177) ? code : undefined)),
+      ),
     },
     {
       ...{ id: "htv", name: "htv Heidenheim", modes: LAND, isTicket: true },
