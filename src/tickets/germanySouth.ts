@@ -7,6 +7,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "vrr", name: "VRR 24hTicket, whole network", region: GERMANY, in: ["vrr"] },
     also: ["Rhein-Ruhr", "24-StundenTicket", "Preisstufe C"],
+    note: "In the Netherlands only on trips across the border",
     url: "https://www.vrr.de/tickets-tarife/ticketuebersicht/ticket/vrr/24-stundenticket/",
   },
   {
@@ -124,7 +125,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "ostalbmobil", name: "OstalbMobil TagesTicket", region: GERMANY, in: ["ostalbmobil"] },
     also: ["Ostalbkreis", "Aalen", "Schwäbisch Gmünd"],
-    note: "Regional trains only, not IC",
+    note: "From 9:00 on working days. Regional trains only, not IC",
     url: "https://www.ostalbmobil.de/tagesticket/",
   },
   {
@@ -183,7 +184,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "vgf", name: "vgf Tageskarte", region: GERMANY, in: ["vgf"] },
     also: ["Freudenstadt", "Horb"],
-    note: "Not valid in shared taxis",
+    note: "From 9:00 on working days. Not valid in shared taxis",
     url: "https://www.vgf-info.de/aktuelles/fahrschein/tageskarte",
   },
   {
@@ -207,7 +208,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "rvv", name: "RVV Tages-Ticket, all zones", region: GERMANY, in: ["rvv"] },
     also: ["Regensburg"],
-    note: "At its edges only for trips that go further in, such as from Neumarkt or Cham",
+    note: "From 9:00 on working days. At its edges only for trips that go further in, such as from Neumarkt or Cham",
     url: "https://www.rvv.de/tages-ticket",
   },
   {
@@ -240,7 +241,7 @@ export const germanySouthTickets: readonly Ticket[] = [
       in: ["bayerwald-ticket"],
     },
     also: ["BWTT", "Bayerischer Wald", "Bavarian Forest"],
-    note: "From 8:00 on working days",
+    note: "From 8:00 on working days. Also valid on bus 58 to Bogen",
     url: "https://www.bayerwald-ticket.com/guti-und-bayerwald-tagesticket/",
   },
 ];
