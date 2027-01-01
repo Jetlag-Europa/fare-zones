@@ -27,7 +27,7 @@ const buses: Source = {
       left = page === 1 ? total - all.length : left - all.length;
       for (const { stopType, lines, commonName: name, lon: lng, lat } of all) {
         if (stopType === "NaptanPublicBusCoachTram" && lines.length > 0)
-          found.push({ name, lng, lat, modes: ["bus"] });
+          found.push({ name: name.replace(/\s+/g, " "), lng, lat, modes: ["bus"] });
       }
     }
     const stops = toStations(found.map((stop) => ({ ...stop, zones: ["1"] })));

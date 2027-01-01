@@ -35,7 +35,7 @@
       "invalid": ["Gatwick Airport: rail", "Watford Junction: rail"]
     },
     "london-bus-and-tram-pass": {
-      "valid": ["East Croydon: tram", "Marble Arch: bus", "Trafalgar Square: bus"],
+      "valid": ["East Croydon: tram", "Marble Arch Station: bus", "Trafalgar Square: bus"],
       "invalid": ["Baker Street: metro"]
     },
     "thames-clippers-hop-on-hop-off": {
