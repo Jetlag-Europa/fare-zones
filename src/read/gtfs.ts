@@ -104,10 +104,14 @@ export async function readGtfs(
     const modes = modesOf.get(id);
     if (!modes) return [];
     const station = byId.get(row.parent_station ?? "") ?? row;
+    const [lng, lat] = [Number(station.stop_lon), Number(station.stop_lat)];
+    // Kraków has platforms it didn't place yet. When many are like that, the check for lost stops
+    // refuses the network.
+    if (lng === 0 && lat === 0) return [];
     return [
       {
         ...{ id, station: station.stop_id!, name: station.stop_name || row.stop_name || "", modes },
-        ...{ lng: Number(station.stop_lon), lat: Number(station.stop_lat) },
+        ...{ lng, lat },
         zone: row.zone_id || station.zone_id || "",
         areas: [...(areasOf.get(id) ?? []), ...(areasOf.get(station.stop_id!) ?? [])].map(
           (area) => areaNames.get(area.area_id!) ?? area.area_id!,

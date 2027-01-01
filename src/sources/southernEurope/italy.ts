@@ -210,6 +210,10 @@ export const turin: Source = {
   },
 };
 
+/** What romamobilita.it has, which doesn't let programs in any more. */
+const ROME = "https://dati.comune.roma.it/catalog/dataset";
+const ROME_FEED = `${ROME}/a7dadb4a-66ae-4eff-8ded-a102064702ba/resource/266d82e1-ba53-4510-8a81-370880c4678f/download/rome_static_gtfs.zip`;
+
 /**
  * Zone A of Lazio, where tickets of the city are valid, also on trains. Which towns are in B to F
  * is only on a site that doesn't let programs in.
@@ -217,11 +221,11 @@ export const turin: Source = {
 export const rome: Source = {
   id: "metrebus",
   name: "Metrebus",
-  url: "https://romamobilita.it/",
+  url: `${ROME}/c_h501-d-9000`,
   collect: async () => {
     const zonesAt = await townZones(new Map([["Roma", "A"]]), [58]);
     const stops = [
-      ...(await readGtfs("https://romamobilita.it/sites/default/files/rome_static_gtfs.zip")),
+      ...(await readGtfs(ROME_FEED)),
       // Regional buses.
       ...(await readGtfs(copyOf(3386))),
       ...(await readGtfs(copyOf(TRENITALIA))),

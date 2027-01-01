@@ -170,6 +170,7 @@ links them all. Some want to be named in a certain way:
 - Great Britain: contains public sector information licensed under the Open Government Licence v3.0.
 - British rovers: stations from the pages of [National Rail](https://www.nationalrail.co.uk/), and
   their positions from TfL. Some new stations are placed by Wikidata (CC0).
+- Rome: Roma Servizi per la Mobilità, CC BY-SA, and so are the stops of Rome here.
 - Berlin (VBB), Helsinki (HSL), Prague (PID), Styria, Auckland, Montréal (ARTM): CC BY 4.0.
 
 Zones were taken out of the original data, joined into stations, and filled in where some were

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { crc32, deflateRawSync } from "node:zlib";
 
 import { parseCsv } from "../src/read/csv.ts";
+import { readGtfs } from "../src/read/gtfs.ts";
 import { areaFinder } from "../src/read/outlines.ts";
 import { toNetwork, toStations } from "../src/read/stations.ts";
 import { unzip } from "../src/read/zip.ts";
@@ -16,11 +17,8 @@ test("CSV: quotes, empty cells, and lines however they end", () => {
   assert.deepEqual(parseCsv("a;b\n1,5;2", ";"), [{ a: "1,5", b: "2" }]);
 });
 
-test("zip: packed or not, in a folder or not", () => {
-  const files: [string, Buffer, boolean][] = [
-    ["feed/stops.txt", Buffer.from("stops ".repeat(50)), true],
-    ["trips.txt", Buffer.from("trips"), false],
-  ];
+/** A zip file of these, packed or not. */
+function zip(files: readonly [path: string, content: Buffer, isPacked: boolean][]): Buffer {
   const parts: Buffer[] = [];
   const list: Buffer[] = [];
   for (const [path, content, isPacked] of files) {
@@ -43,10 +41,37 @@ test("zip: packed or not, in a folder or not", () => {
   end.writeUInt32LE(0x06054b50, 0);
   end.writeUInt16LE(files.length, 10);
   end.writeUInt32LE(Buffer.concat(parts).length, 16);
-  const file = unzip(Buffer.concat([...parts, ...list, end]));
+  return Buffer.concat([...parts, ...list, end]);
+}
+
+test("zip: packed or not, in a folder or not", () => {
+  const file = unzip(
+    zip([
+      ["feed/stops.txt", Buffer.from("stops ".repeat(50)), true],
+      ["trips.txt", Buffer.from("trips"), false],
+    ]),
+  );
   assert.equal(file("stops.txt")?.toString(), "stops ".repeat(50));
   assert.equal(file("trips.txt")?.toString(), "trips");
   assert.equal(file("routes.txt"), undefined);
+});
+
+test("GTFS: only platforms that have a place", async (t) => {
+  const feed: Record<string, string> = {
+    stops: "stop_id,stop_name,stop_lat,stop_lon\na,Here,50,20\nb,Here,0.000000,0.000000\nc,There,,",
+    routes: "route_id,route_type\nr,3",
+    trips: "route_id,trip_id\nr,t",
+    stop_times: "trip_id,stop_id\nt,a\nt,b\nt,c",
+  };
+  const file = zip(
+    Object.entries(feed).map(([name, rows]) => [`${name}.txt`, Buffer.from(rows), true]),
+  );
+  t.mock.method(globalThis, "fetch", async () => new Response(new Uint8Array(file)));
+  const platforms = await readGtfs("https://example.org/gtfs.zip");
+  assert.deepEqual(
+    platforms.map(({ id, lng, lat }) => [id, lng, lat]),
+    [["a", 20, 50]],
+  );
 });
 
 test("stations: all platforms together, but trains in their own zones", () => {
