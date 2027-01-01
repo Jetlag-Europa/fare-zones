@@ -6,6 +6,16 @@ import { ask, FARES, NOVA, placesById, type Row, STOPS } from "./switzerland.ts"
 const PASSES: Record<string, [name: string, area: string]> = {
   ga: ["GA travelcard", "t654-generalabonnement"],
   "swiss-travel-pass": ["Swiss Travel Pass", "t673-sts-generalbereich"],
+  // In winter some mountain railways, ships and buses across passes don't run.
+  "lucerne-travel-pass": ["Lucerne Travel Pass", "t656-3-tell-pass-sommer"],
+  "berner-oberland-pass": ["Berner Oberland Pass", "t656-2-berner-oberland-pass"],
+  "jungfrau-travel-pass": ["Jungfrau Travel Pass", "jb-jungfrau-travel-pass"],
+  "graubuenden-pass": ["graubünden Pass", "rh-b-graubundenpass-gesamt"],
+  "graubuenden-pass-nord": ["graubünden Pass, Nord", "rh-b-graubundenpass-zone-nord"],
+  "graubuenden-pass-sued": ["graubünden Pass, Süd", "rh-b-graubundenpass-zone-sud"],
+  buega: ["BÜGA", "t651-44-buga"],
+  "matterhorn-gotthard-pass": ["Matterhorn Gotthard Pass", "mgb-erlebnis-card"],
+  "regional-pass-leman-alpes": ["Regional Pass Léman-Alpes", "t656-1-regional-pass-leman-alpes"],
 };
 
 /** Every link between two stops that a pass is valid on. */
@@ -20,7 +30,7 @@ type Place = Omit<Stop, "zones">;
  * Stations across the border that Swiss trains go to, which the register of stops doesn't have.
  * Placed by Wikidata (CC0). The links tell which pass is valid there.
  */
-const ABROAD: Record<string, Place> = {
+export const ABROAD: Record<string, Place> = {
   8014474: { name: "Waldshut", lng: 8.21953, lat: 47.62137 },
   8014481: { name: "Erzingen (Baden)", lng: 8.43012, lat: 47.65954 },
   8014586: { name: "Konstanz", lng: 9.17731, lat: 47.65875 },
@@ -36,8 +46,11 @@ const ABROAD: Record<string, Place> = {
 const LINK = /\/transportedge\/(\d+)\/(\d+)\/[^/]+\/(bahn|bus|schiff)\//i;
 /** What is called "bahn", trams and cable cars included. */
 const ON_RAILS: readonly Mode[] = ["rail", "metro", "tram", "cable"];
-/** So few stops have no position, nearly all of buses: more would be another way to write links. */
-const MOST_UNPLACED = 0.05;
+/**
+ * So few stops have no position, nearly all of buses: more would be another way to write links. The
+ * most are on buses from the Engadin to Landeck and Mals.
+ */
+const MOST_UNPLACED = 0.07;
 
 /**
  * The stops a pass is valid at, and for what: at some cable cars, it is only valid on the bus. A
@@ -82,9 +95,9 @@ const askInTurn = (query: string): Promise<Row[]> => {
 };
 
 /**
- * Travelcards for all of Switzerland, from where they are valid in NOVA. It agrees with the list
- * Alliance SwissPass publishes for passengers ("Anwendungsbereiche") for each operator. Each is a
- * source of its own, so that one doesn't hold up the other.
+ * Travelcards for Switzerland and its regions, from where they are valid in NOVA. It agrees with
+ * the list Alliance SwissPass publishes for passengers ("Anwendungsbereiche") for each operator.
+ * Each is a source of its own, so that one doesn't hold up the other.
  */
 export const swissPasses: readonly Source[] = Object.entries(PASSES).map(([id, [name, area]]) => ({
   ...{ id: `nova-${id}`, name: "opentransportdata.swiss" },

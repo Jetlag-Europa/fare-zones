@@ -63,10 +63,7 @@ test("Swiss passes: when the stops don't come, only they fail", async (t) => {
     return new Response("no", { status: 403 });
   });
   const results = await Promise.allSettled(swissPasses.map((source) => source.collect()));
-  assert.deepEqual(
-    results.map((result) => result.status),
-    ["rejected", "rejected"],
-  );
+  assert.ok(results.length > 1 && results.every((result) => result.status === "rejected"));
   await new Promise((done) => setTimeout(done, 50));
 });
 
