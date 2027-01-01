@@ -108,17 +108,20 @@ export function oysterStops(metro: readonly StopPoint[], rail: readonly StopPoin
     ...{ name: commonName.replace(/ Rail Station$/, ""), lng: lon, lat },
   }));
   const beyond = placeStations({ 1: BEYOND_ZONE_9 }, places, ["rail", "suburban"]);
-  const trams = metro.flatMap(({ commonName, lon, lat, modes }): Stop[] => {
+  return [
+    ...beyond.map((stop) => ({ ...stop, name: stop.name.replace(/ \(.*\)$/, "") })),
+    ...londonTrams(metro),
+  ];
+}
+
+/** They have no zones. */
+export const londonTrams = (metro: readonly StopPoint[]): Stop[] =>
+  metro.flatMap(({ commonName, lon, lat, modes }): Stop[] => {
     const isTram = modes?.includes("tram") && / Tram Stop$/.test(commonName);
     if (!isTram || !isInLondon(lon, lat)) return [];
     const name = commonName.replace(/ Tram Stop$/, "");
     return [{ name, lng: lon, lat, zones: ["1"], modes: ["tram"] }];
   });
-  return [
-    ...beyond.map((stop) => ({ ...stop, name: stop.name.replace(/ \(.*\)$/, "") })),
-    ...trams,
-  ];
-}
 
 /** The list of stops has the trams of all of Great Britain. */
 const isInLondon = (lng: number, lat: number) =>

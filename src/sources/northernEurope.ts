@@ -1,12 +1,17 @@
 import type { Source } from "../types.ts";
 import { baltics } from "./northernEurope/baltics.ts";
 import { britain } from "./northernEurope/britain.ts";
+import { britishCities } from "./northernEurope/britishCities.ts";
 import { copenhagen } from "./northernEurope/copenhagen.ts";
 import { finland } from "./northernEurope/finland.ts";
 import { dublin } from "./northernEurope/ireland.ts";
+import { jersey } from "./northernEurope/jersey.ts";
+import { londonTickets } from "./northernEurope/londonTickets.ts";
+import { northernIreland } from "./northernEurope/northernIreland.ts";
 import { norway } from "./northernEurope/norway.ts";
 
 export const northernEurope: readonly Source[] = [
   ...[...finland, copenhagen, norway],
-  ...[...britain, dublin, ...baltics],
+  ...[...britain, ...britishCities, ...londonTickets, ...northernIreland, jersey],
+  ...[dublin, ...baltics],
 ];

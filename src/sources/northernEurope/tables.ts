@@ -6,7 +6,7 @@ export type Table = Record<string, string>;
 
 /** Where something is called like this, or nothing. */
 export type Places = (name: string) => Pick<Stop, "lng" | "lat"> | undefined;
-type Place = Pick<Stop, "name" | "lng" | "lat">;
+export type Place = Pick<Stop, "name" | "lng" | "lat">;
 
 /** The stations of a table. One that no feed knows the place of is an error: it has a new name. */
 export function stationsOf(table: Table, modes: readonly Mode[], placeOf: Places): Stop[] {
@@ -34,3 +34,12 @@ export function placesOf(places: readonly Place[], clean = (name: string) => nam
 /** Zones that are called as in the table. */
 export const networkOf = (network: Omit<Network, "zones" | "stops">, table: Table, stops: Stop[]) =>
   toNetwork({ ...network, zones: plainZones(Object.keys(table)) }, stops);
+
+/** Where a ticket is valid, as a network of its own with one zone. */
+export const ticketNetwork = (
+  { id, name, modes }: Pick<Network, "id" | "name" | "modes">,
+  stops: readonly Omit<Stop, "zones">[],
+): Network => ({
+  ...{ id, name, modes, zones: [{ id: "1", name }], isTicket: true },
+  stops: stops.map((stop) => ({ ...stop, zones: ["1"] })),
+});
