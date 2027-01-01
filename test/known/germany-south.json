@@ -78,7 +78,8 @@
       "invalid": [
         "Limburg (Lahn) Bahnhof: rail",
         "Bad Honnef Bf: rail",
-        "Lorch-Lorchhausen Bahnhof: rail"
+        "Lorch-Lorchhausen Bahnhof: rail",
+        "Brohl(Brohltalbahn): rail"
       ]
     },
     "vrt": {
@@ -98,12 +99,19 @@
       "valid": [
         "Bad Kreuznach, Bahnhof: rail",
         "Bacharach, Bahnhof: rail",
-        "Guntersblum, Bahnhof: rail"
+        "Guntersblum, Bahnhof: rail",
+        "Wörrstadt, Bahnhof: rail",
+        "Albig, Bahnhof: rail",
+        "Alzey, Bahnhof: rail",
+        "Worms, Hauptbahnhof: rail",
+        "Mainz, Schillerplatz/IHK Rh.: tram",
+        "Wiesbaden Hauptbahnhof: rail"
       ],
       "invalid": [
-        "Alsheim, Bahnhof: rail",
-        "Mainz, Marienborn: rail",
-        "Rüdesheim (Rhein) Bahnhof: rail"
+        "Rüdesheim (Rhein) Bahnhof: rail",
+        "St Goar: rail",
+        "Bobenheim-Roxheim: rail",
+        "Alsenz, Bahnhof: rail"
       ]
     },
     "saarvv": {
@@ -159,7 +167,11 @@
         "Niederstotzingen Bahnhof: rail",
         "Königsbronn Bahnhof: rail"
       ],
-      "invalid": ["Oberkochen, Bahnhof: rail", "Rammingen Bahnhof: rail"]
+      "invalid": [
+        "Oberkochen, Bahnhof: rail",
+        "Rammingen Bahnhof: rail",
+        "Gerstetten Bahnhof: rail"
+      ]
     },
     "naldo": {
       "valid": [
@@ -278,13 +290,16 @@
         "Würzburg Berliner Platz: tram",
         "Schweinfurt Hbf: rail",
         "Hasloch (Main): rail",
-        "Wiesthal: rail"
+        "Wiesthal: rail",
+        "Uffenheim: rail",
+        "Markt Bibart: rail"
       ],
       "invalid": [
         "Heigenbrücken: rail",
         "Wertheim, Bahnhof: rail",
         "Wittighausen, Bahnhof: rail",
-        "Sinntal-Jossa Bahnhof: rail"
+        "Sinntal-Jossa Bahnhof: rail",
+        "Fladungen: rail"
       ]
     },
     "vab-aufachse": {
@@ -293,9 +308,10 @@
         "Kahl (Main): rail",
         "Heigenbrücken: rail",
         "Amorbach: rail",
-        "Faulbach (Main): rail"
+        "Faulbach (Main): rail",
+        "Wertheim, Bahnhof: rail"
       ],
-      "invalid": ["Hasloch (Main): rail", "Großkrotzenburg Bahnhof: rail", "Wiesthal: rail"]
+      "invalid": ["Großkrotzenburg Bahnhof: rail", "Wiesthal: rail"]
     },
     "oberallgaeu-tages-ticket": {
       "valid": [
@@ -365,14 +381,16 @@
       "Lonsee Bahnhof: rail": ["44", "53"],
       "Rottenacker Bahnhof: rail": ["68", "78"],
       "Bad Schussenried Bahnhof: rail": ["134", "145"],
-      "Ulm Ehinger Tor: tram": ["10"]
+      "Ulm Ehinger Tor: tram": ["10"],
+      "Wiesensteig Rathaus: bus": []
     },
     "naldo": {
       "Ergenzingen Bahnhof: rail": ["18"],
       "Metzingen Bahnhof: rail": ["29"],
       "Wannweil Bahnhof: rail": ["220"],
       "Altingen Bahnhof: rail": ["191"],
-      "Bad Niedernau Bahnhof: rail": ["112"]
+      "Bad Niedernau Bahnhof: rail": ["112"],
+      "Burgweiler Zehntstraße: bus": ["449"]
     },
     "hnv": {
       "Öhringen Hbf: suburban": ["831"],
@@ -411,7 +429,8 @@
     },
     "vgc": {
       "Calmbach, Bahnhof: rail": ["41", "42", "48"],
-      "Ostelsheim, Bahnhof: rail": ["74"]
+      "Ostelsheim, Bahnhof: rail": ["74"],
+      "Dobel Ortsmitte: bus": []
     },
     "vrs": {
       "Köln Weiden West: suburban": ["2100", "2810", "2820"],
@@ -430,17 +449,16 @@
       "Rheine, Bahnhof: rail": ["51780"],
       "Fröndenberg, Bahnhof: rail": ["42590", "48170"]
     },
-    "vrm": {
-      "Unkel: rail": ["227"],
-      "Dausenau: rail": ["503"],
-      "Diez Ost: rail": ["521"],
-      "Koblenz Hauptbahnhof: rail": ["101"]
-    },
     "rnn": {
       "Bad Kreuznach, Bahnhof: rail": ["400"],
       "Bingen, Hauptbahnhof: rail": ["330"],
       "Heidesheim, Bahnhof: rail": ["310", "320"],
-      "Hochstetten, Bahnhof: rail": ["429", "430"]
+      "Hochstetten, Bahnhof: rail": ["429", "430"],
+      "Armsheim, Bahnhof: rail": ["345", "346", "348"],
+      "Saulheim, Bahnhof: rail": ["340"],
+      "Albig, Bahnhof: rail": ["350"],
+      "Alzey, Bahnhof: rail": [],
+      "Mainz, Hauptbahnhof: rail": []
     },
     "vrt": {
       "Trier, Hauptbahnhof: rail": ["1"],

@@ -7,6 +7,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "vrr", name: "VRR 24hTicket, whole network", region: GERMANY, in: ["vrr"] },
     also: ["Rhein-Ruhr", "24-StundenTicket", "Preisstufe C"],
+    note: "In the Netherlands only on trips across the border",
     url: "https://www.vrr.de/tickets-tarife/ticketuebersicht/ticket/vrr/24-stundenticket/",
   },
   {
@@ -23,12 +24,14 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{
       id: "westfalentarif",
-      name: "WestfalenTarif TagesTicket24, whole network",
+      name: "WestfalenTarif 24-hour ticket, whole network",
       region: GERMANY,
       in: ["westfalentarif"],
     },
-    also: ["Westfalen", "Münster", "Bielefeld", "10W"],
-    note: "Until March 2027. Also valid on some lines beyond, such as to Dortmund and Osnabrück",
+    also: ["TagesTicket24", "24 StundenTicket", "Westfalen", "Münster", "Bielefeld", "10W"],
+    note:
+      "TagesTicket24 until March 2027, then 24 StundenTicket. " +
+      "Also valid on trips to some towns beyond, such as Dortmund and Osnabrück",
     url: "https://www.westfalentarif.de/tickets-abonnements/gelegenheitsfahrer/tagesticket24",
   },
   {
@@ -55,10 +58,10 @@ export const germanySouthTickets: readonly Ticket[] = [
     url: "https://www.vrt-info.de/tickets/tagesticket",
   },
   {
-    ...{ id: "rnn", name: "RNN Tageskarte, whole network", region: GERMANY, in: ["rnn"] },
-    also: ["Rhein-Nahe", "Bad Kreuznach", "Bingen"],
-    note: "Also valid in Mainz and Wiesbaden when they are part of the trip",
-    url: "https://www.rnn.info/tickets-preise/tarife/",
+    ...{ id: "rnn", name: "RNN Tageskarte, whole network", region: GERMANY },
+    in: ["rnn", "rnn-mainz-worms"],
+    also: ["Rhein-Nahe", "Bad Kreuznach", "Bingen", "Mainz", "Wiesbaden", "Worms"],
+    url: "https://www.rnn.info/tickets-preise/tarife/tarifbestimmungen/",
   },
   {
     ...{ id: "saarvv", name: "saarVV Tageskarte Netz", region: GERMANY, in: ["saarvv"] },
@@ -105,6 +108,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "htv", name: "htv Tageskarte, whole network", region: GERMANY, in: ["htv"] },
     also: ["Heidenheim"],
+    note: "Also valid on some bus lines beyond, such as to Böhmenkirch",
     url: "https://www.htv-heidenheim.de/tarifbestimmungen",
   },
   {
@@ -121,7 +125,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "ostalbmobil", name: "OstalbMobil TagesTicket", region: GERMANY, in: ["ostalbmobil"] },
     also: ["Ostalbkreis", "Aalen", "Schwäbisch Gmünd"],
-    note: "Regional trains only, not IC",
+    note: "From 9:00 on working days. Regional trains only, not IC",
     url: "https://www.ostalbmobil.de/tagesticket/",
   },
   {
@@ -180,7 +184,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "vgf", name: "vgf Tageskarte", region: GERMANY, in: ["vgf"] },
     also: ["Freudenstadt", "Horb"],
-    note: "Not valid in shared taxis",
+    note: "From 9:00 on working days. Not valid in shared taxis",
     url: "https://www.vgf-info.de/aktuelles/fahrschein/tageskarte",
   },
   {
@@ -204,12 +208,13 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "rvv", name: "RVV Tages-Ticket, all zones", region: GERMANY, in: ["rvv"] },
     also: ["Regensburg"],
-    note: "At its edges only for trips that go further in, such as from Neumarkt or Cham",
+    note: "From 9:00 on working days. At its edges only for trips that go further in, such as from Neumarkt or Cham",
     url: "https://www.rvv.de/tages-ticket",
   },
   {
     ...{ id: "nvm", name: "NVM Tageskarte, whole network", region: GERMANY, in: ["nvm"] },
     also: ["Würzburg", "Mainfranken", "Schweinfurt"],
+    note: "In the Haßberge only on trips to or from elsewhere",
     url: "https://www.nahverkehr-mainfranken.de/tickets-und-preise/uebersicht/",
   },
   {
@@ -236,7 +241,7 @@ export const germanySouthTickets: readonly Ticket[] = [
       in: ["bayerwald-ticket"],
     },
     also: ["BWTT", "Bayerischer Wald", "Bavarian Forest"],
-    note: "From 8:00 on working days",
+    note: "From 8:00 on working days. Also valid on bus 58 to Bogen",
     url: "https://www.bayerwald-ticket.com/guti-und-bayerwald-tagesticket/",
   },
 ];

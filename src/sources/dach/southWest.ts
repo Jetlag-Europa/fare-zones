@@ -45,13 +45,19 @@ const HNV_BEYOND = /^([45]\d\d|6[56]|72[89]|734|763|611)$/;
 /** The planner has some parts of zones under numbers that aren't on the map. */
 const NALDO_PARTS: Record<string, string> = {
   ...{ 121: "112", 199: "111", 252: "225", 272: "227", 282: "228", 299: "220", 464: "446" },
+  // Around Ostrach, where bodo is valid as well.
+  ...{ 499: "449" },
 };
 const naldoZones = zonesBy("tub", (code) => NALDO_PARTS[code] ?? code);
 
-/** Bad Herrenalb is in the network around Karlsruhe, and no ticket is valid to Kaltenbronn. */
+/**
+ * Grey on its map, as the tickets of Stuttgart (6) and Karlsruhe (Dobel, Bad Herrenalb) are valid
+ * there. None is to Kaltenbronn.
+ */
+const CALW_BEYOND = /^(6|9[5-8]|103)$/;
 const calw = within(
   "08235",
-  zonesBy("cw", (code) => (code === "98" || code === "103" ? undefined : code)),
+  zonesBy("cw", (code) => (CALW_BEYOND.test(code) ? undefined : code)),
 );
 
 const badenWuerttemberg = planner({
@@ -73,13 +79,19 @@ const badenWuerttemberg = planner({
     },
     {
       ...{ id: "ding", name: "DING", modes: LAND },
-      // From 201 on they belong to its neighbours.
-      zonesOf: zonesBy("din", (code) => (isBetween(code, 10, 177) ? code : undefined)),
+      // From 201 on they belong to its neighbours, and so does the part of 66 around Wiesensteig.
+      zonesOf: within(
+        "08421 08425 08426 08436 09775",
+        zonesBy("din", (code) => (isBetween(code, 10, 177) ? code : undefined)),
+      ),
     },
     {
       ...{ id: "htv", name: "htv Heidenheim", modes: LAND, isTicket: true },
       // Half of its stops have no zone, even in the town, but it is made of a whole district.
-      zonesOf: within("08135", () => ["1"]),
+      // The line to Gerstetten, a museum railway, isn't in it.
+      zonesOf: within("08135", ({ name }) =>
+        /^(Gerstetten|Gussenstadt) Bahnhof$/.test(name) ? [] : ["1"],
+      ),
       zones: [{ id: "1", name: "Heidenheim" }],
     },
     {
@@ -166,46 +178,20 @@ export const townIn = (towns: readonly Zone[]) => {
 };
 const westphalian = KEYS.map((key) => zonesBy(key, townIn(WESTFALEN)));
 
-/** Towns the planner has in no zone of the VRM, with that of the list on its map. */
-const VRM_TOWNS: Record<string, string> = {
-  227: "Bruchhausen|Erpel|Orsberg|Rheinbreitbach|Unkel",
-  240: "Krankel|Oberplag|Rauenhahn",
-  242: "Windhagen",
-  243: "Asbach|Jungeroth",
-  244: "Germscheid|Griesenbach|Rindhausen",
-  503: "Dausenau",
-  509: "Kaub",
-  521: "Fachingen",
-  598: "Nievern",
-};
-const vrmZones = zonesBy("vrm", (code) => (VRM_BEYOND.test(code) ? undefined : code));
-function vrmZonesOf(stop: EfaStop): string[] {
-  if (stop.zones.has("vrm")) return vrmZones(stop);
-  return Object.keys(VRM_TOWNS).filter((zone) =>
-    new RegExp(`^(${VRM_TOWNS[zone]})( |$)`).test(stop.place),
-  );
-}
-
 const VRT_DISTRICTS = "07211 07231 07232 07233 07235";
-const VRM_DISTRICTS = "07111 07131 07132 07135 07137 07138 07140 07141 07143";
-/** Belong to the networks around Trier, Mainz and Frankfurt. */
-const VRM_BEYOND = /^(159|16[1-9]|17[0-7]|18[679]|78[12]|680)$/;
-
-const rhineland = planner({
-  ...{ id: "efa-nrw", name: "VRR, for all of Nordrhein-Westfalen", url: "https://efa.vrr.de/" },
-  planner: "https://efa.vrr.de/standard",
+// Not VRR's planner, though it has more: its robots.txt and the terms of its API forbid this.
+const westphalia = planner({
+  ...{ id: "efa-nwl", name: "Westfalenfahrplan", url: "https://www.westfalenfahrplan.de/" },
+  planner: "https://www.westfalenfahrplan.de/nwl-efa",
   around: [
     [[7.0, 50.8], 75],
     [[7.9, 51.9], 75],
     [[8.7, 51.6], 75],
-    [[7.3, 50.0], 80],
     // What is between those circles and the border.
     [[6.2, 51.0], 30],
     [[6.75, 51.85], 30],
     [[8.35, 51.0], 40],
     [[8.95, 52.35], 30],
-    [[8.0, 50.6], 25],
-    [[6.45, 49.6], 25],
   ],
   networks: [
     {
@@ -224,21 +210,6 @@ const rhineland = planner({
       zonesOf: (stop) => [...new Set(westphalian.flatMap((zonesOf) => zonesOf(stop)))],
       zones: WESTFALEN,
     },
-    {
-      ...{ id: "vrm", name: "VRM", modes: LAND },
-      zonesOf: withStations(within(VRM_DISTRICTS, vrmZonesOf), VRM_DISTRICTS),
-    },
-    {
-      ...{ id: "vrt", name: "VRT", modes: LAND },
-      zonesOf: withStations(
-        within(
-          VRT_DISTRICTS,
-          // Not on the map: 9 is all of Trier, which also has 1 to 4.
-          zonesBy("swt", (code) => (/^(9|294|298)$/.test(code) ? undefined : code)),
-        ),
-        VRT_DISTRICTS,
-      ),
-    },
   ],
 });
 
@@ -250,6 +221,15 @@ const beyondKassel = within("03152 03159 05762", ({ place }) =>
   KASSEL_BEYOND.test(place) ? ["1"] : [],
 );
 
+const naheZones = zonesBy("vrn", (code) => (/^([34]\d\d|901)$/.test(code) ? code : undefined));
+/**
+ * Where only its tickets for all of the network are valid within a zone, and else those of Frankfurt
+ * (300 and 901: Mainz, Wiesbaden) or Mannheim. Of 350 that is all but Albig, in none of the VRN's.
+ */
+const isNaheShared = (code: string, { zones }: EfaStop) =>
+  code === "350" ? (zones.get("vrn") ?? []).includes("12") : /^(300|901|3[6-9]\d)$/.test(code);
+const mainz = within("07315 06414", () => ["1"]);
+
 const nahe = planner({
   ...{ id: "efa-vrn", name: "VRN, also for its neighbours", url: "https://www.vrn.de/" },
   planner: "https://www.vrn.de/mngvrn",
@@ -260,14 +240,43 @@ const nahe = planner({
     [[8.3, 50.7], 35],
     [[9.9, 50.5], 35],
     [[9.5, 51.1], 75],
+    // Trier and Koblenz.
+    [[6.7, 49.95], 60],
+    [[7.5, 50.4], 65],
   ],
   networks: [
     {
-      ...{ id: "rnn", name: "RNN", modes: LAND },
-      // 300 is Mainz, where the planner doesn't know its trams. Those from 340 on belong to the VRN.
-      zonesOf: zonesBy("vrn", (code) =>
-        isBetween(code, 301, 339) || isBetween(code, 400, 499) || code === "901" ? code : undefined,
+      ...{ id: "vrt", name: "VRT", modes: LAND },
+      zonesOf: withStations(
+        within(
+          VRT_DISTRICTS,
+          // Not on the map: 9 is all of Trier, which also has 1 to 4.
+          zonesBy("swt", (code) => (/^(9|294|298)$/.test(code) ? undefined : code)),
+        ),
+        VRT_DISTRICTS,
       ),
+    },
+    {
+      ...{ id: "vrm", name: "VRM", modes: LAND, isTicket: true },
+      // The planner doesn't have its zones, but it is made of whole districts.
+      zonesOf: within("07111 07131 07132 07135 07137 07138 07140 07141 07143", ({ name }) =>
+        // A narrow-gauge railway for tourists.
+        name === "Brohl(Brohltalbahn)" ? [] : ["1"],
+      ),
+      zones: [{ id: "1", name: "VRM" }],
+    },
+    {
+      ...{ id: "rnn", name: "RNN", modes: LAND },
+      zonesOf: (stop) => naheZones(stop).filter((code) => !isNaheShared(code, stop)),
+    },
+    {
+      ...{ id: "rnn-mainz-worms", name: "RNN, Mainz and Worms", modes: LAND, isTicket: true },
+      // Some stops in Mainz and Wiesbaden have no zone.
+      zonesOf: (stop) =>
+        naheZones(stop).some((code) => isNaheShared(code, stop)) || mainz(stop).length > 0
+          ? ["1"]
+          : [],
+      zones: [{ id: "1", name: "Mainz, Wiesbaden, Alzey, Worms" }],
     },
     {
       ...{ id: "vrn-tages-ticket", name: "VRN", modes: LAND, isTicket: true },
@@ -326,7 +335,20 @@ const regensburg = planner({
   ],
 });
 
+/** A museum railway with fares of its own. */
+const RHOEN = /^(Fladungen|Nordheim v\. d\. Rhön|Ostheim v Rhön)$/;
+/** Across its border, but in the network. */
+const NVM_BEYOND = /^(Markt Bibart|Uffenheim)$/;
+const VAB_BEYOND = /^(Wertheim, Bahnhof|Bestenheid, Bahnhof Glashütte|Hasloch \(Main\))$/;
 const NVM_DISTRICTS = "09662 09663 09672 09673 09674 09675 09677 09678 09679";
+const mainfranken = withStations(
+  // A station between two others, without any bus stop beside it.
+  within(NVM_DISTRICTS, ({ name, zones }) =>
+    zones.has("apg") || zones.has("wvv") || name === "Poppenhausen" ? ["1"] : [],
+  ),
+  NVM_DISTRICTS,
+);
+const untermain = within("09661 09671 09676", () => ["1"]);
 /** One zone for the districts of Oberallgäu and Kempten, buses and trains. */
 const oberallgaeu = within("09763 09780", ({ zones }) => (zones.has("omp") ? ["1"] : []));
 
@@ -349,13 +371,8 @@ const bavaria = planner({
     {
       ...{ id: "nvm", name: "NVM Würzburg", modes: LAND, isTicket: true },
       // The planner has other numbers than the map.
-      zonesOf: withStations(
-        // A station between two others, without any bus stop beside it.
-        within(NVM_DISTRICTS, ({ name, zones }) =>
-          zones.has("apg") || zones.has("wvv") || name === "Poppenhausen" ? ["1"] : [],
-        ),
-        NVM_DISTRICTS,
-      ),
+      zonesOf: (stop, all) =>
+        NVM_BEYOND.test(stop.name) ? ["1"] : RHOEN.test(stop.name) ? [] : mainfranken(stop, all),
       zones: [{ id: "1", name: "NVM" }],
     },
     {
@@ -370,12 +387,12 @@ const bavaria = planner({
     {
       ...{ id: "vab", name: "VAB Aschaffenburg", modes: LAND, isTicket: true },
       // Most of its train stations have no zone, but it is made of whole districts.
-      zonesOf: within("09661 09671 09676", () => ["1"]),
+      zonesOf: (stop) => (VAB_BEYOND.test(stop.name) ? ["1"] : untermain(stop)),
       zones: [{ id: "1", name: "Bayerischer Untermain" }],
     },
   ],
 });
 
 export const southWest: readonly Source[] = [
-  ...[badenWuerttemberg, rhineland, nahe, regensburg, bavaria],
+  ...[badenWuerttemberg, westphalia, nahe, regensburg, bavaria],
 ];

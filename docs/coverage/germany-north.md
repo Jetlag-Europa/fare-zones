@@ -132,7 +132,7 @@ only go on some days. The notes say so.
 
 ### `rosa` (Hildesheim)
 
-- 50 zones, from efa.de. They are the same as on the
+- 39 zones, from efa.de, without the grey ones, which are for trips from and to them. They are the same as on the
   [map](https://www.rosa-hildesheim.de/de/Verbundgebiet/Tarifzonenplan1/Tarifzonenplan-single.pdf), and
   places on a border, such as Astenbeck, Banteln and Barnten, are in both.
 - [Conditions of January 2027](https://www.rosa-hildesheim.de/de/Service/Tarif-und-Befoerderungbestimmungen/Tarif-und-Befoerderungbedingungen/TB-2027-01.pdf),

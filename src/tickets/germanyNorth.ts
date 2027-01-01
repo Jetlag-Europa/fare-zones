@@ -147,7 +147,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
     ...{ id: "sh-tarif-netzkarte", name: "SH-Tarif Netzkarte", region },
     in: ["nah-sh", "nah-sh-hvv", "hvv-ab"],
     also: ["Tageskarte Schleswig-Holstein", "Kleingruppenkarte", "NAH.SH"],
-    note: "Buses on Sylt cost extra, and some around Hamburg aren't included",
+    note: "On Sylt only in Westerland, Tinnum, Archsum, Keitum and Morsum. Some buses around Hamburg aren't included",
     url: "https://www.nah.sh/de/fahrkarten/sh-tarif/",
   },
   {
