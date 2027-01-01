@@ -9,7 +9,8 @@ Checked on 2027-01-01 by an agent that hadn't collected the data. The reasons fo
   price, and the area is all of a network whose stops are in the operator's own feed. Read them in a browser.
 - **fixed**: something was wrong, and is right now.
 
-No ticket was removed. `klimaticket-ooe` is the weakest: that it is for all of Upper Austria is official, but
+No ticket was removed by the review. Later the planner of Bahnland Bayern was replaced, and `klimaticket-oe`,
+`klimaticket-ooe` and `klagenfurt` removed with it: see [alps.md](../alps.md). `klimaticket-ooe` is the weakest: that it is for all of Upper Austria is official, but
 its conditions couldn't be read. **The source `austria` needs a decision, though:** the planner of
 Bahnland Bayern is only given out with a contract. See "Permission" in [alps.md](../alps.md).
 

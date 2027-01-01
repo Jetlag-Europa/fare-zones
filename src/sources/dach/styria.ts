@@ -4,6 +4,9 @@ import { toNetwork, toStations, zonesIn } from "../../read/stations.ts";
 import { unzip } from "../../read/zip.ts";
 import type { Mode, Source } from "../../types.ts";
 
+export const STOPS =
+  "https://service.stmk.gv.at/ogd/OGD_Data_ABT17/geoinformation/Haltestellen.zip";
+
 /** What stops there, from the codes of its lines, which nobody explains: "810S1_", "33001_". */
 export const modesOfLines = (lines: string): Mode[] => [
   ...new Set(
@@ -22,11 +25,7 @@ export const styria: Source = {
   name: "Verbund Linie",
   url: "https://www.verbundlinie.at/de/tickets/tarifzonen",
   collect: async () => {
-    const file = unzip(
-      await fetchFile(
-        "https://service.stmk.gv.at/ogd/OGD_Data_ABT17/geoinformation/Haltestellen.zip",
-      ),
-    );
+    const file = unzip(await fetchFile(STOPS));
     const points = readPoints(file("Haltestellen.shp")!, file("Haltestellen.dbf")!)
       // Places where a zone begins between two stops.
       .filter(({ HNAME_LANG }) => !/Tarifpunkt/.test(HNAME_LANG!));

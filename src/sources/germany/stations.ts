@@ -182,6 +182,7 @@ Bichlbach-Berwang|10.79338|47.42136
 Biersdorf-Ort(Ww)|7.94904|50.74827
 Blankenloch|8.46484|49.06629
 Blankensee|13.26323|53.40803
+Bodenwöhr Nord|12.32595|49.27839
 Bonn Hbf|7.09713|50.73201
 Bonn UN Campus|7.11799|50.71453
 Bonn-Bad Godesberg|7.15956|50.68392
@@ -376,6 +377,7 @@ Mainz, Römisches Theater|8.27798|49.99342
 Mainz, Waggonfabrik|8.23441|50.01439
 Mannheim, Arena/Maimarkt (DB)|8.51611|49.45979
 Mannheim, Hauptbahnhof|8.46994|49.47975
+Markt Bibart|10.42547|49.64609
 Maxau|8.3077|49.03597
 Maximiliansau, Eisenbahnstraße|8.29841|49.03724
 Maximiliansau, Im Rüsten|8.27975|49.03508
@@ -478,6 +480,7 @@ Schifferstadt, Südbahnhof|8.37693|49.37454
 Schneeberg im Odenwald|9.2508|49.6411
 Schnelldorf|10.17849|49.19432
 Schutzbach|7.90388|50.75849
+Schwandorf|12.1038|49.32638
 Schwarzenbek|10.48475|53.50377
 Schwarzkollm|14.13356|51.44318
 Schwetzingen|8.57846|49.38373
@@ -506,6 +509,7 @@ Trasadingen|8.4368|47.66524
 Tønder|8.8604|54.9334
 Ueckermünde|14.05405|53.73398
 Ueckermünde Stadthafen|14.05214|53.7362
+Uffenheim|10.24289|49.55126
 Ulm Hauptbahnhof|9.98418|48.39912
 Ulm Ostbahnhof|9.99463|48.4071
 Ulrichsbrücke-Füssen|10.6645|47.54297
@@ -611,6 +615,10 @@ const LINES = {
   "Hasloch – Lauda":
     "Wertheim-Bestenheid|Wertheim|Reicholzheim|Bronnbach|Gamburg|Niklashausen|Hochhausen|Tauberbischofsheim|Lauda|Dittigheim|Distelhausen (Tbb.)",
   "Hergatz – Memmingen": "Wangen|Kißlegg|Leutkirch|Aichstetten|Aitrach-Marstetten|Tannheim",
+  Wertheim: "Wertheim-Bestenheid|Wertheim",
+  Hasloch: "Hasloch (Main)",
+  "Uffenheim und Markt Bibart": "Uffenheim|Markt Bibart",
+  "Cham – Schwandorf": "Bodenwöhr Nord|Schwandorf",
   "Neustadt – Sonneberg": "Sonneberg (Thüringen) Hbf",
   "Garmisch-Partenkirchen – Grainau":
     "Garmisch-Partenkirchen Hausberg|Kreuzeck-/Alpspitzbahn|Hammersbach|Grainau",

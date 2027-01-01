@@ -22,7 +22,6 @@ they are for trips that cross the border. Each ticket is for all of its network.
 | `efa-nwl` | https://www.westfalenfahrplan.de/nwl-efa | 5       |
 | `efa-vrn` | https://www.vrn.de/mngvrn                | 8       |
 | `rvv`     | https://efa.rvv.de/efa                   | 2       |
-| `efa-by`  | https://bahnland-bayern.de/efa           | 2       |
 
 ### Networks with zones
 
@@ -105,16 +104,23 @@ they are for trips that cross the border. Each ticket is for all of its network.
 
 ### Areas of tickets
 
-- **nvm** (NVM Würzburg): 120 stations and 2837 bus stops
+The next four are in `src/sources/germany/tickets.ts`: trains, and Würzburg's trams, of
+[gtfs.de](https://gtfs.de/de/feeds/) (CC BY 4.0) by district, without another download. Bus stops aren't included, as
+their notes say. They came from the planner of Bahnland Bayern before, which the BEG gives out only
+[with a contract](https://www.bayerninfo.de/de/datenangebot/daten-oev): don't use it again. Every station it had is there,
+but Stockheim (Unterfr) on the line to Mellrichstadt, and Böbrach, Gstadt and Nußberg-Schönau on the Waldbahn from Gotteszell
+to Viechtach, where the feed has no trains.
+
+- **nvm** (NVM Würzburg): 117 stations and tram stops
   - https://www.nahverkehr-mainfranken.de/wp-content/uploads/sites/3/2026/12/20261213-Tarifbe.-Befoerderungsb.-oAeV-V2.pdf (2.3: from 8 zones for one person, 9 for a group)
-  - As one area: the planner has other numbers than the map. With Uffenheim and Markt Bibart, and without the museum railway to Fladungen. In the Haßberge only for trips that cross the border (page 7).
-- **vab** (VAB Aschaffenburg): 48 stations and 1013 bus stops
+  - By its nine districts. With Uffenheim and Markt Bibart, and without the museum railway to Fladungen. In the Haßberge only for trips that cross the border (page 7).
+- **vab** (VAB Aschaffenburg): 48 stations
   - https://www.vab-info.de/downloads/Tarifbestimmungen_VAB_01_01_2027_Neu_381d360cc2.pdf (2.3)
   - As one area, by its three districts and the line to Wertheim (KBS 781, page 23): most of its stations have no zone.
-- **oberallgaeu** (mona Oberallgäu): 20 stations and 937 bus stops
+- **oberallgaeu** (mona Oberallgäu): 20 stations
   - https://www.mona-allgaeu.de/fileadmin/user_upload/Redesign-Website-2024/service/downloads_ke/MON_WEB-Tarifheft.pdf (Tages-Ticket Bus & Bahn)
   - Kempten and the district. Not buses 8, 50 and 99.
-- **bayerwald-ticket** (Bayerwald-Tagesticket): 58 stations and 2437 bus stops
+- **bayerwald-ticket** (Bayerwald-Tagesticket): 55 stations
   - https://www.bayerwald-ticket.com/guti-und-bayerwald-tagesticket/ (Geltungsbereich)
   - The districts of Cham, Regen and Freyung-Grafenau, and trains to Schwandorf. Bus 58 to Bogen isn't there beyond the district.
 - **nvv** (NVV Nordhessen): 231 stations and 3725 bus stops

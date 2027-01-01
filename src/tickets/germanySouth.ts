@@ -214,12 +214,13 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "nvm", name: "NVM Tageskarte, whole network", region: GERMANY, in: ["nvm"] },
     also: ["Würzburg", "Mainfranken", "Schweinfurt"],
-    note: "In the Haßberge only on trips to or from elsewhere",
+    note: "In the Haßberge only on trips to or from elsewhere. Bus stops aren't included",
     url: "https://www.nahverkehr-mainfranken.de/tickets-und-preise/uebersicht/",
   },
   {
     ...{ id: "vab-aufachse", name: "VAB AufAchse-Ticket", region: GERMANY, in: ["vab"] },
     also: ["Aschaffenburg", "Bayerischer Untermain", "Miltenberg"],
+    note: "Bus stops aren't included",
     url: "https://www.vab-info.de/tickets/vab-aufachse-ticket",
   },
   {
@@ -230,7 +231,7 @@ export const germanySouthTickets: readonly Ticket[] = [
       in: ["oberallgaeu"],
     },
     also: ["Kempten", "Allgäu", "Oberstdorf"],
-    note: "Regional trains only, not IC or ICE, and not buses 8, 50 and 99 in the south",
+    note: "Regional trains only, not IC or ICE, and not buses 8, 50 and 99 in the south. Bus stops aren't included",
     url: "https://www.mona-allgaeu.de/tarife/tarife",
   },
   {
@@ -241,7 +242,7 @@ export const germanySouthTickets: readonly Ticket[] = [
       in: ["bayerwald-ticket"],
     },
     also: ["BWTT", "Bayerischer Wald", "Bavarian Forest"],
-    note: "Valid from 8:00 on weekdays. Also valid on bus 58 to Bogen",
+    note: "Valid from 8:00 on weekdays. Also valid on bus 58 to Bogen. Bus stops aren't included",
     url: "https://www.bayerwald-ticket.com/guti-und-bayerwald-tagesticket/",
   },
 ];

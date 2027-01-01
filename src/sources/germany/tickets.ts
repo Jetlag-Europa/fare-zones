@@ -205,6 +205,22 @@ const PASSES: readonly Pass[] = [
       ...(["Frankfurt (Oder) – Słubice", "Küstrin – Kostrzyn"] as const),
     ],
   },
+  // Networks in Bavaria made of whole districts, from docs/coverage/germany-south.md.
+  {
+    ...{ id: "nvm", name: "NVM Würzburg", local: ["09663"] },
+    trains: ["09662", "09663", "09672", "09673", "09674", "09675", "09677", "09678", "09679"],
+    lines: ["Uffenheim und Markt Bibart"],
+  },
+  {
+    ...{ id: "vab", name: "VAB Aschaffenburg", trains: ["09661", "09671", "09676"] },
+    // Hasloch is beyond the district, on the line to Wertheim.
+    lines: ["Wertheim", "Hasloch"],
+  },
+  { id: "oberallgaeu", name: "mona Oberallgäu", trains: ["09763", "09780"], lines: [] },
+  {
+    ...{ id: "bayerwald-ticket", name: "Bayerwald-Tagesticket" },
+    ...{ trains: ["09272", "09276", "09372"], lines: ["Cham – Schwandorf"] },
+  },
   { ...{ id: "westharz", name: "Westharz", trains: [] }, lines: ["Westharz"] },
 ];
 
