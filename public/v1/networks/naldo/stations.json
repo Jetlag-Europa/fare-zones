@@ -78,8 +78,7 @@
 {"id":"492","code":"492"},
 {"id":"493","code":"493"},
 {"id":"494","code":"494"},
-{"id":"495","code":"495"},
-{"id":"499","code":"499"}
+{"id":"495","code":"495"}
 ],
 "stops":[
 ["Albstadt-Lautlingen",8.95463,48.21361,["336"],["rail"]],
@@ -98,7 +97,7 @@
 ["Bieringen (Neckar) Bahnhof",8.86082,48.44901,["112"],["rail"]],
 ["Bisingen Bahnhof",8.92127,48.31295,["34"],["rail","bus"]],
 ["Bodelshausen Bahnhof",8.99096,48.38352,["15"],["rail","bus"]],
-["Burgweiler Bahnhof",9.34506,47.92311,["499"],["rail"]],
+["Burgweiler Bahnhof",9.34506,47.92311,["449"],["rail"]],
 ["Burladingen Bhf",9.11256,48.29004,["33"],["rail","bus"]],
 ["Burladingen West",9.09897,48.29229,["33"],["rail"]],
 ["Dettenhausen Bahnhof",9.09315,48.60675,["109"],["rail","bus"]],
