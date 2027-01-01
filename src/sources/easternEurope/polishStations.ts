@@ -95,7 +95,7 @@ export const LESSER_POLAND = names(`
   Młodów, Piwniczna-Zdrój, Piwniczna, Łomnica-Zdrój, Wierchomla Wielka, Zubrzyk, Żegiestów,
   Żegiestów-Zdrój, Andrzejówka, Milik, Muszyna, Muszyna Zdrój, Powroźnik, Krynica-Zdrój, Polna,
   Szalowa, Wola Łużańska, Moszczenica Małopolska, Gorlice Zagórzany, Gorlice Glinik, Gorlice,
-  Libusza, Biecz, Siepietnica, Skołyszyn, Przysieki, Jasło Niegłowice, Jasło, Włosienica, Dwory,
+  Libusza, Biecz, Siepietnica, Skołyszyn, Przysieki, Jasło Niegłowice, Jasło, Włosienica, Dwory, Oświęcim,
   Wolbrom, Wolbrom Zachodni, Zarzecze, Chrząstowice Olkuskie, Jaroszowiec Olkuski, Brzeszcze,
   Brzeszcze Jawiszowice, Jawiszowice Jaźnik, Wola Rzędzińska, Wałki, Jaworzno Ciężkowice,
   Jaworzno Szczakowa, Sucha Beskidzka, Sucha Beskidzka Zamek, Maków Podhalański, Juszczyn,

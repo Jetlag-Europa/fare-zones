@@ -279,6 +279,12 @@ const ONETICKET = [
 const NOT_ONETICKET =
   /^(AŽD Praha, s\.r\.o\.: .*Kopidlno|Die Länderbahn CZ s\.r\.o\.: .*Kolešovice)/;
 
+/** Junctions, a siding and where cars are loaded: nobody gets on there. */
+const NO_STATIONS = [
+  ...["Nemanice I", "Praha-Michle autovlak", "Tábor odbočení Balkova Lhota"],
+  "Vlečka 01435 Praha jih vjezd",
+];
+
 /** All stations in the country where trains of these operators stop. */
 function stationsOf(zip: Buffer, operators: readonly string[], without = /^$/): Stop[] {
   const rows = (name: string) => parseCsv(unzip(zip)(name)?.toString("utf8") ?? "");
@@ -296,7 +302,7 @@ function stationsOf(zip: Buffer, operators: readonly string[], without = /^$/): 
   });
   return toStations(
     platforms
-      .filter(({ station }) => own.has(station))
+      .filter(({ station, name }) => own.has(station) && !NO_STATIONS.includes(name))
       .map((platform) => ({ ...platform, zones: ["1"] })),
   );
 }

@@ -1,6 +1,6 @@
 # Central-east: Czechia, Slovakia, Poland
 
-Checked on 2027-01-01, also Belarus and the Kaliningrad border: no ticket for an area there crosses a
+Checked on 2027-01-01, and again by somebody else: [review/central-east.md](review/central-east.md). Also Belarus and the Kaliningrad border: no ticket for an area there crosses a
 border, and no open data has their stops. Prices aren't recorded. "Official page" means of the
 operator or authority.
 
@@ -38,14 +38,15 @@ Data used:
 ### Tickets for a whole system
 
 In their own network, through `in` or `DERIVED`: `iredo`, `idol`, `duk`, `vdv-vysocina`,
-`odis`, `ids-jmk`, `ids-jmk-brno`, `idsok`, `idpk`, `pid`, `pid-praha`, `pid-praha-xxl`, `pid-krajska`.
+`labe-elbe` (`duk` and `vvo`), `odis`, `ids-jmk`, `ids-jmk-brno`, `idsok`, `idpk`, `pid`, `pid-praha`, `pid-praha-xxl`, `pid-krajska`.
 `jihoceska` is `ideska` without 402 and 408 (Prague), 451 (Austria) and 461 (Germany), from the same map.
 
 Conditions: [IREDO](https://iredo.info/tarif-a-smluvni-prepravni-podminky/),
 [IDOL](https://www.iidol.cz/jizdne-a-tarify/celositove-jizdenky/),
-[DÚK 5.18 a)](https://www.kr-ustecky.cz/tarif-duk-od-1-1-2027),
-[VDV 5.10](https://md.gov.cz/getattachment/Dokumenty/Ministerstvo/Prepravni-a-tarifni-vestnik/Prepravni-a-tarifni-vestnik-2025/Prepravni-a-tarifni-vestnik-13-2025/Tarif-Verejne-dopravy-Vysociny.pdf.aspx)
-(of 2025-07-01, the newest found), [IDESKA](https://www.ideska.info/tarif-a-jizdne/tarif-ideska/),
+[DÚK 5.18 a) and b)](https://www.kr-ustecky.cz/tarif-duk-od-1-1-2027),
+[Labe-Elbe at VVO](https://www.vvo-online.de/de/tarif-tickets/tickets/elbe-labe-129.cshtml),
+[VDV 5.10](https://www.kr-vysocina.cz/assets/File.ashx?id_org=450008&id_dokumenty=4135583)
+(of 2026-01-01, which replaced that of 2025-07-01), [IDESKA](https://www.ideska.info/tarif-a-jizdne/tarif-ideska/),
 [ODIS](https://www.odis.cz/24hodinove-a-3denni-jizdne),
 [IDS JMK](https://content.idsjmk.cz/cenik/Cenik.pdf),
 [IDSOK price list D](https://www.idsok.cz/jizdne-a-tarif/tarif-ceniky-a-slevy/),
@@ -57,7 +58,9 @@ One day to a year, trains of nearly all operators. Operators and trains that are
 zapojených dopravců" on <https://oneticket.gov.cz/>. They are in the script of the page (`exceptions`), as
 it has no other list. Without the lines to Kolešovice and Kopidlno – Dolní Bousov, and without KŽC, MBM rail,
 CityRail, POVED and the railway to Osoblaha. Only stations in Czechia: those abroad have another
-country in their code.
+country in their code. KŽC and MBM rail are in that list, but only with trains that are left out, and not among the
+operators elsewhere on the page. So Kamenický Šenov and Malá Morávka, where only they stop, aren't here.
+Junctions and sidings of the feed are in `NO_STATIONS`.
 
 ### `ceske-drahy` and seven `cd-…`
 
@@ -80,7 +83,6 @@ country in their code.
 | Skupinová víkendová jízdenka (ČD)              | weekly      | The same regions, but also some stations in Germany. Found by its name in `also`                                                                                             |
 | EURO-NISA-Ticket+                              | manual      | [Valid on chosen lines only](https://www.iidol.cz/jizdne-a-tarify/mezinarodni-euro-nisa-ticket/) in Poland and Šluknov; needs the stops and trams of ZVON, which aren't here |
 | EgroNet                                        | manual      | Needs trams of Plauen and Zwickau and lists of four countries' regions                                                                                                       |
-| Labe-Elbe (DÚK and VVO)                        | weekly      | [Whole DÚK and whole VVO](https://www.kr-ustecky.cz/tarif-duk-od-1-1-2027), 5.18 b): `in: ["duk", "vvo"]` would do. Left to whoever does VVO's tickets, to compare its side  |
 | Turista Plzeňskem a Bavorskem                  | manual      | Its part in Bavaria is a list of lines                                                                                                                                       |
 | ODIS Ostrava XXL                               | weekly      | Zones of that area to be confirmed first                                                                                                                                     |
 | City transport of Hradec Králové and Pardubice | unavailable | No zones in the feed, and own tickets                                                                                                                                        |
@@ -121,10 +123,12 @@ country in their code.
   Szczytno, Czyżew, Czeremcha, Łuków, Dęblin, Skarżysko-Kamienna, Drzewica.
 - `mazobilet`: [conditions of 2027-01-01](https://www.mazowieckie.com.pl/pl/strefa-podroznych/mazobilet-jeden-bilet-i-wiele-mozliwosci-podrozowania):
   KM, all of WKD (`wkd`), zones 1 and 2 of Warsaw.
-- `warszawa`, `warszawa-1`: the network that was there. <https://www.wtp.waw.pl/> didn't answer programs, so the
-  tickets are known from others' pages. To be looked at in a browser.
-- `silesia-24`: [conditions](https://www.kolejeslaskie.pl/oferta/silesia-24/). Without Trzebinia – Kraków
-  Płaszów and Hucisko – Zakopane, and without stations abroad.
+- `warszawa`, `warszawa-1`: the network that was there. Tickets, trains and stations on the border:
+  [City of Warsaw](https://warszawa19115.pl/en/-/wspolny-bilet-ztm-km-wkd) and
+  [Koleje Mazowieckie](https://mazowieckie.com.pl/km20676b-wspolny-bilet-v5.html). <https://www.wtp.waw.pl/> answers 403.
+- `silesia-24`: [page](https://www.kolejeslaskie.pl/oferta/silesia-24/) and
+  [terms of 2026-09-01](https://www.kolejeslaskie.pl/app/uploads/2026/08/silesia-24.pdf). Without Trzebinia – Kraków
+  Płaszów and Hucisko – Zakopane ("Kęty – Zakopane" in the terms, where no trains of theirs go now), and without stations abroad.
 - `metrobilet-24h` (`gzm`): [conditions](https://transportgzm.pl/documents/wspolne-oferty-biletowe-z-innymi-przewoznikami) and the map
   "Sieć kolejowa w GZM" of 2026-08-01 there. All lines of Transport GZM (ZTM, CC BY 4.0, by mkuran.pl), and the trains on it. Without
   Dąbrowa Górnicza Pogoria, where trains stop in summer.
@@ -134,9 +138,11 @@ country in their code.
 - `malopolski-bilet-zintegrowany` (`malopolska` and `kmk`), `bilet-metropolitalny-krakow` (`kmk`):
   [tickets](https://kolejemalopolskie.com.pl/pl/dla-pasazera/oferty-taryfy-przepisy/bilet-metropolitalny-i-malopolski-bilet-zintegrowany), annex 2 on page 13 of the
   [terms of 2026-03-02](https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/02/10/rpkog8/warunki-taryfowe-oferty-specjalnej-mbz-od-2-marca-.pdf).
+  Oświęcim is missing in the annex, but on the map in annex 3. "Oświęcim Jeżówka" has no trains yet.
 - `mzkzg`: [tickets](https://mzkzg.org/bilety-metropolitalne/bilety-jednorazowe-czasowe/) and [area of trains](https://mzkzg.org/faq/). Gdańsk (CC BY),
   Gdynia, Wejherowo (CC0). Gdynia's address has no https.
-- `poznan`: the network that was there, zones A to D; not on trains, as far as known.
+- `poznan`, `poznan-a`: the network that was there. [For zone A or all](https://www.ztm.poznan.pl/wszystko-o-biletach/strefy-biletowe/),
+  and [trains only with tickets for longer](https://www.ztm.poznan.pl/wszystko-o-biletach/zasady-taryfowe/).
 - `szczecin` ([price list](https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty/bilety-jednorazowe), [resolution, 3.1](https://www.zditm.szczecin.pl/pl/pasazer/bilety-i-oplaty):
   all lines but those for tourists), `bydgoszcz` ([price list, zones I and II](https://zdmikp.bydgoszcz.pl/attachments/article/157/Cennik%2001.02.2025.pdf)),
   `torun` ([price list, I and II](https://pliki.jo-torun.pl/Cennik_aktualny.pdf)): all stops of their feeds, trams and buses. Tourist lines
