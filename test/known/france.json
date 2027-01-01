@@ -162,7 +162,6 @@
         "Lauterbourg: rail",
         "Saales: rail",
         "Kruth: rail",
-        "Kehl Rathaus: tram",
         "Homme de Fer: tram",
         "Porte Jeune: tram"
       ],
@@ -481,7 +480,11 @@
       "Aubière UCA - Campus Cézeaux: tram": ["1"],
       "Clermont-Ferrand: rail": []
     },
-    "divia": { "DIJON Gare: tram": ["1"], "CHENÔVE Centre: tram": ["1"], "Dijon: rail": [] },
+    "divia": {
+      "DIJON Gare: tram": ["1"],
+      "CHENÔVE Centre: tram": ["1"],
+      "Dijon: rail": []
+    },
     "fil-bleu": {
       "Tours: rail": ["1"],
       "Saint-Pierre-des-Corps: rail": ["1"],
@@ -539,7 +542,10 @@
       "Le Havre: rail": [],
       "Harfleur: rail": []
     },
-    "ginko": { "Chalezeule - Marnières: tram": ["1"], "Besançon Viotte: rail": [] },
+    "ginko": {
+      "Chalezeule - Marnières: tram": ["1"],
+      "Besançon Viotte: rail": []
+    },
     "solea": {
       "Porte Jeune: tram": ["1"],
       "Graffenwald: tram": ["1"],
@@ -548,13 +554,21 @@
       "Saint-Jacques: tram": [],
       "Mulhouse: rail": []
     },
-    "grand-reims": { "COMEDIE: tram": ["1"], "HOPITAL DEBRE: tram": ["1"], "Reims: rail": [] },
+    "grand-reims": {
+      "COMEDIE: tram": ["1"],
+      "HOPITAL DEBRE: tram": ["1"],
+      "Reims: rail": []
+    },
     "transvilles": {
       "VALENCIENNES GARE: tram": ["1"],
       "CAMPUS MONT HOUY: tram": ["1"],
       "Valenciennes: rail": []
     },
-    "orizo": { "St Roch: tram": ["1"], "St Chamand: tram": ["1"], "Avignon Centre: rail": [] },
+    "orizo": {
+      "St Roch: tram": ["1"],
+      "St Chamand: tram": ["1"],
+      "Avignon Centre: rail": []
+    },
     "mistral-toulon": {
       "Ponton Toulon: ferry": ["1"],
       "Ponton Seyne: ferry": ["1"],
@@ -573,10 +587,26 @@
       "Aigrefeuille Le Thou: rail": [],
       "Embarcadère des Minimes: ferry": []
     },
-    "izilo": { "Quai des Indes: ferry": ["1"], "Embarcadère: ferry": ["1"], "Lorient: rail": [] },
-    "stan-nancy": { "Gare de Nancy: bus": ["1"], "Nancy: rail": [] },
-    "le-met": { "GARE DE WOIPPY: bus": ["1"], "Metz: rail": [] },
-    "ametis": { "Gare du Nord quai A: bus": ["1"], "Amiens: rail": [] },
-    "tango-nimes": { "GARE FEUCHERES: bus": ["1"], "Nîmes Centre: rail": [] }
+    "izilo": {
+      "Quai des Indes: ferry": ["1"],
+      "Embarcadère: ferry": ["1"],
+      "Lorient: rail": []
+    },
+    "stan-nancy": {
+      "Gare de Nancy: bus": ["1"],
+      "Nancy: rail": []
+    },
+    "le-met": {
+      "GARE DE WOIPPY: bus": ["1"],
+      "Metz: rail": []
+    },
+    "ametis": {
+      "Gare du Nord quai A: bus": ["1"],
+      "Amiens: rail": []
+    },
+    "tango-nimes": {
+      "GARE FEUCHERES: bus": ["1"],
+      "Nîmes Centre: rail": []
+    }
   }
 }

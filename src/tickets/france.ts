@@ -8,7 +8,7 @@ const ZOU = `${TER}/sud-provence-alpes-cote-d-azur/tarifs-cartes/bons-plans`;
 const ZOU_NOTE = "ZOU! trains only, not TGV. Ask before you go on to Monaco or Ventimiglia";
 const INLAND = "ZOU! trains only, not TGV";
 const ALSA = "https://www.cts-strasbourg.eu/en/buy/our-tickets/occasional-tickets";
-const ALSA_NOTE = `Not on the train to Kehl. ${NO_BUSES}`;
+const ALSA_NOTE = `Not on the train to Kehl. Ask before you take the tram there. ${NO_BUSES}`;
 const NAVIGO_WEEK = "https://www.ratp.fr/en/titres-et-tarifs/weekly-navigo-travel-passes";
 
 export const franceTickets: readonly Ticket[] = [
@@ -55,7 +55,7 @@ export const franceTickets: readonly Ticket[] = [
     ...{ id: "pass-remi-decouverte", name: "Pass Rémi Découverte", region },
     in: ["pass-remi-decouverte"],
     also: ["Centre-Val de Loire", "Rémi", "Loire Valley"],
-    note: `Not to Paris, and not on trains that need a reservation. ${NO_BUSES}`,
+    note: `Not to Paris, and not on Intercités that need a reservation. ${NO_BUSES}`,
     url: `${TER}/centre-val-de-loire`,
   },
   {
