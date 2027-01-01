@@ -89,6 +89,14 @@ const waltti = (id: string, name: string, feed: number, site: string, letters: r
     zonesOf: ({ zone }) => [letters[Number(zone) - 1] ?? zone],
   });
 
+/** Buses of a city with one price for all of its area, as Waltti's feed has it or its own. */
+const flat = (id: string, name: string, zone: string, url: string, site: string, code = "1") =>
+  feedSource({
+    ...{ id, name, site, url, modes: ["bus"], zones: [{ id: zone, name }] },
+    zonesOf: (platform) => (platform.zone === code ? [zone] : []),
+  });
+const WALTTI = "https://tvv.fra1.digitaloceanspaces.com";
+
 export const finland: readonly Source[] = [
   ...[helsinki, tampere],
   waltti("linkki", "Linkki", 209, "https://linkki.jyvaskyla.fi/en/liput-ja-hinnat/prices", [
@@ -100,4 +108,11 @@ export const finland: readonly Source[] = [
   ]),
   waltti("jojo", "JOJO", 207, "https://jojo.joensuu.fi/liput-ja-hinnat", ["A", "B", "C", "D"]),
   waltti("jouko", "Jouko", 225, "https://www.lappeenranta.fi/joukkoliikenne", ["A", "B", "C"]),
+  flat("osl", "OSL Oulu", "oulu", `${WALTTI}/229.zip`, "https://www.osl.fi/"),
+  flat("lsl", "LSL Lahti", "lahti", `${WALTTI}/223.zip`, "https://www.lsl.fi/"),
+  // Ferries in the archipelago are in its feed, but free and not its own.
+  flat(
+    ...(["foli", "Föli Turku", "turku", "https://data.foli.fi/gtfs/gtfs.zip"] as const),
+    ...(["https://www.foli.fi/en", "FÖLI"] as const),
+  ),
 ];

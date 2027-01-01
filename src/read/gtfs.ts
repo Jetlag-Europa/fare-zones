@@ -34,9 +34,12 @@ function modeOf(type: number): Mode | undefined {
   return extended[Math.floor(type / 100)];
 }
 
-/** Which kinds of transport stop where. The file has a row for each stop of each trip: millions. */
-function modesByStop(times: Buffer, modeOfTrip: ReadonlyMap<string, Mode>): Map<string, Set<Mode>> {
-  const found = new Map<string, Set<Mode>>();
+/** Which kinds of trips stop where. The file has a row for each stop of each trip: millions. */
+function kindsByStop<Kind>(
+  times: Buffer,
+  kindOfTrip: ReadonlyMap<string, Kind>,
+): Map<string, Set<Kind>> {
+  const found = new Map<string, Set<Kind>>();
   const lineEnd = (from: number) => {
     const end = times.indexOf(10, from);
     return end < 0 ? times.length : end;
@@ -56,12 +59,12 @@ function modesByStop(times: Buffer, modeOfTrip: ReadonlyMap<string, Mode>): Map<
         ? cells.map((cell) => cell.replaceAll('"', ""))
         : Object.values(parseCsv(`${names.join()}\n${line}`)[0] ?? {});
     }
-    const mode = modeOfTrip.get(cells[trip]?.trim() ?? "");
+    const kind = kindOfTrip.get(cells[trip]?.trim() ?? "");
     const id = cells[stop]?.trim();
-    if (!mode || !id) continue;
-    const modes = found.get(id);
-    if (modes) modes.add(mode);
-    else found.set(id, new Set([mode]));
+    if (!kind || !id) continue;
+    const kinds = found.get(id);
+    if (kinds) kinds.add(kind);
+    else found.set(id, new Set([kind]));
   }
   return found;
 }
@@ -75,24 +78,40 @@ export async function readGtfs(
   url: string,
   modeOfLine: (line: string, route: Row) => Mode | null | undefined = () => undefined,
 ): Promise<Platform[]> {
+  const platforms = await readLines(url, (route, mode) => {
+    const own = modeOfLine(route.route_short_name ?? "", route);
+    return own === undefined ? mode : (own ?? undefined);
+  });
+  return platforms.map(({ kinds, ...platform }) => ({ ...platform, modes: kinds }));
+}
+
+/**
+ * The same with more than the kind of transport, where one feed has the operators of many tickets:
+ * `kindOf` tells what to keep of a line, or nothing to leave it out.
+ */
+export async function readLines<Kind>(
+  url: string,
+  kindOf: (route: Row, mode: Mode | undefined, agency: string) => Kind | undefined,
+): Promise<(Omit<Platform, "modes"> & { kinds: Set<Kind> })[]> {
   const file = unzip(await fetchFile(url));
   const rows = (name: string): Row[] => parseCsv(file(name)?.toString("utf8") ?? "");
   const stops = rows("stops.txt");
   if (stops.length === 0) throw new Error(`No stops in ${url}`);
 
-  const modeOfRoute = new Map(
-    rows("routes.txt").map((row) => {
-      const mode = modeOfLine(row.route_short_name ?? "", row);
-      return [row.route_id!, mode === undefined ? modeOf(Number(row.route_type)) : mode];
+  const agencies = new Map(rows("agency.txt").map((row) => [row.agency_id, row.agency_name ?? ""]));
+  const kindOfRoute = new Map(
+    rows("routes.txt").map((row) => [
+      row.route_id!,
+      kindOf(row, modeOf(Number(row.route_type)), agencies.get(row.agency_id) ?? ""),
+    ]),
+  );
+  const kindOfTrip = new Map(
+    rows("trips.txt").flatMap((row): [string, Kind][] => {
+      const kind = kindOfRoute.get(row.route_id!);
+      return kind ? [[row.trip_id!, kind]] : [];
     }),
   );
-  const modeOfTrip = new Map(
-    rows("trips.txt").flatMap((row): [string, Mode][] => {
-      const mode = modeOfRoute.get(row.route_id!);
-      return mode ? [[row.trip_id!, mode]] : [];
-    }),
-  );
-  const modesOf = modesByStop(file("stop_times.txt") ?? Buffer.alloc(0), modeOfTrip);
+  const kindsOf = kindsByStop(file("stop_times.txt") ?? Buffer.alloc(0), kindOfTrip);
 
   const areaNames = new Map(
     rows("areas.txt").map((row) => [row.area_id!, row.area_name || row.area_id!]),
@@ -100,10 +119,10 @@ export async function readGtfs(
   const areasOf = Map.groupBy(rows("stop_areas.txt"), (row) => row.stop_id!);
 
   const byId = new Map(stops.map((row) => [row.stop_id!, row]));
-  return stops.flatMap((row): Platform[] => {
+  return stops.flatMap((row) => {
     const id = row.stop_id!;
-    const modes = modesOf.get(id);
-    if (!modes) return [];
+    const kinds = kindsOf.get(id);
+    if (!kinds) return [];
     const station = byId.get(row.parent_station ?? "") ?? row;
     const [lng, lat] = [Number(station.stop_lon), Number(station.stop_lat)];
     // Kraków has platforms it didn't place yet. When many are like that, the check for lost stops
@@ -111,7 +130,7 @@ export async function readGtfs(
     if (lng === 0 && lat === 0) return [];
     return [
       {
-        ...{ id, station: station.stop_id!, name: station.stop_name || row.stop_name || "", modes },
+        ...{ id, station: station.stop_id!, name: station.stop_name || row.stop_name || "", kinds },
         ...{ lng, lat },
         zone: row.zone_id || station.zone_id || "",
         areas: [...(areasOf.get(id) ?? []), ...(areasOf.get(station.stop_id!) ?? [])].map(
