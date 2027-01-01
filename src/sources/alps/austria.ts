@@ -159,7 +159,6 @@ const TICKETS: readonly Ticket[] = [
     ...{ id: "vor-kernzonengrenze", name: "VOR, Kernzonengrenze Wien", modes: RAIL, states: [] },
     also: BEYOND.vorVienna,
   },
-  { id: "oberoesterreich", name: "Oberösterreich", modes: RAIL_AND_TRAM, states: [UPPER_AUSTRIA] },
   {
     ...{ id: "salzburg-land", name: "Salzburg", modes: RAIL, states: [SALZBURG] },
     also: BEYOND.salzburg,

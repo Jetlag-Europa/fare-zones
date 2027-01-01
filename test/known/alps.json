@@ -166,21 +166,6 @@
         "Rohrbach-Vorau Bahnhof: rail"
       ]
     },
-    "klimaticket-ooe": {
-      "valid": [
-        "Linz/Donau Hauptbahnhof: rail",
-        "Hauptplatz: tram",
-        "Gmunden Seebahnhof: rail",
-        "Summerau Bahnhof: rail",
-        "Enns Bahnhof: rail",
-        "Obertraun-Dachsteinhöhlen Bahnhof: rail"
-      ],
-      "invalid": [
-        "Köstendorf Weng S-Bahn: rail",
-        "Salzburg Hauptbahnhof: rail",
-        "Amstetten Bahnhof: rail"
-      ]
-    },
     "klimaticket-salzburg": {
       "valid": [
         "Salzburg Hauptbahnhof: rail",
