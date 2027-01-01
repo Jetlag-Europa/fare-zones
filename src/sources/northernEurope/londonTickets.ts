@@ -1,9 +1,7 @@
 import { fetchText } from "../../fetch.ts";
-import { parseCsv } from "../../read/csv.ts";
 import { toStations } from "../../read/stations.ts";
-import type { Source } from "../../types.ts";
-import { londonTrams, stopPoints } from "../london.ts";
-import { placeOf, register } from "./naptan.ts";
+import type { Source, Stop } from "../../types.ts";
+import { londonTrams, type StopPoint, stopPoints } from "../london.ts";
 import { networkOf, placesOf, stationsOf, type Table, ticketNetwork } from "./tables.ts";
 
 const TFL = {
@@ -11,25 +9,28 @@ const TFL = {
   url: "https://tfl.gov.uk/info-for/open-data-users/",
 };
 
-/** London, and the counties around it that some of its buses go to. */
-const AREAS = "490,400,150,210,240,159,037,040";
-/** A few have other codes than in the national register. Others of their name are there, mostly. */
-const MOST_UNKNOWN = 0.01;
+interface BusStops {
+  total: number;
+  stopPoints: (StopPoint & { stopType: string; lines: unknown[] })[];
+}
 
 const buses: Source = {
   ...TFL,
   id: "tfl-buses",
   collect: async () => {
-    const own = parseCsv(await fetchText("https://tfl.gov.uk/bus-stops.csv")).filter(
-      (row) => row.Virtual_Bus_Stop === "0",
-    );
-    const byId = new Map((await register(AREAS)).map((row) => [row.ATCOCode!, row]));
-    const known = own.map((row) => byId.get(row.Naptan_Atco!)).filter((row) => row !== undefined);
-    if (own.length - known.length > MOST_UNKNOWN * own.length)
-      throw new Error(`No place for ${own.length - known.length} of ${own.length} bus stops`);
-    const stops = toStations(
-      known.map((row) => ({ ...placeOf(row), zones: ["1"], modes: ["bus"] as const })),
-    );
+    const found: Omit<Stop, "zones">[] = [];
+    // A thousand on each page, with the pairs and groups that stops are in.
+    for (let page = 1, left = 1; left > 0; page++) {
+      const answer = await fetchText(`https://api.tfl.gov.uk/StopPoint/Mode/bus?page=${page}`);
+      const { total, stopPoints: all }: BusStops = JSON.parse(answer);
+      if (all.length === 0) throw new Error(`Page ${page} of TfL's bus stops is empty`);
+      left = page === 1 ? total - all.length : left - all.length;
+      for (const { stopType, lines, commonName: name, lon: lng, lat } of all) {
+        if (stopType === "NaptanPublicBusCoachTram" && lines.length > 0)
+          found.push({ name, lng, lat, modes: ["bus"] });
+      }
+    }
+    const stops = toStations(found.map((stop) => ({ ...stop, zones: ["1"] })));
     return [ticketNetwork({ id: "london-buses", name: "London buses", modes: ["bus"] }, stops)];
   },
 };

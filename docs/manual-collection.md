@@ -35,6 +35,19 @@ node -e 'import("./src/sources/manual.ts").then(({ manualLists }) => {
 Keep zone ids: see "What never changes" in the [README](../README.md). A ticket that isn't sold any
 more stays as it is.
 
+## Lists a script makes
+
+Some data is easy to read, but doesn't answer GitHub. `src/refresh.ts` writes those lists, with today as
+`checked`:
+
+```sh
+node src/refresh.ts linz oebb
+```
+
+Look at the changes with `git diff manual/`, compare a few stations on borders with the operator, and
+commit. When much is different it writes nothing and says why. Steps 1 and 5 above count here, too: has
+the ticket another area or other conditions?
+
 ## Add a list
 
 Only when the terms of the source allow it: facts such as "valid to Salzburg" can be used, somebody's

@@ -177,8 +177,8 @@ const BEYOND_LINZ = /^Traun OÖ (Mitterfeldstraße|Traun Hauptplatz|Schloss Trau
 const inZones = (stops: readonly EfaStop[], zonesOf: (stop: EfaStop) => string[]) =>
   toStations(stops.map((stop) => ({ ...stop, zones: zonesOf(stop) })));
 
-/** All networks, from the stops of both planners. */
-export function toAustria(all: readonly EfaStop[], linz: readonly EfaStop[]): Network[] {
+/** All networks, from the stops of the planner. */
+export function toAustria(all: readonly EfaStop[]): Network[] {
   const own = all.filter(
     (stop) =>
       stop.station.startsWith("at:") &&
@@ -216,15 +216,6 @@ export function toAustria(all: readonly EfaStop[], linz: readonly EfaStop[]): Ne
       inZones(own.filter(isIn), () => [zone.id]),
     ),
   );
-  const linzTrains = own.filter((stop) => stop.place === "Linz/Donau" && isRail(stop));
-  const linzStops = [
-    ...linzTrains.map((stop) => ({
-      ...stop,
-      modes: new Set(RAIL.filter((m) => stop.modes.has(m))),
-    })),
-    ...linz.filter(({ name }) => !BEYOND_LINZ.test(name)),
-  ];
-
   const regios = [
     ...own.filter((stop) => stop.station.startsWith(VORARLBERG)),
     ...beyond(BEYOND.vorarlberg, all),
@@ -236,9 +227,6 @@ export function toAustria(all: readonly EfaStop[], linz: readonly EfaStop[]): Ne
   return [
     ...tickets,
     ...cities,
-    toNetwork({ id: "linz", name: "Linz", modes: LOCAL, zones: [CORE] }, [
-      ...inZones(linzStops, () => [CORE.id]),
-    ]),
     toNetwork(
       {
         ...{
@@ -262,6 +250,23 @@ export const austria: Source = {
     for (const [center, km] of AROUND) {
       for (const stop of await readEfa(PLANNER, center, km)) found.set(stop.station, stop);
     }
-    return toAustria([...found.values()], await readEfa(LINZ_PLANNER, [14.29, 48.3], 40));
+    return toAustria([...found.values()]);
+  },
+};
+
+const IN_LINZ: [lng: number, lat: number] = [14.29, 48.3];
+
+/** The trams and buses of Linz AG, and the trains in the city. Its planner doesn't answer GitHub. */
+export const linz: Source = {
+  ...{ id: "linz", name: "Linz AG", url: "https://www.linzag.at/linien" },
+  collect: async () => {
+    const trains = (await readEfa(PLANNER, IN_LINZ, 15))
+      .filter((stop) => stop.place === "Linz/Donau" && isRail(stop) && !NO_STATION.test(stop.name))
+      .map((stop) => ({ ...stop, modes: new Set(RAIL.filter((mode) => stop.modes.has(mode))) }));
+    const own = (await readEfa(LINZ_PLANNER, IN_LINZ, 40)).filter(
+      ({ name }) => !BEYOND_LINZ.test(name),
+    );
+    const stops = inZones([...trains, ...own], () => [CORE.id]);
+    return [toNetwork({ id: "linz", name: "Linz", modes: LOCAL, zones: [CORE] }, stops)];
   },
 };

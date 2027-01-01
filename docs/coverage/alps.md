@@ -51,7 +51,7 @@ one page for each zone. In January 2027 the zones are smaller. Its
 differs from the maps and has misprints (Damüls in zone 8; Vandans, Lorüns and Bludesch in one zone
 only), so the maps count. To do it again: `pdftoppm -r 110 -png`, and write down the places of each page.
 
-**`einfach-raus-ticket`** (source `oebb`, about 10 s): stations in Austria where trains called R, REX, CJX
+**`einfach-raus-ticket`** (`manual/`, by `node src/refresh.ts oebb`): stations in Austria where trains called R, REX, CJX
 or S stop, from [ÖBB's timetable](https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~) (GTFS, CC BY
 4.0, "ÖBB-Personenverkehr AG"; 170 MB). Four stations only Raaberbahn goes to are added by hand, as
 [the ticket](https://www.oebb.at/de/tickets-kundenkarten/freizeit-urlaub/einfach-raus-ticket) is valid on
@@ -134,3 +134,10 @@ Train stations abroad are in `abroad.ts`, placed by Wikidata (CC0).
   Konstanz: the Swiss register doesn't have them. `placesById` in `switzerland.ts` could use `ABROAD`.
 - `verbundlinie` lacks the railways to Bad Gleichenberg, Murau and some others (not looked into why). So the tickets for all of Styria don't use it.
 - `ga` and `swiss-travel-pass` lack the request stop Rohrfluh near Grindelwald.
+
+## Kept by hand, as GitHub can't get them
+
+Tried from GitHub on 2027-01-01: Linz AG's planner doesn't accept a connection, and ÖBB's timetable of
+170 MB doesn't come within 3 minutes, three times. So `linz` and `einfach-raus-ticket` are in `manual/`.
+`node src/refresh.ts linz oebb` makes them again in 10 s, where both answer. ÖBB has a new timetable each
+December.
