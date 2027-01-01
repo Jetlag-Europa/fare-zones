@@ -313,49 +313,6 @@
       ],
       "invalid": ["Göttingen: rail", "Northeim: rail", "Braunschweig, Hauptbahnhof: rail"]
     },
-    "regio-ticket-allgaeu-schwaben": {
-      "valid": [
-        "Oberstdorf: rail",
-        "Füssen: rail",
-        "München Hbf: rail",
-        "Ingolstadt Hbf: rail",
-        "Nördlingen: rail",
-        "Pfronten-Ried: rail"
-      ],
-      "invalid": ["Vils Stadt: rail", "Kressbronn: rail", "Crailsheim: rail"]
-    },
-    "regio-ticket-franken-thueringen": {
-      "valid": [
-        "Nürnberg Hbf: rail",
-        "Saalfeld (Saale): rail",
-        "Würzburg Hbf: rail",
-        "Sonneberg (Thüringen) Hbf: rail"
-      ],
-      "invalid": ["Erfurt, Hauptbahnhof: rail", "Bayreuth Hbf: rail", "Bad Kissingen: rail"]
-    },
-    "regio-ticket-franken-thueringen-erfurt": {
-      "valid": ["Erfurt, Hauptbahnhof: rail"],
-      "invalid": ["Weimar: rail"]
-    },
-    "regio-ticket-muenchen-nuernberg": {
-      "valid": ["Treuchtlingen: rail", "Ingolstadt Nord: rail", "Allersberg (Rothsee): rail"],
-      "invalid": ["Eichstätt Stadt: rail", "Augsburg Hbf: rail"]
-    },
-    "regio-ticket-werdenfels": {
-      "valid": [
-        "Mittenwald: rail",
-        "Kochel: rail",
-        "Oberammergau: rail",
-        "Pfronten-Ried: rail",
-        "Flughafen München: suburban",
-        "Herrsching: suburban"
-      ],
-      "invalid": ["Scharnitz: rail", "Schongau: rail", "Kempten, Hauptbahnhof: rail"]
-    },
-    "regio-ticket-werdenfels-innsbruck": {
-      "valid": ["Innsbruck Hbf: rail", "Seefeld in Tirol: rail"],
-      "invalid": ["Kufstein: rail"]
-    },
     "suedostbayern-ticket": {
       "valid": [
         "Salzburg Hbf: rail",

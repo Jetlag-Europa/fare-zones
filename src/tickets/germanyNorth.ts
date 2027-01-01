@@ -5,8 +5,6 @@ const region = "Germany";
 const DTV = "https://www.deutschlandtarifverbund.de/tarifbedingungen/";
 const NO_BUSES = "Bus stops aren't included";
 const FROM_NINE = "from 9 on weekdays";
-const ONLY_TRAINS = `Regional trains only, ${FROM_NINE}`;
-const WERDENFELS = `Trains only, ${FROM_NINE}. ${NO_BUSES}, though it is for some around Garmisch, too`;
 
 /** The Deutschlandticket, those of the states, and of networks in the north and east. */
 export const germanyNorthTickets: readonly Ticket[] = [
@@ -108,34 +106,6 @@ export const germanyNorthTickets: readonly Ticket[] = [
     also: ["Sachsen-Ticket + Westharz", "Thüringen-Ticket + Westharz", "Harz"],
     note: `Also in Saxony and Thuringia. ${NO_BUSES}. Valid ${FROM_NINE}`,
     url: DTV,
-  },
-  {
-    ...{ id: "regio-ticket-allgaeu-schwaben", name: "Regio-Ticket Allgäu-Schwaben", region },
-    ...{ in: ["regio-ticket-allgaeu-schwaben"], note: ONLY_TRAINS, url: DTV },
-  },
-  {
-    ...{ id: "regio-ticket-franken-thueringen", name: "Regio-Ticket Franken-Thüringen", region },
-    ...{ in: ["regio-ticket-franken-thueringen"], note: ONLY_TRAINS, url: DTV },
-  },
-  {
-    id: "regio-ticket-franken-thueringen-erfurt",
-    ...{ name: "Regio-Ticket Franken-Thüringen + Erfurt", region },
-    in: ["regio-ticket-franken-thueringen", "coburg-erfurt"],
-    ...{ note: ONLY_TRAINS, url: DTV },
-  },
-  {
-    ...{ id: "regio-ticket-muenchen-nuernberg", name: "Regio-Ticket München-Nürnberg", region },
-    ...{ in: ["regio-ticket-muenchen-nuernberg"], note: ONLY_TRAINS, url: DTV },
-  },
-  {
-    ...{ id: "regio-ticket-werdenfels", name: "Regio-Ticket Werdenfels", region },
-    in: ["regio-ticket-werdenfels", "s-bahn-muenchen"],
-    ...{ note: WERDENFELS, url: DTV },
-  },
-  {
-    ...{ id: "regio-ticket-werdenfels-innsbruck", name: "Regio-Ticket Werdenfels + Innsbruck" },
-    ...{ region, in: ["regio-ticket-werdenfels", "s-bahn-muenchen", "mittenwald-innsbruck"] },
-    ...{ note: WERDENFELS, url: DTV },
   },
   {
     ...{ id: "suedostbayern-ticket", name: "Südostbayern-Ticket", region },
