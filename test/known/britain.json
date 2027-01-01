@@ -1,0 +1,28 @@
+{
+  "tickets": {
+    "kent-rover": {
+      "valid": [
+        "Ashford International: rail",
+        "Canterbury West: rail",
+        "Dover Priory: rail",
+        "Margate: rail",
+        "Sevenoaks: rail",
+        "Swanley: rail",
+        "Tunbridge Wells: rail"
+      ],
+      "invalid": ["Bat & Ball: rail", "Dartford: rail", "Orpington: rail"]
+    },
+    "oyster": {
+      "valid": [
+        "Baker Street: metro",
+        "Dartford: rail",
+        "East Croydon: rail",
+        "East Croydon: tram",
+        "Gatwick Airport: rail",
+        "Hertford East: rail",
+        "Shenfield: rail"
+      ],
+      "invalid": ["Reading: rail", "Slough: rail"]
+    }
+  }
+}

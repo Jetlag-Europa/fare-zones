@@ -1,0 +1,10 @@
+{"id":"cumbria-travel-pass-boats","name":"Windermere Lake Cruises",
+"modes":["ferry"],
+"zones":[
+{"id":"1","name":"Windermere Lake Cruises"}
+],
+"stops":[
+["Ambleside Pier",-2.96309,54.41947,["1"]],
+["Bowness Pier",-2.92368,54.36301,["1"]],
+["Lakeside Pier",-2.95526,54.27795,["1"]]
+]}

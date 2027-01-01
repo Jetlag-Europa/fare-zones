@@ -66,6 +66,8 @@ export interface Source {
   /** For the credits. */
   name: string;
   url: string;
+  /** The day somebody last compared it with the operator, for a list that is kept by hand. */
+  checked?: string;
   collect: () => Promise<Network[]>;
 }
 
@@ -80,7 +82,7 @@ export interface Listed {
   stops: number;
   /** How many of the stops only buses have. */
   buses: number;
-  /** The day it was last collected. */
+  /** The day it was last collected, or checked when it is kept by hand. */
   updated: string;
   isTicket?: true;
   source: Pick<Source, "id" | "name" | "url">;

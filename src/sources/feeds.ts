@@ -1,5 +1,5 @@
 import { type Platform, readGtfs } from "../read/gtfs.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../read/stations.ts";
+import { toNetwork, toStations, zonesIn } from "../read/stations.ts";
 import type { Network, Source, Zone } from "../types.ts";
 
 /** A network whose GTFS feed has its zones. */
@@ -26,7 +26,7 @@ export const feedSource = ({ id, name, modes, site, by, url, zonesOf, zones }: F
       .filter((platform) => modes.some((mode) => platform.modes.has(mode)))
       .map((platform) => ({ ...platform, zones: zonesOf(platform) }));
     const stops = toStations(platforms);
-    const all = zones ?? plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
+    const all = zones ?? zonesIn(stops);
     return [toNetwork({ id, name, modes, zones: all }, stops)];
   },
 });

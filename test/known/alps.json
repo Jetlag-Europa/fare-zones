@@ -1,0 +1,732 @@
+{
+  "tickets": {
+    "ga": {
+      "valid": [
+        "Zürich HB: rail",
+        "Zermatt: rail",
+        "Domodossola: rail",
+        "Lausanne, gare: metro",
+        "Zürich, Bahnhofquai/HB: tram",
+        "Luzern Bahnhofquai: ferry",
+        "Aadorf, Bahnhof: bus",
+        "Rochers-de-Naye: rail",
+        "Bettmeralp: cable",
+        "Eischoll (Bergstation): cable"
+      ],
+      "invalid": ["Gornergrat: rail", "Jungfraujoch: rail", "Pilatus Kulm: rail"]
+    },
+    "swiss-travel-pass": {
+      "valid": [
+        "Zürich HB: rail",
+        "Zermatt: rail",
+        "Domodossola: rail",
+        "Lausanne, gare: metro",
+        "Zürich, Bahnhofquai/HB: tram",
+        "Luzern Bahnhofquai: ferry",
+        "Stanserhorn: cable",
+        "Eischoll (Bergstation): bus"
+      ],
+      "invalid": [
+        "Gornergrat: rail",
+        "Jungfraujoch: rail",
+        "Pilatus Kulm: rail",
+        "Rochers-de-Naye: rail",
+        "Bettmeralp: cable",
+        "Eischoll (Bergstation): cable"
+      ]
+    },
+    "klimaticket-oe": {
+      "valid": [
+        "Wien Stephansplatz: metro",
+        "Graz Jakominiplatz: tram",
+        "Sillian Bahnhof: rail",
+        "Pamhagen Bahnhof: rail",
+        "Mayrhofen: rail",
+        "Mariazell Bahnhof: rail",
+        "Passau Hauptbahnhof: rail",
+        "Simbach (Inn): rail",
+        "Lindau-Reutin: rail",
+        "St.Margrethen Bahnhof: rail",
+        "Buchs Bahnhof: rail",
+        "Brennero, Stazione di Brennero: rail",
+        "Tarvisio Boscoverde: rail",
+        "Sopron: rail",
+        "Freilassing: rail",
+        "Freilassing-Hofham: rail"
+      ],
+      "invalid": [
+        "Lindau-Insel: rail",
+        "Kiefersfelden: rail",
+        "Mittenwald: rail",
+        "Spitz/Donau Bahnhof: rail",
+        "Drosendorf Bahnhof: rail",
+        "Weitra Bahnhof: rail",
+        "Serfaus Zentrum: metro",
+        "Innsbruck Station Hungerburg: cable",
+        "Bad Reichenhall: rail"
+      ]
+    },
+    "einfach-raus-ticket": {
+      "valid": [
+        "Wien Hauptbahnhof: rail",
+        "Kufstein Bahnhof: rail",
+        "Sillian Bahnhof: rail",
+        "Summerau Bahnhof: rail",
+        "Pamhagen Bahnhof: rail",
+        "Draßburg: rail",
+        "Bad Gastein Bahnhof: rail"
+      ],
+      "invalid": [
+        "Mayrhofen: rail",
+        "Lamprechtshausen: suburban",
+        "Mariazell Bahnhof: rail",
+        "Köflach Bahnhof: suburban",
+        "Reutte: rail",
+        "Freilassing Bahnhof: rail",
+        "Marchegg Tarifpunkt: rail"
+      ]
+    },
+    "klimaticket-metropolregion": {
+      "valid": [
+        "Wien Stephansplatz: metro",
+        "St. Pölten Hauptbahnhof: rail",
+        "Baden Josefsplatz: tram",
+        "Jennersdorf Bahnhof: rail",
+        "Mariazell Bahnhof: rail",
+        "Friedberg: rail",
+        "Garsten Bahnhof: rail",
+        "Weyer/Enns Bahnhof: rail",
+        "Sopron: rail"
+      ],
+      "invalid": [
+        "Spitz/Donau Bahnhof: rail",
+        "Ternberg Bahnhof: rail",
+        "Enns Bahnhof: rail",
+        "Mürzzuschlag Bahnhof: rail",
+        "Rohrbach-Vorau Bahnhof: rail",
+        "Fehring Bahnhof: rail"
+      ]
+    },
+    "klimaticket-vor-region": {
+      "valid": [
+        "St. Pölten Hauptbahnhof: rail",
+        "Kledering Bahnhof: rail",
+        "Gerasdorf Bahnhof: rail",
+        "Semmering Bahnhof: rail",
+        "St. Valentin Bahnhof: rail",
+        "Sopron: rail",
+        "Wien Liesing: rail",
+        "Wien Strebersdorf: rail"
+      ],
+      "invalid": [
+        "Wien Hauptbahnhof: rail",
+        "Wien Stephansplatz: metro",
+        "Enns Bahnhof: rail",
+        "Spital am Semmering Bahnhof: rail",
+        "Wien Hütteldorf: rail"
+      ]
+    },
+    "vor-freizeitticket": {
+      "valid": [
+        "St. Pölten Hauptbahnhof: rail",
+        "Neusiedl am See Bahnhof: rail",
+        "St. Valentin Bahnhof: rail",
+        "Mariazell Bahnhof: rail",
+        "Friedberg: rail",
+        "Weyer/Enns Bahnhof: rail",
+        "Garsten Bahnhof: rail",
+        "Sopron: rail",
+        "Enns Bahnhof: rail",
+        "Wien Liesing: rail",
+        "Wien Strebersdorf: rail"
+      ],
+      "invalid": [
+        "Wien Hauptbahnhof: rail",
+        "Linz/Donau Hauptbahnhof: rail",
+        "Ternberg Bahnhof: rail",
+        "Rohrbach-Vorau Bahnhof: rail",
+        "Wien Hütteldorf: rail"
+      ]
+    },
+    "vor-freizeitticket-plus": {
+      "valid": [
+        "Wien Hauptbahnhof: rail",
+        "Wien Stephansplatz: metro",
+        "St. Valentin Bahnhof: rail",
+        "Mariazell Bahnhof: rail",
+        "Friedberg: rail",
+        "Weyer/Enns Bahnhof: rail",
+        "Garsten Bahnhof: rail",
+        "Sopron: rail",
+        "Enns Bahnhof: rail"
+      ],
+      "invalid": [
+        "Linz/Donau Hauptbahnhof: rail",
+        "Ternberg Bahnhof: rail",
+        "Rohrbach-Vorau Bahnhof: rail"
+      ]
+    },
+    "klimaticket-salzburg": {
+      "valid": [
+        "Salzburg Hauptbahnhof: rail",
+        "Freilassing: rail",
+        "Freilassing-Hofham: rail",
+        "Hochfilzen Bahnhof: rail",
+        "Oberhofen-Zell am Moos Bahnhst: rail",
+        "Ostermiething: rail",
+        "Tamsweg Bahnhof: rail",
+        "Bad Gastein Bahnhof: rail"
+      ],
+      "invalid": [
+        "Frankenmarkt Bahnhof: rail",
+        "Fieberbrunn Bahnhof: rail",
+        "Schladming Bahnhof: rail",
+        "Murau Bahnhof: rail",
+        "Mallnitz-Obervellach Bahnhof: rail",
+        "Bad Reichenhall: rail"
+      ]
+    },
+    "freizeit-ticket-salzburg": {
+      "valid": [
+        "Salzburg Hauptbahnhof: rail",
+        "Freilassing: rail",
+        "Freilassing-Hofham: rail",
+        "Hochfilzen Bahnhof: rail",
+        "Oberhofen-Zell am Moos Bahnhst: rail",
+        "Ostermiething: rail",
+        "Tamsweg Bahnhof: rail",
+        "Bad Gastein Bahnhof: rail"
+      ],
+      "invalid": [
+        "Frankenmarkt Bahnhof: rail",
+        "Fieberbrunn Bahnhof: rail",
+        "Schladming Bahnhof: rail",
+        "Murau Bahnhof: rail",
+        "Mallnitz-Obervellach Bahnhof: rail",
+        "Bad Reichenhall: rail"
+      ]
+    },
+    "tagesticket-tirol": {
+      "valid": [
+        "Innsbruck Hauptbahnhof: rail",
+        "Mayrhofen: rail",
+        "Brennero, Stazione di Brennero: rail",
+        "Mittenwald: rail",
+        "Pfronten-Steinach: rail",
+        "Lienz Bahnhof: rail",
+        "San Candido, Stazione di San Candido: rail",
+        "St. Anton a. A. Bahnhof: rail"
+      ],
+      "invalid": [
+        "Kiefersfelden: rail",
+        "Garmisch-Partenkirchen: rail",
+        "Langen a. A. Bahnhof: rail",
+        "Leogang Bahnhof: rail",
+        "Oberdrauburg Bahnhof: rail",
+        "Serfaus Zentrum: metro",
+        "Innsbruck Station Hungerburg: cable"
+      ]
+    },
+    "klimaticket-tirol": {
+      "valid": [
+        "Innsbruck Hauptbahnhof: rail",
+        "Kufstein Bahnhof: rail",
+        "Kiefersfelden: rail",
+        "Oberaudorf: rail",
+        "Garmisch-Partenkirchen: rail",
+        "Mittenwald: rail"
+      ],
+      "invalid": [
+        "Langen a. A. Bahnhof: rail",
+        "Leogang Bahnhof: rail",
+        "Oberdrauburg Bahnhof: rail",
+        "Serfaus Zentrum: metro"
+      ]
+    },
+    "klimaticket-vmobil": {
+      "valid": [
+        "Bregenz Bahnhof: rail",
+        "Lindau-Reutin: rail",
+        "Lindau-Insel: rail",
+        "St.Margrethen Bahnhof: rail",
+        "St. Anton a. A. Bahnhof: rail",
+        "Schruns Bahnhof: suburban"
+      ],
+      "invalid": ["Schaan Bahnhof: rail", "Landeck-Zams Bahnhof: rail", "Lindau-Aeschach: rail"]
+    },
+    "kaernten-ticket": {
+      "valid": [
+        "Klagenfurt Hauptbahnhof: rail",
+        "Lienz Bahnhof: rail",
+        "Dölsach Bahnhof: rail",
+        "Mallnitz-Obervellach Bahnhof: rail",
+        "Friesach Bahnhof: rail",
+        "Rosenbach Bahnhst: rail",
+        "Thörl-Maglern Bahnhst: rail"
+      ],
+      "invalid": [
+        "Thal Bahnhof: suburban",
+        "Bad Gastein Bahnhof: rail",
+        "Neumarkt Bahnhof: rail",
+        "Weststeiermark Bahnhof: rail",
+        "Tarvisio Boscoverde: rail",
+        "TP Bleiburg Staatsgrenze: rail"
+      ]
+    },
+    "freizeit-ticket-kaernten": {
+      "valid": [
+        "Klagenfurt Hauptbahnhof: rail",
+        "Lienz Bahnhof: rail",
+        "Dölsach Bahnhof: rail",
+        "Mallnitz-Obervellach Bahnhof: rail",
+        "Friesach Bahnhof: rail",
+        "Rosenbach Bahnhst: rail",
+        "Thörl-Maglern Bahnhst: rail"
+      ],
+      "invalid": [
+        "Thal Bahnhof: suburban",
+        "Bad Gastein Bahnhof: rail",
+        "Neumarkt Bahnhof: rail",
+        "Weststeiermark Bahnhof: rail",
+        "Tarvisio Boscoverde: rail",
+        "TP Bleiburg Staatsgrenze: rail"
+      ]
+    },
+    "klimaticket-steiermark": {
+      "valid": [
+        "Graz Jakominiplatz: tram",
+        "Semmering Bahnhof: rail",
+        "Radstadt Bahnhof: rail",
+        "Tamsweg Bahnhof: rail",
+        "Szentgotthárd: rail",
+        "Murau Bahnhof: rail",
+        "Köflach Bahnhof: suburban",
+        "Bad Aussee Bahnhof: rail"
+      ],
+      "invalid": [
+        "Graz Schloßbergbahn Talstation: cable",
+        "Altenmarkt Bahnhof: rail",
+        "Breitenstein Bahnhof: rail",
+        "Mariazell Bahnhof: rail",
+        "Friesach Bahnhof: rail",
+        "Obertraun-Dachsteinhöhlen Bahnhof: rail",
+        "Spital am Pyhrn Bahnhof: rail"
+      ]
+    },
+    "freizeit-ticket-steiermark": {
+      "valid": [
+        "Graz Jakominiplatz: tram",
+        "Semmering Bahnhof: rail",
+        "Radstadt Bahnhof: rail",
+        "Tamsweg Bahnhof: rail",
+        "Szentgotthárd: rail",
+        "Murau Bahnhof: rail",
+        "Köflach Bahnhof: suburban",
+        "Bad Aussee Bahnhof: rail"
+      ],
+      "invalid": [
+        "Graz Schloßbergbahn Talstation: cable",
+        "Altenmarkt Bahnhof: rail",
+        "Breitenstein Bahnhof: rail",
+        "Mariazell Bahnhof: rail",
+        "Friesach Bahnhof: rail",
+        "Obertraun-Dachsteinhöhlen Bahnhof: rail",
+        "Spital am Pyhrn Bahnhof: rail"
+      ]
+    },
+    "graz": {
+      "valid": ["Graz Hauptbahnhof: rail", "Graz Jakominiplatz: tram", "Graz Mariatrost: tram"],
+      "invalid": ["Hart Bahnhof: rail", "Kalsdorf Bahnhof: rail", "Gratwein-Gratkorn Bahnhof: rail"]
+    },
+    "wien": {
+      "valid": [
+        "Wien Stephansplatz: metro",
+        "Wien Hauptbahnhof: suburban",
+        "Kledering Bahnhof: suburban",
+        "Vösendorf-Siebenhirten: tram"
+      ],
+      "invalid": [
+        "Mödling Bahnhof: rail",
+        "Vösendorf SCS: tram",
+        "Klosterneuburg-Weidling Bhf.: rail"
+      ]
+    },
+    "linz": {
+      "valid": [
+        "Linz/Donau Hauptbahnhof: rail",
+        "Hauptplatz: tram",
+        "Meixnerkreuzung: tram",
+        "PlusCity: tram",
+        "Trauner Kreuzung: tram",
+        "Pöstlingberg: tram"
+      ],
+      "invalid": [
+        "Mitterfeldstraße: tram",
+        "Schloss Traun: tram",
+        "Leonding Bahnhst: rail",
+        "Steyregg Bahnhof: suburban"
+      ]
+    },
+    "salzburg-stadt": {
+      "valid": [
+        "Salzburg Hauptbahnhof: rail",
+        "Salzburg-Süd S-Bahn: rail",
+        "Salzburg Kasern S-Bahn: rail",
+        "Bergheim: suburban"
+      ],
+      "invalid": [
+        "Elsbethen S-Bahn: rail",
+        "Hallwang-Elixhausen S-Bahn: rail",
+        "Muntigl: suburban",
+        "Freilassing: rail"
+      ]
+    },
+    "innsbruck": {
+      "valid": [
+        "Innsbruck Hauptbahnhof: rail",
+        "Kranebitten Bahnhof: suburban",
+        "Innsbruck Igls Bahnhof: tram",
+        "Innsbruck Sonnenburgerhof/Tirol Panorama: tram"
+      ],
+      "invalid": [
+        "Völs Bahnhof: rail",
+        "Rum Bahnhof: rail",
+        "Natters: tram",
+        "Innsbruck Station Hungerburg: cable"
+      ]
+    },
+    "berner-oberland-pass": {
+      "valid": [
+        "Bern: rail",
+        "Brig: rail",
+        "Luzern: rail",
+        "Montreux: rail",
+        "Schilthorn: cable",
+        "Niesen Kulm: cable",
+        "Thun (See): ferry",
+        "Goppenstein: rail",
+        "Schynige Platte: rail",
+        "Männlichen (Gondelbahn): cable"
+      ],
+      "invalid": [
+        "Jungfraujoch: rail",
+        "Harder Kulm: cable",
+        "First (Grindelwald): cable",
+        "Fribourg/Freiburg: rail",
+        "Visp: rail",
+        "Domodossola: rail",
+        "Gemmipass: cable",
+        "Lauchernalp: cable",
+        "Kleine Scheidegg: rail",
+        "Oeschinen (Bergstation): cable",
+        "Engelberg: rail"
+      ]
+    },
+    "jungfrau-travel-pass": {
+      "valid": [
+        "Interlaken Ost: rail",
+        "Brienz: rail",
+        "Kleine Scheidegg: rail",
+        "Eigergletscher: rail",
+        "Harder Kulm: cable",
+        "First (Grindelwald): cable",
+        "Schynige Platte: rail",
+        "Thun (See): ferry"
+      ],
+      "invalid": [
+        "Jungfraujoch: rail",
+        "Meiringen: rail",
+        "Spiez: rail",
+        "Schilthorn: cable",
+        "Brienzer Rothorn: rail"
+      ]
+    },
+    "lucerne-travel-pass": {
+      "valid": [
+        "Luzern: rail",
+        "Pilatus Kulm: rail",
+        "Rigi Kulm: rail",
+        "Titlis: cable",
+        "Stanserhorn: cable",
+        "Interlaken Ost: rail",
+        "Luzern Bahnhofquai: ferry",
+        "Steinhausen: rail",
+        "Pfäffikon SZ: rail",
+        "Langnau i.E.: rail"
+      ],
+      "invalid": [
+        "Bern: rail",
+        "Interlaken West: rail",
+        "Zürich HB: rail",
+        "Disentis/Mustér: rail",
+        "Lenzburg: rail"
+      ]
+    },
+    "graubuenden-pass": {
+      "valid": [
+        "Chur: rail",
+        "Bad Ragaz: rail",
+        "Oberalppass: rail",
+        "Disentis/Mustér: rail",
+        "Tirano: rail",
+        "St. Moritz: rail",
+        "Feldis/Veulden: cable"
+      ],
+      "invalid": ["Sargans: rail", "Andermatt: rail"]
+    },
+    "graubuenden-pass-nord": {
+      "valid": ["Chur: rail", "Bad Ragaz: rail", "Oberalppass: rail", "Davos Platz: rail"],
+      "invalid": ["Sargans: rail", "St. Moritz: rail", "Tirano: rail"]
+    },
+    "graubuenden-pass-sued": {
+      "valid": [
+        "St. Moritz: rail",
+        "Tirano: rail",
+        "Scuol-Tarasp: rail",
+        "Davos Platz: rail",
+        "Klosters Dorf: rail",
+        "Preda: rail"
+      ],
+      "invalid": [
+        "Chur: rail",
+        "Disentis/Mustér: rail",
+        "Küblis: rail",
+        "Davos Frauenkirch: rail",
+        "Bergün/Bravuogn: rail"
+      ]
+    },
+    "buega": {
+      "valid": [
+        "Chur: rail",
+        "Sargans: rail",
+        "Tirano: rail",
+        "Oberalppass: rail",
+        "Disentis/Mustér: rail",
+        "Scuol-Tarasp: rail"
+      ],
+      "invalid": ["Andermatt: rail", "Ziegelbrücke: rail", "Buchs SG: rail"]
+    },
+    "matterhorn-gotthard-pass": {
+      "valid": [
+        "Zermatt: rail",
+        "Disentis/Mustér: rail",
+        "Andermatt: rail",
+        "Göschenen: rail",
+        "Kandersteg: rail",
+        "Domodossola: rail",
+        "Salgesch: rail"
+      ],
+      "invalid": [
+        "Gornergrat: rail",
+        "Sierre/Siders: rail",
+        "Frutigen: rail",
+        "Trun: rail",
+        "Bettmeralp: cable"
+      ]
+    },
+    "regional-pass-leman-alpes": {
+      "valid": [
+        "Montreux: rail",
+        "Rochers-de-Naye: rail",
+        "Lenk im Simmental: rail",
+        "Zweisimmen: rail",
+        "Gstaad: rail",
+        "Genève: rail",
+        "Lausanne, gare: metro",
+        "Evian-les-Bains (F) (lac): ferry",
+        "Broc-Chocolaterie: rail",
+        "Champéry: rail",
+        "Les Diablerets: rail"
+      ],
+      "invalid": [
+        "Spiez: rail",
+        "Martigny: rail",
+        "Fribourg/Freiburg: rail",
+        "Yverdon-les-Bains: rail",
+        "Vallorbe: rail",
+        "Neuchâtel: rail",
+        "Palézieux: rail"
+      ]
+    },
+    "a-welle": {
+      "valid": ["Aarau: rail", "Olten: rail", "Baden: rail"],
+      "invalid": ["Zürich HB: rail", "Basel SBB: rail", "Bern: rail"]
+    },
+    "arcobaleno": {
+      "valid": ["Lugano: rail", "Bellinzona: rail", "Locarno: rail", "Airolo: rail"],
+      "invalid": ["Göschenen: rail", "Domodossola: rail"]
+    },
+    "libero": {
+      "valid": ["Bern: rail", "Biel/Bienne: rail", "Thun: rail", "Solothurn: rail"],
+      "invalid": ["Gurten Kulm: cable", "Fribourg/Freiburg: rail", "Olten: rail"]
+    },
+    "mobilis": {
+      "valid": ["Lausanne: rail", "Lausanne, gare: metro", "Nyon: rail", "Aigle: rail"],
+      "invalid": ["Genève: rail", "Martigny: rail", "Fribourg/Freiburg: rail"]
+    },
+    "onde-verte": {
+      "valid": ["Neuchâtel: rail", "La Chaux-de-Fonds: rail", "Le Locle: rail"],
+      "invalid": ["Yverdon-les-Bains: rail", "Saignelégier: rail"]
+    },
+    "ostwind": {
+      "valid": ["St. Gallen: rail", "Schaffhausen: rail", "Appenzell: rail", "Glarus: rail"],
+      "invalid": ["Chur: rail", "Winterthur: rail", "Zürich HB: rail"]
+    },
+    "passepartout": {
+      "valid": ["Luzern: rail", "Engelberg: rail", "Sarnen: rail", "Stans: rail"],
+      "invalid": ["Zug: rail", "Langnau i.E.: rail", "Interlaken Ost: rail"]
+    },
+    "tnw": {
+      "valid": ["Basel SBB: rail", "Liestal: rail", "Laufen: rail", "Leymen, Station (F): tram"],
+      "invalid": [
+        "Delémont: rail",
+        "Lörrach Hauptbahnhof: rail",
+        "Aarau: rail",
+        "Mulhouse-Ville: rail"
+      ]
+    },
+    "unireso": {
+      "valid": ["Genève: rail", "Genève-Aéroport: rail", "La Plaine: rail", "Versoix: rail"],
+      "invalid": ["Annemasse: rail", "Nyon: rail"]
+    },
+    "bodensee-ticket": {
+      "valid": [
+        "Konstanz: rail",
+        "Lindau-Insel: rail",
+        "St. Gallen: rail",
+        "Appenzell: rail",
+        "Schaffhausen: rail",
+        "Buchs SG: rail",
+        "Langen a. A. Bahnhof: rail",
+        "Schruns Bahnhof: suburban",
+        "Aulendorf: rail",
+        "Engen: rail",
+        "Mengen: rail",
+        "Meersburg, Fähre: ferry",
+        "Friedrichshafen Fähre: ferry",
+        "Romanshorn Autoquai: ferry",
+        "Wil SG: rail"
+      ],
+      "invalid": [
+        "St. Anton a. A. Bahnhof: rail",
+        "Winterthur: rail",
+        "Wattwil: rail",
+        "Sargans: rail",
+        "Glarus: rail"
+      ]
+    },
+    "bodensee-ticket-ost": {
+      "valid": [
+        "St. Gallen: rail",
+        "Romanshorn: rail",
+        "Bludenz Bahnhof: rail",
+        "Aulendorf: rail",
+        "Altshausen: rail",
+        "Nendeln: rail",
+        "Friedrichshafen Fähre: ferry"
+      ],
+      "invalid": [
+        "Konstanz: rail",
+        "Appenzell: rail",
+        "Buchs SG: rail",
+        "Mengen: rail",
+        "Meersburg, Fähre: ferry"
+      ]
+    },
+    "bodensee-ticket-west": {
+      "valid": [
+        "Konstanz: rail",
+        "Schaffhausen: rail",
+        "Engen: rail",
+        "Altshausen: rail",
+        "Markdorf (Baden): rail",
+        "Meersburg, Fähre: ferry"
+      ],
+      "invalid": [
+        "Lindau-Insel: rail",
+        "St. Gallen: rail",
+        "Romanshorn: rail",
+        "Friedrichshafen Fähre: ferry"
+      ]
+    },
+    "bodensee-ticket-ost-west": {
+      "valid": ["Konstanz: rail", "Lindau-Insel: rail", "St. Gallen: rail", "Schaffhausen: rail"],
+      "invalid": ["Appenzell: rail", "Buchs SG: rail"]
+    },
+    "triregio": {
+      "valid": [
+        "Basel SBB: rail",
+        "Mulhouse-Ville: rail",
+        "Zell (Wiesental): rail",
+        "Schliengen: rail",
+        "Laufen: rail",
+        "Frick: rail",
+        "Leymen, Station (F): tram"
+      ],
+      "invalid": ["Delémont: rail", "Aarau: rail", "Olten: rail"]
+    },
+    "triregio-mini": {
+      "valid": [
+        "Basel SBB: rail",
+        "Sierentz: rail",
+        "Lörrach Hauptbahnhof: rail",
+        "Rheinfelden: rail",
+        "Dornach-Arlesheim: rail"
+      ],
+      "invalid": [
+        "Mulhouse-Ville: rail",
+        "Liestal: rail",
+        "Zell (Wiesental): rail",
+        "Schliengen: rail",
+        "Laufen: rail"
+      ]
+    }
+  },
+  "networks": {
+    "vmobil": {
+      "Bregenz Bahnhof: rail": ["1", "2", "3"],
+      "Dornbirn Bahnhof: rail": ["2", "3", "4"],
+      "Hohenems Bahnhof: rail": ["3", "4", "6"],
+      "Feldkirch Bahnhof: rail": ["6", "7"],
+      "Rankweil Bahnhof: rail": ["4", "6", "7"],
+      "Bludenz Bahnhof: rail": ["7", "8", "9"],
+      "Schruns Bahnhof: suburban": ["9"],
+      "Langen a. A. Bahnhof: rail": ["8"],
+      "Lustenau Bahnhof: rail": ["3", "4"],
+      "Lindau-Reutin: rail": ["1"],
+      "St. Anton a. A. Bahnhof: rail": ["8"],
+      "St.Margrethen Bahnhof: rail": ["3"]
+    },
+    "bodensee-ticket": {
+      "Konstanz: rail": ["west"],
+      "St. Gallen: rail": ["ost"],
+      "Appenzell: rail": ["sued"],
+      "Altshausen: rail": ["ost", "west"],
+      "Markdorf (Baden): rail": ["ost", "west"],
+      "Buchs SG: rail": ["sued"],
+      "Nendeln: rail": ["ost"],
+      "Engen: rail": ["west"],
+      "Schruns Bahnhof: suburban": ["ost"],
+      "Altstätten SG: rail": ["sued"]
+    },
+    "leman-pass": {
+      "Genève: rail": ["10"],
+      "Annemasse: rail": ["210"],
+      "Pougny-Chancy: rail": ["240"],
+      "Genève-Pâquis (lac): ferry": ["10"]
+    },
+    "linz": {
+      "Hauptplatz: tram": ["kernzone"],
+      "Trauner Kreuzung: tram": ["kernzone"]
+    },
+    "salzburg-stadt": {
+      "Salzburg Hauptbahnhof: rail": ["kernzone"],
+      "Bergheim: suburban": ["kernzone"]
+    },
+    "innsbruck": {
+      "Innsbruck Hauptbahnhof: rail": ["kernzone"],
+      "Kranebitten Bahnhof: suburban": ["kernzone"],
+      "Innsbruck Igls Bahnhof: tram": ["kernzone"]
+    }
+  }
+}

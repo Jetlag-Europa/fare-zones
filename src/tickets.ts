@@ -1,5 +1,16 @@
 import type { Derived } from "./derived.ts";
 import { ROVER_TICKETS } from "./sources/britishRovers.ts";
+import { alpsDerived, alpsTickets } from "./tickets/alps.ts";
+import { beneluxIrelandDerived, beneluxIrelandTickets } from "./tickets/beneluxIreland.ts";
+import { centralEastDerived, centralEastTickets } from "./tickets/centralEast.ts";
+import { franceDerived, franceTickets } from "./tickets/france.ts";
+import { germanyNorthDerived, germanyNorthTickets } from "./tickets/germanyNorth.ts";
+import { germanySouthTickets } from "./tickets/germanySouth.ts";
+import { nordicsBalticsDerived, nordicsBalticsTickets } from "./tickets/nordicsBaltics.ts";
+import { southDerived, southTickets } from "./tickets/south.ts";
+import { southeastDerived, southeastTickets } from "./tickets/southeast.ts";
+import { ukLocalDerived, ukLocalTickets } from "./tickets/ukLocal.ts";
+import { ukRailTickets } from "./tickets/ukRail.ts";
 import type { Ticket } from "./types.ts";
 
 const SWITZERLAND = "Switzerland";
@@ -32,7 +43,28 @@ export const TICKETS: readonly Ticket[] = [
     url: "https://content.tfl.gov.uk/london-rail-and-tube-services-map.pdf",
   },
   ...ROVER_TICKETS,
+  ...alpsTickets,
+  ...beneluxIrelandTickets,
+  ...centralEastTickets,
+  ...franceTickets,
+  ...germanyNorthTickets,
+  ...germanySouthTickets,
+  ...nordicsBalticsTickets,
+  ...southTickets,
+  ...southeastTickets,
+  ...ukLocalTickets,
+  ...ukRailTickets,
 ];
 
 /** Extra datasets for tickets that cover only selected zones. Reference their ids in TICKETS. */
-export const DERIVED: readonly Derived[] = [];
+export const DERIVED: readonly Derived[] = [
+  ...alpsDerived,
+  ...beneluxIrelandDerived,
+  ...centralEastDerived,
+  ...franceDerived,
+  ...germanyNorthDerived,
+  ...nordicsBalticsDerived,
+  ...southDerived,
+  ...southeastDerived,
+  ...ukLocalDerived,
+];

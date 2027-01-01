@@ -5,6 +5,9 @@ import { toEfaStops } from "../src/read/efa.ts";
 import { readPoints } from "../src/read/shapefile.ts";
 import { partFinder } from "../src/sources/dach/berlin.ts";
 import { kvvZonesOf } from "../src/sources/dach/karlsruhe.ts";
+import { AACHEN, WESTFALEN } from "../src/sources/dach/municipalities.ts";
+import { augsburgZones } from "../src/sources/dach/planners.ts";
+import { regensburgZones, townIn } from "../src/sources/dach/southWest.ts";
 import { modesOfLines } from "../src/sources/dach/styria.ts";
 
 const answer = (name: string, place: string, properties: Record<string, string>, lat = 49) => ({
@@ -78,9 +81,35 @@ test("Berlin: a small zone's part, or its place's where they differ", () => {
   assert.deepEqual(partsOf("3956", "Aalkasten"), []);
 });
 
+test("Nordrhein-Westfalen: the town a part of it belongs to", () => {
+  const westphalian = townIn(WESTFALEN);
+  // Bielefeld, Telgte, Arnsberg by its odd numbers, and Dortmund, which is in another network.
+  assert.deepEqual(["60131", "53104", "44256", "12370"].map(westphalian), [
+    ...["60000", "53100", "44260", undefined],
+  ]);
+  assert.deepEqual(["3100", "3692", "36"].map(townIn(AACHEN)), ["3100", "3690", undefined]);
+});
+
+test("Augsburg: codes beside the real ones are left out, but not unknown ones", () => {
+  const stops = toEfaStops({
+    locations: ["40,46,50,54", "1", "9999", "105"].map((zones) =>
+      answer("Somewhere", "Augsburg", { "STOP_TARIFF_ZONES:avv": zones }),
+    ),
+  });
+  assert.deepEqual(stops.map(augsburgZones), [["40", "50"], ["10"], [], ["105"]]);
+});
+
+test("Regensburg: halves and borders of zones", () => {
+  assert.deepEqual(regensburgZones(["10"]), ["1"]);
+  assert.deepEqual(regensburgZones(["51"]), ["5"]);
+  assert.deepEqual(regensburgZones(["45"]), ["4", "5"]);
+  assert.deepEqual(regensburgZones(["55", "101"]), ["5", "10"]);
+});
+
 test("Styria: trains and trams, by the codes of lines", () => {
   assert.deepEqual(modesOfLines("33001_,38040_"), ["tram", "bus"]);
-  assert.deepEqual(modesOfLines("36250_,36S11a,370S6_,810S1_,8114I_"), ["bus", "suburban", "rail"]);
+  assert.deepEqual(modesOfLines("36250_,370S6_,810S1_,8114I_"), ["rail", "suburban"]);
+  assert.deepEqual(modesOfLines("36630_,36630a"), ["rail", "bus"]);
 });
 
 test("shapefile: points with their row", () => {

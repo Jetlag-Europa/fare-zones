@@ -2,12 +2,16 @@ import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, beforeEach, test } from "node:test";
+import { afterEach, beforeEach, mock, test } from "node:test";
 
 import { collect } from "../src/collect.ts";
 import { TemporaryOutage } from "../src/fetch.ts";
 import { readStatus } from "../src/files.ts";
 import type { Network, Source, Stop, Ticket } from "../src/types.ts";
+
+// What collect logs goes the same way as the results of the tests. Now and then Node mixes them up, and
+// fails with "Unable to deserialize cloned data".
+mock.method(console, "log", () => {});
 
 let dir: string;
 beforeEach(async () => (dir = await mkdtemp(join(tmpdir(), "fare-zones-"))));
@@ -105,6 +109,64 @@ test("lists tickets with the networks they are valid in", async () => {
   );
   assert.equal((await file("extra")).stops.length, 3);
   assert.equal((await read("tickets")).tickets[0].stations, 6);
+});
+
+test("a network that gets a well-known stop wrong keeps its files, and the others go on", async () => {
+  const tickets: Ticket[] = [
+    { id: "t", name: "T", region: "Somewhere", in: ["a", "b"], url: "https://example.org" },
+  ];
+  const known = [
+    { tickets: { t: { valid: ["Stop 1: rail"], invalid: ["Castle: rail"] } } },
+    { networks: { c: { "Stop 0: rail": ["1"] } } },
+  ];
+  const named = (id: string, name: string) =>
+    net(id, [...stopsIn(10).slice(2), { ...stopsIn(1)[0]!, name }]);
+  const first = [net("a", stopsIn(10)), named("b", "B"), net("c", stopsIn(10))];
+  const run = (networks: Network[], trust: string[] = []) =>
+    collect([source(() => networks)], dir, { today, tickets, known, trust });
+  assert.deepEqual(await run(first), []);
+  const second = [named("a", "Stop One"), named("b", "New"), named("c", "Zero")];
+  assert.deepEqual(await run(second), [
+    "A: well-known stops are wrong: no Stop 1: rail, which is on T",
+    'C: well-known stops are wrong: Stop 0: rail in zones "" instead of "1"',
+  ]);
+  assert.equal((await file("a")).stops.length, 10);
+  assert.ok((await file("b")).stops.some(([name]: [string]) => name === "New"));
+  // Somebody has to change the reference, not only trust the network. The other one can have the stop.
+  assert.match(
+    (await run([named("a", "Castle"), ...first.slice(1)], ["a"])).join(),
+    /Castle: rail/,
+  );
+  assert.deepEqual(await run([first[0]!, net("b", stopsIn(10)), first[2]!]), []);
+  assert.deepEqual(await run([named("a", "Stop One"), net("b", stopsIn(10)), first[2]!]), []);
+});
+
+test("a list kept by hand has the day it was checked, and a warning once that is long ago", async () => {
+  const warnings: string[] = [];
+  const byHand: Source = { ...source(() => [net("a", stopsIn(3))]), checked: "2026-12-01" };
+  const warn = (warning: string) => void warnings.push(warning);
+  assert.deepEqual(await collect([byHand], dir, { today: "2027-01-01", warn }), []);
+  assert.equal((await readStatus(dir))[0]!.updated, "2026-12-01");
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(await collect([byHand], dir, { today: "2027-07-01", warn }), []);
+  assert.match(warnings.join(), /last checked by hand on 2026-12-01/);
+});
+
+test("asks no more sources when the others took too long, but has lists kept by hand", async () => {
+  const warnings: string[] = [];
+  const warn = (warning: string) => void warnings.push(warning);
+  const late = source(() => [net("a", stopsIn(4))]);
+  const byHand: Source = { ...source(() => [net("b", stopsIn(4))]), id: "hand", checked: today };
+  await collect([source(() => [net("a", stopsIn(3))])], dir, { today });
+  assert.deepEqual(await collect([late, byHand], dir, { today, warn, longestMs: -1 }), []);
+  assert.match(warnings.join(), /Not asked: the others took too long/);
+  assert.deepEqual(
+    (await readStatus(dir)).map(({ id, stops }) => [id, stops]),
+    [
+      ["a", 3],
+      ["b", 4],
+    ],
+  );
 });
 
 test("keeps a network that lost many stops, but updates the others", async () => {

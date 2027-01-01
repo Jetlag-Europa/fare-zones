@@ -1,3 +1,4 @@
+import { names } from "../../read/names.ts";
 import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Stop } from "../../types.ts";
 
@@ -6,13 +7,13 @@ export type Table = Record<string, string>;
 
 /** Where something is called like this, or nothing. */
 export type Places = (name: string) => Pick<Stop, "lng" | "lat"> | undefined;
-type Place = Pick<Stop, "name" | "lng" | "lat">;
+export type Place = Pick<Stop, "name" | "lng" | "lat">;
 
 /** The stations of a table. One that no feed knows the place of is an error: it has a new name. */
 export function stationsOf(table: Table, modes: readonly Mode[], placeOf: Places): Stop[] {
   const zonesOf = new Map<string, string[]>();
-  for (const [zone, names] of Object.entries(table))
-    for (const name of names.split(/,\s*/)) zonesOf.set(name, [...(zonesOf.get(name) ?? []), zone]);
+  for (const [zone, list] of Object.entries(table))
+    for (const name of names(list)) zonesOf.set(name, [...(zonesOf.get(name) ?? []), zone]);
   const lost = [...zonesOf.keys()].filter((name) => !placeOf(name));
   if (lost.length > 0) throw new Error(`No place for ${lost.join(", ")}`);
   return toStations(

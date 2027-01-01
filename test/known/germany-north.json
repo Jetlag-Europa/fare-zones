@@ -1,0 +1,481 @@
+{
+  "tickets": {
+    "deutschlandticket": {
+      "valid": [
+        "Konstanz: rail",
+        "Basel SBB: rail",
+        "Salzburg Hbf: rail",
+        "Kufstein: rail",
+        "Tønder: rail",
+        "Zgorzelec: rail",
+        "Venlo: rail",
+        "Świnoujście Centrum: rail",
+        "Bad Säckingen: rail",
+        "Marienplatz: metro",
+        "Hamburg, Landungsbrücken Brücke 1: ferry",
+        "Wuppertal Hbf: cable",
+        "Zwickau, Brauerei: tram",
+        "Sarreguemines: rail",
+        "Kempten St. Mang: rail"
+      ],
+      "invalid": [
+        "Brocken: rail",
+        "Zugspitzplatt: rail",
+        "Szczecin Główny: rail",
+        "Kreuzlingen: rail",
+        "Norderney Fähranleger: ferry",
+        "Heidelberg, Schloss: cable",
+        "Luxembourg: rail"
+      ]
+    },
+    "quer-durchs-land-ticket": {
+      "valid": [
+        "Konstanz: rail",
+        "Salzburg Hbf: rail",
+        "Kufstein: rail",
+        "Schaffhausen: rail",
+        "Basel Bad Bf: rail",
+        "Świnoujście Centrum: rail"
+      ],
+      "invalid": [
+        "Basel SBB: rail",
+        "Venlo: rail",
+        "Tønder: rail",
+        "Brocken: rail",
+        "Marienplatz: metro",
+        "Raestrup-Everswinkel: rail",
+        "Nordhorn: rail"
+      ]
+    },
+    "bayern-ticket": {
+      "valid": [
+        "Ulm Hauptbahnhof: rail",
+        "Crailsheim: rail",
+        "Lauda: rail",
+        "Sonneberg (Thüringen) Hbf: rail",
+        "Salzburg Hbf: rail",
+        "Kufstein: rail",
+        "Lermoos: rail",
+        "Grainau: rail",
+        "Kahl (Main): rail",
+        "Marienplatz: metro",
+        "Kempten St. Mang: rail"
+      ],
+      "invalid": [
+        "Eibsee: rail",
+        "Heilbronn Hauptbahnhof: rail",
+        "Innsbruck Hbf: rail",
+        "Friedrichshafen, Stadtbahnhof: rail",
+        "Hanau Hauptbahnhof: rail"
+      ]
+    },
+    "baden-wuerttemberg-ticket": {
+      "valid": [
+        "Konstanz: rail",
+        "Kreuzlingen: rail",
+        "Basel SBB: rail",
+        "Schaffhausen: rail",
+        "Würzburg Hbf: rail",
+        "Nördlingen: rail",
+        "Memmingen: rail",
+        "Weißenhorn: rail",
+        "Lindau Inselbahnhof: rail",
+        "Miltenberg: rail",
+        "Ludwigshafen, Hauptbahnhof: rail",
+        "Viernheim, Bahnhof: tram",
+        "Altenstadt (Iller): rail",
+        "Breitendiel: rail"
+      ],
+      "invalid": [
+        "Aschaffenburg Hbf: rail",
+        "Mainz, Hauptbahnhof: rail",
+        "Kempten, Hauptbahnhof: rail",
+        "Günzburg: rail",
+        "Worms Hbf: rail"
+      ]
+    },
+    "hessenticket": {
+      "valid": [
+        "Mainz, Hauptbahnhof: rail",
+        "Mainz, Am Gautor: tram",
+        "Worms Hbf: rail",
+        "Warburg: rail",
+        "Hann. Münden: rail",
+        "Eichenberg: rail",
+        "Gerstungen: rail",
+        "Diez Ostbahnhof: rail",
+        "Eberbach: rail",
+        "Lützelsachsen: rail",
+        "Bad Laasphe-Niederlaasphe: rail"
+      ],
+      "invalid": [
+        "Kahl (Main): rail",
+        "Göttingen: rail",
+        "Oppenheim: rail",
+        "Bad Laasphe: rail",
+        "Montabaur: rail",
+        "Eisenach Hbf: rail"
+      ]
+    },
+    "rheinland-pfalz-saarland-ticket": {
+      "valid": [
+        "Karlsruhe Hauptbahnhof: rail",
+        "Mannheim, Hauptbahnhof: rail",
+        "Wiesbaden Hauptbahnhof: rail",
+        "Limburg (Lahn): rail",
+        "Bonn Hbf: rail",
+        "Siegen Hbf: rail",
+        "Wissembourg: rail",
+        "Lauterbourg: rail",
+        "Wasserbillig: rail",
+        "Mainz, Am Gautor: tram"
+      ],
+      "invalid": [
+        "Heidelberg, Hauptbahnhof: rail",
+        "Köln Hbf: rail",
+        "Luxembourg: rail",
+        "Frankfurt (Main) Hauptbahnhof: rail"
+      ]
+    },
+    "nrw-ticket": {
+      "valid": [
+        "Osnabrück Hbf: rail",
+        "Holzminden: rail",
+        "Bad Karlshafen: rail",
+        "Willingen: rail",
+        "Daaden: rail",
+        "Linz (Rhein): rail",
+        "Brohl: rail",
+        "Gerolstein: rail",
+        "Ahrbrück: rail",
+        "Enschede: rail",
+        "Arnhem Centraal: rail",
+        "Venlo: rail",
+        "Heerlen: rail",
+        "Wuppertal Adlerbrücke: cable",
+        "Kerkrade Centrum: rail",
+        "Heerlen Woonboulevard: rail"
+      ],
+      "invalid": [
+        "Hengelo: rail",
+        "Koblenz Hauptbahnhof: rail",
+        "Korbach Hauptbahnhof: rail",
+        "Bad Bentheim: rail",
+        "Trier, Hauptbahnhof: rail"
+      ]
+    },
+    "niedersachsen-ticket": {
+      "valid": [
+        "Bremen Hauptbahnhof: rail",
+        "Hamburg Hbf: suburban",
+        "Münster Hauptbahnhof: rail",
+        "Herford: rail",
+        "Minden: rail",
+        "Ottbergen: rail",
+        "Eichenberg: rail",
+        "Hengelo: rail",
+        "Coevorden: rail",
+        "Norddeich(Norden) Mole: rail"
+      ],
+      "invalid": [
+        "Bielefeld Hbf: rail",
+        "Enschede: rail",
+        "Kassel Hauptbahnhof: rail",
+        "Wernigerode Hbf: rail",
+        "Lübeck Hbf: rail",
+        "Salzwedel: rail"
+      ]
+    },
+    "niedersachsen-ticket-plus-ostharz": {
+      "valid": [
+        "Wernigerode Hbf: rail",
+        "Thale Hbf: rail",
+        "Nordhausen: rail",
+        "Sangerhausen: rail",
+        "Sandersleben (Anhalt): rail"
+      ],
+      "invalid": ["Brocken: rail", "Magdeburg Hbf: rail", "Halle (Saale) Hbf: rail"]
+    },
+    "schleswig-holstein-ticket": {
+      "valid": [
+        "Kiel Hauptbahnhof: rail",
+        "Tønder: rail",
+        "Świnoujście Centrum: rail",
+        "Schwerin Hbf: rail",
+        "Hamburg Hbf: suburban",
+        "Lauterbach Mole: rail"
+      ],
+      "invalid": [
+        "Lüneburg: rail",
+        "Szczecin Główny: rail",
+        "Kiel Bahnhof (Fähre): ferry",
+        "Wittenberge: rail"
+      ]
+    },
+    "mecklenburg-vorpommern-ticket": {
+      "valid": [
+        "Rostock Hauptbahnhof: rail",
+        "Bad Wilsnack: rail",
+        "Wittenberge: rail",
+        "Lübeck-Travemünde Strand: rail",
+        "Büchen: rail",
+        "Szczecin Główny: rail",
+        "Świnoujście Centrum: rail",
+        "Hamburg Hbf: suburban"
+      ],
+      "invalid": [
+        "Kiel Hauptbahnhof: rail",
+        "Perleberg: rail",
+        "Göhren(Rügen): rail",
+        "Heiligendamm: rail"
+      ]
+    },
+    "brandenburg-berlin-ticket": {
+      "valid": [
+        "S+U Alexanderplatz Bhf: metro",
+        "Neubrandenburg: rail",
+        "Waren (Müritz): rail",
+        "Ueckermünde Stadthafen: rail",
+        "Dessau Hbf: rail",
+        "Lutherstadt Wittenberg Hbf: rail",
+        "Hoyerswerda: rail",
+        "Szczecin Główny: rail",
+        "Kostrzyn: rail"
+      ],
+      "invalid": [
+        "Magdeburg Hbf: rail",
+        "Strausberg, Stadtseite: ferry",
+        "Bautzen: rail",
+        "Stralsund Hauptbahnhof: rail"
+      ]
+    },
+    "sachsen-ticket": {
+      "valid": [
+        "Leipzig Hbf: rail",
+        "Wittenberge: rail",
+        "Rathenow: rail",
+        "Ruhland: rail",
+        "Elsterwerda-Biehla: rail",
+        "Falkenberg (Elster): rail",
+        "Herleshausen: rail",
+        "Varnsdorf: rail"
+      ],
+      "invalid": [
+        "Dessau, Bauhausmuseum: tram",
+        "Kirnitzschtal Beuthenfall: tram",
+        "Brocken: rail",
+        "Goslar: rail",
+        "Cottbus, Hauptbahnhof: rail",
+        "Zgorzelec: rail",
+        "Hof Hbf: rail"
+      ]
+    },
+    "sachsen-anhalt-ticket": {
+      "valid": [
+        "Leipzig Hbf: rail",
+        "Wittenberge: rail",
+        "Rathenow: rail",
+        "Ruhland: rail",
+        "Elsterwerda-Biehla: rail",
+        "Falkenberg (Elster): rail",
+        "Herleshausen: rail",
+        "Varnsdorf: rail"
+      ],
+      "invalid": [
+        "Dessau, Bauhausmuseum: tram",
+        "Kirnitzschtal Beuthenfall: tram",
+        "Brocken: rail",
+        "Goslar: rail",
+        "Cottbus, Hauptbahnhof: rail",
+        "Zgorzelec: rail",
+        "Hof Hbf: rail"
+      ]
+    },
+    "thueringen-ticket": {
+      "valid": [
+        "Leipzig Hbf: rail",
+        "Wittenberge: rail",
+        "Rathenow: rail",
+        "Ruhland: rail",
+        "Elsterwerda-Biehla: rail",
+        "Falkenberg (Elster): rail",
+        "Herleshausen: rail",
+        "Varnsdorf: rail"
+      ],
+      "invalid": [
+        "Dessau, Bauhausmuseum: tram",
+        "Kirnitzschtal Beuthenfall: tram",
+        "Brocken: rail",
+        "Goslar: rail",
+        "Cottbus, Hauptbahnhof: rail",
+        "Zgorzelec: rail",
+        "Hof Hbf: rail"
+      ]
+    },
+    "sachsen-anhalt-ticket-westharz": {
+      "valid": [
+        "Goslar: rail",
+        "Bad Harzburg: rail",
+        "Herzberg (Harz): rail",
+        "Seesen: rail",
+        "Salzgitter-Ringelheim: rail"
+      ],
+      "invalid": ["Göttingen: rail", "Northeim: rail", "Braunschweig, Hauptbahnhof: rail"]
+    },
+    "suedostbayern-ticket": {
+      "valid": [
+        "Salzburg Hbf: rail",
+        "Passau Hbf: rail",
+        "Landshut Hbf: rail",
+        "Burghausen: rail",
+        "Braunau/Inn: rail",
+        "Ruhpolding: rail"
+      ],
+      "invalid": ["Kufstein: rail", "Prien am Chiemsee: rail", "Herrsching: suburban"]
+    },
+    "suedostbayern-ticket-s-bahn": {
+      "valid": ["Herrsching: suburban", "Passau Hbf: rail", "München Harras: suburban"],
+      "invalid": ["Kufstein: rail"]
+    },
+    "trilex-tagesticket": {
+      "valid": [
+        "Dresden Hauptbahnhof: rail",
+        "Zgorzelec: rail",
+        "Liberec: rail",
+        "Seifhennersdorf: rail",
+        "Dresden S-Bf. Freiberger Straße: rail"
+      ],
+      "invalid": ["Pirna: rail", "Königsbrück: rail", "Hoyerswerda: rail"]
+    },
+    "waldbahn-tagesticket": {
+      "valid": [
+        "Plattling: rail",
+        "Bayerisch Eisenstein: rail",
+        "Grafenau: rail",
+        "Viechtach: rail"
+      ],
+      "invalid": ["Straubing: rail", "Passau Hbf: rail"]
+    },
+    "bernsteinticket-ruegen": {
+      "valid": [
+        "Stralsund Hauptbahnhof: rail",
+        "Sassnitz: rail",
+        "Ostseebad Binz: rail",
+        "Lauterbach Mole: rail"
+      ],
+      "invalid": ["Greifswald: rail", "Göhren(Rügen): rail"]
+    },
+    "vbb-gesamtnetz": {
+      "valid": [
+        "S+U Alexanderplatz Bhf: metro",
+        "Wittenberge, Bahnhof: rail",
+        "Elsterwerda, Bahnhof: rail",
+        "Cottbus, Hauptbahnhof: tram"
+      ],
+      "invalid": [
+        "Hoyerswerda, Bahnhof: rail",
+        "Kostrzyn (PL), Bahnhof: rail",
+        "Strausberg, Stadtseite: ferry"
+      ]
+    },
+    "sh-tarif-netzkarte": {
+      "valid": [
+        "Kiel Hbf: rail",
+        "Laboe (Fähre): ferry",
+        "Toender st: rail",
+        "Westerland(Sylt) ZOB/Bahnhof: rail",
+        "Bargteheide Bahnhof: rail",
+        "Wohltorf: rail",
+        "Lübeck-Travemünde Skandinavienkai: rail"
+      ],
+      "invalid": ["Lüneburg: rail", "Schwerin Hbf: rail"]
+    },
+    "vvo-verbundraum": {
+      "valid": [
+        "Dresden Hauptbahnhof: tram",
+        "Riesa Busbahnhof / Bahnhof: rail",
+        "Hoyerswerda Bahnhof: rail",
+        "Schöna Bahnhof: rail"
+      ],
+      "invalid": ["Bautzen Bahnhof: rail", "Chemnitz, Hauptbahnhof: rail"]
+    },
+    "vms-verbundraum": {
+      "valid": [
+        "Chemnitz, Hauptbahnhof: tram",
+        "Zwickau, Hauptbahnhof: rail",
+        "Freiberg, Bahnhof: rail",
+        "Aue, Bahnhof: rail"
+      ],
+      "invalid": ["Dresden Hauptbahnhof: rail", "Plauen, oberer Bahnhof: rail"]
+    },
+    "vvv-tageskarte": {
+      "valid": [
+        "Plauen, oberer Bahnhof: rail",
+        "Plauen, Hauptfriedhof: tram",
+        "Klingenthal, Bahnhof: rail"
+      ],
+      "invalid": ["Zwickau, Hauptbahnhof: rail", "Aue, Bahnhof: rail"]
+    }
+  },
+  "networks": {
+    "vbb": {
+      "S+U Alexanderplatz Bhf: metro": ["5555"],
+      "S Potsdam Hauptbahnhof: tram": ["5750"],
+      "Prenzlau, Bahnhof: rail": ["3762"],
+      "Wittenberge, Bahnhof: rail": ["4430"],
+      "Jüterbog, Bahnhof: rail": ["6751"],
+      "Elsterwerda, Bahnhof: rail": ["7858"],
+      "Rathenow, Bahnhof: rail": ["5339"],
+      "Forst, Bahnhof: rail": ["7275"],
+      "Blönsdorf, Bahnhof: rail": ["6847"],
+      "Medewitz, Bahnhof: rail": ["6440"],
+      "Fürstenberg (Havel), Bahnhof: rail": ["4052"]
+    },
+    "nah-sh": {
+      "Kiel Hbf: rail": ["4000"],
+      "Westerland(Sylt) ZOB/Bahnhof: rail": ["1050"],
+      "Keitum: rail": ["1060"],
+      "Morsum(Sylt-Ost): rail": ["1070"],
+      "Flensburg: rail": ["2000"],
+      "Lübeck Hbf: rail": ["6000"],
+      "Kiel Friedrichsort (Fähre): ferry": ["3130"],
+      "Kiel-Oppendorf: rail": ["5140"],
+      "Lübeck-St. Jürgen: rail": ["6000"]
+    },
+    "vvv": {
+      "Plauen, Bahnhof Mitte: tram": ["1"],
+      "Syrau, Bahnhof: rail": ["2"],
+      "Weischlitz, Bahnhof: rail": ["17"],
+      "Pirk, Bahnhof: rail": ["29"],
+      "Falkenstein, Bahnhof: rail": ["107"],
+      "Muldenberg, Floßplatz: rail": ["112"],
+      "Klingenthal, Bahnhof: rail": ["113"],
+      "Schöneck, Bahnhof: rail": ["119"],
+      "Oelsnitz, Bahnhof: rail": ["134"],
+      "Adorf, Bahnhof: rail": ["179"],
+      "Bad Brambach, Bahnhof: rail": ["187"],
+      "Zwotental, Bahnhof: rail": ["192"]
+    },
+    "rosa": {
+      "Hildesheim Hauptbahnhof (DB): rail": ["100"],
+      "Groß Düngen Bahnhof: rail": ["190"],
+      "Bodenburg/Bahnhof: rail": ["192"],
+      "Astenbeck: bus": ["200", "201"],
+      "Banteln Bahnhof: bus": ["220", "222"],
+      "Barnten/Bahnhof: bus": ["130", "150"],
+      "Sarstedt Bahnhof: bus": ["130"],
+      "Algermissen Bahnhof: bus": ["120"],
+      "Seesen, Bahnhof: bus": [],
+      "Delligsen Bürgerpark: bus": ["921"]
+    },
+    "oeffis": {
+      "Hameln, Bahnhof: bus": ["hm"],
+      "Bad Münder, Bahnhofsvorplatz: bus": ["bm"],
+      "Bad Pyrmont, Bahnhof: bus": ["py"],
+      "Coppenbrügge, Bahnhof: bus": ["co"],
+      "Emmerthal, Bahnhof: bus": ["em"],
+      "Hess. Oldendorf, Bahnhof: bus": ["ho"],
+      "Osterwald, Abzweigung Bahnhof: bus": ["sh"]
+    }
+  }
+}

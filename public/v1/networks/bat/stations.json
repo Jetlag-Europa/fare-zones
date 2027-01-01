@@ -1,0 +1,8 @@
+{"id":"bat","name":"BAT Bornholm",
+"modes":["bus"],
+"zones":[
+{"id":"bornholm","name":"BAT Bornholm"}
+],
+"stops":[
+
+]}

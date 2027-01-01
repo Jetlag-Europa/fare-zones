@@ -1,0 +1,746 @@
+{
+  "tickets": {
+    "oneticket": {
+      "valid": [
+        "Praha hlavní nádraží: rail",
+        "Kraslice: rail",
+        "Český Krumlov: rail",
+        "Jemnice: rail",
+        "Luhačovice: rail",
+        "Mikulášovice dolní nádraží: rail",
+        "Zlonice: rail"
+      ],
+      "invalid": [
+        "Kolešovice: rail",
+        "Dětenice: rail",
+        "Malá Morávka: rail",
+        "Bad Schandau: rail",
+        "Osoblaha: rail"
+      ]
+    },
+    "ceske-drahy": {
+      "valid": [
+        "Praha hlavní nádraží: rail",
+        "Ostrava hlavní nádraží: rail",
+        "Bohumín: rail",
+        "Harrachov: rail",
+        "Brno hlavní nádraží: rail",
+        "Uherský Brod: rail"
+      ],
+      "invalid": [
+        "Nemanice I: rail",
+        "Kraslice: rail",
+        "Český Krumlov: rail",
+        "Bojkovice: rail",
+        "Jemnice: rail",
+        "Bad Schandau: rail"
+      ]
+    },
+    "cd-stredocesky": {
+      "valid": [
+        "Praha-Stodůlky: rail",
+        "Praha-Žvahov: rail",
+        "Praha hlavní nádraží: rail",
+        "Kolín: rail",
+        "Přelouč: rail",
+        "Horní Počaply: rail",
+        "Vrbičany: rail",
+        "Krty: rail",
+        "Kařez: rail",
+        "Dobrá Voda u Březnice: rail",
+        "Mezno: rail",
+        "Světlá nad Sázavou: rail",
+        "Loukov u Mnichova Hradiště: rail",
+        "Kopidlno: rail",
+        "Třemošnice: rail"
+      ],
+      "invalid": [
+        "Mochov: rail",
+        "Liběchov: rail",
+        "Louny: rail",
+        "Pardubice hlavní nádraží: rail",
+        "Tábor: rail",
+        "Havlíčkův Brod: rail",
+        "Plzeň hlavní nádraží: rail",
+        "Trhový Štěpánov: rail"
+      ]
+    },
+    "cd-pardubicky": {
+      "valid": [
+        "Kolín: rail",
+        "Letovice: rail",
+        "Zábřeh na Moravě: rail",
+        "Lichkov: rail",
+        "Hradec Králové hlavní nádraží: rail",
+        "Dzbel: rail",
+        "Lanškroun: rail",
+        "Litomyšl: rail",
+        "Chotěboř: rail",
+        "Třemošnice: rail"
+      ],
+      "invalid": [
+        "Prachovice: rail",
+        "Velké Opatovice: rail",
+        "Solnice: rail",
+        "Havlíčkův Brod: rail",
+        "Hanušovice: rail",
+        "Jaroměř: rail"
+      ]
+    },
+    "cd-kralovehradecky": {
+      "valid": [
+        "Velký Osek: rail",
+        "Choceň: rail",
+        "Lichkov: rail",
+        "Solnice: rail",
+        "Rokytnice v Orlických horách: rail",
+        "Broumov: rail",
+        "Svoboda nad Úpou: rail",
+        "Horní Branná: rail",
+        "Semínova Lhota: rail",
+        "Dolní Bousov: rail",
+        "Křinec: rail",
+        "Pardubice hlavní nádraží: rail",
+        "Městec Králové: rail"
+      ],
+      "invalid": [
+        "Dvůr Králové nad Labem: rail",
+        "Královec: rail",
+        "Turnov: rail",
+        "Dětenice: rail",
+        "Kolín: rail",
+        "Ústí nad Orlicí: rail"
+      ]
+    },
+    "cd-olomoucky": {
+      "valid": [
+        "Hoštejn: rail",
+        "Polom: rail",
+        "Hustopeče nad Bečvou: rail",
+        "Nezamyslice: rail",
+        "Říkovice: rail",
+        "Zlaté Hory: rail",
+        "Javorník ve Slezsku: rail",
+        "Moravský Beroun: rail",
+        "Dzbel: rail",
+        "Sobotín: rail",
+        "Kouty nad Desnou: rail"
+      ],
+      "invalid": [
+        "Tovačov: rail",
+        "Hulín: rail",
+        "Suchdol nad Odrou: rail",
+        "Dolní Lipka: rail",
+        "Česká Třebová: rail",
+        "Valašské Meziříčí: rail"
+      ]
+    },
+    "cd-karlovarsky": {
+      "valid": [
+        "Cheb: rail",
+        "Boč: rail",
+        "Potůčky: rail",
+        "Hranice v Čechách: rail",
+        "Luby u Chebu: rail",
+        "Mariánské Lázně: rail",
+        "Chyše: rail",
+        "Bochov: rail",
+        "Horní Slavkov-Kounice: rail",
+        "Merklín: rail",
+        "Loket: rail"
+      ],
+      "invalid": [
+        "Kraslice: rail",
+        "Teplá: rail",
+        "Klášterec nad Ohří: rail",
+        "Planá u Mariánských Lázní: rail",
+        "Krásný Jez zastávka: rail"
+      ]
+    },
+    "cd-vysocina": {
+      "valid": [
+        "Kutná Hora hlavní nádraží: rail",
+        "Vlkov-Osová: rail",
+        "Obrataň: rail",
+        "Počátky-Žirovnice: rail",
+        "Slaviboř: rail",
+        "Rapotice: rail",
+        "Vesce: rail",
+        "Věžná: rail",
+        "Hlinsko v Čechách: rail",
+        "Humpolec: rail",
+        "Zruč nad Sázavou: rail"
+      ],
+      "invalid": [
+        "Jemnice: rail",
+        "Kolín: rail",
+        "Tábor: rail",
+        "Tišnov: rail",
+        "Skuteč: rail",
+        "Jindřichův Hradec: rail",
+        "Slavonice: rail"
+      ]
+    },
+    "cd-zlinsky": {
+      "valid": [
+        "Lhotka nad Bečvou: rail",
+        "Rožnov pod Radhoštěm: rail",
+        "Kojetín: rail",
+        "Zborovice: rail",
+        "Moravský Písek: rail",
+        "Břest: rail",
+        "Vizovice: rail",
+        "Veselí nad Moravou: rail",
+        "Luhačovice: rail",
+        "Horní Lideč: rail"
+      ],
+      "invalid": [
+        "Velké Karlovice: rail",
+        "Valašské Klobouky: rail",
+        "Přerov: rail",
+        "Hodonín: rail",
+        "Bylnice: rail",
+        "Hustopeče nad Bečvou: rail"
+      ]
+    },
+    "pid": {
+      "valid": [
+        "Praha hlavní nádraží: rail",
+        "Anděl: metro",
+        "Malostranská: metro",
+        "Albertov: tram"
+      ],
+      "invalid": ["Plzeň hlavní nádraží: rail"]
+    },
+    "pid-praha": {
+      "valid": ["Praha-Smíchov: rail", "Anděl: metro", "Albertov: tram"],
+      "invalid": ["Benešov u Prahy: rail", "Kladno: rail"]
+    },
+    "pid-praha-xxl": {
+      "valid": ["Praha-Smíchov: rail", "Anděl: metro"],
+      "invalid": ["Příbram: rail"]
+    },
+    "pid-krajska": {
+      "valid": ["Benešov u Prahy: rail", "Příbram: rail"],
+      "invalid": ["Praha-Smíchov: rail", "Anděl: metro", "Albertov: tram"]
+    },
+    "odis": {
+      "valid": ["Opava východ: rail", "Bruntál: rail", "Ostrava-Svinov: rail"],
+      "invalid": ["Olomouc hlavní nádraží: rail"]
+    },
+    "ids-jmk": {
+      "valid": ["Brno-Černovice: rail", "Znojmo nemocnice: rail"],
+      "invalid": ["Jihlava: rail"]
+    },
+    "ids-jmk-brno": {
+      "valid": ["Brno-Černovice: rail"],
+      "invalid": ["Znojmo nemocnice: rail", "Tišnov: rail"]
+    },
+    "idsok": {
+      "valid": ["Olomouc hlavní nádraží: rail", "Jeseník: rail", "Přerov: rail"],
+      "invalid": ["Ostrava-Svinov: rail", "Zlín střed: rail"]
+    },
+    "idpk": {
+      "valid": ["Plzeň hlavní nádraží: rail", "Klatovy: rail", "Domažlice: rail"],
+      "invalid": ["Cheb: rail", "Karlovy Vary: rail"]
+    },
+    "iredo": {
+      "valid": [
+        "Kolín: rail",
+        "Letovice: rail",
+        "Zábřeh na Moravě: rail",
+        "Turnov: rail",
+        "Třemošnice: rail",
+        "Broumov: rail",
+        "Nymburk hlavní nádraží: rail"
+      ],
+      "invalid": [
+        "Olomouc hlavní nádraží: rail",
+        "Blansko: rail",
+        "Liberec: rail",
+        "Praha hlavní nádraží: rail"
+      ]
+    },
+    "idol": {
+      "valid": [
+        "Liberec: rail",
+        "Harrachov: rail",
+        "Mladá Boleslav hlavní nádraží: rail",
+        "Děčín hlavní nádraží: rail",
+        "Zittau: rail",
+        "Jičín: rail",
+        "Vrchlabí: rail",
+        "Liberec, Fügnerova: tram"
+      ],
+      "invalid": [
+        "Praha hlavní nádraží: rail",
+        "Ústí nad Labem hlavní nádraží: rail",
+        "Trutnov hlavní nádraží: rail"
+      ]
+    },
+    "duk": {
+      "valid": [
+        "Děčín hlavní nádraží: rail",
+        "Mělník: rail",
+        "Kralupy nad Vltavou: rail",
+        "Rakovník: rail",
+        "Česká Lípa hlavní nádraží: rail",
+        "Vejprty: rail",
+        "Jesenice: rail",
+        "Litoměřice město: rail"
+      ],
+      "invalid": [
+        "Praha hlavní nádraží: rail",
+        "Karlovy Vary: rail",
+        "Liberec: rail",
+        "Bad Schandau: rail"
+      ]
+    },
+    "vdv-vysocina": {
+      "valid": [
+        "Jihlava město: rail",
+        "Třebíč: rail",
+        "Havlíčkův Brod: rail",
+        "Humpolec: rail",
+        "Rapotice: rail",
+        "Obrataň: rail"
+      ],
+      "invalid": ["Brno hlavní nádraží: rail", "Jindřichův Hradec: rail", "Kolín: rail"]
+    },
+    "jihoceska": {
+      "valid": [
+        "České Budějovice: rail",
+        "Český Krumlov: rail",
+        "Tábor: rail",
+        "Strakonice: rail",
+        "Jindřichův Hradec: rail",
+        "Mezno: rail",
+        "Horažďovice předměstí: rail"
+      ],
+      "invalid": [
+        "Praha hlavní nádraží: rail",
+        "Plzeň hlavní nádraží: rail",
+        "Jihlava: rail",
+        "Bad Leonfelden, Stadtplatz: bus",
+        "Praha, Roztyly: bus",
+        "Philippsreut, Ortsmitte: bus"
+      ]
+    },
+    "maxi-klasik": {
+      "valid": [
+        "Bratislava hlavná stanica: rail",
+        "Košice: rail",
+        "Štrbské Pleso: rail",
+        "Humenné: rail",
+        "Čadca: rail",
+        "Komárno: rail"
+      ],
+      "invalid": ["Praha hl.n.: rail", "Wien Hbf: rail", "Zebrzydowice: rail"]
+    },
+    "ids-bk": {
+      "valid": [
+        "Bratislava hlavná stanica: rail",
+        "Trnava: rail",
+        "Malacky: rail",
+        "Galanta: rail",
+        "Senec: rail",
+        "Kúty: rail"
+      ],
+      "invalid": ["Nitra: rail", "Piešťany: rail", "Nové Zámky: rail"]
+    },
+    "ids-bk-bratislava": {
+      "valid": ["Bratislava hlavná stanica: rail", "Bratislava-Rača: rail", "Rusovce: rail"],
+      "invalid": ["Svätý Jur: rail", "Trnava: rail", "Senec: rail"]
+    },
+    "ids-vychod": {
+      "valid": [
+        "Košice: rail",
+        "Prešov: rail",
+        "Važec: rail",
+        "Tornaľa: rail",
+        "Plaveč: rail",
+        "Medzilaborce mesto: rail",
+        "Stakčín: rail",
+        "Čierna nad Tisou: rail",
+        "Štrbské Pleso: rail",
+        "Bardejov: rail",
+        "Dobšinská Ľadová Jaskyňa: rail"
+      ],
+      "invalid": [
+        "Východná: rail",
+        "Červená Skala: rail",
+        "Rimavská Sobota: rail",
+        "Lenartovce: rail",
+        "Liptovský Mikuláš: rail"
+      ]
+    },
+    "ids-plus": {
+      "valid": [
+        "Žilina: rail",
+        "Važec: rail",
+        "Považská Bystrica: rail",
+        "Trstená: rail",
+        "Kremnica: rail",
+        "Rajec: rail",
+        "Makov: rail",
+        "Skalité: rail",
+        "Sklené pri Handlovej: rail",
+        "Skalité-Serafínov: rail"
+      ],
+      "invalid": [
+        "Púchov: rail",
+        "Štrba: rail",
+        "Prievidza: rail",
+        "Banská Bystrica: rail",
+        "Zvolen osobná stanica: rail",
+        "Handlová: rail"
+      ]
+    },
+    "tez": {
+      "valid": [
+        "Poprad-Tatry: rail",
+        "Štrbské Pleso: rail",
+        "Starý Smokovec: rail",
+        "Tatranská Lomnica: rail",
+        "Štrba: rail",
+        "Studený Potok: rail"
+      ],
+      "invalid": ["Kežmarok: rail", "Spišská Nová Ves: rail", "Liptovský Mikuláš: rail"]
+    },
+    "bilet-turystyczny": {
+      "valid": [
+        "Szczecin Główny: rail",
+        "Rzeszów Główny: rail",
+        "Toruń Główny: rail",
+        "Hel: rail",
+        "Poznań Główny: rail",
+        "Zakopane: rail",
+        "Łódź Kaliska: rail",
+        "Katowice: rail"
+      ],
+      "invalid": [
+        "Warszawa Centralna: rail",
+        "Kraków Lotnisko: rail",
+        "Jelenia Góra: rail",
+        "Warszawa Śródmieście: rail",
+        "Görlitz: rail",
+        "Frankfurt (Oder): rail"
+      ]
+    },
+    "regiokarnet": {
+      "valid": [
+        "Szczecin Główny: rail",
+        "Rzeszów Główny: rail",
+        "Toruń Główny: rail",
+        "Hel: rail",
+        "Poznań Główny: rail",
+        "Zakopane: rail",
+        "Łódź Kaliska: rail",
+        "Katowice: rail"
+      ],
+      "invalid": [
+        "Warszawa Centralna: rail",
+        "Kraków Lotnisko: rail",
+        "Jelenia Góra: rail",
+        "Warszawa Śródmieście: rail",
+        "Görlitz: rail",
+        "Frankfurt (Oder): rail"
+      ]
+    },
+    "koleje-mazowieckie": {
+      "valid": [
+        "Skierniewice: rail",
+        "Kutno: rail",
+        "Sierpc: rail",
+        "Działdowo: rail",
+        "Szczytno: rail",
+        "Czyżew: rail",
+        "Czeremcha: rail",
+        "Łuków: rail",
+        "Dęblin: rail",
+        "Skarżysko-Kamienna: rail",
+        "Drzewica: rail",
+        "Warszawa Centralna: rail"
+      ],
+      "invalid": [
+        "Olsztyn Główny: rail",
+        "Lublin Główny: rail",
+        "Kielce Główne: rail",
+        "Zakopane: rail",
+        "Białystok: rail",
+        "Podkowa Leśna Główna: rail"
+      ]
+    },
+    "mazobilet": {
+      "valid": [
+        "Skierniewice: rail",
+        "Działdowo: rail",
+        "Grodzisk Mazowiecki Radońska: rail",
+        "Warszawa Centralna: rail",
+        "Politechnika: metro"
+      ],
+      "invalid": ["Olsztyn Główny: rail", "Zakopane: rail"]
+    },
+    "warszawa": {
+      "valid": ["Otwock: rail", "Pruszków: rail"],
+      "invalid": ["Skierniewice: rail", "Grodzisk Mazowiecki: rail"]
+    },
+    "warszawa-1": {
+      "valid": ["Warszawa Zachodnia: rail"],
+      "invalid": ["Otwock: rail", "Legionowo: rail"]
+    },
+    "silesia-24": {
+      "valid": [
+        "Katowice: rail",
+        "Częstochowa: rail",
+        "Zwardoń: rail",
+        "Wisła Głębce: rail",
+        "Racibórz: rail",
+        "Chałupki: rail",
+        "Lubliniec: rail",
+        "Trzebinia: rail",
+        "Oświęcim: rail",
+        "Cieszyn: rail"
+      ],
+      "invalid": [
+        "Krzeszowice: rail",
+        "Kraków Główny: rail",
+        "Zakopane: rail",
+        "Bohumín: rail",
+        "Opole Główne: rail",
+        "Sucha Beskidzka: rail"
+      ]
+    },
+    "metrobilet-24h": {
+      "valid": [
+        "Siewierz: rail",
+        "Knurów: rail",
+        "Kobiór: rail",
+        "Nowy Bieruń: rail",
+        "Sławków: rail",
+        "Rudziniec Gliwicki: rail",
+        "Pyskowice: rail",
+        "Tychy Lodowisko: rail",
+        "Dąbrowa Górnicza Sikorka: rail"
+      ],
+      "invalid": [
+        "Zawiercie: rail",
+        "Łazy: rail",
+        "Pszczyna: rail",
+        "Jaworzno Szczakowa: rail",
+        "Miasteczko Śląskie: rail",
+        "Toszek: rail",
+        "Orzesze: rail",
+        "Oświęcim: rail",
+        "Poręba: rail"
+      ]
+    },
+    "dolnoslaski-bilet-weekendowy": {
+      "valid": [
+        "Wrocław Główny: rail",
+        "Zasieki: rail",
+        "Zielona Góra Główna: rail",
+        "Leszno: rail",
+        "Krotoszyn: rail",
+        "Namysłów: rail",
+        "Brzeg: rail",
+        "Międzybórz: rail",
+        "Kudowa-Zdrój: rail",
+        "Międzylesie: rail",
+        "Zgorzelec: rail",
+        "Polana Jakuszycka: rail",
+        "Wschowa: rail"
+      ],
+      "invalid": [
+        "Lewin Brzeski: rail",
+        "Opole Główne: rail",
+        "Paczków: rail",
+        "Zielona Góra Przylep: rail",
+        "Lipno Nowe: rail",
+        "Lubsko: rail",
+        "Görlitz: rail",
+        "Ostrów Wielkopolski: rail"
+      ]
+    },
+    "malopolski-bilet-zintegrowany": {
+      "valid": [
+        "Kraków Główny: rail",
+        "Kraków Lotnisko: rail",
+        "Jasło: rail",
+        "Krynica-Zdrój: rail",
+        "Zakopane: rail",
+        "Sędziszów: rail",
+        "Brzeszcze Jawiszowice: rail",
+        "Wola Rzędzińska: rail",
+        "Jaworzno Szczakowa: rail",
+        "Oświęcim: rail"
+      ],
+      "invalid": [
+        "Katowice: rail",
+        "Rzeszów Główny: rail",
+        "Kielce Główne: rail",
+        "Plaveč: rail",
+        "Żywiec: rail"
+      ]
+    },
+    "bilet-metropolitalny-krakow": {
+      "valid": [
+        "Kraków Główny: rail",
+        "Słomniki: rail",
+        "Krzeszowice: rail",
+        "Wieliczka Park: rail",
+        "Brzeźnica: rail"
+      ],
+      "invalid": ["Trzebinia: rail", "Bochnia: rail", "Miechów: rail", "Tarnów: rail"]
+    },
+    "mzkzg": {
+      "valid": [
+        "Luzino: rail",
+        "Cieplewo: rail",
+        "Reda Rekowo: rail",
+        "Gdańsk Główny: rail",
+        "Gdynia Główna: rail",
+        "Sopot: rail",
+        "Gdańsk Port Lotniczy: rail"
+      ],
+      "invalid": [
+        "Strzebielino Morskie: rail",
+        "Różyny: rail",
+        "Tczew: rail",
+        "Puck: rail",
+        "Hel: rail",
+        "Kartuzy: rail"
+      ]
+    },
+    "poznan": {
+      "valid": [],
+      "invalid": ["Poznań Główny: rail", "Swarzędz: rail"]
+    },
+    "szczecin": {
+      "valid": [],
+      "invalid": ["Szczecin Główny: rail", "Police: rail"]
+    },
+    "bydgoszcz": {
+      "valid": [],
+      "invalid": ["Bydgoszcz Główna: rail", "Toruń Główny: rail"]
+    },
+    "torun": {
+      "valid": [],
+      "invalid": ["Toruń Główny: rail"]
+    },
+    "labe-elbe": {
+      "valid": [
+        "Děčín hlavní nádraží: rail",
+        "Ústí nad Labem hlavní nádraží: rail",
+        "Mělník: rail",
+        "Rakovník: rail",
+        "Dresden Hauptbahnhof: rail",
+        "Schöna: rail",
+        "Riesa Busbahnhof / Bahnhof: rail"
+      ],
+      "invalid": [
+        "Liberec: rail",
+        "Praha hlavní nádraží: rail",
+        "Karlovy Vary: rail",
+        "Freiberg Bahnhof: rail"
+      ]
+    }
+  },
+  "networks": {
+    "iredo": {
+      "Adršpach: rail": ["368"],
+      "Anenská Studánka: rail": ["937"],
+      "Hradec Králové hlavní nádraží: rail": ["100"],
+      "Pardubice hlavní nádraží: rail": ["600"],
+      "Trutnov hlavní nádraží: rail": ["400"],
+      "Jaroměř: rail": ["310"],
+      "Chvaletice: rail": ["630"],
+      "Hlinsko v Čechách: rail": ["750"],
+      "Kolín: rail": ["749"],
+      "Turnov: rail": ["395"],
+      "Lichkov: rail": ["957"],
+      "Letovice: rail": ["899"]
+    },
+    "vdv-vysocina": {
+      "Batelov: rail": ["60"],
+      "Jihlava město: rail": ["1"],
+      "Třebíč: rail": ["200"],
+      "Telč: rail": ["100"],
+      "Humpolec: rail": ["650"],
+      "Rapotice: rail": ["305"],
+      "Náměšť nad Oslavou: rail": ["300"],
+      "Bystřice nad Pernštejnem: rail": ["420"],
+      "Studenec: rail": ["293"],
+      "Budišov u Třebíče: rail": ["240"]
+    },
+    "idol": {
+      "Liberec: rail": ["0001"],
+      "Krásná Studánka: rail": ["0001"],
+      "Proseč nad Nisou: rail": ["0001", "1001"],
+      "Jablonec nad Nisou: rail": ["1001"],
+      "Hodkovice nad Mohelkou: rail": ["1020"],
+      "Česká Lípa hlavní nádraží: rail": ["2001"],
+      "Turnov: rail": ["3001"],
+      "Mladá Boleslav hlavní nádraží: rail": ["3101"],
+      "Harrachov: rail": ["7014"],
+      "Novina: rail": ["0001"],
+      "Brniště: rail": ["2110"],
+      "Bílý Kostel nad Nisou: rail": ["0202"],
+      "Blíževedly: rail": ["2034"],
+      "Liberec, Fügnerova: tram": ["0001"]
+    },
+    "duk": {
+      "Mělník: rail": ["990"],
+      "Dolní Beřkovice: rail": ["991"],
+      "Cítov: rail": ["992"],
+      "Vraňany: rail": ["996"],
+      "Petrohrad: rail": ["945"],
+      "Jesenice: rail": ["954"],
+      "Kryry: rail": ["944"],
+      "Deštnice: rail": ["923"],
+      "Rakovník: rail": ["891"],
+      "Ústí nad Labem hlavní nádraží: rail": ["101"],
+      "Most: rail": ["201"],
+      "Děčín hlavní nádraží: rail": ["301"],
+      "Teplice v Čechách: rail": ["401"],
+      "Chomutov: rail": ["501"]
+    },
+    "idok": {
+      "Oloví: rail": ["6", "7"],
+      "Nejdek-Tisová: rail": ["7", "23"],
+      "Pernink: rail": ["7"],
+      "Potůčky: rail": ["7"],
+      "Nejdek: rail": ["23"],
+      "Stará Role: rail": ["21", "23"],
+      "Chodov: rail": ["3", "5"],
+      "Ovesné Kladruby: rail": ["16", "28"],
+      "Teplá: rail": ["28"],
+      "Hazlov: rail": ["12", "13"],
+      "Svatava zastávka: rail": ["1", "6"],
+      "Kraslice: rail": ["7"],
+      "Štědrá: rail": ["27", "29"],
+      "Vojkovice nad Ohří: rail": ["22", "25"],
+      "Cheb: rail": ["11"],
+      "Sokolov: rail": ["1"],
+      "Mariánské Lázně: rail": ["16"],
+      "Šindelová: bus": ["7", "23"],
+      "Jindřichovice: bus": ["6", "7"],
+      "Dolní Nivy: bus": ["5", "6"],
+      "Kaceřov: bus": ["2", "6"]
+    },
+    "ideska": {
+      "České Budějovice: rail": ["100"],
+      "Tábor: rail": ["200"],
+      "Jindřichův Hradec: rail": ["300"],
+      "Kaplice: rail": ["513"],
+      "Český Krumlov: rail": ["500"],
+      "Prachatice: rail": ["600"],
+      "Vimperk: rail": ["617"],
+      "Strakonice: rail": ["700"],
+      "Písek: rail": ["800"],
+      "Milevsko: rail": ["820"],
+      "Mezno: rail": ["421"],
+      "Horažďovice předměstí: rail": ["973"]
+    }
+  }
+}

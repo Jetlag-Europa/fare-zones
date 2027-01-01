@@ -1,0 +1,348 @@
+{
+  "tickets": {
+    "all-line-rover": {
+      "valid": [
+        "Penzance: rail",
+        "Thurso: rail",
+        "Holyhead: rail",
+        "Heathrow Terminal 5: rail",
+        "Shanklin: rail",
+        "Bristol Brabazon: rail",
+        "Cambridge South: rail"
+      ],
+      "invalid": [
+        "Baker Street: metro",
+        "Baker Street: rail",
+        "Buchanan Street: metro",
+        "Corfe Castle: rail",
+        "Stanlow and Thornton: rail"
+      ]
+    },
+    "britrail-pass": {
+      "valid": ["Penzance: rail", "Thurso: rail", "Holyhead: rail", "Heathrow Terminal 5: rail"],
+      "invalid": ["Baker Street: metro", "Haymarket: tram"]
+    },
+    "interrail-great-britain": {
+      "valid": [
+        "Penzance: rail",
+        "Thurso: rail",
+        "Holyhead: rail",
+        "Birkenhead Hamilton Square: rail"
+      ],
+      "invalid": ["Baker Street: metro", "Haymarket: tram"]
+    },
+    "britrail-england": {
+      "valid": [
+        "Carlisle: rail",
+        "Berwick-upon-Tweed: rail",
+        "Lydney: rail",
+        "Gloucester: rail",
+        "Hereford: rail",
+        "Bucknell: rail",
+        "Shrewsbury: rail",
+        "Chirk: rail",
+        "Chester: rail",
+        "West Kirby: rail",
+        "Severn Beach: rail"
+      ],
+      "invalid": [
+        "Knighton: rail",
+        "Chepstow: rail",
+        "Ruabon: rail",
+        "Abergavenny: rail",
+        "Shotton: rail",
+        "Gretna Green: rail",
+        "Lockerbie: rail",
+        "Severn Tunnel Junction: rail"
+      ]
+    },
+    "britrail-london-plus": {
+      "valid": [
+        "Harwich Town: rail",
+        "Kings Lynn: rail",
+        "Huntingdon: rail",
+        "Bedford: rail",
+        "Long Buckby: rail",
+        "Stratford-upon-Avon: rail",
+        "Worcester Foregate Street: rail",
+        "Bedwyn: rail",
+        "Salisbury: rail",
+        "Bristol Temple Meads: rail",
+        "Weymouth: rail",
+        "Sudbury: rail",
+        "Shanklin: rail"
+      ],
+      "invalid": [
+        "Ipswich: rail",
+        "Peterborough: rail",
+        "Wellingborough: rail",
+        "Rugby: rail",
+        "Solihull: rail",
+        "Malvern Link: rail",
+        "Pewsey: rail",
+        "Tisbury: rail",
+        "Nailsea and Backwell: rail",
+        "Maiden Newton: rail",
+        "Kemble: rail",
+        "Newmarket: rail",
+        "Baker Street: metro"
+      ]
+    },
+    "britrail-spirit-of-scotland": {
+      "valid": [
+        "Carlisle: rail",
+        "Berwick-upon-Tweed: rail",
+        "Thurso: rail",
+        "Stranraer: rail",
+        "Balgray: rail"
+      ],
+      "invalid": ["Penrith: rail", "Chathill: rail", "Buchanan Street: metro", "Newhaven: tram"]
+    },
+    "spirit-of-scotland": {
+      "valid": [
+        "Carlisle: rail",
+        "Berwick-upon-Tweed: rail",
+        "Thurso: rail",
+        "Buchanan Street: metro",
+        "Newhaven: tram",
+        "Edinburgh Airport: tram"
+      ],
+      "invalid": ["Penrith: rail", "Chathill: rail", "Haltwhistle: rail"]
+    },
+    "northern-explorer": {
+      "valid": [
+        "Carlisle: rail",
+        "Chathill: rail",
+        "Ashington: rail",
+        "Whitby: rail",
+        "Nottingham: rail",
+        "Lincoln: rail",
+        "Stoke-on-Trent: rail",
+        "Chester: rail",
+        "Southport: rail",
+        "Windermere: rail",
+        "Headbolt Lane: rail",
+        "Ilkeston: rail",
+        "Ellesmere Port: rail"
+      ],
+      "invalid": [
+        "Berwick-upon-Tweed: rail",
+        "Penrith: rail",
+        "Derby: rail",
+        "Slaithwaite: rail",
+        "Greenfield: rail",
+        "Northallerton: rail",
+        "Liverpool Central: rail",
+        "Barton-on-Humber: rail",
+        "Llandudno: rail",
+        "Stanlow and Thornton: rail",
+        "Kirkby: rail"
+      ]
+    },
+    "southern-daysave": {
+      "valid": [
+        "Watford Junction: rail",
+        "London Victoria: rail",
+        "Brighton: rail",
+        "Southampton Central: rail",
+        "Portsmouth Harbour: rail",
+        "Ashford International: rail",
+        "Tonbridge: rail",
+        "Uckfield: rail",
+        "Ockley: rail"
+      ],
+      "invalid": [
+        "St Denys: rail",
+        "Bournemouth: rail",
+        "Tunbridge Wells: rail",
+        "Dorking (Deepdene): rail",
+        "Guildford: rail",
+        "Bedford: rail",
+        "London Blackfriars: rail",
+        "Hedge End: rail"
+      ]
+    },
+    "london-contactless": {
+      "valid": [
+        "Reading: rail",
+        "Bletchley: rail",
+        "Harlington: rail",
+        "Baldock: rail",
+        "Stansted Airport: rail",
+        "Witham: rail",
+        "Southend Victoria: rail",
+        "Shoeburyness: rail",
+        "Sevenoaks: rail",
+        "East Grinstead: rail",
+        "Reigate: rail",
+        "Dorking: rail",
+        "Gatwick Airport: rail",
+        "Baker Street: metro"
+      ],
+      "invalid": [
+        "Milton Keynes Central: rail",
+        "Flitwick: rail",
+        "Ashwell & Morden: rail",
+        "Colchester: rail",
+        "Tonbridge: rail",
+        "Gravesend: rail",
+        "Holmwood: rail",
+        "Three Bridges: rail",
+        "Woking: rail",
+        "Didcot Parkway: rail",
+        "Ascot: rail",
+        "Longcross: rail"
+      ]
+    },
+    "ride-cornwall": {
+      "valid": [
+        "Penzance: rail",
+        "Gunnislake: rail",
+        "Plymouth: rail",
+        "Newquay: rail",
+        "Looe: rail"
+      ],
+      "invalid": ["Ivybridge: rail", "Totnes: rail", "Exeter St Davids: rail"]
+    },
+    "freedom-travelpass": {
+      "valid": [
+        "Severn Beach: rail",
+        "Yate: rail",
+        "Freshford: rail",
+        "Weston-super-Mare: rail",
+        "Pilning: rail",
+        "Bristol Brabazon: rail"
+      ],
+      "invalid": [
+        "Avoncliff: rail",
+        "Highbridge & Burnham-on-Sea: rail",
+        "Cam & Dursley: rail",
+        "Chippenham: rail",
+        "Severn Tunnel Junction: rail"
+      ]
+    },
+    "great-west-way-discoverer-west": {
+      "valid": [
+        "Bristol Temple Meads: rail",
+        "Swindon: rail",
+        "Salisbury: rail",
+        "Pewsey: rail",
+        "Frome: rail",
+        "Melksham: rail"
+      ],
+      "invalid": [
+        "Bedwyn: rail",
+        "Bristol Parkway: rail",
+        "Castle Cary: rail",
+        "Tisbury: rail",
+        "Didcot Parkway: rail",
+        "Kemble: rail"
+      ]
+    },
+    "east-suffolk-day-ranger": {
+      "valid": ["Ipswich: rail", "Felixstowe: rail", "Derby Road: rail", "Lowestoft: rail"],
+      "invalid": [
+        "Oulton Broad North: rail",
+        "Needham Market: rail",
+        "Manningtree: rail",
+        "Norwich: rail"
+      ]
+    },
+    "cumbria-travel-pass": {
+      "valid": [
+        "Carlisle: rail",
+        "Lancaster: rail",
+        "Windermere: rail",
+        "Barrow-in-Furness: rail",
+        "Penrith North Lakes: rail",
+        "Ambleside Pier: ferry",
+        "Lakeside Pier: ferry"
+      ],
+      "invalid": [
+        "Wetheral: rail",
+        "Appleby: rail",
+        "Bare Lane: rail",
+        "Preston: rail",
+        "Bentham: rail",
+        "Lockerbie: rail"
+      ]
+    },
+    "kennet-day-ranger": {
+      "valid": ["Reading: rail", "Bedwyn: rail", "Basingstoke: rail", "Reading Green Park: rail"],
+      "invalid": ["Pewsey: rail", "Tilehurst: rail", "Hook: rail", "Earley: rail", "Overton: rail"]
+    },
+    "north-wales-rover": {
+      "valid": [
+        "Holyhead: rail",
+        "Bidston: rail",
+        "Chester: rail",
+        "Shrewsbury: rail",
+        "Aberystwyth: rail",
+        "Pwllheli: rail",
+        "Blaenau Ffestiniog: rail"
+      ],
+      "invalid": [
+        "Crewe: rail",
+        "Nantwich: rail",
+        "Birkenhead North: rail",
+        "Church Stretton: rail",
+        "Wellington: rail",
+        "Helsby: rail"
+      ]
+    },
+    "wherry-line-ranger": {
+      "valid": ["Norwich: rail", "Great Yarmouth: rail", "Lowestoft: rail", "Berney Arms: rail"],
+      "invalid": ["Salhouse: rail", "Oulton Broad South: rail", "Wymondham: rail", "Diss: rail"]
+    },
+    "central-scotland-rover": {
+      "valid": [
+        "Dunblane: rail",
+        "Alloa: rail",
+        "Stirling: rail",
+        "Partick: rail",
+        "Airdrie: rail",
+        "Bathgate: rail",
+        "Larkhall: rail",
+        "Lanark: rail",
+        "Carstairs: rail",
+        "Markinch: rail",
+        "Leven: rail",
+        "North Berwick: rail",
+        "Newcraighall: rail",
+        "Tweedbank: rail",
+        "Buchanan Street: metro"
+      ],
+      "invalid": [
+        "Gleneagles: rail",
+        "Ladybank: rail",
+        "Dunbar: rail",
+        "East Linton: rail",
+        "Hyndland: rail",
+        "Maryhill: rail",
+        "Milngavie: rail",
+        "Paisley Gilmour Street: rail",
+        "East Kilbride: rail",
+        "Kirkhill: rail",
+        "Lockerbie: rail",
+        "Haymarket: tram"
+      ]
+    }
+  },
+  "networks": {
+    "freedom-travelpass": {
+      "Bristol Temple Meads: rail": ["A"],
+      "Keynsham: rail": ["A"],
+      "Patchway: rail": ["A"],
+      "Bristol Parkway: rail": ["A"],
+      "St Andrews Road: rail": ["A"],
+      "Nailsea & Backwell: rail": ["B"],
+      "Yatton: rail": ["B"],
+      "Severn Beach: rail": ["C"],
+      "Pilning: rail": ["C"],
+      "Yate: rail": ["C"],
+      "Oldfield Park: rail": ["C"],
+      "Worle: rail": ["D"],
+      "Weston Milton: rail": ["D"]
+    }
+  }
+}

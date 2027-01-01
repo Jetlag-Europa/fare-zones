@@ -1,3 +1,4 @@
+import { fetchText } from "../../fetch.ts";
 import { readGtfs } from "../../read/gtfs.ts";
 import type { Source, Zone } from "../../types.ts";
 import { feedSource } from "../feeds.ts";
@@ -35,15 +36,20 @@ const riga: Source = {
   },
 };
 
-/** From the map on Elron's price list of January 2026. The feed has the zones of the buses there. */
+/**
+ * From Elron's map: https://cdn.ridango.com/64/web/files/elron_zone_map.pdf. Where a color ends at a
+ * station, that is in both zones. The feed has the zones of the buses there.
+ */
 const TALLINN: Table = {
   I: `Tallinn, Kitseküla, Ülemiste, Vesse, Tallinn-Väike, Liiva, Valdeku, Lilleküla, Tondi, Järve,
     Rahumäe, Nõmme, Hiiu, Kivimäe, Pääsküla, Laagri`,
-  II: "Lagedi, Kulli, Männiku, Saku, Kasemetsa, Urda, Padula, Saue, Valingu",
-  III: `Aruküla, Raasiku, Parila, Kiisa, Roobuka, Vilivere, Kohila, Lohu, Keila, Kulna, Niitvälja`,
-  IV: `Kehra, Lahinguvälja, Mustjõe, Aegviidu, Hagudi, Rapla, Vasalemma, Kibuna, Laitse, Jaanika,
-    Riisipere, Klooga, Klooga aedlinn, Põllküla, Laoküla, Paldiski, Kloogaranna`,
-  V: "Aegviidu, Nelijärve, Jäneda, Lehtse, Tapa, Turba",
+  II: `Vesse, Lagedi, Kulli, Valdeku, Männiku, Saku, Kasemetsa, Laagri, Urda, Padula, Saue, Valingu`,
+  III: `Kulli, Aruküla, Raasiku, Parila, Kasemetsa, Kiisa, Roobuka, Vilivere, Kohila, Lohu, Valingu,
+    Keila, Kulna, Niitvälja`,
+  IV: `Parila, Kehra, Lahinguvälja, Mustjõe, Aegviidu, Lohu, Hagudi, Rapla, Kulna, Vasalemma, Kibuna,
+    Laitse, Jaanika, Riisipere, Niitvälja, Klooga, Klooga aedlinn, Põllküla, Laoküla, Paldiski,
+    Kloogaranna`,
+  V: "Aegviidu, Nelijärve, Jäneda, Lehtse, Tapa, Riisipere, Turba",
   Tartu: "Tartu, Kirsi, Ülenurme, Uhti, Aardla, Ropka",
 };
 
@@ -77,4 +83,68 @@ const northEstonia = feedSource({
   zonesOf: ({ zone }) => (COUNTY_BUSES.some(({ id }) => id === zone) ? [zone] : []),
 });
 
-export const baltics: readonly Source[] = [riga, tallinn, northEstonia];
+/** Lines of a city with one price for all of them. */
+const city = (
+  feed: Omit<Parameters<typeof feedSource>[0], "zones" | "zonesOf">,
+  zone: Required<Omit<Zone, "code">>,
+) => feedSource({ ...feed, zones: [zone], zonesOf: () => [zone.id] });
+
+const tallinnCity = city(
+  {
+    ...{ id: "tallinn", name: "Tallinn", modes: ["tram", "bus"], by: "Tallinna Linnatransport" },
+    site: "https://www.tallinn.ee/en/transport",
+    url: "https://eu-gtfs.remix.com/tallinn.zip",
+  },
+  { id: "tallinn", name: "Tallinn" },
+);
+const tartuCity = city(
+  {
+    ...{ id: "tartu", name: "Tartu", modes: ["bus"], by: "Tartu linn" },
+    site: "https://tartu.ee/hinnad-ja-soodustused",
+    url: "https://eu-gtfs.remix.com/tartu.zip",
+  },
+  { id: "tartu", name: "Tartu" },
+);
+
+const TIMETABLES =
+  "https://data.gov.lv/dati/api/3/action/package_show?id=6d78358a-0095-4ce3-b119-6cde5d0ac54f";
+/**
+ * The last of the files there are for each month: "marsrutusaraksti11_2026.zip". When they were added
+ * doesn't tell, as older ones come again.
+ */
+export function lastMonth(urls: readonly string[]): string {
+  const files = urls.map((url) => {
+    const [, month, year] = /(\d\d)_(\d{4})(?:\.zip)+$/.exec(url) ?? [];
+    if (!month || !year) throw new Error(`No month in ${url}`);
+    return { url, when: `${year}-${month}` };
+  });
+  const last = files.sort((a, b) => a.when.localeCompare(b.when)).at(-1);
+  if (!last) throw new Error("No timetables of Riga");
+  return last.url;
+}
+async function latestOfRiga(): Promise<string> {
+  const { result } = JSON.parse(await fetchText(TIMETABLES)) as {
+    result: { resources: { url: string }[] };
+  };
+  return lastMonth(result.resources.map(({ url }) => url).filter((url) => url.endsWith(".zip")));
+}
+const rigaCity = city(
+  {
+    ...{ id: "rigas-satiksme", name: "Rīgas satiksme", modes: ["tram", "bus"] },
+    ...{ site: "https://www.rigassatiksme.lv/en/", url: latestOfRiga },
+  },
+  { id: "riga", name: "Rīga" },
+);
+
+const vilnius = city(
+  {
+    ...{ id: "vilnius", name: "Vilnius", modes: ["bus"], by: "JUDU" },
+    ...{ site: "https://judu.lt/", url: "https://www.stops.lt/vilnius/vilnius/gtfs.zip" },
+  },
+  { id: "vilnius", name: "Vilnius" },
+);
+
+export const baltics: readonly Source[] = [
+  ...[riga, tallinn, northEstonia],
+  ...[tallinnCity, tartuCity, rigaCity, vilnius],
+];

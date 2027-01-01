@@ -1,0 +1,18 @@
+{"id":"havnebus","name":"Copenhagen harbour buses",
+"modes":["ferry"],
+"zones":[
+{"id":"1","name":"Copenhagen harbour buses"}
+],
+"stops":[
+["Bryggebroen (Islands Brygge)",12.56894,55.66192,["1"]],
+["Det Kongelige Bibliotek (Københavns Havn)",12.58069,55.6722,["1"]],
+["Enghave Brygge",12.56069,55.65505,["1"]],
+["Islands Brygge Syd (Islands Brygge)",12.56414,55.65597,["1"]],
+["Knippelsbro (Københavns Havn)",12.58702,55.6742,["1"]],
+["Nordre Toldbod (Københavns Havn)",12.59961,55.68818,["1"]],
+["Nyhavn (Københavns Havn)",12.59429,55.67914,["1"]],
+["Operaen (Københavns Havn)",12.599,55.68173,["1"]],
+["Orientkaj St. (Orientkaj)",12.59599,55.71171,["1"]],
+["Refshaleøen (Refshalevej)",12.60677,55.69106,["1"]],
+["Teglholmen (Teglholmens Sydkaj)",12.55133,55.64793,["1"]]
+]}

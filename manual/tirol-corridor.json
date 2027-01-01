@@ -1,0 +1,36 @@
+{
+  "id": "tirol-corridor",
+  "name": "Tirol, Korridorzonen",
+  "modes": [
+    "rail",
+    "suburban"
+  ],
+  "isTicket": true,
+  "checked": "2027-01-01",
+  "sources": [
+    {
+      "by": "gtfs.de",
+      "url": "https://gtfs.de/de/feeds/",
+      "what": "positions of stations in Bavaria",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "by": "VVT",
+      "url": "https://www.vvt.at/tickets/tariffolder",
+      "what": "1.17 and annex 1, part 9",
+      "licence": "facts only"
+    }
+  ],
+  "zones": [
+    {
+      "id": "1",
+      "name": "Tirol, Korridorzonen"
+    }
+  ],
+  "stops": [
+["Garmisch-Partenkirchen",11.09787,47.49144,["1"],["rail"]],
+["Griesen (Oberbay)",10.94612,47.47822,["1"],["rail"]],
+["Kiefersfelden",12.19053,47.61009,["1"],["rail"]],
+["Klais",11.23805,47.48283,["1"],["rail"]],
+["Oberaudorf",12.17284,47.65274,["1"],["rail"]]
+]}

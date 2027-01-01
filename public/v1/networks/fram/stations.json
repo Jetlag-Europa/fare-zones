@@ -1,0 +1,14 @@
+{"id":"fram","name":"FRAM",
+"modes":["bus"],
+"zones":[
+{"id":"1003","name":"Indre Sunnmøre"},
+{"id":"1007","name":"Kristiansund"},
+{"id":"1005","name":"Molde"},
+{"id":"1008","name":"Nordre Nordmøre"},
+{"id":"1006","name":"Romsdal"},
+{"id":"1002","name":"Søre Sunnmøre"},
+{"id":"1004","name":"Ålesund"}
+],
+"stops":[
+
+]}

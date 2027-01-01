@@ -1,0 +1,27 @@
+{"id":"oberallgaeu","name":"mona Oberallgäu",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"mona Oberallgäu"}
+],
+"stops":[
+["Altstädten",10.28092,47.48835,["1"]],
+["Blaichach",10.25823,47.54365,["1"]],
+["Bodelsberg",10.41086,47.67835,["1"]],
+["Dietmannsried",10.2904,47.81279,["1"]],
+["Durach",10.34394,47.69647,["1"]],
+["Fischen",10.27127,47.45667,["1"]],
+["Immenstadt",10.21426,47.55905,["1"]],
+["Kempten St. Mang",10.3256,47.70846,["1"]],
+["Kempten, Hauptbahnhof",10.31652,47.71213,["1"]],
+["Kempten, Ostbahnhof",10.33205,47.73137,["1"]],
+["Langenwang",10.27595,47.43721,["1"]],
+["Maria Rain",10.48003,47.63256,["1"]],
+["Martinszell",10.2738,47.6293,["1"]],
+["Oberstaufen",10.02513,47.5538,["1"]],
+["Oberstdorf",10.27777,47.41097,["1"]],
+["Oy-Mittelberg",10.45802,47.64629,["1"]],
+["Sonthofen",10.27205,47.51341,["1"]],
+["Sulzberg",10.36382,47.67513,["1"]],
+["Wertach-Haslach",10.46025,47.62882,["1"]],
+["Zollhaus-Petersthal",10.41844,47.66566,["1"]]
+]}

@@ -1,6 +1,7 @@
 import { fetchFile } from "../fetch.ts";
 import type { Mode } from "../types.ts";
 import { parseCsv, type Row } from "./csv.ts";
+import { once } from "./once.ts";
 import { unzip } from "./zip.ts";
 
 /** Somewhere passengers get on, as the feed has it: often one of several platforms. */
@@ -17,10 +18,12 @@ export interface Platform {
   areas: string[];
   /** Kinds of transport that stop there. */
   modes: Set<Mode>;
+  /** All lines that stop there, as in `routes.txt` and with `agency_name`: some tickets are only for those of one operator. */
+  routes: Row[];
 }
 
 /** What `route_type` means: https://gtfs.org/documentation/schedule/reference/#routestxt */
-function modeOf(type: number): Mode | undefined {
+export function modeOf(type: number): Mode | undefined {
   const basic: Mode[] = ["tram", "metro", "rail", "bus", "ferry", "cable", "cable", "cable"];
   if (type < 8) return basic[type];
   if (type === 11) return "bus";
@@ -34,9 +37,9 @@ function modeOf(type: number): Mode | undefined {
   return extended[Math.floor(type / 100)];
 }
 
-/** Which kinds of transport stop where. The file has a row for each stop of each trip: millions. */
-function modesByStop(times: Buffer, modeOfTrip: ReadonlyMap<string, Mode>): Map<string, Set<Mode>> {
-  const found = new Map<string, Set<Mode>>();
+/** Which lines stop where. The file has a row for each stop of each trip: millions. */
+function routesByStop(times: Buffer, routeOfTrip: ReadonlyMap<string, Row>): Map<string, Set<Row>> {
+  const found = new Map<string, Set<Row>>();
   const lineEnd = (from: number) => {
     const end = times.indexOf(10, from);
     return end < 0 ? times.length : end;
@@ -56,42 +59,65 @@ function modesByStop(times: Buffer, modeOfTrip: ReadonlyMap<string, Mode>): Map<
         ? cells.map((cell) => cell.replaceAll('"', ""))
         : Object.values(parseCsv(`${names.join()}\n${line}`)[0] ?? {});
     }
-    const mode = modeOfTrip.get(cells[trip]?.trim() ?? "");
+    const route = routeOfTrip.get(cells[trip]?.trim() ?? "");
     const id = cells[stop]?.trim();
-    if (!mode || !id) continue;
-    const modes = found.get(id);
-    if (modes) modes.add(mode);
-    else found.set(id, new Set([mode]));
+    if (!route || !id) continue;
+    const routes = found.get(id);
+    if (routes) routes.add(route);
+    else found.set(id, new Set([route]));
   }
   return found;
 }
 
+type ModeOfLine = (line: string, route: Row) => Mode | null | undefined;
+
 /**
  * Every platform of a feed where something stops. Where an operator calls all of its lines buses,
- * `modeOfLine` tells by their number what they are.
+ * `modeOfLine` tells by their number what they are. It gets all of `routes.txt` there is of a line, with
+ * the `agency_name` of who runs it, and `null` leaves one out: trains of an operator whose tickets
+ * aren't valid.
  */
-export async function readGtfs(
+export const readGtfs = async (url: string, modeOfLine?: ModeOfLine): Promise<Platform[]> =>
+  parseGtfs(await fetchFile(url), url, modeOfLine);
+
+/** A feed that several sources need is kept until the end. So it isn't for the largest. */
+export const sharedFeed = once((url: string) => fetchFile(url));
+/** The same for such a feed: each source can have other lines of it. */
+export const readShared = async (url: string, modeOfLine?: ModeOfLine): Promise<Platform[]> =>
+  parseGtfs(await sharedFeed(url), url, modeOfLine);
+
+/** The same for a feed that is there already, as when it is read for one operator after the other. */
+export function parseGtfs(
+  zip: Buffer,
   url: string,
-  modeOfLine: (line: string) => Mode | undefined = () => undefined,
-): Promise<Platform[]> {
-  const file = unzip(await fetchFile(url));
+  modeOfLine: ModeOfLine = () => undefined,
+): Platform[] {
+  const file = unzip(zip);
   const rows = (name: string): Row[] => parseCsv(file(name)?.toString("utf8") ?? "");
   const stops = rows("stops.txt");
   if (stops.length === 0) throw new Error(`No stops in ${url}`);
 
-  const modeOfRoute = new Map(
+  const agencies = new Map(rows("agency.txt").map((row) => [row.agency_id, row.agency_name!]));
+  const routes = new Map(
     rows("routes.txt").map((row) => [
       row.route_id!,
-      modeOfLine(row.route_short_name ?? "") ?? modeOf(Number(row.route_type)),
+      { ...row, agency_name: agencies.get(row.agency_id) ?? "" } as Row,
     ]),
   );
-  const modeOfTrip = new Map(
-    rows("trips.txt").flatMap((row): [string, Mode][] => {
-      const mode = modeOfRoute.get(row.route_id!);
-      return mode ? [[row.trip_id!, mode]] : [];
+  const modeOfRoute = new Map(
+    [...routes.values()].flatMap((row): [Row, Mode][] => {
+      const own = modeOfLine(row.route_short_name ?? "", row);
+      const mode = own === undefined ? modeOf(Number(row.route_type)) : own;
+      return mode ? [[row, mode]] : [];
     }),
   );
-  const modesOf = modesByStop(file("stop_times.txt") ?? Buffer.alloc(0), modeOfTrip);
+  const routeOfTrip = new Map(
+    rows("trips.txt").flatMap((row): [string, Row][] => {
+      const route = routes.get(row.route_id!);
+      return route && modeOfRoute.has(route) ? [[row.trip_id!, route]] : [];
+    }),
+  );
+  const routesOf = routesByStop(file("stop_times.txt") ?? Buffer.alloc(0), routeOfTrip);
 
   const areaNames = new Map(
     rows("areas.txt").map((row) => [row.area_id!, row.area_name || row.area_id!]),
@@ -101,8 +127,9 @@ export async function readGtfs(
   const byId = new Map(stops.map((row) => [row.stop_id!, row]));
   return stops.flatMap((row): Platform[] => {
     const id = row.stop_id!;
-    const modes = modesOf.get(id);
-    if (!modes) return [];
+    const own = [...(routesOf.get(id) ?? [])];
+    if (own.length === 0) return [];
+    const modes = new Set(own.map((route) => modeOfRoute.get(route)!));
     const station = byId.get(row.parent_station ?? "") ?? row;
     const [lng, lat] = [Number(station.stop_lon), Number(station.stop_lat)];
     // Kraków has platforms it didn't place yet. When many are like that, the check for lost stops
@@ -111,6 +138,7 @@ export async function readGtfs(
     return [
       {
         ...{ id, station: station.stop_id!, name: station.stop_name || row.stop_name || "", modes },
+        routes: own,
         ...{ lng, lat },
         zone: row.zone_id || station.zone_id || "",
         areas: [...(areasOf.get(id) ?? []), ...(areasOf.get(station.stop_id!) ?? [])].map(

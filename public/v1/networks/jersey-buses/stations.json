@@ -1,0 +1,8 @@
+{"id":"jersey-buses","name":"Jersey buses",
+"modes":["bus"],
+"zones":[
+{"id":"1","name":"Jersey buses"}
+],
+"stops":[
+
+]}

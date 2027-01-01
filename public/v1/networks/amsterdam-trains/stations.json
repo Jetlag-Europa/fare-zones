@@ -1,0 +1,19 @@
+{"id":"amsterdam-trains","name":"Trains in Amsterdam",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"Trains in Amsterdam"}
+],
+"stops":[
+["Amsterdam Amstel",4.91887,52.34674,["1"]],
+["Amsterdam Bijlmer ArenA",4.94711,52.3122,["1"]],
+["Amsterdam Centraal",4.90089,52.37892,["1"]],
+["Amsterdam Holendrecht",4.95986,52.29828,["1"]],
+["Amsterdam Lelylaan",4.83404,52.35789,["1"]],
+["Amsterdam Muiderpoort",4.93116,52.36099,["1"]],
+["Amsterdam RAI",4.89031,52.33696,["1"]],
+["Amsterdam Science Park",4.9505,52.35232,["1"]],
+["Amsterdam Sloterdijk",4.83716,52.38856,["1"]],
+["Amsterdam Zuid",4.87287,52.33882,["1"]],
+["Duivendrecht",4.93646,52.32357,["1"]],
+["Schiphol Airport",4.76228,52.30946,["1"]]
+]}

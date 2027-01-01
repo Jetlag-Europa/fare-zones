@@ -1,0 +1,19 @@
+{"id":"vor-border","name":"VOR, Grenzbahnhöfe",
+"modes":["rail","suburban"],
+"zones":[
+{"id":"1","name":"VOR, Grenzbahnhöfe"}
+],
+"stops":[
+["Friedberg",16.05354,47.43456,["1"],["rail"]],
+["Gaflenz Bahnhst",14.72362,47.89379,["1"],["rail"]],
+["Garsten Bahnhof",14.40725,48.02348,["1"],["rail"]],
+["Mariazell Bahnhof",15.3078,47.78307,["1"],["rail"]],
+["Mitterbach am Erlaufsee Bahnhof",15.29698,47.81297,["1"],["rail"]],
+["Oberland OÖ Bahnhof",14.74504,47.90233,["1"],["rail"]],
+["Pinggau Markt Bahnhof",16.06126,47.44048,["1"],["rail"]],
+["Sopron",16.58721,47.67797,["1"],["rail"]],
+["Steyr Bahnhof",14.42331,48.03866,["1"],["rail"]],
+["Steyr-Münichholz Bahnhst",14.44951,48.04804,["1"],["rail"]],
+["Tauchen-Schaueregg Bahnhof",16.05485,47.48282,["1"],["rail"]],
+["Weyer/Enns Bahnhof",14.66742,47.8616,["1"],["rail"]]
+]}

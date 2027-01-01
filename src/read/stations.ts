@@ -95,3 +95,23 @@ export function toNetwork(
 /** Zones that are called as their ids. */
 export const plainZones = (codes: readonly string[]): Zone[] =>
   codes.map((code) => ({ id: code, code }));
+/** The same of all zones that any of these stops is in. */
+export const zonesIn = (stops: readonly Stop[]): Zone[] =>
+  plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
+
+/** All kinds of transport that any of these stops has. */
+export const modesIn = (stops: readonly Pick<Spot, "modes">[]): Mode[] =>
+  MODES.filter((mode) => stops.some(({ modes = [] }) => [...modes].includes(mode)));
+
+type TicketNetwork = Pick<Network, "id" | "name" | "modes">;
+/** The network of a ticket that is valid at all of these places, in one zone. */
+export const ticketNetwork = (
+  network: TicketNetwork,
+  places: readonly Omit<Spot, "zones">[],
+): Network => ticketAt(network, toStations(places.map((place) => ({ ...place, zones: ["1"] }))));
+
+/** The same for stops that are in its zone "1" already. Two with the same name both stay. */
+export const ticketAt = ({ id, name, modes }: TicketNetwork, stops: readonly Stop[]): Network => ({
+  ...toNetwork({ id, name, modes, zones: [{ id: "1", name }] }, stops),
+  isTicket: true,
+});

@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
 import { fetchText, TemporaryOutage } from "../fetch.ts";
+import { NO_BUSES } from "../tickets/notes.ts";
 import type { Network, Source, Stop, Ticket } from "../types.ts";
 import { type StopPoint, stopPoints } from "./london.ts";
 
@@ -12,6 +13,8 @@ interface Rover extends Pick<Ticket, "id" | "name" | "also" | "note"> {
   with?: readonly string[];
   /** Stations on the page that it isn't valid at, as the page has them. */
   without?: readonly string[];
+  /** Ids of networks it is also valid in, such as boats, from another source. */
+  plus?: readonly string[];
 }
 
 const PAGES =
@@ -19,8 +22,6 @@ const PAGES =
 const SCOTRAIL = "ScotRail trains only";
 const SOUTHEASTERN = "Southeastern trains only";
 const TFW = "Transport for Wales trains only";
-/** For tickets that some buses take, too. */
-const NO_BUSES = "Bus stops aren't included";
 
 // The pages are seldom updated: most are missing the stations that opened in the last ten years.
 // These lines are on several tickets.
@@ -30,13 +31,17 @@ const LEEDS = ["Apperley Bridge", "Kirkstall Forge", "Low Moor"];
 const TEES = ["Horden", "James Cook"];
 const NORTHUMBERLAND = ["Bedlington", "Blyth Bebside", "Northumberland Park (Tyne & Wear)"];
 const EXETER = ["Cranbrook", "Marsh Barton", "Newcourt", "Okehampton", "Okehampton Interchange"];
-const BRISTOL = ["Ashley Down", "Portway Park & Ride"];
+const BRISTOL = ["Ashley Down", "Bristol Brabazon", "Portway Park & Ride"];
 const VALLEYS = [
   ...["Butetown", "Ebbw Vale Town", "Energlyn & Churchill Park"],
   ...["Pontypridd", "Pye Corner"],
 ];
 /** No train has stopped there since the steelworks closed. */
 const CLOSED = ["Redcar British Steel"];
+/** Until further notice, as its bridge has to be repaired. */
+const STANLOW = "Stanlow & Thornton";
+/** Between Stoke and Stone, where only buses have stopped since 2004. */
+const BUSES = ["Barlaston", "Wedgwood"];
 
 /**
  * Compared by hand with the operators' maps and with railrover.org. There is one for each area:
@@ -57,7 +62,7 @@ export const ROVERS: readonly Rover[] = [
       ...["Denton", "Reddish South", "Rose Hill Marple"],
     ],
     // Its line to Wigan isn't on the ticket: St Helens Junction is.
-    without: ["St Helens Central"],
+    without: ["St Helens Central", STANLOW],
   },
   {
     ...{ id: "coast-and-peaks-rover", name: "Coast & Peaks Rover" },
@@ -67,8 +72,16 @@ export const ROVERS: readonly Rover[] = [
       ...["Bolton", "Clifton (Manchester)", "Farnworth", "Kearsley", "Moses Gate", "Westhoughton"],
       ...["Cheadle Hulme", "Headbolt Lane", "Liverpool South Parkway", "Warrington West"],
     ],
+    without: [...BUSES, STANLOW],
   },
   { id: "cornwall-ranger", name: "Cornwall Ranger", page: "cornwall-ranger" },
+  {
+    ...{ id: "cumbria-travel-pass", name: "Cumbria Travel Pass", page: "cumbria-travel-pass" },
+    // The boats are on Windermere.
+    plus: ["cumbria-travel-pass-boats"],
+    note: NO_BUSES,
+    with: ["Carlisle"],
+  },
   {
     ...{ id: "devon-day-ranger", name: "Devon Day Ranger", page: "devon-day-ranger" },
     with: EXETER,
@@ -90,6 +103,7 @@ export const ROVERS: readonly Rover[] = [
       ...["Bermuda Park", "Corby", "Coventry Arena", "East Midlands Parkway", "Ilkeston"],
       ...["Mansfield", "Shirebrook"],
     ],
+    without: BUSES,
   },
   {
     ...{
@@ -161,8 +175,8 @@ export const ROVERS: readonly Rover[] = [
       ...["Guide Bridge", "Headbolt Lane", "Maghull North", "Mauldeth Road", "Ribblehead"],
       ...["Runcorn", "Runcorn East", "Sankey for Penketh", "Warrington West", "Widnes"],
     ],
-    // In Sussex.
-    without: ["Lancing"],
+    // Lancing is in Sussex.
+    without: ["Lancing", STANLOW],
   },
   {
     ...{ id: "freedom-of-the-south-west", name: "Freedom of the South West" },
@@ -180,6 +194,7 @@ export const ROVERS: readonly Rover[] = [
       // From Crewe to Shrewsbury, which is on the map.
       ...["Nantwich", "Prees", "Wem", "Whitchurch (Shrops)", "Wrenbury", "Yorton"],
     ],
+    without: BUSES,
   },
   {
     ...{ id: "heart-of-wessex-day-ranger", name: "Heart of Wessex Day Ranger" },
@@ -195,6 +210,10 @@ export const ROVERS: readonly Rover[] = [
     ...{ id: "highland-rover", name: "Highland Rover", page: "highland-rover" },
     note: `${SCOTRAIL}. ${NO_BUSES}`,
     with: ["Conon Bridge", "Inverness Airport", "Kintore"],
+  },
+  {
+    ...{ id: "kennet-day-ranger", name: "Kennet Day Ranger", page: "kennet-day-ranger" },
+    with: ["Reading Green Park"],
   },
   {
     ...{ id: "kent-rover", name: "Kent Rover", page: "kent-rover", note: SOUTHEASTERN },
@@ -226,6 +245,16 @@ export const ROVERS: readonly Rover[] = [
       ...["Bentham", "Clapham (N Yorks)", "Giggleswick", "Wennington"],
     ],
     without: CLOSED,
+  },
+  {
+    // Those for two or three counties are valid in fewer places.
+    ...{ id: "north-wales-rover", name: "North Wales Rover, all zones" },
+    page: "north-wales-rover",
+    note: NO_BUSES,
+    with: [
+      ...["Aberystwyth", "Bidston", "Heswall", "Llanaber", "Llandanwg", "Llandudno Junction"],
+      ...["Neston", "Penychain", "Upton (Merseyside)"],
+    ],
   },
   {
     ...{ id: "oxfordshire-day-ranger", name: "Oxfordshire Day Ranger" },
@@ -265,6 +294,10 @@ export const ROVERS: readonly Rover[] = [
     also: ["West Yorkshire Day Rover"],
     page: "west-yorkshire-train-day-saver",
     with: LEEDS,
+  },
+  {
+    ...{ id: "wherry-line-ranger", name: "Wherry Line Ranger", page: "wherry-line-ranger" },
+    note: "Greater Anglia trains only",
   },
 ];
 
@@ -309,8 +342,8 @@ const plain = (name: string) =>
     .toLowerCase()
     .replace(/&/g, "and")
     .replace(/[^a-z]/g, "");
-/** Maesteg also has a station in Ewenny Road, which isn't a county. */
-const withoutCounty = (name: string) => name.replace(/ \((?!Ewenny Road).*\)$/, "");
+/** Maesteg also has a station in Ewenny Road, and Dorking in Deepdene, which aren't counties. */
+export const withoutCounty = (name: string) => name.replace(/ \((?!Ewenny Road|Deepdene).*\)$/, "");
 
 /**
  * Finds stations by what National Rail or TfL calls them. "Acle (Norfolk)" is "Acle" when there is
@@ -441,8 +474,10 @@ export const britishRovers: readonly Source[] = ROVERS.map((rover) => {
   return { id, name: `National Rail, ${name}`, url: urlOf(rover), collect };
 });
 
-export const ROVER_TICKETS: readonly Ticket[] = ROVERS.map(({ id, name, also, note, page }) => ({
-  ...{ id, name, ...(also && { also }), region: "Great Britain", in: [id] },
-  ...(note && { note }),
-  url: urlOf({ page }),
-}));
+export const ROVER_TICKETS: readonly Ticket[] = ROVERS.map(
+  ({ id, name, also, note, page, plus = [] }) => ({
+    ...{ id, name, ...(also && { also }), region: "Great Britain", in: [id, ...plus] },
+    ...(note && { note }),
+    url: urlOf({ page }),
+  }),
+);

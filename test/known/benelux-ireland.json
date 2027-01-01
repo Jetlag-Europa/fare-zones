@@ -1,0 +1,309 @@
+{
+  "tickets": {
+    "ns-dagkaart": {
+      "valid": [
+        "Bad Nieuweschans: rail",
+        "Roodeschool: rail",
+        "Eijsden: rail",
+        "Venlo: rail",
+        "Oldenzaal: rail",
+        "Glanerbrug: rail",
+        "Roosendaal: rail",
+        "Vlissingen: rail",
+        "Eygelshoven Markt: rail",
+        "Coevorden: rail",
+        "Schiphol Airport: rail"
+      ],
+      "invalid": [
+        "Weener: rail",
+        "Herzogenrath: rail",
+        "Visé: rail",
+        "Essen: rail",
+        "Bad Bentheim: rail",
+        "Kaldenkirchen: rail",
+        "Gronau (Westf.): rail",
+        "Simpelveld: rail"
+      ]
+    },
+    "holland-travel-ticket": {
+      "valid": [
+        "Maastricht: rail",
+        "Leidschenveen: metro",
+        "Rokin: metro",
+        "IJsselstein, Achterveld: tram",
+        "Hoek van Holland Haven: metro",
+        "Hoek van Holland Strand: metro"
+      ],
+      "invalid": ["Buiksloterweg: ferry", "Aachen Hbf: rail"]
+    },
+    "gvb-day-ticket": {
+      "valid": [
+        "Amstelveen Stadshart: tram",
+        "Uithoorn Centrum: tram",
+        "Gein: metro",
+        "Buiksloterweg: ferry",
+        "Diemen Sniep: tram",
+        "Station Diemen Zuid: metro"
+      ],
+      "invalid": ["Amsterdam Centraal: rail", "Schiphol Airport: rail", "Den Haag Centraal: metro"]
+    },
+    "amsterdam-travel-ticket": {
+      "valid": [
+        "Schiphol Airport: rail",
+        "Duivendrecht: rail",
+        "Rokin: metro",
+        "Amsterdam Holendrecht: rail",
+        "Amsterdam Science Park: rail"
+      ],
+      "invalid": [
+        "Hoofddorp: rail",
+        "Haarlem: rail",
+        "Weesp: rail",
+        "Diemen: rail",
+        "Diemen Zuid: rail"
+      ]
+    },
+    "amsterdam-region-travel-ticket": {
+      "valid": [
+        "Zandvoort aan Zee: rail",
+        "Alkmaar: rail",
+        "Lelystad Centrum: rail",
+        "Nieuw Vennep: rail",
+        "Hilversum Sportpark: rail",
+        "Purmerend Overwhere: rail",
+        "Rokin: metro"
+      ],
+      "invalid": [
+        "Heemstede-Aerdenhout: rail",
+        "Hoorn: rail",
+        "Abcoude: rail",
+        "Baarn: rail",
+        "Sassenheim: rail",
+        "Hollandsche Rading: rail"
+      ]
+    },
+    "ret-day-ticket": {
+      "valid": [
+        "Beurs: metro",
+        "Den Haag Centraal: metro",
+        "Hoek van Holland Haven: metro",
+        "Vlaardingen Centrum: metro",
+        "Maassluis Centrum: metro",
+        "Steendijkpolder: metro",
+        "Hoek van Holland Strand: metro"
+      ],
+      "invalid": ["Rotterdam Centraal: rail", "Delft Station: tram"]
+    },
+    "htm-day-ticket": {
+      "valid": ["Delft Station: tram", "Centrum-West: tram", "Lansingerland-Zoetermeer: tram"],
+      "invalid": ["Den Haag Centraal: metro", "Den Haag HS: rail", "Beurs: tram"]
+    },
+    "regio-vrij-m99": {
+      "valid": ["Beurs: metro", "Delft Station: tram", "Den Haag Centraal: metro"],
+      "invalid": ["Den Haag Centraal: rail", "Rotterdam Centraal: rail"]
+    },
+    "u-ov-day-ticket": {
+      "valid": [
+        "IJsselstein, Achterveld: tram",
+        "Utrecht, P+R Science Park: tram",
+        "Amersfoort, Arendshorst: bus"
+      ],
+      "invalid": ["Utrecht Centraal: rail"]
+    },
+    "rrreis-dagkaart": {
+      "valid": [
+        "Zwolle, Station: bus",
+        "Nijmegen, Centraal Station: bus",
+        "Enschede, Centraal Station: bus",
+        "Emmeloord, Diemenlaan: bus"
+      ],
+      "invalid": [
+        "Apeldoorn: rail",
+        "Eindhoven, Rembrandtplein: bus",
+        "Assen, Station: bus",
+        "Kleve, Bahnhof: bus",
+        "Kranenburg, Bürgermeisteramt: bus"
+      ]
+    },
+    "bravo-dalurendagkaart": {
+      "valid": [
+        "Breda, Centraal Station: bus",
+        "Eindhoven, Rembrandtplein: bus",
+        "Bergen op Zoom, Station: bus"
+      ],
+      "invalid": ["Breda: rail", "Zwolle, Station: bus", "Smakt, Kapel: bus"]
+    },
+    "dagkaart-groningen-drenthe": {
+      "valid": ["Assen, Station: bus", "Emmen, Winkelcentrum Emmermeer: bus"],
+      "invalid": ["Groningen: rail", "Zwolle, Station: bus"]
+    },
+    "sncb-unlimited": {
+      "valid": [
+        "Oostende: rail",
+        "Arlon: rail",
+        "Eupen: rail",
+        "Essen: rail",
+        "Quévy: rail",
+        "Erquelinnes: rail",
+        "Gouvy: rail",
+        "Athus: rail",
+        "Mouscron: rail",
+        "Visé: rail"
+      ],
+      "invalid": [
+        "Roosendaal (NL): rail",
+        "Luxembourg (LU): rail",
+        "Lille Flandres (FR): rail",
+        "Aachen Hbf (DE): rail",
+        "Maastricht (NL): rail"
+      ]
+    },
+    "de-lijn-day-ticket": {
+      "valid": ["De Panne Station: tram", "Gent Korenmarkt: tram", "Knokke Station: tram"],
+      "invalid": ["Oostende: rail", "Gare Centrale: metro"]
+    },
+    "tec-day-ticket": {
+      "valid": ["Charleroi Gare Centrale: metro", "Anderlues Monument: metro", "Liège Opéra: tram"],
+      "invalid": ["Charleroi-Central: rail", "Gare Centrale: metro"]
+    },
+    "stib-day-ticket": {
+      "valid": ["Gare Centrale: metro", "Bourget: tram"],
+      "invalid": ["Bruxelles-Central: rail", "Zaventem: rail", "Airport: bus"]
+    },
+    "brupass": {
+      "valid": ["Bruxelles-Central: rail", "Haren: rail", "Gare Centrale: metro"],
+      "invalid": ["Diegem: rail", "Vilvorde: rail", "Brussels Airport-Zaventem: rail"]
+    },
+    "brupass-xl": {
+      "valid": ["Vilvorde: rail", "Lot: rail", "Zaventem: rail", "Gare Centrale: metro"],
+      "invalid": ["Brussels Airport-Zaventem: rail", "Halle: rail"]
+    },
+    "city-pass-antwerpen": {
+      "valid": ["Ekeren: rail", "Mortsel: rail", "Zwijndrecht: rail", "De Panne Station: tram"],
+      "invalid": ["Kapellen: rail", "Hove: rail", "Hemiksem: rail", "Gent-Dampoort: rail"]
+    },
+    "city-pass-gent": {
+      "valid": ["Drongen: rail", "Evergem: rail", "Merelbeke: rail", "De Panne Station: tram"],
+      "invalid": ["Sleidinge: rail", "Melle: rail", "De Pinte: rail", "Ekeren: rail"]
+    },
+    "luxembourg": {
+      "valid": [
+        "Athus, Gare: rail",
+        "Audun-le-Tiche, Gare: rail",
+        "Volmerange-les-Mines, Gare: rail",
+        "Kleinbettingen, Gare: rail",
+        "Troisvierges, Gare: rail",
+        "Wasserbillig, Gare: rail",
+        "Findel - Luxembourg Airport: tram",
+        "Howald, Peternelchen: bus",
+        "Neudorf, Kierfecht: bus"
+      ],
+      "invalid": [
+        "Arlon, Gare: rail",
+        "Thionville, Gare: rail",
+        "Gouvy, Gare: rail",
+        "Longwy, Gare: rail",
+        "Igel: rail",
+        "Athus, Gare routière: bus"
+      ]
+    },
+    "regiozone": {
+      "valid": [
+        "Arlon, Gare routière: bus",
+        "Athus, Gare routière: bus",
+        "Yutz, Roosevelt: bus",
+        "Luxembourg, Gare Centrale: rail"
+      ],
+      "invalid": [
+        "Arlon, Gare: rail",
+        "Thionville, Gare: rail",
+        "Trier, Hauptbahnhof: rail",
+        "Konz, Dammstraße: bus"
+      ]
+    },
+    "irish-rail-explorer": {
+      "valid": [
+        "Dundalk (Clarke): rail",
+        "Howth: suburban",
+        "Sligo (MacDiarmada): rail",
+        "Cobh: rail",
+        "Rosslare Europort: rail"
+      ],
+      "invalid": ["Newry: rail", "Belfast: rail", "Portadown: rail"]
+    },
+    "leap-visitor-card": {
+      "valid": [
+        "Howth: rail",
+        "M3 Parkway: rail",
+        "Hazelhatch and Celbridge: rail",
+        "Maynooth: rail"
+      ],
+      "invalid": [
+        "Greystones: rail",
+        "Kilcock: rail",
+        "Sallins and Naas: rail",
+        "Balbriggan: rail",
+        "Skerries: rail"
+      ]
+    },
+    "dublin-zones-1-4": {
+      "valid": ["Rathdrum: rail", "Kildare: rail", "Drogheda (MacBride): rail"],
+      "invalid": ["Dundalk (Clarke): rail", "Arklow: rail", "Athy: rail", "Mullingar: rail"]
+    },
+    "cork-city-bus": {
+      "valid": ["Parnell Place: bus", "Ballincollig: bus"],
+      "invalid": ["Cobh: rail", "Cork (Kent): rail", "Eyre Square: bus"]
+    },
+    "galway-city-bus": {
+      "valid": ["Eyre Square: bus", "Oranmore Centre: bus", "Salthill Prom: bus"],
+      "invalid": ["Galway (Ceannt): rail", "Parnell Place: bus"]
+    },
+    "limerick-city-bus": {
+      "valid": [
+        "Limerick Colbert: bus",
+        "UL Student Ctr: bus",
+        "Shannon Banks: bus",
+        "Ardnacrusha: bus",
+        "Parteen: bus"
+      ],
+      "invalid": ["Limerick (Colbert): rail", "Eyre Square: bus"]
+    },
+    "waterford-city-bus": {
+      "valid": ["Ardkeen Woods: bus", "Airport Rd Rbt: bus", "Tramore Bus Stn: bus"],
+      "invalid": ["Waterford (Plunkett): rail", "Eyre Square: bus"]
+    },
+    "euregioticket": {
+      "valid": [
+        "Roermond: rail",
+        "Hasselt: rail",
+        "Spa-Géronstère: rail",
+        "Eupen: rail",
+        "Merzenich: rail",
+        "Heinsberg(Rheinl): rail",
+        "Dalheim: rail",
+        "Mönchengladbach-Genhausen: rail",
+        "Bad Münstereifel: rail",
+        "Weilerswist: rail",
+        "Jünkerath: rail",
+        "Linnich: rail",
+        "Kerkrade Centrum: rail",
+        "Liège Opéra: tram"
+      ],
+      "invalid": [
+        "Swalmen: rail",
+        "Genk: rail",
+        "Alken: rail",
+        "Ans: rail",
+        "Rivage: rail",
+        "Rheydt Hbf: rail",
+        "Horrem: rail",
+        "Swisttal Odendorf: rail",
+        "Lissendorf: rail"
+      ]
+    },
+    "interrail-benelux": {
+      "valid": ["Groningen: rail", "Oostende: rail", "Wiltz, Gare: rail"],
+      "invalid": ["Beurs: metro", "Gent Korenmarkt: tram", "Aachen Hbf: rail"]
+    }
+  }
+}

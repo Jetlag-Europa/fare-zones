@@ -1,10 +1,11 @@
 import { fetchText } from "../../fetch.ts";
 import { parseCsv } from "../../read/csv.ts";
-import { readGtfs } from "../../read/gtfs.ts";
+import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import { copyOf, json } from "./files.ts";
+import { json } from "./files.ts";
+import { trenitalia } from "./trenitalia.ts";
 
 const TPER = "https://solweb.tper.it/web/tools/open-data";
 
@@ -85,13 +86,13 @@ const STIBM_TOWNS: Record<string, string> = {
   Mi9: "Castano Primo, Magnago, Nosate, Robecchetto con Induno, Turbigo, Vanzaghello",
 };
 
-const OUTLINES = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson";
+export const OUTLINES = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson";
 
 /**
  * Finds the zone of the town a place is in, for fares that go by towns. Provinces are those the
  * towns are in, by their numbers.
  */
-async function townZones(
+export async function townZones(
   zoneOf: ReadonlyMap<string, string>,
   provinces: readonly number[],
 ): Promise<(place: { lng: number; lat: number }) => string[]> {
@@ -111,15 +112,16 @@ async function townZones(
   return areaFinder(areas);
 }
 
-const TRENITALIA = 3569;
-
 /** From the lists of towns for each zone. */
-const byTown = (lists: Record<string, string>) =>
+export const byTown = (lists: Record<string, string>) =>
   new Map(
     Object.entries(lists).flatMap(([zone, towns]) =>
       towns.split(/,\s+/).map((town): [string, string] => [town.replace(/\s+/g, " ").trim(), zone]),
     ),
   );
+
+export const MILAN_FEED = "https://dati.comune.milano.it/gtfs.zip";
+export const TRENORD = "https://www.dati.lombardia.it/download/3z4k-mxz9/application%2Fzip";
 
 export const milan: Source = {
   id: "stibm",
@@ -127,14 +129,13 @@ export const milan: Source = {
   url: "https://www.agenziatpl.it/",
   collect: async () => {
     const zonesAt = await townZones(byTown(STIBM_TOWNS), [12, 13, 15, 16, 18, 97, 98, 108]);
-    const stops = [
-      ...(await readGtfs("https://dati.comune.milano.it/gtfs.zip")),
-      ...(await readGtfs("https://www.dati.lombardia.it/download/3z4k-mxz9/application%2Fzip")),
-    ].map((stop) => ({
-      ...{ ...stop, station: `${stop.name} ${stop.station}` },
-      // The one place where a ticket for either is valid, by https://www.agenziatpl.it/open-data
-      zones: /^rho fiera/i.test(stop.name) ? ["Mi3", "Mi4"] : zonesAt(stop),
-    }));
+    const stops = [...(await readShared(MILAN_FEED)), ...(await readShared(TRENORD))].map(
+      (stop) => ({
+        ...{ ...stop, station: `${stop.name} ${stop.station}` },
+        // The one place where a ticket for either is valid, by https://www.agenziatpl.it/open-data
+        zones: /^rho fiera/i.test(stop.name) ? ["Mi3", "Mi4"] : zonesAt(stop),
+      }),
+    );
     const zones = plainZones(["Mi1", "Mi3", "Mi4", "Mi5", "Mi6", "Mi7", "Mi8", "Mi9"]);
     const modes: Mode[] = ["rail", "suburban", "metro", "tram", "bus"];
     return [toNetwork({ id: "stibm", name: "Milano (STIBM)", modes, zones }, toStations(stops))];
@@ -190,6 +191,12 @@ const FORMULA_TOWNS: Record<string, string> = {
     Val Lemina, San Secondo di Pinerolo`,
 };
 
+/**
+ * Stations just beyond the border of the town they are for, by the limits for trains in
+ * https://www.trenitalia.com/content/dam/trenitalia/allegati/info/condizioni-generali-di-trasporto/parte-iii-trasporto-regionale/tariffa-41/Tariffa_41_13_Piemonte_Formula_e_Piemonte_Torino_Integrato.pdf
+ */
+const FORMULA_STATIONS: Record<string, string[]> = { "VILLAFRANCA-CANTARANA": ["H"], Funghera: [] };
+
 export const turin: Source = {
   id: "formula",
   name: "GTT",
@@ -198,10 +205,10 @@ export const turin: Source = {
     const zonesAt = await townZones(byTown(FORMULA_TOWNS), [1, 2, 4, 5]);
     const stops = [
       ...(await readGtfs("https://www.gtt.to.it/open_data/gtt_gtfs.zip")),
-      ...(await readGtfs(copyOf(TRENITALIA))),
+      ...(await trenitalia()),
     ].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },
-      zones: zonesAt(stop),
+      zones: FORMULA_STATIONS[stop.name] ?? zonesAt(stop),
     }));
     const network = { id: "formula", name: "Torino (Formula)" };
     const zones = plainZones(Object.keys(FORMULA_TOWNS));
@@ -209,6 +216,9 @@ export const turin: Source = {
     return [toNetwork({ ...network, modes, zones }, toStations(stops))];
   },
 };
+
+/** Buses of Cotral, and its railways to the sea and to Viterbo. */
+export const COTRAL = "http://travel.mob.cotralspa.it:7777/GTFS";
 
 /** What romamobilita.it has, which doesn't let programs in any more. */
 const ROME = "https://dati.comune.roma.it/catalog/dataset";
@@ -227,8 +237,8 @@ export const rome: Source = {
     const stops = [
       ...(await readGtfs(ROME_FEED)),
       // Regional buses.
-      ...(await readGtfs(copyOf(3386))),
-      ...(await readGtfs(copyOf(TRENITALIA))),
+      ...(await readShared(`${COTRAL}/GTFS_COTRAL.zip`)),
+      ...(await trenitalia()),
     ].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },
       zones: zonesAt(stop),

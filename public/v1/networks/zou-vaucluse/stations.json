@@ -1,0 +1,25 @@
+{"id":"zou-vaucluse","name":"ZOU! Vaucluse",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"ZOU! Vaucluse"}
+],
+"stops":[
+["Avignon Centre",4.80527,43.94192,["1"]],
+["Avignon TGV",4.78614,43.92194,["1"]],
+["Bollène la Croisière",4.70806,44.27154,["1"]],
+["Bédarrides",4.89325,44.04084,["1"]],
+["Carpentras",5.04444,44.04848,["1"]],
+["Cavaillon",5.04371,43.8347,["1"]],
+["Courthézon",4.88818,44.09,["1"]],
+["Entraigues-sur-la-Sorgue",4.9221,44.00532,["1"]],
+["Gadagne",4.95682,43.9297,["1"]],
+["L'Isle-sur-Sorgue - Fontaine-V",5.04761,43.9174,["1"]],
+["Le Thor",4.99627,43.92651,["1"]],
+["Monteux",4.99479,44.03736,["1"]],
+["Montfavet",4.87404,43.93268,["1"]],
+["Morières-lès-Avignon",4.90821,43.9415,["1"]],
+["Orange",4.82006,44.13749,["1"]],
+["Pertuis",5.50372,43.68458,["1"]],
+["Saint-Saturnin-lès-Avignon",4.93532,43.95318,["1"]],
+["Sorgues - Châteauneuf-du-Pape",4.87561,44.00543,["1"]]
+]}

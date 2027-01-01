@@ -11,6 +11,9 @@ test("tickets have ids to keep, and every network of a ticket is used", async ()
   const ids = TICKETS.map((ticket) => ticket.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9][a-z0-9-]*$/);
+  // In the list of a country, they couldn't be told apart.
+  const names = TICKETS.map(({ region, name }) => `${region}: ${name.toLowerCase()}`);
+  assert.equal(new Set(names).size, names.length);
   for (const { note = "", url, in: networks } of TICKETS) {
     assert.equal(new Set(networks).size, networks.length);
     assert.doesNotMatch(note, /\.$/);
@@ -63,10 +66,7 @@ test("Swiss passes: when the stops don't come, only they fail", async (t) => {
     return new Response("no", { status: 403 });
   });
   const results = await Promise.allSettled(swissPasses.map((source) => source.collect()));
-  assert.deepEqual(
-    results.map((result) => result.status),
-    ["rejected", "rejected"],
-  );
+  assert.ok(results.length > 1 && results.every((result) => result.status === "rejected"));
   await new Promise((done) => setTimeout(done, 50));
 });
 

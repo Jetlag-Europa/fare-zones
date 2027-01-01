@@ -1,0 +1,483 @@
+{
+  "tickets": {
+    "travelcard-zones-1-2": {
+      "valid": ["Baker Street: metro", "Hampstead: metro", "Canary Wharf: metro"],
+      "invalid": [
+        "Golders Green: tram",
+        "Wimbledon: tram",
+        "Ealing Broadway: metro",
+        "Heathrow Terminal 4: metro"
+      ]
+    },
+    "travelcard-zones-1-3": {
+      "valid": [
+        "Golders Green: metro",
+        "Wimbledon: tram",
+        "East Croydon: tram",
+        "Ealing Broadway: metro"
+      ],
+      "invalid": ["Wembley Park: metro", "Barking: metro"]
+    },
+    "travelcard-zones-1-4": {
+      "valid": ["Wembley Park: metro", "Barking: rail", "New Addington: tram"],
+      "invalid": ["Harrow-on-the-Hill: metro", "East Croydon: rail"]
+    },
+    "travelcard-zones-1-5": {
+      "valid": ["Harrow-on-the-Hill: metro", "East Croydon: rail"],
+      "invalid": ["Uxbridge: metro", "Heathrow Terminal 4: metro"]
+    },
+    "travelcard-zones-1-6": {
+      "valid": ["Uxbridge: metro", "Heathrow Terminal 4: metro", "Moor Park: metro"],
+      "invalid": ["Watford: metro", "Amersham: metro", "Dartford: rail"]
+    },
+    "travelcard-zones-1-9": {
+      "valid": ["Amersham: metro", "Dartford: rail", "New Addington: tram"],
+      "invalid": ["Gatwick Airport: rail", "Watford Junction: rail"]
+    },
+    "london-bus-and-tram-pass": {
+      "valid": ["East Croydon: tram", "Marble Arch Station: bus", "Trafalgar Square: bus"],
+      "invalid": ["Baker Street: metro"]
+    },
+    "thames-clippers-hop-on-hop-off": {
+      "valid": ["Putney: ferry", "Rotherhithe: ferry", "Barking Riverside: ferry"],
+      "invalid": ["Woolwich Ferry North: ferry", "Kew: ferry"]
+    },
+    "freedom-travelpass": {
+      "valid": [
+        "Weston-super-Mare: rail",
+        "Severn Beach: rail",
+        "Freshford: rail",
+        "Yate: rail",
+        "Bristol Brabazon: rail"
+      ],
+      "invalid": [
+        "Highbridge & Burnham-on-Sea: rail",
+        "Bradford-on-Avon: rail",
+        "Cam & Dursley: rail",
+        "Henbury: rail"
+      ]
+    },
+    "freedom-travelpass-a": {
+      "valid": ["Keynsham: rail", "Patchway: rail", "St Andrews Road: rail"],
+      "invalid": [
+        "Severn Beach: rail",
+        "Pilning: rail",
+        "Yate: rail",
+        "Oldfield Park: rail",
+        "Nailsea & Backwell: rail"
+      ]
+    },
+    "freedom-travelpass-ab": {
+      "valid": ["Nailsea & Backwell: rail", "Yatton: rail"],
+      "invalid": ["Worle: rail", "Yate: rail"]
+    },
+    "freedom-travelpass-ac": {
+      "valid": ["Bath Spa: rail", "Yate: rail"],
+      "invalid": ["Nailsea & Backwell: rail"]
+    },
+    "freedom-travelpass-abc": {
+      "valid": ["Yatton: rail", "Freshford: rail"],
+      "invalid": ["Worle: rail"]
+    },
+    "freedom-travelpass-abd": {
+      "valid": ["Worle: rail", "Yatton: rail"],
+      "invalid": ["Bath Spa: rail", "Severn Beach: rail"]
+    },
+    "bee-network-day": {
+      "valid": [
+        "Appley Bridge: rail",
+        "Orrell: rail",
+        "Bryn: rail",
+        "Glazebrook: rail",
+        "Hale: rail",
+        "Strines: rail",
+        "Middlewood: rail",
+        "Greenfield: rail",
+        "Littleborough: rail",
+        "Blackrod: rail",
+        "Bromley Cross: rail",
+        "Altrincham: tram"
+      ],
+      "invalid": [
+        "Parbold: rail",
+        "Upholland: rail",
+        "Garswood: rail",
+        "Newton-le-Willows: rail",
+        "Birchwood: rail",
+        "Ashley: rail",
+        "New Mills Central: rail",
+        "Disley: rail",
+        "Marsden: rail",
+        "Walsden: rail",
+        "Adlington (Lancs): rail",
+        "Entwistle: rail",
+        "Handforth: rail",
+        "Poynton: rail",
+        "Styal: rail"
+      ]
+    },
+    "bee-network-bus-and-tram": {
+      "valid": ["Altrincham: tram", "Manchester Airport: tram", "Bury: tram"],
+      "invalid": ["Manchester Piccadilly: rail", "Stockport: rail"]
+    },
+    "saveaway": {
+      "valid": [
+        "Chester: rail",
+        "Ormskirk: rail",
+        "Ellesmere Port: rail",
+        "Newton-le-Willows: rail",
+        "Seacombe: ferry",
+        "Gerry Marsden: ferry",
+        "Hough Green: rail"
+      ],
+      "invalid": [
+        "Runcorn: rail",
+        "Widnes: rail",
+        "Burscough Junction: rail",
+        "Bryn: rail",
+        "Woodside Birkenhead: ferry"
+      ]
+    },
+    "saveaway-a": {
+      "valid": ["Kirkby: rail", "Huyton: rail", "Rainhill: rail"],
+      "invalid": ["Roby: rail", "Liverpool Central: rail"]
+    },
+    "saveaway-b": {
+      "valid": ["Birkenhead Park: rail", "Heswall: rail", "Hooton: rail"],
+      "invalid": ["Liverpool James Street: rail", "Ellesmere Port: rail", "Chester: rail"]
+    },
+    "saveaway-c": {
+      "valid": ["Kirkby: rail", "Huyton: rail", "Halewood: rail", "Maghull: rail"],
+      "invalid": [
+        "Rainhill: rail",
+        "Hightown: rail",
+        "Ormskirk: rail",
+        "Birkenhead Park: rail",
+        "Hough Green: rail"
+      ]
+    },
+    "saveaway-d": {
+      "valid": ["Hightown: rail", "Southport: rail"],
+      "invalid": ["Maghull: rail"]
+    },
+    "syconnect-plus": {
+      "valid": [
+        "Denby Dale: rail",
+        "Darton: rail",
+        "Moorthorpe: rail",
+        "South Elmsall: rail",
+        "Kiveton Park: rail",
+        "Dore & Totley: rail",
+        "Thorne South: rail",
+        "Parkgate: tram",
+        "Halfway: tram"
+      ],
+      "invalid": [
+        "Shepley: rail",
+        "Fitzwilliam: rail",
+        "Shireoaks: rail",
+        "Dronfield: rail",
+        "Crowle: rail",
+        "Goole: rail",
+        "Retford: rail"
+      ]
+    },
+    "syconnect": {
+      "valid": ["Parkgate: tram", "Halfway: tram", "Malin Bridge: tram"],
+      "invalid": ["Sheffield: rail", "Meadowhall: rail"]
+    },
+    "citywide-sheffield": {
+      "valid": ["Meadowhall Interchange: tram", "Halfway: tram", "Middlewood: tram"],
+      "invalid": ["Parkgate: tram", "Rotherham Central: tram"]
+    },
+    "mcard-zones-1-5": {
+      "valid": ["Darton: rail", "South Elmsall: rail", "Walsden: rail", "Steeton & Silsden: rail"],
+      "invalid": [
+        "Cononley: rail",
+        "Weeton: rail",
+        "Church Fenton: rail",
+        "Littleborough: rail",
+        "Penistone: rail"
+      ]
+    },
+    "mcard-zones-1-3": {
+      "valid": ["Leeds: rail", "Dewsbury: rail", "Micklefield: rail"],
+      "invalid": ["Halifax: rail", "Huddersfield: rail"]
+    },
+    "mcard-zones-1-4": {
+      "valid": ["Leeds: rail", "Halifax: rail", "Ilkley: rail"],
+      "invalid": ["Huddersfield: rail", "Hebden Bridge: rail"]
+    },
+    "mcard-zones-2-5": {
+      "valid": ["Huddersfield: rail", "Morley: rail"],
+      "invalid": ["Leeds: rail"]
+    },
+    "network-one-day-saver": {
+      "valid": [
+        "Newcastle Airport: metro",
+        "South Hylton: metro",
+        "Blaydon: rail",
+        "Sunderland: rail",
+        "North Shields: ferry"
+      ],
+      "invalid": [
+        "Wylam: rail",
+        "Ashington: rail",
+        "Manors: rail",
+        "Seaham: rail",
+        "Chester-le-Street: rail"
+      ]
+    },
+    "west-midlands-daytripper": {
+      "valid": [
+        "Coventry: rail",
+        "Berkswell: rail",
+        "Dorridge: rail",
+        "Stourbridge Town: rail",
+        "Blake Street: rail",
+        "Bloxwich North: rail"
+      ],
+      "invalid": [
+        "Landywood: rail",
+        "Lichfield City: rail",
+        "Lapworth: rail",
+        "Hagley: rail",
+        "Barnt Green: rail",
+        "Bedworth: rail",
+        "Codsall: rail"
+      ]
+    },
+    "robin-hood-day": {
+      "valid": [
+        "Hucknall: tram",
+        "Toton Lane: tram",
+        "Attenborough: rail",
+        "Bulwell: rail",
+        "Netherfield: rail"
+      ],
+      "invalid": [
+        "Hucknall: rail",
+        "Long Eaton: rail",
+        "Ilkeston: rail",
+        "Burton Joyce: rail",
+        "Radcliffe (Notts): rail"
+      ]
+    },
+    "net-day": {
+      "valid": ["Hucknall: tram", "Clifton South: tram", "Phoenix Park: tram"],
+      "invalid": ["Nottingham: rail", "Beeston: rail"]
+    },
+    "derbyshire-wayfarer-ranger": {
+      "valid": [
+        "Sheffield: rail",
+        "Uttoxeter: rail",
+        "Burton-on-Trent: rail",
+        "New Mills Central: rail",
+        "Buxton: rail",
+        "Long Eaton: rail",
+        "Shirebrook: rail"
+      ],
+      "invalid": [
+        "Glossop: rail",
+        "Strines: rail",
+        "Disley: rail",
+        "Worksop: rail",
+        "Mansfield Woodhouse: rail",
+        "Attenborough: rail",
+        "Nottingham: rail",
+        "Meadowhall: rail",
+        "Tamworth: rail"
+      ]
+    },
+    "blackpool-day-saver": {
+      "valid": ["Starr Gate: tram", "Fleetwood Ferry: tram", "North Station: tram"],
+      "invalid": ["Blackpool North: rail"]
+    },
+    "zonecard": {
+      "valid": ["Ayr: rail", "Lanark: rail", "Garelochhead: rail", "Govan: metro"],
+      "invalid": ["Girvan: rail", "Maybole: rail", "Falkirk High: rail", "Arrochar & Tarbet: rail"]
+    },
+    "zonecard-zones-1-2": {
+      "valid": [
+        "Milngavie: rail",
+        "Neilston: rail",
+        "Gartcosh: rail",
+        "Kilpatrick: rail",
+        "Govan: metro"
+      ],
+      "invalid": [
+        "Bishopton: rail",
+        "Bowling: rail",
+        "Croy: rail",
+        "Uddingston: rail",
+        "Lochwinnoch: rail"
+      ]
+    },
+    "roundabout": {
+      "valid": [
+        "Dalreoch: rail",
+        "Bishopton: rail",
+        "Milliken Park: rail",
+        "Barrhead: rail",
+        "Neilston: rail",
+        "Balgray: rail",
+        "Motherwell: rail",
+        "Airbles: rail",
+        "Carfin: rail",
+        "Caldercruix: rail",
+        "Cumbernauld: rail",
+        "Croy: rail",
+        "Govan: metro"
+      ],
+      "invalid": [
+        "Renton: rail",
+        "Cardross: rail",
+        "Langbank: rail",
+        "Howwood (Renfrewshire): rail",
+        "Dunlop: rail",
+        "Chatelherault: rail",
+        "Shieldmuir: rail",
+        "Cleland: rail",
+        "Blackridge: rail"
+      ]
+    },
+    "glasgow-subway-day": {
+      "valid": ["Govan: metro", "Hillhead: metro"],
+      "invalid": ["Partick: rail"]
+    },
+    "lothian-city-day": {
+      "valid": ["Newhaven: tram", "Ingliston Park & Ride: tram"],
+      "invalid": ["Edinburgh Airport: tram", "Haymarket: rail"]
+    },
+    "lothian-network-day": {
+      "valid": ["Newhaven: tram", "Edinburgh Airport: tram"],
+      "invalid": ["Haymarket: rail"]
+    },
+    "one-ticket-edinburgh": {
+      "valid": ["Dalmeny: rail", "Curriehill: rail", "Wallyford: rail", "Shawfair: rail"],
+      "invalid": [
+        "North Queensferry: rail",
+        "Prestonpans: rail",
+        "Kirknewton: rail",
+        "Uphall: rail",
+        "Eskbank: rail",
+        "Haymarket: tram"
+      ]
+    },
+    "ilink-zone-1": {
+      "valid": ["Cultra: rail", "Jordanstown: rail", "Mossley West: rail", "Derriaghy: rail"],
+      "invalid": ["Seahill: rail", "Greenisland: rail", "Antrim: rail", "Lambeg: rail"]
+    },
+    "ilink-zone-2": {
+      "valid": [
+        "Derriaghy: rail",
+        "Lambeg: rail",
+        "Bangor: rail",
+        "Downshire: rail",
+        "Antrim: rail",
+        "Lisburn: rail"
+      ],
+      "invalid": ["Whitehead: rail", "Ballymena: rail", "Moira: rail"]
+    },
+    "ilink-zone-3": {
+      "valid": ["Cultra: rail", "Larne Harbour: rail", "Cullybackey: rail", "Portadown: rail"],
+      "invalid": ["Ballymoney: rail", "Scarva: rail"]
+    },
+    "ilink-zone-4": {
+      "valid": ["Newry: rail", "Derry~Londonderry: rail", "Grand Central Station: rail"],
+      "invalid": ["Dundalk: rail"]
+    },
+    "ilink-north-west": {
+      "valid": ["Ballymoney: rail", "Portrush: rail", "Derry~Londonderry: rail"],
+      "invalid": ["Cullybackey: rail"]
+    },
+    "belfast-visitor-pass": {
+      "valid": ["Cultra: rail", "Derriaghy: rail", "Downview Avenue (Antrim Road): bus"],
+      "invalid": ["Lisburn: rail", "Seahill: rail"]
+    },
+    "belfast-metro-day": {
+      "valid": ["Downview Avenue (Antrim Road): bus"],
+      "invalid": ["Cultra: rail"]
+    },
+    "sunday-day-tracker": {
+      "valid": ["Newry: rail", "Larne Harbour: rail", "Portrush: rail"],
+      "invalid": ["Dundalk: rail", "Drogheda: rail"]
+    },
+    "discover-jersey": {
+      "valid": ["Ville Emphrie: bus", "St Lawrence Church: bus"],
+      "invalid": []
+    },
+    "west-midlands-anytrain": {
+      "valid": [
+        "Wolverhampton: rail",
+        "Coventry: rail",
+        "Blake Street: rail",
+        "Earlswood: rail",
+        "Kings Heath: rail",
+        "Stourbridge Junction: rail"
+      ],
+      "invalid": [
+        "Rugeley Town: rail",
+        "Lichfield City: rail",
+        "Hagley: rail",
+        "Kidderminster: rail",
+        "Kenilworth: rail",
+        "Jewellery Quarter: tram"
+      ]
+    }
+  },
+  "networks": {
+    "thames-clippers": {
+      "Cadogan: ferry": ["west"],
+      "Battersea Power Station: ferry": ["central"],
+      "Canary Wharf: ferry": ["central", "east"],
+      "Rotherhithe: ferry": ["east"]
+    },
+    "freedom-travelpass": {
+      "Keynsham: rail": ["A"],
+      "Patchway: rail": ["A"],
+      "Severn Beach: rail": ["C"],
+      "Pilning: rail": ["C"],
+      "Yatton: rail": ["B"],
+      "Worle: rail": ["D"]
+    },
+    "mcard": {
+      "Leeds: rail": ["1"],
+      "Morley: rail": ["2"],
+      "Shipley: rail": ["3"],
+      "Wakefield Westgate: rail": ["3"],
+      "Halifax: rail": ["4"],
+      "Huddersfield: rail": ["5"],
+      "Darton: rail": ["5"]
+    },
+    "network-one": {
+      "South Gosforth: metro": ["1", "2"],
+      "Felling: metro": ["1", "2"],
+      "Callerton Parkway: metro": ["2", "3"],
+      "Shiremoor: metro": ["2", "3"],
+      "Heworth: metro": ["2"],
+      "East Boldon: metro": ["2", "3", "4"],
+      "Seaburn: metro": ["4"],
+      "Newcastle: rail": ["1"],
+      "Sunderland: rail": ["4"],
+      "South Shields: ferry": ["3"]
+    },
+    "edinburgh-trams": {
+      "Edinburgh Airport: tram": ["airport"],
+      "Ingliston Park & Ride: tram": ["city"],
+      "Newhaven: tram": ["city"]
+    },
+    "ilink": {
+      "Cultra: rail": ["1"],
+      "Seahill: rail": ["2"],
+      "Derriaghy: rail": ["1"],
+      "Lambeg: rail": ["2"],
+      "Downshire: rail": ["2"],
+      "Whitehead: rail": ["3"],
+      "Cullybackey: rail": ["3"],
+      "Portadown: rail": ["3"],
+      "Scarva: rail": ["4"],
+      "Ballymoney: rail": ["NW"]
+    }
+  }
+}

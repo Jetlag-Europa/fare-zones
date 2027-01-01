@@ -1,0 +1,16 @@
+{"id":"snelandia-ferries","name":"Snelandia, ferries",
+"modes":["ferry"],
+"zones":[
+{"id":"1","name":"Snelandia, ferries"}
+],
+"stops":[
+["Bergsfjord ferjekai",21.78451,70.25184,["1"]],
+["Hasvik kai",22.1617,70.4838,["1"]],
+["Kjerringholmen ferjekai",23.57316,70.57536,["1"]],
+["Klokkarøy ferjekai",23.62288,70.60128,["1"]],
+["Korsfjord ferjekai",23.39393,70.24642,["1"]],
+["Nyvoll ferjekai",23.38083,70.22662,["1"]],
+["Sør-Tverrfjord kai",21.71735,70.21899,["1"]],
+["Tverrfjord ferjekai",22.26818,70.23015,["1"]],
+["Øksfjord ferjekai",22.35756,70.23317,["1"]]
+]}

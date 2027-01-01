@@ -1,0 +1,36 @@
+{
+  "id": "vor-kernzonengrenze",
+  "name": "VOR, Kernzonengrenze Wien",
+  "modes": [
+    "rail",
+    "suburban"
+  ],
+  "isTicket": true,
+  "checked": "2027-01-01",
+  "sources": [
+    {
+      "by": "ÖBB-Personenverkehr AG",
+      "url": "https://data.oebb.at/de/datensaetze~soll-fahrplan-gtfs~",
+      "what": "stations of all trains in its timetable, and their positions",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "by": "VOR",
+      "url": "https://www.vor.at/fileadmin/CONTENT/Downloads/Footer/Tarifbestimmungen/VOR-Tarifbestimmungen_v5.2_PRODUKTIV__@2026-11-01.pdf",
+      "what": "annex 6",
+      "licence": "facts only"
+    }
+  ],
+  "zones": [
+    {
+      "id": "1",
+      "name": "VOR, Kernzonengrenze Wien"
+    }
+  ],
+  "stops": [
+["Wien Aspern Nord",16.50446,48.23467,["1"],["rail"]],
+["Wien Kaiserebersdorf",16.46574,48.14641,["1"],["rail"]],
+["Wien Liesing",16.28423,48.13485,["1"],["rail"]],
+["Wien Strebersdorf",16.38108,48.28606,["1"],["rail"]],
+["Wien Süßenbrunn",16.48453,48.28536,["1"],["rail"]]
+]}
