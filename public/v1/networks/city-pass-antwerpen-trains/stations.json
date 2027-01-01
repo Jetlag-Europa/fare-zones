@@ -1,0 +1,20 @@
+{"id":"city-pass-antwerpen-trains","name":"Trains in Antwerp",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"Trains in Antwerp"}
+],
+"stops":[
+["Antwerpen-Berchem",4.43222,51.19923,["1"]],
+["Antwerpen-Centraal",4.4211,51.2172,["1"]],
+["Antwerpen-Linkeroever",4.36006,51.21572,["1"]],
+["Antwerpen-Luchtbal",4.42503,51.24413,["1"]],
+["Antwerpen-Noorderdokken",4.42791,51.26164,["1"]],
+["Antwerpen-Zuid",4.39026,51.19783,["1"]],
+["Ekeren",4.43415,51.28163,["1"]],
+["Hoboken-Polder",4.34779,51.1827,["1"]],
+["Mortsel",4.44844,51.18296,["1"]],
+["Mortsel-Liersesteenweg",4.46884,51.16903,["1"]],
+["Mortsel-Oude God",4.45574,51.17125,["1"]],
+["Sint-Mariaburg",4.4349,51.29165,["1"]],
+["Zwijndrecht",4.32978,51.21411,["1"]]
+]}

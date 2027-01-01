@@ -1,0 +1,27 @@
+{"id":"kolumbus-rogaland","name":"Kolumbus, Rogaland",
+"modes":["rail","bus"],
+"zones":[
+{"id":"1","name":"Kolumbus, Rogaland"}
+],
+"stops":[
+["Brusand stasjon",5.7489,58.54036,["1"]],
+["Bryne stasjon",5.64954,58.73469,["1"]],
+["Egersund stasjon",6.00234,58.46114,["1"]],
+["Ganddal stasjon",5.71717,58.82328,["1"],["rail"]],
+["Gausel stasjon",5.74022,58.89961,["1"]],
+["Hellvik stasjon",5.89716,58.48582,["1"]],
+["Jåttåvågen stasjon",5.72913,58.91387,["1"],["rail"]],
+["Klepp stasjon",5.67777,58.77172,["1"]],
+["Mariero stasjon",5.75384,58.93349,["1"],["rail"]],
+["Moi stasjon",6.55179,58.45789,["1"]],
+["Nærbø stasjon",5.64061,58.66582,["1"]],
+["Ogna stasjon",5.80326,58.51982,["1"]],
+["Paradis stasjon",5.7422,58.9561,["1"],["rail"]],
+["Sandnes sentrum stasjon",5.73658,58.85231,["1"],["rail"]],
+["Sirevåg stasjon",5.80703,58.50269,["1"]],
+["Skeiane stasjon",5.73358,58.84703,["1"]],
+["Stavanger stasjon",5.73245,58.96649,["1"]],
+["Varhaug stasjon",5.64614,58.61836,["1"]],
+["Vigrestad stasjon",5.6874,58.57045,["1"]],
+["Øksnavadporten stasjon",5.70152,58.78654,["1"]]
+]}

@@ -1,0 +1,25 @@
+{"id":"fram-boats","name":"FRAM, express boats",
+"modes":["ferry"],
+"zones":[
+{"id":"1","name":"FRAM, express boats"}
+],
+"stops":[
+["Gomalandet Sundbåtkai",7.74523,63.11511,["1"]],
+["Hamnsund hurtigbåtkai",6.26681,62.53448,["1"]],
+["Hareid hurtigbåtkai",6.03136,62.37092,["1"]],
+["Haugsholmen kai",5.4009,62.17186,["1"]],
+["Innlandet Sundbåtkai",7.73773,63.10786,["1"]],
+["Kirklandet Sundbåtkai",7.73356,63.11166,["1"]],
+["Kvamsøya kai",5.4199,62.19871,["1"]],
+["Langevåg hurtigbåtkai",6.18901,62.44456,["1"]],
+["Larsnes hurtigbåtkai",5.56928,62.20708,["1"]],
+["Melkvikan Sundbåtkai",7.75532,63.11526,["1"]],
+["Nordlandet Sundbåtkai",7.74406,63.11088,["1"]],
+["Store Kalvøy hurtigbåtkai",6.20411,62.527,["1"]],
+["Storholmen kai",5.39216,62.18734,["1"]],
+["Valderøya hurtigbåtkai",6.12903,62.49582,["1"]],
+["Voksa hurtigbåtkai",5.47503,62.21562,["1"]],
+["Ålesund hurtigbåtkai Langevåg",6.15449,62.47007,["1"]],
+["Ålesund hurtigbåtkai Skateflukaia",6.15445,62.47456,["1"]],
+["Åram hurtigbåtkai",5.49616,62.19817,["1"]]
+]}

@@ -169,6 +169,12 @@ const known: Known[] = await Promise.all(
   ),
 );
 
+/**
+ * One whose source was down the first time mustn't hold up all others. Collect never takes away what
+ * is there, and says what it couldn't get.
+ */
+const NOT_YET = "not collected yet";
+
 /** The zones of each stop for each kind of transport, by "name: kind of transport". */
 function zonesAt(files: readonly File[]): Map<string, Set<string>> {
   const found = new Map<string, Set<string>>();
@@ -186,9 +192,9 @@ function zonesAt(files: readonly File[]): Map<string, Set<string>> {
 }
 
 for (const [id, { valid, invalid }] of known.flatMap((k) => Object.entries(k.tickets ?? {}))) {
-  test(`${id} is valid where people know it is, and not where it isn't`, () => {
+  test(`${id} is valid where people know it is, and not where it isn't`, (t) => {
     const ticket = tickets.find((one) => one.id === id);
-    assert.ok(ticket, `There is no ${id}`);
+    if (!ticket) return t.skip(NOT_YET);
     const found = zonesAt(ticket.in.flatMap((network) => Object.values(networks.get(network)!)));
     const missing = valid.filter((place) => !found.has(place));
     const tooMany = invalid.filter((place) => found.has(place));
@@ -197,9 +203,9 @@ for (const [id, { valid, invalid }] of known.flatMap((k) => Object.entries(k.tic
 }
 
 for (const [id, stops] of known.flatMap((k) => Object.entries(k.networks ?? {}))) {
-  test(`${id} has well-known stops in the zones they are in`, () => {
+  test(`${id} has well-known stops in the zones they are in`, (t) => {
     const files = networks.get(id);
-    assert.ok(files, `There is no ${id}`);
+    if (!files) return t.skip(NOT_YET);
     const found = zonesAt(Object.values(files));
     const own = Object.keys(stops).map((stop) => [stop, [...(found.get(stop) ?? [])].sort()]);
     const expected = Object.entries(stops).map(([stop, zones]) => [stop, zones.toSorted()]);
