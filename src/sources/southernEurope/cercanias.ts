@@ -162,9 +162,10 @@ const CERCANIAS: readonly Cercanias[] = [
           "2": [
             ...["Río Arillo", "La Ardila", "Santo Entierro", "Plaza del Carmen"],
             ...["Compañía de María", "Plaza del Rey", "Plaza de la Iglesia", "Venta de Vargas"],
+            "Tres Caminos",
           ],
           "3": [
-            ...["Tres Caminos", "Pinar de los Franceses", "Marquesado", "Alameda Solano"],
+            ...["Pinar de los Franceses", "Marquesado", "Alameda Solano"],
             ...["Nuestra Señora de los Remedios", "Reyes Católicos", "La Hoya", "Pelagatos"],
           ],
         },

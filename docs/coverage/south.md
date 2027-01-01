@@ -11,9 +11,11 @@ them. Spain's national access point (nap.transportes.gob.es) needs a key.
 
 - **Trenitalia**, all stations and which trains stop there: dataset
   [OAP Trenitalia - NeTEx Livello 1](https://www.cciss.it/nap/mmtis/public/catalog/Dataset/1077621) of
-  Italy's national access point, without login. Its page names no licence. The server is slow at times:
+  Italy's national access point, without login. The metadata in its page say "No licence – No contract" and
+  name Trenitalia as owner: free to use, and named as the source. The server is slow at times:
   the same 9 MB took 3 to 90 s, and it cuts files off when asked several times at once. So
-  `trenitalia.ts` fetches it once for all sources, and a file that is cut off counts as an outage.
+  `trenitalia.ts` fetches it once for all sources, and a file that is cut off counts as an outage. Ten stations are 1 to
+  2 km away from where they are, and Casalnuovo is in the sea: these are placed by Wikidata.
 - **Towns and regions**: outlines of [openpolis](https://github.com/openpolis/geojson-italy) (CC BY 4.0),
   as the sources that were there before.
 - **Cotral**, [buses](http://travel.mob.cotralspa.it:7777/GTFS/GTFS_COTRAL.zip) and
@@ -25,7 +27,7 @@ them. Spain's national access point (nap.transportes.gob.es) needs a key.
 
 - [Conditions](https://www.trenitalia.com/it/offerte/promo-italia-in-tour.html): 3 days for 39 €. The
   [PDF](https://www.trenitalia.com/content/dam/trenitalia/allegati/offerte/Promo_Italia_in_Tour.pdf) still
-  has the prices of before November 2026, and the same exclusions.
+  has the prices of before November 2026, and allows the Leonardo Express, which the page excludes.
 - Left out: all of Lombardy and South Tyrol, the five stations between Levanto and La Spezia, the line
   from Trento to Bassano del Grappa, and stations abroad. Trains through Lombardy aren't valid there.
 - Trains of Trenitalia Tper are in no feed. Their 177 stations are in `trenitaliaTper.ts`. To make it again:
@@ -42,10 +44,11 @@ them. Spain's national access point (nap.transportes.gob.es) needs a key.
   [stations beyond the border](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/condizioni-generali-di-trasporto/parte-iii-trasporto-regionale/Allegato_13-Stazioni_di_confine_aree_regionali_provinciali.pdf)
   (page 4).
 - Data: [Trenord](https://www.dati.lombardia.it/d/3z4k-mxz9) (CC BY 4.0), ATM's feed for metro and trams.
-  By hand: the metro of Brescia (positions from the Italian Wikipedia), tram T1 of Bergamo and trains from
+  By hand: the stations of the eleven cable cars and funiculars that the
+  conditions name (OpenStreetMap, ODbL), the metro of Brescia (positions from the Italian Wikipedia), tram T1 of Bergamo and trains from
   Mantova to Rolo (Wikidata), [boats on Lake Iseo](https://www.navigazionelagoiseo.it/en/our-piers/).
-- Left out: bus stops, and the eleven funiculars and cable cars it is also valid on, as no source has
-  their stations. The note says so.
+- Mantova has trains of Trenitalia only, while the line from Cremona is rebuilt and Trenord has buses.
+- Left out: bus stops. The note says so.
 - To do: tram T2 of Bergamo opens in early 2027. Then San Fermo closes and Bronzetti opens on T1.
 
 ### `stibm`, `stibm-mi1-mi3` (existing zones)
@@ -54,7 +57,8 @@ them. Spain's national access point (nap.transportes.gob.es) needs a key.
 
 ### `formula` Formula, intera area (existing zones)
 
-Weekly and longer passes, by
+Villafranca-Cantarana is in zone H and Funghera in none, though their towns say otherwise. Weekly and longer
+passes, by
 [tariff 41/13](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/condizioni-generali-di-trasporto/parte-iii-trasporto-regionale/tariffa-41/Tariffa_41_13_Piemonte_Formula_e_Piemonte_Torino_Integrato.pdf).
 
 ### `mobilcard` Mobilcard Südtirol (weekly)
@@ -65,12 +69,14 @@ Weekly and longer passes, by
   Everything in the province, trains to Trento, and buses to Müstair and Pfunds.
 - Four cable car stations are only called "Partenza" there and have their names in the code.
 
-### `actv` Venezia ACTV (weekly)
+### `actv` Venezia ACTV, `venezia-daily-pass` Venezia Daily Pass (weekly)
 
 - [Conditions](https://actv.avmspa.it/it/content/urbano-venezia-0): all boats to Chioggia and Punta Sabbioni
   but lines 16 and 19, and trams, buses and People Mover within the town, without the airport.
 - Data: the feeds of ACTV, `actv_nav.zip` and `actv_aut.zip` in the code. The People Mover isn't in it: placed by
-  Wikidata. Only the Daily Pass is also valid on trains, so these are left out.
+  Wikidata. Only the pass for one day is also valid on regional trains, at seven stations of the town
+  ([tariff 41/21/C](https://www.trenitalia.com/content/dam/trenitalia/allegati/info/condizioni-generali-di-trasporto/parte-iii-trasporto-regionale/tariffa-41/Tariffa_41_21_C_Veneto_Venezia%20Daily%20Pass.pdf)):
+  so it is a ticket of its own.
 
 ### `metdaily-genova` MetDaily Genova (weekly)
 
@@ -85,8 +91,9 @@ Trenitalia, and older ones exclude both.
 - Zone A stays the network `metrebus`. That one lacks Cotral's trains to the sea and to Montebello, so
   the tickets also have `roma-cotral`.
 - Left out: Fiumicino airport, where no ticket by zones is valid; buses of Rome beyond the city; stations
-  between Montebello and Morlupo, where buses replace trains. Attigliano, in Umbria, is in zone E in an
-  older list only. The end of metro line C is placed by the Italian Wikipedia.
+  between Montebello and Morlupo, where buses replace trains. Attigliano, in Umbria, is in zone E, and Rocca d'Evandro, in
+  Campania, in F, by the [limits for trains](https://www.trenitalia.com/content/dam/trenitalia/regionale/lazio/allegati/info-utili/Trenitalia-Informa-ZoneMetrebus.pdf)
+  (2019, still linked). Alviano isn't named there and is left out. The end of metro line C is placed by the Italian Wikipedia.
 
 ### `napoli` UnicoCampania Napoli (weekly)
 
@@ -111,7 +118,7 @@ lists the 21 stations. Data: [AMAT](https://opendata.comune.palermo.it/opendata-
 - [Conditions for 2027](https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/transportes-movilidad-sostenible/paginas/2026/ayudas-descuentos-transporte-publico-2027.aspx).
 - Data: Renfe's feeds of [Cercanías](https://data.renfe.com/dataset/horarios-cercanias) and
   [other trains](https://data.renfe.com/dataset/horarios-de-alta-velocidad-larga-distancia-y-media-distancia) (CC BY 4.0).
-- Avant only between Murcia and Alicante and on the line to Tortosa. Between Madrid and Salamanca only
+- Avant only between Murcia and Alicante and on the line to Tortosa, but not between Barcelona and Camp de Tarragona. Between Madrid and Salamanca only
   the whole trip counts, so Segovia-Guiomar is left out. Cerbère and other stations in France too.
 
 ### Zones of Cercanías: `renfe-malaga`, `-cadiz`, `-zaragoza`, `-bilbao`, `-asturias`, `-leon` (weekly positions)
@@ -169,8 +176,7 @@ by the Spanish Wikipedia.
 ### `andante-tour` Andante Tour (weekly)
 
 [Conditions](https://andante.pt/comprar-a/). Trains as far as Paramos, Lousado, Vila das Aves and Paredes, by
-hand and placed by the Portuguese Wikipedia. Left out: the new halt Hospital São João, which has no position
-there; the metro station of that name is in.
+hand and placed by the Portuguese Wikipedia, and the halt Hospital São João of 2025 by Wikidata.
 
 ## Not added
 

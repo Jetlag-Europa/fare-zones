@@ -21,6 +21,23 @@ async function* unpacked(file: Buffer): AsyncGenerator<string> {
 /** "Ciriè" has lost its last letter there. */
 const nameOf = (xml: string) => (textOf(xml, "Name") ?? "").replaceAll("\uFFFD", "");
 
+/**
+ * Stations that are a kilometre or more from where they are there, and Casalnuovo in the sea at Capri.
+ * These are of Wikidata (CC0), and OpenStreetMap has the same.
+ */
+const MISPLACED: Record<string, [lng: number, lat: number]> = {
+  "ALI' TERME": [15.4238, 38.0051],
+  "CAMERANO ASPIO": [13.52068, 43.52965],
+  "Casalnuovo(new)": [14.32734, 40.91248],
+  LESA: [8.55896, 45.82563],
+  MASCALI: [15.1903, 37.7551],
+  "NIZZA DI SICILIA": [15.40434, 37.98614],
+  Oriago: [12.1637, 45.4507],
+  POPOLANO: [11.6364, 44.09295],
+  "S.GAVINO": [8.80083, 39.5578],
+  VIAREGGIO: [10.2529, 43.874],
+};
+
 /** A stop, with the kinds of trains there: "REG", "RV", "FR", and "BUS". */
 export interface TrenitaliaStop extends Omit<Platform, "modes" | "routes"> {
   lines: Set<string>;
@@ -37,13 +54,17 @@ export async function toTrenitaliaStops(parts: AsyncIterable<string>): Promise<T
     const xml = raw.replace(/<!\[CDATA\[(.*?)\]\]>/g, "$1");
     const id = / id="([^"]+)"/.exec(xml)?.[1] ?? "";
     if (name === "Line") names.set(id, textOf(xml, "ShortName") ?? "");
-    else if (name === "ScheduledStopPoint")
+    else if (name === "ScheduledStopPoint") {
+      const called = nameOf(xml);
+      const [lng, lat] = MISPLACED[called] ?? [
+        Number(textOf(xml, "Longitude")),
+        Number(textOf(xml, "Latitude")),
+      ];
       stops.set(id, {
-        ...{ id, station: id, name: nameOf(xml), zone: "", areas: [] },
-        ...{ lng: Number(textOf(xml, "Longitude")), lat: Number(textOf(xml, "Latitude")) },
-        lines: new Set(),
+        ...{ id, station: id, name: called.replace(/ ?\(new\)$/, ""), zone: "", areas: [] },
+        ...{ lng, lat, lines: new Set() },
       });
-    else
+    } else
       served.push({
         line: refIn(xml, "LineRef") ?? "",
         at: [...xml.matchAll(/<ScheduledStopPointRef ref="([^"]+)"/g)].map(([, ref]) => ref!),
