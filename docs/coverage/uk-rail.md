@@ -25,6 +25,8 @@ Sources that several use, all collected weekly:
   Elizabeth line, Barking Riverside, and two that differ by 330 m.
 - **New stations since then**, in `NEW` of `railRegister.ts`: from
   [Network Rail](https://www.networkrailmediacentre.co.uk/news/12-new-stations-in-12-months-2026-delivers-decade-high-for-new-openings).
+- **Left out as closed**, in `CLOSED` there: Stanlow & Thornton,
+  [until further notice](https://www.northernrailway.co.uk/stations/stanlow-thornton). Only seen quoted in search results.
 - **NaPTAN**, Department for Transport, `naptan.api.dft.gov.uk`: positions. Open Government Licence v3.0.
 - **National Rail's pages**: facts only.
 
@@ -68,15 +70,30 @@ All stations in Scotland, Carlisle and Berwick-upon-Tweed: network `scotland-rai
   lacks 22 that are newer or forgotten (Tweedbank, Leven, Alloa). All others are here but IBM, which closed.
 - BritRail's [map](https://www.britrail.com/map/britrail-spirit-of-scotland-map/) says that it is neither
   valid on the Subway nor on the trams.
-- Left out: coaches, as the `note` says.
+- Left out: coaches, as the `note` says. Both are valid from 9:15 on weekdays, but at all times on the lines to Oban,
+  Mallaig, Kyle, Wick and Stranraer: also in the `note`.
+
+### `central-scotland-rover` (weekly)
+
+- [National Rail](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/central-scotland-rover/):
+  three days in a row, ScotRail and the Glasgow Subway, from 9:16 on weekdays.
+- 126 stations, in `PASSES`. All on ScotRail's [map of January 2017](https://projectmapping.co.uk/Reviews/Resources/map-central-scotland-rover-1701.pdf),
+  which draws nothing but the lines it is valid on. And what opened since or is named now: Stirling, which
+  the map forgot, Robroyston, and the lines to Tweedbank and Leven.
+- [ScotRail's page](https://www.scotrail.co.uk/tickets/combined-tickets-travel-passes/central-scotland-rover) and
+  [map of 2026](https://www.scotrail.co.uk/media/87718/download?inline=) refuse programs. As search results quote them, the
+  page names Dunblane, Alloa, North Berwick, Tweedbank and Leven, and the map also Airdrie, Bathgate, Hamilton, Larkhall
+  and Lanark. Neither names East Linton or Dunbar.
+- National Rail's list has 82 of them, and no others.
 
 ### `northern-explorer` (weekly)
 
 - [National Rail](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/northern-explorer/):
   since 8 June 2026, £35 for a day, up to 4 days, at all times, on all trains of Northern and no others.
-- Neither page lists stations. They are all that Northern runs by the register, and 55 of others where
+- Neither page lists stations. They are all that Northern runs by the register, and 58 of others where
   its trains stop, by the lines in TfL's [list of stations](https://api.tfl.gov.uk/StopPoint/Type/NaptanRailStation)
-  (`northern-rail`). Left out are Greenfield, Mossley, Marsden and Slaithwaite: Northern runs the
+  (`northern-rail`). That has no lines for Headbolt Lane and Ilkeston, which are on Northern's
+  [timetables](https://www.northernrailway.co.uk/travel/timetables). Left out are Greenfield, Mossley, Marsden and Slaithwaite: Northern runs the
   stations, but that list only has TransPennine Express there.
 - To check: [Northern's map](https://www.northernrailway.co.uk/travel/network-map), which needs a browser.
   Ends of lines with few trains, such as Cleethorpes by way of Brigg, are in.
@@ -84,7 +101,8 @@ All stations in Scotland, Carlisle and Berwick-upon-Tweed: network `scotland-rai
 ### `southern-daysave` (weekly)
 
 - [Southern](https://www.southernrailway.com/tickets/daysave): one day, all trains of Southern, none of
-  Gatwick Express, Thameslink or others. Bought three days ahead.
+  Gatwick Express, Thameslink or others. Bought three days ahead. On weekdays not before 10:00, nor on trains that leave
+  London Victoria, London Bridge, Clapham Junction and East Croydon from 16:15 to 19:15: in the `note`.
 - All stations Southern runs, and 40 of others, by the green lines on the
   [map of 19 July 2026](https://www.southernrailway.com/-/media/gtr/files/gtr-network-route-map/gtr-network-map.pdf).
   All 98 stations on National Rail's page, which lacks London, are among them. St Denys, Bitterne,
@@ -157,12 +175,6 @@ Hawarden Bridge, one station beyond Shotton. It is left out as before.
 
 ### Unavailable
 
-- **Central Scotland Rover**: [National Rail](https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/central-scotland-rover/)
-  has 82 stations, without Tweedbank, Dunblane, Leven and most to North Berwick.
-  [ScotRail's page](https://www.scotrail.co.uk/tickets/combined-tickets-travel-passes/central-scotland-rover)
-  names those, but not Airdrie to Bathgate or Hamilton, whose names are on its
-  [map](https://www.scotrail.co.uk/media/87718/download?inline=). **The best one to add next**: somebody
-  has to open that map in a browser and read which lines are colored.
 - **BritRail South West & South Wales Pass**: only GWR and SWR. The
   [map](https://www.britrail.com/map/britrail-south-west-south-wales-map/) lacks the lines to Epsom, Chessington
   and Cobham and the one through Hounslow, and says that "not all London stations" are included, but not which.
@@ -178,7 +190,7 @@ A list of stations would look like an area to travel around in.
 
 - One line: North Downs Day Ranger, Bittern Line, St Ives Bay Line, Looe Valley Line, Yorkshire Coast
   (Hull to Scarborough and a bus), Borders Explorer (Edinburgh to Galashiels or Tweedbank and a bus),
-  Robin Hood Line Sunday offer. Island Line is for the file with the islands.
+  Robin Hood Line Sunday offer, Island Line.
 - A circle, in one direction: Scottish Grand Tour, Heart of Wales, Ffestiniog, North West, North East and
   East Yorkshire Round Robin.
 
@@ -210,7 +222,7 @@ Round Robin, Hadrian's Wall Day Ranger, Settle–Carlisle, Devon Evening Ranger 
 ### In the file about metropolitan areas
 
 Tickets of Greater Manchester (also the Wayfarer), Merseyside, South and West Yorkshire, Tyne and Wear,
-the West Midlands, Strathclyde and Nottingham, and Brighton's and Worthing's unizones.
+the West Midlands, Strathclyde and Nottingham, and Brighton's and Worthing's unizones for students.
 
 ### By company
 

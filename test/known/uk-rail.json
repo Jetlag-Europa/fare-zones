@@ -14,7 +14,8 @@
         "Baker Street: metro",
         "Baker Street: rail",
         "Buchanan Street: metro",
-        "Corfe Castle: rail"
+        "Corfe Castle: rail",
+        "Stanlow and Thornton: rail"
       ]
     },
     "britrail-pass": {
@@ -119,7 +120,10 @@
         "Stoke-on-Trent: rail",
         "Chester: rail",
         "Southport: rail",
-        "Windermere: rail"
+        "Windermere: rail",
+        "Headbolt Lane: rail",
+        "Ilkeston: rail",
+        "Ellesmere Port: rail"
       ],
       "invalid": [
         "Berwick-upon-Tweed: rail",
@@ -130,7 +134,9 @@
         "Northallerton: rail",
         "Liverpool Central: rail",
         "Barton-on-Humber: rail",
-        "Llandudno: rail"
+        "Llandudno: rail",
+        "Stanlow and Thornton: rail",
+        "Kirkby: rail"
       ]
     },
     "southern-daysave": {
@@ -287,6 +293,39 @@
     "wherry-line-ranger": {
       "valid": ["Norwich: rail", "Great Yarmouth: rail", "Lowestoft: rail", "Berney Arms: rail"],
       "invalid": ["Salhouse: rail", "Oulton Broad South: rail", "Wymondham: rail", "Diss: rail"]
+    },
+    "central-scotland-rover": {
+      "valid": [
+        "Dunblane: rail",
+        "Alloa: rail",
+        "Stirling: rail",
+        "Partick: rail",
+        "Airdrie: rail",
+        "Bathgate: rail",
+        "Larkhall: rail",
+        "Lanark: rail",
+        "Carstairs: rail",
+        "Markinch: rail",
+        "Leven: rail",
+        "North Berwick: rail",
+        "Newcraighall: rail",
+        "Tweedbank: rail",
+        "Buchanan Street: metro"
+      ],
+      "invalid": [
+        "Gleneagles: rail",
+        "Ladybank: rail",
+        "Dunbar: rail",
+        "East Linton: rail",
+        "Hyndland: rail",
+        "Maryhill: rail",
+        "Milngavie: rail",
+        "Paisley Gilmour Street: rail",
+        "East Kilbride: rail",
+        "Kirkhill: rail",
+        "Lockerbie: rail",
+        "Haymarket: tram"
+      ]
     }
   },
   "networks": {

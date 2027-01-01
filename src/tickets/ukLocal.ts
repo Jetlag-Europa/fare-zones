@@ -37,13 +37,13 @@ const TRAVELCARDS = ["1-2", "1-3", "1-4", "1-5", "1-6", "1-9"].map((zones) => {
 /** Tickets for some zones of one network, called "Name, what". */
 const partsOf = (
   { network, name, ...rest }: Omit<Ticket, "id" | "in"> & Pick<Derived, "network">,
-  parts: readonly { id: string; what: string; zones: readonly string[] }[],
+  parts: readonly { id: string; what: string; zones: readonly string[]; note?: string }[],
 ) =>
-  parts.map(({ id, what, zones }) => {
+  parts.map(({ id, what, zones, note }) => {
     const own = { id, name: `${name}, ${what}` };
     return {
       derived: { ...own, network, zones } satisfies Derived,
-      ticket: { ...own, ...rest, in: [id] } satisfies Ticket,
+      ticket: { ...own, ...rest, ...(note && { note }), in: [id] } satisfies Ticket,
     };
   });
 
@@ -69,7 +69,10 @@ const LEEDS = partsOf(
   [
     { id: "mcard-zones-1-3", what: "zones 1-3", zones: ["1", "2", "3"] },
     { id: "mcard-zones-1-4", what: "zones 1-4", zones: ["1", "2", "3", "4"] },
-    { id: "mcard-zones-2-5", what: "zones 2-5", zones: ["2", "3", "4", "5"] },
+    {
+      ...{ id: "mcard-zones-2-5", what: "zones 2-5", zones: ["2", "3", "4", "5"] },
+      note: `Not valid on trains to or through Leeds. ${NO_BUSES}`,
+    },
   ],
 );
 
@@ -145,7 +148,8 @@ export const ukLocalTickets: readonly Ticket[] = [
   },
   {
     ...{ id: "syconnect-plus", name: "SYConnect+", region, url: `${SHEFFIELD}/south-yorkshire` },
-    ...{ in: ["south-yorkshire-trains", "supertram"], note: NO_BUSES },
+    in: ["south-yorkshire-trains", "supertram"],
+    note: `Ask first about Denby Dale, Moorthorpe and South Elmsall, which are in West Yorkshire. ${NO_BUSES}`,
     also: ["TravelMaster", "South Yorkshire Connect+", "Sheffield"],
   },
   {
@@ -175,6 +179,11 @@ export const ukLocalTickets: readonly Ticket[] = [
     url: "https://ticketing.tfwm.org.uk/Home/ShowTicket/39",
   },
   {
+    ...{ id: "west-midlands-anytrain", name: "West Midlands AnyTrain", region },
+    ...{ in: ["west-midlands"], also: ["Birmingham"], note: "Trains only, not trams or buses" },
+    url: "https://www.nationalrail.co.uk/tickets-railcards-and-offers/ticket-types/promotions/west-midlands-any-train-ata/",
+  },
+  {
     ...{ id: "robin-hood-day", name: "Robin Hood Day ticket", region },
     ...{ in: ["nottingham-trams", "robin-hood-trains"], also: ["Nottingham"], note: NO_BUSES },
     url: "https://robinhoodnetwork.co.uk/on-the-bus-tram-tickets/",
@@ -192,7 +201,7 @@ export const ukLocalTickets: readonly Ticket[] = [
   },
   {
     ...{ id: "blackpool-day-saver", name: "Blackpool Day Saver", region, in: ["blackpool-trams"] },
-    ...{ also: ["Blackpool Transport"], note: NO_BUSES },
+    ...{ also: ["Blackpool Transport"], note: `Not valid on heritage trams. ${NO_BUSES}` },
     url: "https://www.blackpooltransport.com/our-fares-and-tickets",
   },
   {
@@ -252,7 +261,7 @@ export const ukLocalTickets: readonly Ticket[] = [
   {
     ...{ id: "belfast-metro-day", name: "Belfast Metro day ticket", region: NORTHERN_IRELAND },
     ...{ in: ["belfast-metro"], also: ["Glider", "Translink"] },
-    url: "https://www.translink.co.uk/tickets",
+    url: "https://www.translink.co.uk/our-apps/mlink-ticketing-app/ticket-types",
   },
   {
     ...{ id: "sunday-day-tracker", name: "Sunday Day Tracker", region: NORTHERN_IRELAND },

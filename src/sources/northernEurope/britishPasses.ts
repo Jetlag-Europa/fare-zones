@@ -35,6 +35,45 @@ export const PASSES: readonly Pass[] = [
     with: ["Berwick-upon-Tweed", "Carlisle"],
   },
   {
+    ...{ id: "central-scotland-rover", name: "Central Scotland Rover" },
+    // The lines on ScotRail's map of January 2017, and what its page and its map of 2026 have since:
+    // to Tweedbank and Leven, and Robroyston. Beyond Drem, only the line to North Berwick is on it.
+    with: [
+      ...["Dunblane", "Bridge of Allan", "Stirling", "Alloa"],
+      ...["Larbert", "Camelon", "Falkirk Grahamston", "Falkirk High"],
+      ...["Polmont", "Linlithgow", "Croy", "Lenzie"],
+      ...["Bishopbriggs", "Glasgow Queen Street", "Springburn", "Robroyston"],
+      ...["Stepps", "Gartcosh", "Greenfaulds", "Cumbernauld"],
+      ...["Barnhill", "Alexandra Parade", "Duke Street", "Partick"],
+      ...["Charing Cross (Glasgow)", "High Street (Glasgow)", "Bellgrove", "Carntyne"],
+      ...["Shettleston", "Garrowhill", "Easterhouse", "Blairhill"],
+      ...["Coatbridge Sunnyside", "Coatdyke", "Airdrie", "Drumgelloch"],
+      ...["Caldercruix", "Blackridge", "Armadale (West Lothian)", "Bathgate"],
+      ...["Livingston North", "Uphall", "Edinburgh Park", "Haymarket"],
+      ...["Edinburgh", "Exhibition Centre (Glasgow)", "Anderston", "Glasgow Central"],
+      ...["Argyle Street", "Bridgeton", "Dalmarnock", "Rutherglen"],
+      ...["Carmyle", "Mount Vernon", "Baillieston", "Bargeddie"],
+      ...["Kirkwood", "Whifflet", "Coatbridge Central", "Cambuslang"],
+      ...["Newton (Lanark)", "Blantyre", "Hamilton West", "Hamilton Central"],
+      ...["Chatelherault", "Merryton", "Larkhall", "Airbles"],
+      ...["Motherwell", "Shieldmuir", "Wishaw", "Carluke"],
+      ...["Lanark", "Carstairs", "Uddingston", "Bellshill"],
+      ...["Holytown", "Carfin", "Cleland", "Hartwood"],
+      ...["Shotts", "Fauldhouse", "Breich", "Addiewell"],
+      ...["West Calder", "Livingston South", "Kirknewton", "Curriehill"],
+      ...["Wester Hailes", "Kingsknowe", "Slateford", "South Gyle"],
+      ...["Edinburgh Gateway", "Dalmeny", "North Queensferry", "Inverkeithing"],
+      ...["Rosyth", "Dunfermline City", "Dunfermline Queen Margaret", "Cowdenbeath"],
+      ...["Lochgelly", "Cardenden", "Glenrothes with Thornton", "Dalgety Bay"],
+      ...["Aberdour", "Burntisland", "Kinghorn", "Kirkcaldy"],
+      ...["Markinch", "Cameron Bridge", "Leven", "Brunstane"],
+      ...["Newcraighall", "Shawfair", "Eskbank", "Newtongrange"],
+      ...["Gorebridge", "Stow", "Galashiels", "Tweedbank"],
+      ...["Musselburgh", "Wallyford", "Prestonpans", "Longniddry"],
+      ...["Drem", "North Berwick"],
+    ],
+  },
+  {
     ...{ id: "britrail-england", name: "BritRail England Pass", regions: ENGLAND },
     // From Shrewsbury it ends here and at Bucknell, one station before Knighton.
     with: ["Chirk"],
@@ -72,12 +111,22 @@ export const PASSES: readonly Pass[] = [
   },
   {
     ...{ id: "northern-explorer", name: "Northern Explorer", owners: ["Northern Trains"] },
-    // Where its trains stop at stations of others, by the lines in TfL's list of stations.
+    // Where its trains stop at stations of others, by the lines in TfL's list of stations. That
+    // has no lines for Headbolt Lane and Ilkeston, which are on Northern's timetables.
     with: [
       ...["Alfreton", "Barnetby", "Brough", "Carlisle", "Chester", "Chesterfield", "Cleethorpes"],
-      ...["Crewe", "Darlington", "Dewsbury", "Doncaster", "Durham", "Frodsham"],
-      ...["Gainsborough Lea Road", "Grimsby Town", "Habrough", "Helsby", "Horwich Parkway"],
-      ...["Huddersfield", "Hull", "Hunts Cross", "Kidsgrove", "Lancaster", "Langley Mill"],
+      ...["Crewe", "Darlington", "Dewsbury", "Doncaster", "Durham", "Ellesmere Port", "Frodsham"],
+      ...["Gainsborough Lea Road", "Grimsby Town", "Habrough", "Headbolt Lane", "Helsby"],
+      ...[
+        "Horwich Parkway",
+        "Huddersfield",
+        "Hull",
+        "Hunts Cross",
+        "Ilkeston",
+        "Kidsgrove",
+        "Lancaster",
+        "Langley Mill",
+      ],
       ...["Leeds", "Lincoln", "Liverpool Lime Street", "Liverpool South Parkway", "Longport"],
       ...["Macclesfield", "Manchester Airport", "Manchester Piccadilly", "Middlesbrough"],
       ...["Newcastle", "Nottingham", "Ormskirk", "Oxenholme Lake District", "Preston (Lancs)"],
