@@ -1,16 +1,20 @@
 import type { Source } from "../types.ts";
+import { britishRovers } from "./britishRovers.ts";
 import { dach } from "./dach.ts";
-import { london } from "./london.ts";
+import { london, oyster } from "./london.ts";
 import { northAmerica } from "./northAmerica.ts";
 import { northernEurope } from "./northernEurope.ts";
 import { oceania } from "./oceania.ts";
 import { southernEurope } from "./southernEurope.ts";
 import { easternEurope } from "./easternEurope.ts";
+import { swissPasses } from "./swissPasses.ts";
 import { switzerland } from "./switzerland.ts";
 
 /** Everything that is collected. */
 export const SOURCES: readonly Source[] = [
-  ...[london, switzerland],
+  ...[london, oyster, switzerland, ...swissPasses],
   ...[...northernEurope, ...dach, ...southernEurope, ...easternEurope],
   ...[...northAmerica, ...oceania],
+  // Last, as they come one after the other: the others don't have to wait for them.
+  ...britishRovers,
 ];

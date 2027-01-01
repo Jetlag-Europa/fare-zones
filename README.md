@@ -5,6 +5,8 @@ Which public transport stops are in which fare zone, as files the
 
 - **Data:** `public/`, served at https://fare-zones.jl-e.org. Changes of zones are in its Git history.
 - **Updates:** the Collect workflow runs every Monday and commits what is new.
+- **Tickets:** some are valid in more than zones, such as the GA travelcard and British rovers and
+  rangers. They are listed apart, with the stops they are valid at.
 - **Covered:** more than 80 networks in Europe, North America, Australia and New Zealand, all
   listed on https://fare-zones.jl-e.org. A region with one ticket for all of it, such as Vienna, is a
   network with one zone.
@@ -56,11 +58,43 @@ Which networks there are, to load only those near a map.
 - Both files are always there and need nothing from each other, so it doesn't matter when one comes
   from a cache and is older. `stations.json` has all zones, also those with only buses.
 
+### `v1/tickets.json`
+
+Tickets to find by name, whose stops are those of whole networks:
+
+```json
+{
+  "tickets": [
+    {
+      "id": "oyster",
+      "name": "Oyster",
+      "also": ["TfL"],
+      "region": "Great Britain",
+      "bounds": [-0.62, 51.15, 0.33, 51.81],
+      "in": ["london", "oyster"],
+      "stations": 685,
+      "note": "Also beyond zone 9",
+      "url": "https://tfl.gov.uk/"
+    }
+  ]
+}
+```
+
+- `in`: the ids of the networks it is valid in, in any zone. Those that are there only for a ticket
+  have one zone, and aren't in `networks.json`, so that maps near them don't load them.
+- `also`: other names, to find it. `region`: where to list it. `bounds`: a box around all its stops.
+- `stations`: how many stops there are in the `stations.json` of its networks. `buses`: whether any
+  of them has others in `buses.json`; left out when not.
+- `nationwide`: it covers the whole country, so games are in a part of it. Left out when not.
+- `note`: what stops don't tell, as a sentence without its full stop. `url`: its conditions.
+- Stops are all there is: not which operator, line or time of the day a ticket is valid for.
+
 ### What never changes
 
 - Maps are saved with `<network id>:<zone id>`, such as `zvv:110`. An id never means another area
   later, not even when it is long gone. New zones get new ids.
-- Network ids are `a-z`, `0-9` and `-`; zone ids also have capitals, `_` and `.`.
+- Maps are also saved with `ticket:<ticket id>`. One that isn't sold any more stays in the list.
+- Network ids are `a-z`, `0-9` and `-`, but never `ticket`; zone ids also have capitals, `_` and `.`.
 - Old versions of the app keep reading `v1/`. They ignore fields, columns and kinds of transport
   they don't know, so new ones may be added, but only if ignoring them does no harm. Anything else
   goes to `v2/`, next to it.
@@ -74,10 +108,16 @@ many zones and stops it has, and where they are from.
 GitHub sends an email. The log ends with what was wrong; that network stays as it was, all others are
 updated. The usual reasons:
 
-- **"5 stops instead of 10"**: look at the source. When it is right, run Collect again with
+- **"5 stops instead of 10"**, or "5 stops without those of buses": look at the source. When it is right, run Collect again with
   "Also take networks that lost many stops or changed their zones".
 - **"96 stops with other zones than before"**: the operator has new zones. When their codes mean other
   areas now, give the zones new ids in the source first.
+- **"Not found"** or **"Far from all others"**, for a British rover: National Rail's page has a station
+  it didn't have before. Correct it in `src/sources/britishRovers.ts`: with another spelling, a place
+  for a new station, or `without` for one that isn't on the ticket.
+- **"Not asked"**: National Rail didn't answer or took too long. Run Collect again later.
+- **"No list of stations on the page"**, or the page of another ticket "came instead": the rover may not be sold any more. Take it out of `ROVERS`,
+  but keep its ticket in `src/tickets.ts` with its network's files as they are.
 - **"no longer collected"** or an HTTP error: the source has changed or is down.
 
 ## Add a source
@@ -93,6 +133,21 @@ stations with the operator's own map, also on borders.
 
 The Map Creator needs no change. For a source that doesn't answer GitHub, run that same command
 elsewhere and commit the result.
+
+## Add a ticket
+
+An entry in `src/tickets.ts`. Is it valid in all of some networks that are there, as with "ZVV, all
+zones"? Then that is all: compare a few stations with what the operator says, as a network can lack
+a kind of transport. Otherwise a source gives it a network of its own, with `isTicket`.
+
+**British rovers and rangers** are entries in `src/sources/britishRovers.ts`. National Rail's page has
+the stations, but many that opened lately are missing, and a few are wrong. So compare the list with
+the operator's map and with railrover.org, and correct it with `with` and `without`. Don't copy
+railrover.org's data. Those for a trip along one line or around a circle aren't there, nor those that
+are also valid on trams, the metro or mostly on buses.
+
+Leave out tickets for more than the data has: one that is also valid on trams would take all trams
+off a map when only its train stations are known.
 
 ## Work on it
 
@@ -113,6 +168,8 @@ links them all. Some want to be named in a certain way:
 - Norway: contains data under the Norwegian licence for open government data (NLOD), made available
   by Entur AS.
 - Great Britain: contains public sector information licensed under the Open Government Licence v3.0.
+- British rovers: stations from the pages of [National Rail](https://www.nationalrail.co.uk/), and
+  their positions from TfL. Some new stations are placed by Wikidata (CC0).
 - Berlin (VBB), Helsinki (HSL), Prague (PID), Styria, Auckland, Montréal (ARTM): CC BY 4.0.
 
 Zones were taken out of the original data, joined into stations, and filled in where some were

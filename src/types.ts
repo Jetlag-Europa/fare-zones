@@ -36,6 +36,28 @@ export interface Network {
   /** In the order people know them. */
   zones: Zone[];
   stops: Stop[];
+  /** It is only where a ticket is valid, in one zone. Found through the tickets, not by every map near it. */
+  isTicket?: true;
+}
+
+/** What people buy to travel around with, such as a travelcard. */
+export interface Ticket {
+  /** Never changes nor means another ticket later: maps are saved with it, such as "ticket:ga". */
+  id: string;
+  /** As people know it, for those who don't live there. */
+  name: string;
+  /** What else it is called, to find it. */
+  also?: readonly string[];
+  /** Where it is listed: "Switzerland". */
+  region: string;
+  /** Ids of the networks it is valid in, each as a whole. */
+  in: readonly [string, ...string[]];
+  /** It is for all of the region, so people play in a part of where it is valid. */
+  isNationwide?: true;
+  /** What stations don't tell, in a few words: "Southeastern trains only". */
+  note?: string;
+  /** Its conditions, for passengers. */
+  url: string;
 }
 
 /** Somewhere data comes from, for one network or for all of a country. */
@@ -60,5 +82,6 @@ export interface Listed {
   buses: number;
   /** The day it was last collected. */
   updated: string;
+  isTicket?: true;
   source: Pick<Source, "id" | "name" | "url">;
 }

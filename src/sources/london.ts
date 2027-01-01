@@ -1,4 +1,5 @@
 import { fetchText } from "../fetch.ts";
+import { placeStations } from "../read/places.ts";
 import type { Source, Stop } from "../types.ts";
 
 /** The Tube and the DLR, then trains. */
@@ -11,6 +12,7 @@ export interface StopPoint {
   commonName: string;
   lat: number;
   lon: number;
+  modes?: string[];
   additionalProperties?: { key: string; value: string }[];
 }
 
@@ -45,6 +47,18 @@ export function toStops(points: readonly StopPoint[]): Stop[] {
   return stops;
 }
 
+const answers = new Map<string, Promise<StopPoint[]>>();
+/** Every stop of this type in Great Britain. Large, so it is only asked for once. */
+export function stopPoints(type: string): Promise<StopPoint[]> {
+  const known = answers.get(type);
+  if (known) return known;
+  const answer = fetchText(`https://api.tfl.gov.uk/StopPoint/Type/${type}`).then(
+    (text) => JSON.parse(text) as StopPoint[],
+  );
+  answers.set(type, answer);
+  return answer;
+}
+
 /** Zones 1 to 9 from Transport for London. */
 export const london: Source = {
   id: "tfl",
@@ -53,10 +67,7 @@ export const london: Source = {
   collect: async () => {
     const points: StopPoint[] = [];
     // One after the other: together, they take longer than both.
-    for (const type of TYPES) {
-      const text = await fetchText(`https://api.tfl.gov.uk/StopPoint/Type/${type}`);
-      points.push(...(JSON.parse(text) as StopPoint[]));
-    }
+    for (const type of TYPES) points.push(...(await stopPoints(type)));
     const stops = toStops(points);
     const codes = [...new Set(stops.flatMap((s) => s.zones))].sort();
     return [
@@ -67,6 +78,63 @@ export const london: Source = {
         modes: ["rail", "suburban", "metro"],
         zones: codes.map((code) => ({ id: code, code })),
         stops,
+      },
+    ];
+  },
+};
+
+/**
+ * Where Oyster is accepted beyond zone 9, by what TfL's stops are called. From the yearly list of
+ * fares, without the stations marked "contactless only":
+ * https://tfl.gov.uk/cdn/static/cms/documents/national-rail-adult-fares.pdf (2026)
+ */
+const BEYOND_ZONE_9 = [
+  ...["Broxbourne", "Rye House", "St Margarets (Herts)", "Ware", "Hertford East"],
+  ...["Bayford", "Hertford North", "Potters Bar", "Radlett", "Watford Junction"],
+  ...["Shenfield", "Ockendon", "Chafford Hundred", "Purfleet", "Grays"],
+  ...[
+    "Merstham",
+    "Redhill",
+    "Earlswood (Surrey)",
+    "Salfords (Surrey)",
+    "Horley",
+    "Gatwick Airport",
+  ],
+];
+
+/** What else Oyster is valid for: stations beyond zone 9, and the trams, which have no zones. */
+export function oysterStops(metro: readonly StopPoint[], rail: readonly StopPoint[]): Stop[] {
+  const places = rail.map(({ commonName, lon, lat }) => ({
+    ...{ name: commonName.replace(/ Rail Station$/, ""), lng: lon, lat },
+  }));
+  const beyond = placeStations({ 1: BEYOND_ZONE_9 }, places, ["rail", "suburban"]);
+  const trams = metro.flatMap(({ commonName, lon, lat, modes }): Stop[] => {
+    const isTram = modes?.includes("tram") && / Tram Stop$/.test(commonName);
+    if (!isTram || !isInLondon(lon, lat)) return [];
+    const name = commonName.replace(/ Tram Stop$/, "");
+    return [{ name, lng: lon, lat, zones: ["1"], modes: ["tram"] }];
+  });
+  return [
+    ...beyond.map((stop) => ({ ...stop, name: stop.name.replace(/ \(.*\)$/, "") })),
+    ...trams,
+  ];
+}
+
+/** The list of stops has the trams of all of Great Britain. */
+const isInLondon = (lng: number, lat: number) =>
+  lng > -0.6 && lng < 0.4 && lat > 51.2 && lat < 51.75;
+
+export const oyster: Source = {
+  id: "tfl-oyster",
+  name: "Transport for London",
+  url: "https://tfl.gov.uk/info-for/open-data-users/",
+  collect: async () => {
+    const [metro, rail] = [await stopPoints(TYPES[0]!), await stopPoints(TYPES[1]!)];
+    const name = "Oyster beyond the zones";
+    return [
+      {
+        ...{ id: "oyster", name, modes: ["rail", "suburban", "metro", "tram"] },
+        ...{ zones: [{ id: "1", name }], stops: oysterStops(metro, rail), isTicket: true },
       },
     ];
   },
