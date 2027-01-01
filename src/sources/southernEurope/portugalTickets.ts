@@ -50,6 +50,8 @@ const ANDANTE_TRAINS: readonly [name: string, lng: number, lat: number][] = [
   ["Silvalde", -8.64072, 40.99037],
   ["Paramos", -8.63686, 40.9756],
   ["São Gemil", -8.5791, 41.19722],
+  // Opened in 2025, and placed by Wikidata (CC0).
+  ["Hospital São João (comboio)", -8.59841, 41.18511],
   ["São Mamede de Infesta", -8.6133, 41.19035],
   ["Arroteia", -8.63014, 41.19648],
   ["Leça do Balio", -8.62957, 41.20845],

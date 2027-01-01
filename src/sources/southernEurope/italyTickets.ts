@@ -270,6 +270,12 @@ const PEOPLE_MOVER = (
   ] as const
 ).map(([name, lng, lat]) => ({ name, lng, lat, modes: ["cable"] as const }));
 
+/** Within the town, for the pass of one day. Its conditions are on the same page as those of ACTV. */
+const VENICE_TRAINS = [
+  ...["VENEZIA S.LUCIA", "VENEZIA PORTO MARGHERA", "VENEZIA MESTRE", "VENEZIA MESTRE OLIMPIA"],
+  ...["Mestre Gazzera", "VENEZIA CARPENEDO", "Mestre Ospedale"],
+];
+
 const ACTV = "https://actv.avmspa.it/sites/default/files/attachments/opendata";
 
 export const venice: Source = {
@@ -290,6 +296,10 @@ export const venice: Source = {
         ...land,
         ...PEOPLE_MOVER,
       ]),
+      ticketNetwork(
+        { id: "venezia-treni", name: "Venezia: treni regionali", modes: ["rail", "suburban"] },
+        placeStations({ 1: VENICE_TRAINS }, await regionalTrains(), ["rail"]),
+      ),
     ];
   },
 };
@@ -492,6 +502,12 @@ const LAZIO_TOWNS: Record<string, string> = {
     Villa Santa Lucia, Viticuso`,
 };
 
+/**
+ * Stations in other regions that its tickets reach, by the limits for trains on
+ * https://www.trenitalia.com/content/dam/trenitalia/regionale/lazio/allegati/info-utili/Trenitalia-Informa-ZoneMetrebus.pdf
+ */
+const LAZIO_BEYOND: Record<string, string[]> = { ATTIGLIANO: ["E"], "ROCCA D'EVANDRO": ["F"] };
+
 export const lazio: Source = {
   id: "metrebus-lazio",
   name: "Metrebus Lazio",
@@ -505,10 +521,11 @@ export const lazio: Source = {
       ...(await readGtfs(`${COTRAL}/GTFS_COTRAL.zip`)),
       ...[...railways, PANTANO].map((stop) => ({ ...stop, station: stop.name })),
     ]
-      // No ticket by zones is valid at the airport, and the other one is in Campania.
-      .filter(({ name }) => !/fiumicino aeroporto|^rocca d'evandro/i.test(name))
+      // No ticket by zones for a few days is valid at the airport.
+      .filter(({ name }) => !/fiumicino aeroporto/i.test(name))
       .map((stop) => ({
-        ...{ ...stop, station: `${stop.name} ${stop.station}`, zones: zonesAt(stop) },
+        ...{ ...stop, station: `${stop.name} ${stop.station}` },
+        zones: LAZIO_BEYOND[stop.name] ?? zonesAt(stop),
       }));
     const zones = plainZones(Object.keys(LAZIO_TOWNS));
     const modes: Mode[] = ["rail", "suburban", "metro", "bus"];

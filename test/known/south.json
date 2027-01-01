@@ -93,6 +93,15 @@
       ],
       "invalid": ["Aeroporto MARCO POLO: bus", "VENEZIA S.LUCIA: rail"]
     },
+    "venezia-daily-pass": {
+      "valid": [
+        "VENEZIA S.LUCIA: rail",
+        "VENEZIA CARPENEDO: rail",
+        "Mestre Gazzera: rail",
+        "Chioggia: ferry"
+      ],
+      "invalid": ["SPINEA: rail", "MOGLIANO VENETO: rail", "Aeroporto MARCO POLO: bus"]
+    },
     "napoli": {
       "valid": [
         "BAGNOLI AGNANO TERME: rail",
@@ -164,13 +173,14 @@
         "ORTE: rail",
         "Viterbo: rail",
         "Civita Castellana: rail",
-        "PARCO LEONARDO: rail"
+        "PARCO LEONARDO: rail",
+        "ATTIGLIANO: rail",
+        "ROCCA D'EVANDRO: rail"
       ],
       "invalid": [
         "FIUMICINO AEROPORTO: rail",
-        "ROCCA D'EVANDRO: rail",
         "CARSOLI: rail",
-        "ATTIGLIANO: rail",
+        "ORVIETO: rail",
         "SESSA AURUNCA-ROCCAMONFINA: rail"
       ]
     },
@@ -253,6 +263,7 @@
         "Vila das Aves: rail",
         "Paramos: rail",
         "Porto-São Bento: rail",
+        "Hospital São João (comboio): rail",
         "Póvoa de Varzim: metro"
       ],
       "invalid": ["Penafiel: rail", "Famalicão: rail", "Esmoriz: rail", "Lordelo: rail"]
@@ -324,6 +335,8 @@
       "ORTE: rail": ["D"],
       "FROSINONE: rail": ["E"],
       "MONTALTO DI CASTRO: rail": ["E"],
+      "ATTIGLIANO: rail": ["E"],
+      "ROCCA D'EVANDRO: rail": ["F"],
       "CASSINO: rail": ["F"],
       "FORMIA-GAETA: rail": ["F"],
       "Viterbo: rail": ["D"]
