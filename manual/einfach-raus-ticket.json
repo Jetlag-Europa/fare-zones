@@ -19,6 +19,12 @@
       "url": "https://www.oebb.at/de/tickets-kundenkarten/freizeit-urlaub/einfach-raus-ticket",
       "what": "trains it is valid on",
       "licence": "facts only"
+    },
+    {
+      "by": "Wikidata",
+      "url": "https://www.wikidata.org/",
+      "what": "positions of four stations of Raaberbahn",
+      "licence": "CC0"
     }
   ],
   "zones": [
