@@ -320,8 +320,14 @@
       "invalid": ["Malpensa Aeroporto T1: rail", "Pavia: rail"]
     },
     "formula": {
-      "valid": ["Rivarolo Canavese: rail", "CARMAGNOLA: rail", "CHIVASSO: rail", "PINEROLO: rail"],
-      "invalid": ["ASTI: rail", "IVREA: rail"]
+      "valid": [
+        "Rivarolo Canavese: rail",
+        "CARMAGNOLA: rail",
+        "CHIVASSO: rail",
+        "PINEROLO: rail",
+        "VILLAFRANCA-CANTARANA: rail"
+      ],
+      "invalid": ["ASTI: rail", "IVREA: rail", "Funghera: rail"]
     }
   },
   "networks": {

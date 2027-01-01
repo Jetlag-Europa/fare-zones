@@ -12,7 +12,7 @@ export const southTickets: readonly Ticket[] = [
   {
     ...{ id: "mobilcard", name: "Mobilcard Südtirol", region: ITALY, in: ["mobilcard"] },
     also: ["Mobilcard Alto Adige", "South Tyrol", "Südtirol Guest Pass"],
-    note: "Regional trains to Trento, not EC, Railjet or Frecce. Not Brennero - Innsbruck or San Candido - Lienz",
+    note: "Regional trains to Trento, not EC, Railjet or Frecce, nor Nightliner buses. Not Brennero - Innsbruck or San Candido - Lienz",
     url: "https://www.suedtirolmobil.info/de/tickets/ticketfinder/mobilcard",
   },
   {
@@ -123,7 +123,7 @@ export const southTickets: readonly Ticket[] = [
     in: ["barcelona-1"],
     also: ["ATM", "zona 1"],
     note: "With T-dia only one return trip to the airport by metro",
-    url: "https://www.atm.cat/",
+    url: "https://www.atm.cat/en/titols-tarifes/titols-i-tarifes/t-dia",
   },
   {
     ...{ id: "hola-barcelona", name: "Hola Barcelona Travel Card", region: SPAIN },

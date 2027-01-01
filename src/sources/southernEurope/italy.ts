@@ -189,6 +189,12 @@ const FORMULA_TOWNS: Record<string, string> = {
     Val Lemina, San Secondo di Pinerolo`,
 };
 
+/**
+ * Stations just beyond the border of the town they are for, by the limits for trains in
+ * https://www.trenitalia.com/content/dam/trenitalia/allegati/info/condizioni-generali-di-trasporto/parte-iii-trasporto-regionale/tariffa-41/Tariffa_41_13_Piemonte_Formula_e_Piemonte_Torino_Integrato.pdf
+ */
+const FORMULA_STATIONS: Record<string, string[]> = { "VILLAFRANCA-CANTARANA": ["H"], Funghera: [] };
+
 export const turin: Source = {
   id: "formula",
   name: "GTT",
@@ -200,7 +206,7 @@ export const turin: Source = {
       ...(await trenitalia()),
     ].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },
-      zones: zonesAt(stop),
+      zones: FORMULA_STATIONS[stop.name] ?? zonesAt(stop),
     }));
     const network = { id: "formula", name: "Torino (Formula)" };
     const zones = plainZones(Object.keys(FORMULA_TOWNS));
