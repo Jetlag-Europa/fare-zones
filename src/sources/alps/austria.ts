@@ -66,6 +66,8 @@ const BEYOND = {
     Weyer/Enns Bahnhof, Steyr-Münichholz Bahnhst, Steyr Bahnhof, Garsten Bahnhof, Sopron`,
   /** The weekend tickets are also valid on the railway to Linz, but only as far as Enns. */
   vorWeekend: `Enns Bahnhof`,
+  /** In Vienna, but on the border of its core zone, by annex 6: tickets without Vienna end there. */
+  vorVienna: `Wien Liesing, Wien Strebersdorf, Wien Süßenbrunn, Wien Aspern Nord, Wien Kaiserebersdorf`,
   salzburg: `Freilassing, Freilassing-Hofham, Hochfilzen Bahnhof, Oberhofen-Zell am Moos Bahnhst,
     Diepoltsdorf S-Bahn, Eiferding S-Bahn, Ostermiething S-Bahn, Riedersbach S-Bahn,
     St.Pantaleon Reith S-Bahn, Trimmelkam Bahnhof, Wildshut Kirchberg S-Bahn`,
@@ -122,6 +124,10 @@ const TICKETS: readonly Ticket[] = [
   {
     ...{ id: "vor-weekend-border", name: "VOR, Enns", modes: RAIL, states: [] },
     also: BEYOND.vorWeekend,
+  },
+  {
+    ...{ id: "vor-kernzonengrenze", name: "VOR, Kernzonengrenze Wien", modes: RAIL, states: [] },
+    also: BEYOND.vorVienna,
   },
   { id: "oberoesterreich", name: "Oberösterreich", modes: LOCAL, states: [UPPER_AUSTRIA] },
   {

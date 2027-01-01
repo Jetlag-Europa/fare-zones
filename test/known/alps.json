@@ -114,14 +114,16 @@
         "Gerasdorf Bahnhof: rail",
         "Semmering Bahnhof: rail",
         "St. Valentin Bahnhof: rail",
-        "Sopron: rail"
+        "Sopron: rail",
+        "Wien Liesing: rail",
+        "Wien Strebersdorf: rail"
       ],
       "invalid": [
         "Wien Hauptbahnhof: rail",
-        "Wien Liesing: rail",
         "Wien Stephansplatz: metro",
         "Enns Bahnhof: rail",
-        "Spital am Semmering Bahnhof: rail"
+        "Spital am Semmering Bahnhof: rail",
+        "Wien Hütteldorf: rail"
       ]
     },
     "vor-freizeitticket": {
@@ -134,13 +136,16 @@
         "Weyer/Enns Bahnhof: rail",
         "Garsten Bahnhof: rail",
         "Sopron: rail",
-        "Enns Bahnhof: rail"
+        "Enns Bahnhof: rail",
+        "Wien Liesing: rail",
+        "Wien Strebersdorf: rail"
       ],
       "invalid": [
         "Wien Hauptbahnhof: rail",
         "Linz/Donau Hauptbahnhof: rail",
         "Ternberg Bahnhof: rail",
-        "Rohrbach-Vorau Bahnhof: rail"
+        "Rohrbach-Vorau Bahnhof: rail",
+        "Wien Hütteldorf: rail"
       ]
     },
     "vor-freizeitticket-plus": {

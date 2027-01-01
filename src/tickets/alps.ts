@@ -29,15 +29,16 @@ const austria: readonly Ticket[] = [
   },
   {
     ...{ id: "klimaticket-vor-region", name: "VOR KlimaTicket Region", region: AUSTRIA },
-    ...{ in: ["noe-burgenland", "vor-border"], also: ["Niederösterreich, Burgenland"] },
-    note: `Not in Vienna, nor through it. ${VOR_BUSES}`,
+    in: ["noe-burgenland", "vor-border", "vor-kernzonengrenze"],
+    also: ["Niederösterreich, Burgenland"],
+    note: `Not through Vienna, only as far as the first station there. ${VOR_BUSES}`,
     url: "https://www.vor.at/tickets/ticketuebersicht/jahreskarte/klimaticket",
   },
   {
     ...{ id: "vor-freizeitticket", name: "VOR Freizeitticket", region: AUSTRIA },
-    in: ["noe-burgenland", "vor-border", "vor-weekend-border"],
+    in: ["noe-burgenland", "vor-border", "vor-weekend-border", "vor-kernzonengrenze"],
     also: ["Niederösterreich, Burgenland"],
-    note: `Weekends and public holidays. Not in Vienna. ${LOCAL_TRAINS}. ${VOR_BUSES}`,
+    note: `Weekends and public holidays. Not through Vienna, only as far as the first station there. ${LOCAL_TRAINS}. ${VOR_BUSES}`,
     url: "https://www.vor.at/tickets/ticketuebersicht/freizeitticket",
   },
   {
@@ -50,6 +51,7 @@ const austria: readonly Ticket[] = [
   {
     ...{ id: "wien", name: "Wien, Kernzone", region: AUSTRIA, in: ["vienna"] },
     also: ["Vienna", "24 Stunden Wien", "Jahreskarte Wien", "Wiener Linien"],
+    note: "Some stops of regional buses at the border aren't included",
     url: "https://www.wienerlinien.at/tickets/kernzone-wien",
   },
   {
