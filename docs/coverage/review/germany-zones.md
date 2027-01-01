@@ -60,10 +60,11 @@ and 766. Nothing else changed.
 - **VRR** (efa.vrr.de): forbids it. [robots.txt](https://efa.vrr.de/robots.txt) says `Disallow: /` for all,
   and the [API agreement](https://www.opendata-oepnv.de/ht/de/organisation/verkehrsverbuende/vrr/openvrr/nutzungsvereinbarung-api)
   (3.1, 4.5) forbids systematic queries and keeping the data. The new networks use other planners now.
-- **`vrr` itself used it too**, as on `origin/main`. It now uses Westfalen's planner: the same zones at all
-  13,977 stops that both have, but 574 are missing, 403 of them buses in Hagen and 130 around Viersen.
-  VRR's own [list of stops](https://opendata.ruhr/dataset/haltestellen-vrr) (CC BY, June 2026) has zones, but
-  doesn't say what stops there, and each edition has a new address.
+- **`vrr` itself used it too**, as on `origin/main`. It now uses Westfalen's planner, with the same zones at
+  all stops that both have. 562 others, mostly buses in Hagen and around Viersen, are kept in
+  `src/sources/dach/vrrStops.json`: those published before, each found again with the same zones in VRR's own
+  [list of stops](https://opendata.ruhr/dataset/haltestellen-vrr) (CC BY, June 2026), which positions are
+  from. Each edition of it has a new address, and it doesn't say what stops there.
 - **vbb.de** lets everybody in, but names AI crawlers in its robots.txt. Collect isn't one.
 - The others have no robots.txt for their planner, or one that allows it. Their imprints reserve copyright in
   general (texts, pictures), and none speaks of queries.

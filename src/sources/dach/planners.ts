@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { type EfaStop, readEfa } from "../../read/efa.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import { type Mode, MODES, type Network, type Source, type Zone } from "../../types.ts";
@@ -96,10 +98,10 @@ const munich = planner({
   ],
 });
 
-const rhineRuhr = planner({
+const westphalia = planner({
   ...{ id: "vrr", name: "VRR" },
   url: "https://www.vrr.de/tickets-tarife/tarifgebiete-regionen-preisstufen/",
-  // VRR doesn't let programs ask its own. This one has the same zones, but lacks some bus stops in Hagen.
+  // VRR doesn't let programs ask its own. This one has the same zones, but lacks some buses.
   planner: "https://www.westfalenfahrplan.de/nwl-efa",
   around: [[[6.85, 51.45], 80]],
   networks: [
@@ -115,6 +117,25 @@ const rhineRuhr = planner({
     },
   ],
 });
+
+/**
+ * Mostly buses in Hagen, around Viersen and across the border, which the planner lacks: names, positions
+ * and zones of VRR's list of June 2026 (CC BY), https://opendata.ruhr/dataset/haltestellen-vrr
+ */
+const VRR_STOPS: [name: string, lng: number, lat: number, zones: string[], modes: Mode[]][] =
+  JSON.parse(readFileSync(new URL("vrrStops.json", import.meta.url), "utf8"));
+
+const rhineRuhr: Source = {
+  ...westphalia,
+  collect: async () => {
+    const [network] = await westphalia.collect();
+    const known = new Set(network!.stops.map(({ name }) => name));
+    const missing = VRR_STOPS.filter(([name]) => !known.has(name)).map(
+      ([name, lng, lat, zones, modes]) => ({ name, lng, lat, zones, modes }),
+    );
+    return [toNetwork({ ...network!, zones: lists.VRR }, [...network!.stops, ...missing])];
+  },
+};
 
 const stuttgart = planner({
   ...{ id: "vvs", name: "VVS", url: "https://www.vvs.de/tickets/tarifzonen/" },

@@ -7,6 +7,7 @@
 {"id":"04","code":"04","name":"Geldern, Issum"},
 {"id":"05","code":"05","name":"Dorsten"},
 {"id":"06","code":"06","name":"Haltern"},
+{"id":"07","code":"07","name":"’s-Heerenberg"},
 {"id":"12","code":"12","name":"Rheinberg"},
 {"id":"13","code":"13","name":"Dinslaken, Voerde"},
 {"id":"14","code":"14","name":"Schermbeck, Hünxe"},
@@ -41,6 +42,7 @@
 {"id":"54","code":"54","name":"Mettmann, Wülfrath"},
 {"id":"55","code":"55","name":"Velbert"},
 {"id":"58","code":"58","name":"Hagen"},
+{"id":"59","code":"59","name":"Millingen aan de Rijn"},
 {"id":"60","code":"60","name":"Nijmegen, Groesbeek"},
 {"id":"61","code":"61","name":"Grevenbroich"},
 {"id":"62","code":"62","name":"Dormagen"},
@@ -58,9 +60,11 @@
 {"id":"77","code":"77","name":"Kalkar, Uedem"},
 {"id":"80","code":"80","name":"Kleve, Bedburg-Hau"},
 {"id":"81","code":"81","name":"Kranenburg, Goch"},
-{"id":"85","code":"85","name":"Kevelaer, Weeze"}
+{"id":"85","code":"85","name":"Kevelaer, Weeze"},
+{"id":"87","code":"87","name":"Zevenaar"}
 ],
 "stops":[
+["Abzweig Katernberg Schleife",7.05083,51.49102,["45"],["tram"]],
 ["Allerheiligen",6.75659,51.14269,["52"],["suburban","bus"]],
 ["Alpen Bahnhof",6.51766,51.58372,["16"],["rail","bus"]],
 ["BO Höntrop Kirche",7.15199,51.46405,["36"],["tram","bus"]],
@@ -1232,5 +1236,6 @@
 ["Wuppertal Zoolog. Garten Bf",7.10747,51.24344,["65"],["suburban","bus"]],
 ["Wuppertal, Hahnenfurth/Düssel",7.05637,51.25429,["54","65"],["suburban","bus"]],
 ["Wülfrath-Aprath Bf",7.07214,51.26823,["54","65"],["suburban","bus"]],
-["Xanten Bahnhof",6.44592,51.65954,["16"],["rail","bus"]]
+["Xanten Bahnhof",6.44592,51.65954,["16"],["rail","bus"]],
+["Zevenaar",6.07165,51.92319,["87"],["rail"]]
 ]}

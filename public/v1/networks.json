@@ -208,7 +208,7 @@
 {"id":"vrb","bounds":[9.96,51.65,11.08,52.81],"buses":true},
 {"id":"vre","bounds":[-77.53,38.22,-77,38.9]},
 {"id":"vrn","bounds":[7.26,48.96,10.12,49.87],"buses":true},
-{"id":"vrr","bounds":[5.95,51.02,7.86,51.88],"buses":true},
+{"id":"vrr","bounds":[5.86,51.02,7.86,51.93],"buses":true},
 {"id":"vrs","bounds":[6.34,50.33,7.78,51.25],"buses":true},
 {"id":"vrt","bounds":[6.12,49.54,7.23,50.37],"buses":true},
 {"id":"vvo","bounds":[13.09,50.72,14.53,51.58],"buses":true},
