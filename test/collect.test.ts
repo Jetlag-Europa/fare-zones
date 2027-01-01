@@ -62,7 +62,7 @@ test("writes networks and lists them", async () => {
   });
   assert.deepEqual(await readStatus(dir), [
     {
-      ...{ id: "a", name: "A", bounds, zones: 3, stops: 4, buses: 2 },
+      ...{ id: "a", name: "A", bounds, zones: 3, stops: 3, buses: 1 },
       ...{ updated: today, source: { id: "s", name: "Source s", url: "https://example.org" } },
     },
   ]);
@@ -97,9 +97,13 @@ test("lists tickets with the networks they are valid in", async () => {
   );
   assert.equal((await file("extra")).stops.length, 3);
   assert.deepEqual(
-    await collect([source(() => [net("a", stopsIn(3)), { ...own, stops: stopsIn(1) }])], dir),
+    await collect([source(() => [net("a", stopsIn(3)), { ...own, stops: stopsIn(1) }])], dir, {
+      tickets: [both!],
+    }),
     ["EXTRA: 1 stops instead of 3"],
   );
+  assert.equal((await file("extra")).stops.length, 3);
+  assert.equal((await read("tickets")).tickets[0].stations, 6);
 });
 
 test("keeps a network that lost many stops, but updates the others", async () => {
@@ -117,6 +121,17 @@ test("keeps a network that lost many stops, but updates the others", async () =>
   // Somebody had a look: it is right.
   assert.deepEqual(await collect(later, dir, { isTrusted: true }), []);
   assert.equal((await file("a")).stops.length, 5);
+});
+
+test("keeps a network that only has its buses left", async () => {
+  const buses = stopsIn(100).map((stop): Stop => ({ ...stop, modes: ["bus"] }));
+  const trains = stopsIn(10).map((stop): Stop => ({ ...stop, modes: ["rail"] }));
+  await collect([source(() => [net("a", [...buses, ...trains])])], dir, { today });
+  const later = [source(() => [net("a", [...buses, ...trains.slice(0, 5)])])];
+  assert.deepEqual(await collect(later, dir, { today }), [
+    "A: 5 stops without those of buses instead of 10",
+  ]);
+  assert.equal((await file("a")).stops.length, 10);
 });
 
 test("keeps a network whose zones mean something else now", async () => {

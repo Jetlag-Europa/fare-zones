@@ -1,5 +1,5 @@
 import { problemsOf } from "./check.ts";
-import { boundsOf, kindOf, readStatus, readZones, writeIndex, writeNetwork } from "./files.ts";
+import { boundsOf, linesOf, readStatus, readZones, writeIndex, writeNetwork } from "./files.ts";
 import type { Listed, Network, Source, Ticket } from "./types.ts";
 
 interface Options {
@@ -54,10 +54,11 @@ export async function collect(
         continue;
       }
       await writeNetwork(dir, network);
+      const buses = linesOf(network, "buses").length;
       const listed: Listed = {
         ...{ id, name, bounds: boundsOf(stops) },
-        ...{ zones: zones.length, stops: stops.length },
-        ...{ buses: stops.filter((stop) => kindOf(stop) === "buses").length, updated: today },
+        ...{ zones: zones.length, stops: linesOf(network, "stations").length + buses, buses },
+        updated: today,
         ...(isTicket && { isTicket }),
         source: { id: sourceId, name: sourceName, url },
       };

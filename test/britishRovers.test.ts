@@ -22,6 +22,8 @@ const find = placeFinder([
   point("Gillingham (Dorset)", -2.273, 51.034),
   point("Bat & Ball", 0.194, 51.29),
   point("Lincoln Central", -0.54, 53.226),
+  point("Maesteg", -3.655, 51.61),
+  point("Maesteg (Ewenny Road)", -3.649, 51.605),
   point("Hoveton & Wroxham", 1.408, 52.716),
   { commonName: "Ashley Down Railway Station", lon: -2.577, lat: 51.479 },
 ]);
@@ -32,16 +34,21 @@ test("rovers: stations from the data of a page", () => {
     `<p>Kent</p><script id="__NEXT_DATA__" type="application/json">${JSON.stringify({
       props: { pageProps: { promotion } },
     })}</script>`;
-  const items = [{ name: "Deal" }, null, { name: "Walmer" }];
-  const zone = { applicableZoneOfStationsCollection: { items } };
-  assert.deepEqual(stationsOn(page(zone)), ["Deal", "Walmer"]);
+  const slug = "kent-rover";
+  const zone = (...names: (string | null)[]) => ({
+    applicableZoneOfStationsCollection: { items: names.map((name) => name && { name }) },
+  });
+  const read = (promotion: object) => stationsOn(page({ slug, ...promotion }), slug);
+  assert.deepEqual(read(zone("Deal", "Walmer")), ["Deal", "Walmer"]);
   const none = /No list of stations/;
+  assert.throws(() => read(zone()), none);
+  assert.throws(() => read({ applicableZoneOfStationsCollection: null }), none);
+  assert.throws(() => stationsOn("<h1>Access denied</h1>", slug), none);
+  assert.throws(() => read(zone("Deal", null)), /without a name/);
   assert.throws(
-    () => stationsOn(page({ applicableZoneOfStationsCollection: { items: [] } })),
-    none,
+    () => read({ ...zone("Par"), slug: "cornwall-ranger" }),
+    /The page of cornwall-ranger came instead/,
   );
-  assert.throws(() => stationsOn(page({ applicableZoneOfStationsCollection: null })), none);
-  assert.throws(() => stationsOn("<h1>Access denied</h1>"), none);
 });
 
 test("rovers: names as National Rail writes them", () => {
@@ -50,6 +57,7 @@ test("rovers: names as National Rail writes them", () => {
   assert.equal(find("Gillingham"), undefined, "which one, nobody knows");
   assert.equal(find("Deal (Kent)")?.name, "Deal");
   assert.equal(find("Hoveton and Wroxham")?.name, "Hoveton & Wroxham");
+  assert.equal(find("Maesteg (Ewenny Road)")?.name, "Maesteg (Ewenny Road)");
   assert.equal(find("Lincoln")?.name, "Lincoln Central");
   assert.equal(find("Ashley Down")?.lat, 51.479);
   assert.equal(find("Thanet Parkway")?.lat, 51.3308, "isn't in TfL's list");
@@ -82,20 +90,39 @@ test("rovers: each page is a source and a ticket of its own", () => {
 test("rovers: one page at a time, and not all of them when National Rail is down", async () => {
   const asked: string[] = [];
   let open = 0;
-  const fetchPage = inTurn(async (url) => {
-    asked.push(url);
-    assert.equal(++open, 1);
-    await Promise.resolve();
-    open--;
-    if (url === "gone") throw new Error("HTTP 404");
-    if (url === "down") throw new Error("HTTP 503");
-    return url;
-  }, 0);
-  const pages = ["gone", "gone", "a", "down", "b", "down", "c"].map(fetchPage);
+  const read = inTurn(
+    async (page) => {
+      asked.push(page);
+      assert.equal(++open, 1);
+      await Promise.resolve();
+      open--;
+      if (page === "down") throw new Error("HTTP 503");
+      return page;
+    },
+    { pauseMs: 0 },
+  );
+  const pages = ["down", "down", "a", "down", "down", "down", "b", "c"].map(read);
   const results = await Promise.allSettled(pages);
-  assert.deepEqual(asked, ["gone", "gone", "a", "down", "b", "down"]);
+  assert.deepEqual(asked, ["down", "down", "a", "down", "down", "down"]);
   assert.deepEqual(
     results.map((result) => result.status === "fulfilled"),
-    [false, false, true, false, true, false, false],
+    [false, false, true, false, false, false, false, false],
   );
+});
+
+test("rovers: gives up in time when pages come slowly", async () => {
+  const read = inTurn(
+    async (page) => {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      return page;
+    },
+    { pauseMs: 0, longestMs: 30 },
+  );
+  const results = await Promise.allSettled(["a", "b", "c", "d"].map(read));
+  const late = results.flatMap((result) =>
+    result.status === "rejected" ? String(result.reason) : [],
+  );
+  assert.equal(results[0]!.status, "fulfilled");
+  assert.ok(late.length >= 1);
+  assert.match(late.at(-1)!, /took too long/);
 });

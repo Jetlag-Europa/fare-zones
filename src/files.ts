@@ -32,16 +32,12 @@ type Kind = (typeof KINDS)[number];
 export const kindOf = ({ modes }: Stop): Kind =>
   modes?.length && modes.every((mode) => mode === "bus") ? "buses" : "stations";
 
-/**
- * A network's stops of this kind and their zones, always in the same order. The stations come with
- * all zones, so that one of a saved map that isn't there is known to be gone.
- */
-export function networkFile({ id, name, modes, zones, stops }: Network, kind: Kind): string {
+/** A network's stops of this kind as lines, each once and always in the same order. */
+export function linesOf({ modes, zones, stops }: Network, kind: Kind): string[] {
   const place = new Map(zones.map((zone, i) => [zone.id, i]));
-  const own = stops.filter((stop) => kindOf(stop) === kind);
-  const used = new Set(own.flatMap((stop) => stop.zones));
   const isBuses = kind === "buses";
-  const rows = own
+  return stops
+    .filter((stop) => kindOf(stop) === kind)
     .map((stop): Row => {
       const kinds = MODES.filter((mode) => stop.modes?.includes(mode));
       const isAll = isBuses || kinds.length === 0 || modes.every((mode) => kinds.includes(mode));
@@ -53,11 +49,23 @@ export function networkFile({ id, name, modes, zones, stops }: Network, kind: Ki
     })
     .map((row) => ({ row, line: JSON.stringify(row) }))
     .sort((a, b) => compare(a.row[0], b.row[0]) || compare(a.line, b.line))
-    .filter(({ line }, i, all) => line !== all[i - 1]?.line);
+    .map(({ line }) => line)
+    .filter((line, i, all) => line !== all[i - 1]);
+}
+
+/**
+ * A network's stops of this kind and their zones. The stations come with all zones, so that one of
+ * a saved map that isn't there is known to be gone.
+ */
+export function networkFile(network: Network, kind: Kind): string {
+  const { id, name, modes, zones, stops } = network;
+  const own = stops.filter((stop) => kindOf(stop) === kind);
+  const used = new Set(own.flatMap((stop) => stop.zones));
+  const isBuses = kind === "buses";
   return `{"id":${JSON.stringify(id)},"name":${JSON.stringify(name)},
 "modes":${JSON.stringify(isBuses ? ["bus"] : MODES.filter((mode) => modes.includes(mode)))},
 "zones":${lines(isBuses ? zones.filter((zone) => used.has(zone.id)) : zones)},
-"stops":[\n${rows.map(({ line }) => line).join(",\n")}\n]}
+"stops":[\n${linesOf(network, kind).join(",\n")}\n]}
 `;
 }
 

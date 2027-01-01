@@ -1,4 +1,4 @@
-import { placeKey } from "./files.ts";
+import { kindOf, placeKey } from "./files.ts";
 import type { Listed, Network, Stop } from "./types.ts";
 
 /** Networks lose a stop now and then, but not a fifth of them. */
@@ -6,14 +6,14 @@ const LEAST_KEPT = 0.8;
 /** Stops hardly ever get another zone. When many do, codes mean something else now. */
 const MOST_MOVED = 0.05;
 
-/** In the ids that maps are saved with, and in names of files. */
-const NETWORK_ID = /^[a-z0-9][a-z0-9-]*$/;
+/** In the ids that maps are saved with, and in names of files. Chosen tickets are "ticket:ga" there. */
+const NETWORK_ID = /^(?!ticket$)[a-z0-9][a-z0-9-]*$/;
 const ZONE_ID = /^\w[\w.-]*$/;
 
 /** Why this can't be right; empty when it can. `before` is what is there now. */
 export function problemsOf(
   { id, modes, stops, zones }: Network,
-  before?: Pick<Listed, "stops" | "zones">,
+  before?: Pick<Listed, "stops" | "zones" | "buses">,
   zonesBefore: ReadonlyMap<string, readonly string[]> = new Map(),
 ): string[] {
   if (stops.length === 0) return ["no stops"];
@@ -34,6 +34,9 @@ export function problemsOf(
     return old ? [{ stop, old }] : [];
   });
   const moved = known.filter(({ stop, old }) => !stop.zones.some((zone) => old.includes(zone)));
+  // There are so many bus stops that they would hide that all trains are gone.
+  const stations = stops.filter((stop) => kindOf(stop) === "stations").length;
+  const stationsBefore = before && before.stops - before.buses;
   const isLess = (now: number, then = 0) => now < LEAST_KEPT * then;
   return [
     ...(bad.length > 0 ? [`${bad.length} broken stops, such as "${bad[0]!.name}"`] : []),
@@ -48,7 +51,9 @@ export function problemsOf(
       : []),
     ...(isLess(stops.length, before?.stops)
       ? [`${stops.length} stops instead of ${before!.stops}`]
-      : []),
+      : isLess(stations, stationsBefore)
+        ? [`${stations} stops without those of buses instead of ${stationsBefore}`]
+        : []),
     ...(isLess(zones.length, before?.zones)
       ? [`${zones.length} zones instead of ${before!.zones}`]
       : []),

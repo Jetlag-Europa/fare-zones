@@ -12,7 +12,9 @@ import { switzerland } from "./switzerland.ts";
 
 /** Everything that is collected. */
 export const SOURCES: readonly Source[] = [
-  ...[london, oyster, ...britishRovers, switzerland, swissPasses],
+  ...[london, oyster, switzerland, ...swissPasses],
   ...[...northernEurope, ...dach, ...southernEurope, ...easternEurope],
   ...[...northAmerica, ...oceania],
+  // Last, as they come one after the other: the others don't have to wait for them.
+  ...britishRovers,
 ];

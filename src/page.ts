@@ -58,6 +58,7 @@ ${rows.join("\n")}
 ${ticketRows.join("\n")}
 </tbody>
 </table></div>
+<p>British rovers: stations from National Rail, placed by TfL and Wikidata.</p>
 <p>London: powered by TfL Open Data. Contains OS data © Crown copyright and database rights.</p>
 <p>The format is described in the repository's README.</p>
 </html>

@@ -94,7 +94,7 @@ Tickets to find by name, whose stops are those of whole networks:
 - Maps are saved with `<network id>:<zone id>`, such as `zvv:110`. An id never means another area
   later, not even when it is long gone. New zones get new ids.
 - Maps are also saved with `ticket:<ticket id>`. One that isn't sold any more stays in the list.
-- Network ids are `a-z`, `0-9` and `-`; zone ids also have capitals, `_` and `.`.
+- Network ids are `a-z`, `0-9` and `-`, but never `ticket`; zone ids also have capitals, `_` and `.`.
 - Old versions of the app keep reading `v1/`. They ignore fields, columns and kinds of transport
   they don't know, so new ones may be added, but only if ignoring them does no harm. Anything else
   goes to `v2/`, next to it.
@@ -108,14 +108,15 @@ many zones and stops it has, and where they are from.
 GitHub sends an email. The log ends with what was wrong; that network stays as it was, all others are
 updated. The usual reasons:
 
-- **"5 stops instead of 10"**: look at the source. When it is right, run Collect again with
+- **"5 stops instead of 10"**, or "5 stops without those of buses": look at the source. When it is right, run Collect again with
   "Also take networks that lost many stops or changed their zones".
 - **"96 stops with other zones than before"**: the operator has new zones. When their codes mean other
   areas now, give the zones new ids in the source first.
 - **"Not found"** or **"Far from all others"**, for a British rover: National Rail's page has a station
   it didn't have before. Correct it in `src/sources/britishRovers.ts`: with another spelling, a place
   for a new station, or `without` for one that isn't on the ticket.
-- **"No list of stations on the page"**: the rover may not be sold any more. Take it out of `ROVERS`,
+- **"Not asked"**: National Rail didn't answer or took too long. Run Collect again later.
+- **"No list of stations on the page"**, or the page of another ticket "came instead": the rover may not be sold any more. Take it out of `ROVERS`,
   but keep its ticket in `src/tickets.ts` with its network's files as they are.
 - **"no longer collected"** or an HTTP error: the source has changed or is down.
 

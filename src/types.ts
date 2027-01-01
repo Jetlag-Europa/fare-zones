@@ -51,7 +51,7 @@ export interface Ticket {
   /** Where it is listed: "Switzerland". */
   region: string;
   /** Ids of the networks it is valid in, each as a whole. */
-  in: readonly string[];
+  in: readonly [string, ...string[]];
   /** It is for all of the region, so people play in a part of where it is valid. */
   isNationwide?: true;
   /** What stations don't tell, in a few words: "Southeastern trains only". */

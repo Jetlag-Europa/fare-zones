@@ -5,12 +5,14 @@ import { readStatus } from "../src/files.ts";
 import { oysterStops, type StopPoint } from "../src/sources/london.ts";
 import { stopsOn } from "../src/sources/swissPasses.ts";
 import { TICKETS } from "../src/tickets.ts";
+import type { Mode } from "../src/types.ts";
 
 test("tickets have ids to keep, and networks that are there", async () => {
   const ids = TICKETS.map((ticket) => ticket.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const id of ids) assert.match(id, /^[a-z0-9][a-z0-9-]*$/);
-  for (const { note = "", url } of TICKETS) {
+  for (const { note = "", url, in: networks } of TICKETS) {
+    assert.equal(new Set(networks).size, networks.length);
     assert.doesNotMatch(note, /\.$/);
     assert.match(url, /^https:\/\//);
   }
@@ -25,23 +27,35 @@ test("tickets have ids to keep, and networks that are there", async () => {
   assert.deepEqual(unused, []);
 });
 
-test("Swiss passes: both ends of every link, also where it doesn't name its stops", () => {
-  const link = (ends: string) => ({
-    link: `https://example.org/transportedge/${ends}/BVZ/TRAIN/1`,
+test("Swiss passes: both ends of every link, and what the pass is valid for there", () => {
+  const link = (ends: string, kind = "bahn") => ({
+    link: `https://example.org/transportedge/${ends}/bvz/${kind}/regular`,
   });
-  const place = (name: string) => ({ name, lng: 7.7, lat: 46 });
+  const place = (name: string, ...modes: Mode[]) => ({ name, lng: 7.7, lat: 46, modes });
   const places = new Map([
-    ["1", place("Täsch")],
-    ["2", place("Zermatt")],
-    ["3", place("Gornergrat")],
+    ["1", place("Täsch", "rail")],
+    ["2", place("Zermatt", "rail")],
+    ["3", place("Gornergrat", "rail")],
+    ["4", place("Eischoll (Bergstation)", "cable")],
+    ["5", place("Eischoll, Dorf", "bus")],
   ]);
-  const stops = stopsOn([link("1/2"), link("2/1")], places);
-  assert.deepEqual(
-    stops.map((stop) => stop.name),
-    ["Täsch", "Zermatt"],
-  );
-  assert.throws(() => stopsOn([link("1/9")], places), /Only 1 of 2 stops have a position/);
-  assert.throws(() => stopsOn([{ link: "https://example.org/x" }], places), /Not a link/);
+  const found = (...links: { link: string }[]) =>
+    stopsOn(links, places).map(({ name, modes }) => [name, ...modes!]);
+  assert.deepEqual(found(link("1/2"), link("2/1")), [
+    ["Täsch", "rail"],
+    ["Zermatt", "rail"],
+  ]);
+  // Not with the cable car, which is only on some passes.
+  const bus = link("5/4", "bus");
+  assert.deepEqual(found(bus), [
+    ["Eischoll, Dorf", "bus"],
+    ["Eischoll (Bergstation)", "bus"],
+  ]);
+  assert.deepEqual(found(bus, link("4/1"))[1], ["Eischoll (Bergstation)", "cable", "bus"]);
+  // Across the border, where the register of stops ends.
+  assert.deepEqual(found(link("1/8774549"))[1], ["Annemasse", "rail"]);
+  assert.throws(() => found(link("1/9")), /Only 1 of 2 stops have a position/);
+  assert.throws(() => found({ link: "https://example.org/x" }), /Not a link/);
 });
 
 test("Oyster: the stations beyond zone 9 and London's trams", () => {

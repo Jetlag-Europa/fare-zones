@@ -15,49 +15,81 @@ const PLACES = `SELECT ?id ?name ?lng ?lat (GROUP_CONCAT(DISTINCT ?mean; separat
 ${STOPS} { ?s schema:identifier ?id ; schema:name ?name ; geo:long ?lng ; geo:lat ?lat OPTIONAL { ?s otd:meanOfTransport ?mean } }
 } GROUP BY ?id ?name ?lng ?lat`;
 
-/** ".../transportedge/8503000/8503001/..." */
-const ENDS = /\/transportedge\/(\d+)\/(\d+)\//;
+type Place = Omit<Stop, "zones">;
+/**
+ * Stations across the border that Swiss trains go to, which the register of stops doesn't have.
+ * Placed by Wikidata (CC0). The links tell which pass is valid there.
+ */
+const ABROAD: Record<string, Place> = {
+  8014474: { name: "Waldshut", lng: 8.21953, lat: 47.62137 },
+  8014481: { name: "Erzingen (Baden)", lng: 8.43012, lat: 47.65954 },
+  8014586: { name: "Konstanz", lng: 9.17731, lat: 47.65875 },
+  8101242: { name: "Nendeln", lng: 9.54175, lat: 47.2003 },
+  8101243: { name: "Schaan-Vaduz", lng: 9.50833, lat: 47.16861 },
+  8301003: { name: "Domodossola", lng: 8.29624, lat: 46.1153 },
+  8301113: { name: "Luino", lng: 8.73736, lat: 45.99692 },
+  8718444: { name: "Delle", lng: 7.00962, lat: 47.50593 },
+  8774549: { name: "Annemasse", lng: 6.23652, lat: 46.19922 },
+};
+
+/** ".../transportedge/8503000/8503001/sbb/bahn/regular": both stops, who goes there and with what. */
+const LINK = /\/transportedge\/(\d+)\/(\d+)\/[^/]+\/(bahn|bus|schiff)\//i;
+/** What is called "bahn", trams and cable cars included. */
+const ON_RAILS: readonly Mode[] = ["rail", "metro", "tram", "cable"];
 /** So few stops have no position, nearly all of buses: more would be another way to write links. */
 const MOST_UNPLACED = 0.05;
 
 /**
- * The stops a pass is valid at. A fifth of the links, such as those to Zermatt, don't say which
- * stops they are between, but the address of each link does.
+ * The stops a pass is valid at, and for what: at some cable cars, it is only valid on the bus. A
+ * fifth of the links, such as those to Zermatt, don't say which stops they are between, but the
+ * address of each link does.
  */
-export function stopsOn(links: readonly Row[], places: ReadonlyMap<string, Omit<Stop, "zones">>) {
-  const ids = new Set(
-    links.flatMap(({ link = "" }) => {
-      const ends = ENDS.exec(link);
-      if (!ends) throw new Error(`Not a link between two stops: ${link}`);
-      return ends.slice(1);
-    }),
-  );
-  const stops = [...ids].flatMap((id): Stop[] => {
-    const place = places.get(id);
-    return place ? [{ ...place, zones: ["1"] }] : [];
+export function stopsOn(links: readonly Row[], places: ReadonlyMap<string, Place>): Stop[] {
+  const kindsAt = new Map<string, Set<string>>();
+  for (const { link = "" } of links) {
+    const [, from, to, kind] = LINK.exec(link) ?? [];
+    if (!from || !to || !kind) throw new Error(`Not a link between two stops: ${link}`);
+    for (const id of [from, to]) {
+      kindsAt.set(id, (kindsAt.get(id) ?? new Set()).add(kind.toLowerCase()));
+    }
+  }
+  const stops = [...kindsAt].flatMap(([id, kinds]): Stop[] => {
+    const place = places.get(id) ?? ABROAD[id];
+    if (!place) return [];
+    const onRails = ON_RAILS.filter((mode) => place.modes?.includes(mode));
+    const modes: Mode[] = [
+      ...(kinds.has("bahn") ? (onRails.length > 0 ? onRails : (["rail"] as const)) : []),
+      ...(kinds.has("schiff") ? (["ferry"] as const) : []),
+      ...(kinds.has("bus") ? (["bus"] as const) : []),
+    ];
+    return [{ ...place, zones: ["1"], modes }];
   });
-  if (stops.length < ids.size * (1 - MOST_UNPLACED)) {
-    throw new Error(`Only ${stops.length} of ${ids.size} stops have a position`);
+  if (stops.length < kindsAt.size * (1 - MOST_UNPLACED)) {
+    throw new Error(`Only ${stops.length} of ${kindsAt.size} stops have a position`);
   }
   return stops;
 }
 
+let places: Promise<Map<string, Place>> | undefined;
+/** One question after the other: all go to the same service. */
+let last: Promise<unknown> = Promise.resolve();
+const askInTurn = (query: string): Promise<Row[]> => {
+  const answer = last.then(() => ask(query));
+  last = answer.catch(() => {});
+  return answer;
+};
+
 /**
  * Travelcards for all of Switzerland, from where they are valid in NOVA. It agrees with the list
- * Alliance SwissPass publishes for passengers ("Anwendungsbereiche") for each operator.
+ * Alliance SwissPass publishes for passengers ("Anwendungsbereiche") for each operator. Each is a
+ * source of its own, so that one doesn't hold up the other.
  */
-export const swissPasses: Source = {
-  id: "nova-passes",
-  name: "opentransportdata.swiss",
+export const swissPasses: readonly Source[] = Object.entries(PASSES).map(([id, [name, area]]) => ({
+  ...{ id: `nova-${id}`, name: "opentransportdata.swiss" },
   url: "https://opentransportdata.swiss/",
-  collect: async () => {
-    const places = placesById(await ask(PLACES));
-    const networks: Network[] = [];
-    for (const [id, [name, area]] of Object.entries(PASSES)) {
-      const stops = stopsOn(await ask(linksOf(area)), places);
-      const modes: readonly Mode[] = MODES;
-      networks.push({ id, name, modes, zones: [{ id: "1", name }], stops, isTicket: true });
-    }
-    return networks;
+  collect: async (): Promise<Network[]> => {
+    places ??= askInTurn(PLACES).then(placesById);
+    const stops = stopsOn(await askInTurn(linksOf(area)), await places);
+    return [{ id, name, modes: MODES, zones: [{ id: "1", name }], stops, isTicket: true }];
   },
-};
+}));
