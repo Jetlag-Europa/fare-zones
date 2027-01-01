@@ -88,7 +88,10 @@ const badenWuerttemberg = planner({
     {
       ...{ id: "htv", name: "htv Heidenheim", modes: LAND, isTicket: true },
       // Half of its stops have no zone, even in the town, but it is made of a whole district.
-      zonesOf: within("08135", () => ["1"]),
+      // The line to Gerstetten, a museum railway, isn't in it.
+      zonesOf: within("08135", ({ name }) =>
+        /^(Gerstetten|Gussenstadt) Bahnhof$/.test(name) ? [] : ["1"],
+      ),
       zones: [{ id: "1", name: "Heidenheim" }],
     },
     {
@@ -332,7 +335,20 @@ const regensburg = planner({
   ],
 });
 
+/** A museum railway with fares of its own. */
+const RHOEN = /^(Fladungen|Nordheim v\. d\. Rhön|Ostheim v Rhön)$/;
+/** Across its border, but in the network. */
+const NVM_BEYOND = /^(Markt Bibart|Uffenheim)$/;
+const VAB_BEYOND = /^(Wertheim, Bahnhof|Bestenheid, Bahnhof Glashütte|Hasloch \(Main\))$/;
 const NVM_DISTRICTS = "09662 09663 09672 09673 09674 09675 09677 09678 09679";
+const mainfranken = withStations(
+  // A station between two others, without any bus stop beside it.
+  within(NVM_DISTRICTS, ({ name, zones }) =>
+    zones.has("apg") || zones.has("wvv") || name === "Poppenhausen" ? ["1"] : [],
+  ),
+  NVM_DISTRICTS,
+);
+const untermain = within("09661 09671 09676", () => ["1"]);
 /** One zone for the districts of Oberallgäu and Kempten, buses and trains. */
 const oberallgaeu = within("09763 09780", ({ zones }) => (zones.has("omp") ? ["1"] : []));
 
@@ -355,13 +371,8 @@ const bavaria = planner({
     {
       ...{ id: "nvm", name: "NVM Würzburg", modes: LAND, isTicket: true },
       // The planner has other numbers than the map.
-      zonesOf: withStations(
-        // A station between two others, without any bus stop beside it.
-        within(NVM_DISTRICTS, ({ name, zones }) =>
-          zones.has("apg") || zones.has("wvv") || name === "Poppenhausen" ? ["1"] : [],
-        ),
-        NVM_DISTRICTS,
-      ),
+      zonesOf: (stop, all) =>
+        NVM_BEYOND.test(stop.name) ? ["1"] : RHOEN.test(stop.name) ? [] : mainfranken(stop, all),
       zones: [{ id: "1", name: "NVM" }],
     },
     {
@@ -376,7 +387,7 @@ const bavaria = planner({
     {
       ...{ id: "vab", name: "VAB Aschaffenburg", modes: LAND, isTicket: true },
       // Most of its train stations have no zone, but it is made of whole districts.
-      zonesOf: within("09661 09671 09676", () => ["1"]),
+      zonesOf: (stop) => (VAB_BEYOND.test(stop.name) ? ["1"] : untermain(stop)),
       zones: [{ id: "1", name: "Bayerischer Untermain" }],
     },
   ],

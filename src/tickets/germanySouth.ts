@@ -107,6 +107,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "htv", name: "htv Tageskarte, whole network", region: GERMANY, in: ["htv"] },
     also: ["Heidenheim"],
+    note: "Also valid on some bus lines beyond, such as to Böhmenkirch",
     url: "https://www.htv-heidenheim.de/tarifbestimmungen",
   },
   {
@@ -212,6 +213,7 @@ export const germanySouthTickets: readonly Ticket[] = [
   {
     ...{ id: "nvm", name: "NVM Tageskarte, whole network", region: GERMANY, in: ["nvm"] },
     also: ["Würzburg", "Mainfranken", "Schweinfurt"],
+    note: "In the Haßberge only on trips to or from elsewhere",
     url: "https://www.nahverkehr-mainfranken.de/tickets-und-preise/uebersicht/",
   },
   {
