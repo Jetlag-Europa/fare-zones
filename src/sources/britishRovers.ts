@@ -1,6 +1,6 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { fetchText } from "../fetch.ts";
+import { fetchText, TemporaryOutage } from "../fetch.ts";
 import type { Network, Source, Stop, Ticket } from "../types.ts";
 import { type StopPoint, stopPoints } from "./london.ts";
 
@@ -404,7 +404,7 @@ export function inTurn<T>(
   return (page: string): Promise<T> => {
     const result = last.then(async () => {
       const reason = whyNot();
-      if (reason) throw new Error(`Not asked: ${reason}`);
+      if (reason) throw new TemporaryOutage(`Not asked: ${reason}`);
       start ??= Date.now();
       try {
         const found = await read(page);

@@ -1,4 +1,5 @@
 import { problemsOf } from "./check.ts";
+import { TemporaryOutage } from "./fetch.ts";
 import { derive, type Derived } from "./derived.ts";
 import {
   boundsOf,
@@ -15,12 +16,15 @@ interface Options {
   /** Only these network ids may bypass historical comparisons after manual review. */
   trust?: readonly string[];
   today?: string;
+  warn?: (warning: string) => void;
   tickets?: readonly Ticket[];
   derived?: readonly Derived[];
 }
 
 /** Most of the time goes into waiting, but some need a gigabyte of memory. */
 const AT_ONCE = 3;
+const STALE_DAYS = 14;
+const DAY_MS = 86_400_000;
 const message = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
 /**
@@ -32,6 +36,7 @@ export async function collect(
   dir: string,
   {
     trust = [],
+    warn = console.warn,
     today = new Date().toISOString().slice(0, 10),
     tickets = [],
     derived = [],
@@ -86,7 +91,25 @@ export async function collect(
       try {
         networks = await source.collect();
       } catch (err) {
-        report(`${name}: ${message(err)}`);
+        if (err instanceof TemporaryOutage) {
+          // A source can supply several networks. Only their last accepted dates count.
+          const dates = previous
+            .filter((n) => n.source.id === id)
+            .map((n) => n.updated)
+            .sort();
+          const oldest = dates[0];
+          const age = oldest ? (Date.parse(today) - Date.parse(oldest)) / DAY_MS : NaN;
+          const fresh = age >= 0 && age < STALE_DAYS;
+          const kept =
+            Number.isFinite(age) && age >= 0
+              ? `Oldest retained data from ${oldest} (${age} day${age === 1 ? "" : "s"} old)`
+              : "no valid previous collection date";
+          const detail = `${name} [${id}]: ${err.message}. ${kept}`;
+          if (fresh) warn(detail);
+          else report(detail);
+        } else {
+          report(`${name}: ${message(err)}`);
+        }
         continue;
       }
       const seconds = Math.round((Date.now() - start) / 1e3);

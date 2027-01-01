@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 
 import { collect } from "../src/collect.ts";
+import { TemporaryOutage } from "../src/fetch.ts";
 import { readStatus } from "../src/files.ts";
 import type { Network, Source, Stop, Ticket } from "../src/types.ts";
 
@@ -278,4 +279,46 @@ test("a change of owner needs review, and two writers are always an error", asyn
   assert.deepEqual(await collect([other], dir, { trust: ["a"] }), []);
   assert.equal((await file("a")).stops.length, 4);
   await assert.rejects(collect([first, other], dir, { trust: ["a"] }), /Conflicting sources/);
+});
+
+test("an outage warns only while every retained network is under 14 days old", async () => {
+  const warnings: string[] = [];
+  const warn = (w: string) => warnings.push(w);
+  const down = source(() => {
+    throw new TemporaryOutage("ECONNRESET");
+  });
+  const run = (today: string) => collect([down], dir, { today, warn });
+  assert.match((await run(today))[0]!, /no valid previous/);
+  await collect([source(() => [net("a", stopsIn(4)), net("b", stopsIn(3))])], dir, { today });
+  await collect([source(() => [net("a", stopsIn(4))])], dir, { today: "2027-01-05" });
+  const before = await readStatus(dir);
+  assert.deepEqual(await run("2027-01-12"), []);
+  assert.match(warnings[0]!, /ECONNRESET.*2026-12-30.*13 days old/);
+  assert.match((await run("2027-01-13"))[0]!, /14 days old/);
+  assert.match((await run("2027-01-14"))[0]!, /15 days old/);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(await readStatus(dir), before);
+  await collect([source(() => [net("a", stopsIn(4)), net("b", stopsIn(3))])], dir, {
+    today: "2027-01-15",
+  });
+  assert.deepEqual(await run("2027-01-16"), []);
+  assert.match(warnings[1]!, /2027-01-15/);
+});
+
+test("bad data or a parser error is a problem even with yesterday's data", async () => {
+  await collect([source(() => [net("a", stopsIn(10))])], dir, { today });
+  const options = { today: "2026-12-31", warn: assert.fail };
+  assert.deepEqual(await collect([source(() => [net("a", [])])], dir, options), ["A: no stops"]);
+  assert.deepEqual(
+    await collect(
+      [
+        source(() => {
+          throw new SyntaxError("bad JSON");
+        }),
+      ],
+      dir,
+      options,
+    ),
+    ["Source s: bad JSON"],
+  );
 });

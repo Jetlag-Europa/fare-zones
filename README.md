@@ -103,7 +103,19 @@ Tickets to find by name, whose stops are those of whole networks:
 `status.json` and `index.html` are for people and for Collect: when each network was collected, how
 many zones and stops it has, and where they are from.
 
-## When Collect fails
+## Collection warnings and failures
+
+A temporary outage produces a GitHub Actions warning while the oldest retained network of that
+source is less than 14 days old. At 14 days it fails the run. A source without previous data
+fails on its first outage. Dates are UTC calendar days in `status.json`. Failed attempts leave
+the dates and files alone. A successful collection resets the age even if the stops did not change.
+
+Temporary failures include DNS and connection errors, timeouts, HTTP 408, 425, 429 and 5xx, and
+rover requests skipped after repeated failures or a time limit. Other HTTP failures, certificate
+errors, parser errors and rejected changes are problems immediately. The workflow summary lists
+warnings and problems separately. Look in the Collect log for the method, host and path, attempt
+number, elapsed time, underlying error codes or HTTP response details. Request query strings
+are omitted.
 
 Open the workflow summary for the rejected sources. Healthy updates can still ship. The runner
 checks the generated files, indexes and a few known ticket boundaries with
