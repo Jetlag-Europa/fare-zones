@@ -85,9 +85,9 @@ export const CD_REGIONS: Record<string, { name: string; stations: readonly strin
         Rakovník,
       Hostivice, Jeneč zastávka, Hostouň u Prahy, Dobrovíz-Amazon, Dobrovíz, Středokluky,
         Tuchoměřice, Noutonice, Kováry, Zákolany zastávka, Koleč, Podlešín,
-      Praha hlavní nádraží, Praha-Smíchov, Praha-Jinonice, Praha-Cibulka, Praha-Zličín,
-        Hostivice-Sadová, Hostivice, Hostivice-U hřbitova, Hostivice-Litovice, Chýně, Chýně jih,
-        Rudná u Prahy,
+      Praha hlavní nádraží, Praha-Smíchov, Praha-Žvahov, Praha-Jinonice, Praha-Cibulka,
+        Praha-Stodůlky, Praha-Zličín, Hostivice-Sadová, Hostivice, Hostivice-U hřbitova,
+        Hostivice-Litovice, Chýně, Chýně jih, Rudná u Prahy,
       Rakovník, Rakovník západ, Senomaty, Šanov, Pšovlky, Švihov u Jesenice, Oráčov, Kosobody,
         Jesenice, Krty,
       Rakovník, Chlum u Rakovníka, Lašovice, Pustověty, Městečko u Křivoklátu, Křivoklát, Roztoky u

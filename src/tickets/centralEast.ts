@@ -30,7 +30,8 @@ const czech: readonly Ticket[] = [
   },
   {
     ...{ id: "ceske-drahy", name: "Celodenní jízdenka (České dráhy)", region: CZECHIA },
-    ...{ in: ["ceske-drahy"], isNationwide: true, note: ONLY_CD, url: CD_DAY },
+    ...{ in: ["ceske-drahy"], isNationwide: true, url: CD_DAY },
+    note: `${ONLY_CD}, such as Český Krumlov`,
     also: ["ČD", "Czech Railways", "all-day ticket", "In Karta 100"],
   },
   ...Object.entries(CD_REGIONS).map(

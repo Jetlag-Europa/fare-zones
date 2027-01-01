@@ -28,6 +28,7 @@
         "Uherský Brod: rail"
       ],
       "invalid": [
+        "Nemanice I: rail",
         "Kraslice: rail",
         "Český Krumlov: rail",
         "Bojkovice: rail",
@@ -37,6 +38,8 @@
     },
     "cd-stredocesky": {
       "valid": [
+        "Praha-Stodůlky: rail",
+        "Praha-Žvahov: rail",
         "Praha hlavní nádraží: rail",
         "Kolín: rail",
         "Přelouč: rail",
