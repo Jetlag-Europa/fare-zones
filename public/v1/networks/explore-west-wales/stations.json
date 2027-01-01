@@ -1,0 +1,25 @@
+{"id":"explore-west-wales","name":"Explore West Wales",
+"modes":["rail","suburban"],
+"zones":[
+{"id":"1","name":"Explore West Wales"}
+],
+"stops":[
+["Carmarthen",-4.30596,51.85335,["1"]],
+["Clarbeston Road",-4.88355,51.85167,["1"]],
+["Clunderwen",-4.73184,51.84054,["1"]],
+["Fishguard & Goodwick",-4.99484,52.00411,["1"]],
+["Fishguard Harbour",-4.98564,52.01154,["1"]],
+["Haverfordwest",-4.9602,51.80263,["1"]],
+["Johnston",-4.99633,51.75675,["1"]],
+["Kilgetty",-4.71516,51.73211,["1"]],
+["Lamphey",-4.87326,51.66719,["1"]],
+["Manorbier",-4.79183,51.66016,["1"]],
+["Milford Haven",-5.04097,51.71497,["1"]],
+["Narberth",-4.72717,51.79937,["1"]],
+["Pembroke",-4.90602,51.67295,["1"]],
+["Pembroke Dock",-4.93805,51.69391,["1"]],
+["Penally",-4.72205,51.65892,["1"]],
+["Saundersfoot",-4.71658,51.72209,["1"]],
+["Tenby",-4.7067,51.67295,["1"]],
+["Whitland",-4.61439,51.81803,["1"]]
+]}

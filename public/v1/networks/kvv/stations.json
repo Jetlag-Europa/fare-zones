@@ -315,7 +315,7 @@
 ["Knielingen Sudetenstraße",8.34534,49.03042,["100"],["tram","bus"]],
 ["Knittlingen-Kleinvillars",8.74465,48.99338,["660"],["rail","bus"]],
 ["Kuppenheim Bf",8.25614,48.83412,["372"],["rail","suburban","bus"]],
-["Königsbach (Baden)",8.60887,48.96259,["651"],["rail","suburban","bus"]],
+["Königsbach (Baden)",8.60887,48.96259,["641","651"],["rail","suburban","bus"]],
 ["Langenbrand",8.35561,48.70237,["380"],["rail","suburban","bus"]],
 ["Langensteinbach",8.50312,48.91522,["259"],["suburban","bus"]],
 ["Langensteinbach Schießhüttenäcker",8.49944,48.92006,["259"],["suburban"]],

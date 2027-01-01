@@ -13,7 +13,9 @@
 {"id":"9","code":"9"},
 {"id":"10","code":"10"},
 {"id":"11","code":"11"},
-{"id":"12","code":"12"}
+{"id":"12","code":"12"},
+{"id":"13","code":"13"},
+{"id":"14","code":"14"}
 ],
 "stops":[
 ["Ackermannstraße",11.5649,48.1679,["m"],["tram","bus"]],
@@ -269,6 +271,7 @@
 ["Karlsplatz (Stachus)",11.56613,48.13951,["m"],["suburban","metro","tram","bus"]],
 ["Karlstraße",11.55967,48.14477,["m"],["tram"]],
 ["Karolinenplatz",11.56961,48.14539,["m"],["tram","bus"]],
+["Kaufbeuren",10.6295,47.87543,["10"],["rail","bus"]],
 ["Kaufering",10.85497,48.08141,["7"],["rail","bus"]],
 ["Kieferngarten",11.61302,48.20308,["m","1"],["metro","bus"]],
 ["Kiefersfelden",12.19053,47.61009,["10"],["rail","bus"]],
@@ -458,6 +461,7 @@
 ["Schwabhausen",11.36459,48.30133,["2","3"],["suburban","bus"]],
 ["Schwabing Nord",11.59102,48.187,["m","1"],["tram","bus"]],
 ["Schwabinger Tor",11.58644,48.17272,["m"],["tram"]],
+["Schwabmünchen",10.76829,48.17869,["8"],["rail","bus"]],
 ["Schwanseestraße",11.59675,48.10308,["m"],["tram","bus"]],
 ["Schwanthalerhöhe",11.54088,48.13381,["m"],["metro","bus"]],
 ["Schwindegg",12.25003,48.27281,["6"],["rail","bus"]],
@@ -510,6 +514,7 @@
 ["Tulling",12.06072,48.08266,["4","5"],["rail","bus"]],
 ["Tutzing",11.27373,47.9074,["4","5"],["rail","suburban","bus"]],
 ["Türkenfeld",11.07787,48.10494,["4"],["suburban","bus"]],
+["Türkheim, Bahnhof",10.61811,48.04548,["9"],["rail","bus"]],
 ["Uffing am Staffelsee",11.15871,47.72111,["8"],["rail"]],
 ["Umrathshausen Ort",12.3271,47.80593,["9"],["rail"]],
 ["Universität",11.58082,48.14952,["m"],["metro","bus"]],
