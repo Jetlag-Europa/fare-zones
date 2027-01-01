@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { placeStations } from "../src/read/places.ts";
 import { regionZones } from "../src/sources/easternEurope/czechia.ts";
-import { names } from "../src/sources/easternEurope/names.ts";
+import { names } from "../src/read/names.ts";
 import type { Mode } from "../src/types.ts";
 
 test("Czech regions: only their own zones, both of them on a border, but not for buses", () => {

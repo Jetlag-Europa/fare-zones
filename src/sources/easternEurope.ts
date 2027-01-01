@@ -1,5 +1,5 @@
 import { fetchText } from "../fetch.ts";
-import { readGtfs } from "../read/gtfs.ts";
+import { readShared } from "../read/gtfs.ts";
 import { placeStations } from "../read/places.ts";
 import { plainZones } from "../read/stations.ts";
 import type { Source } from "../types.ts";
@@ -51,8 +51,8 @@ const warsaw = joinedSource({
   spots: async () => [
     // "1+2" on the border.
     ...(await readSpots(`${KURANOWSKI}/warsaw.zip`, (zone) => zone.split("+"))),
-    ...placeStations(WARSAW_TRAINS, await readGtfs(POLISH_TRAINS), ["rail"]),
-    ...placeStations(WARSAW_WKD, await readGtfs(`${KURANOWSKI}/wkd.zip`), ["rail"]),
+    ...placeStations(WARSAW_TRAINS, await readShared(POLISH_TRAINS), ["rail"]),
+    ...placeStations(WARSAW_WKD, await readShared(`${KURANOWSKI}/wkd.zip`), ["rail"]),
   ],
 });
 
@@ -90,7 +90,7 @@ const krakow = joinedSource({
     ...(await readSpots(`${ZTP}_M.zip`, (zone) => [zone])),
     // Trams don't leave the city.
     ...(await readSpots(`${ZTP}_T.zip`, () => ["1"])),
-    ...placeStations(KRAKOW_TRAINS, await readGtfs(POLISH_TRAINS), ["rail"]),
+    ...placeStations(KRAKOW_TRAINS, await readShared(POLISH_TRAINS), ["rail"]),
   ],
 });
 
@@ -138,7 +138,7 @@ const bratislava = joinedSource({
     ...(await readSpots("https://transiq.xhyrom.dev/gtfs/sk/ids-bk_regional.zip", (zone) =>
       /^\d/.test(zone) ? [zone] : [],
     )),
-    ...placeStations(BRATISLAVA_TRAINS, await readGtfs(SLOVAK_TRAINS), ["rail"]),
+    ...placeStations(BRATISLAVA_TRAINS, await readShared(SLOVAK_TRAINS), ["rail"]),
   ],
 });
 

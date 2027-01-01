@@ -1,4 +1,5 @@
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const GREAT_BRITAIN = "Great Britain";
 const NATIONAL_RAIL =
@@ -8,7 +9,6 @@ const BRITRAIL = "https://www.britrail.com/britrail-passes/";
 const VISITORS = "Only for visitors from abroad";
 /** But on the lines to the far north and west, and to Stranraer. */
 const SCOTLAND_TIMES = "Most trains only after 9:15 on weekdays";
-const NO_BUSES = "Bus stops aren't included";
 
 /** Passes for trains in England, Scotland and Wales, apart from those in `ROVERS`. */
 export const ukRailTickets: readonly Ticket[] = [

@@ -1,6 +1,6 @@
 import { fetchText } from "../../fetch.ts";
 import { parseCsv } from "../../read/csv.ts";
-import { readGtfs } from "../../read/gtfs.ts";
+import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
 import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
@@ -129,11 +129,13 @@ export const milan: Source = {
   url: "https://www.agenziatpl.it/",
   collect: async () => {
     const zonesAt = await townZones(byTown(STIBM_TOWNS), [12, 13, 15, 16, 18, 97, 98, 108]);
-    const stops = [...(await readGtfs(MILAN_FEED)), ...(await readGtfs(TRENORD))].map((stop) => ({
-      ...{ ...stop, station: `${stop.name} ${stop.station}` },
-      // The one place where a ticket for either is valid, by https://www.agenziatpl.it/open-data
-      zones: /^rho fiera/i.test(stop.name) ? ["Mi3", "Mi4"] : zonesAt(stop),
-    }));
+    const stops = [...(await readShared(MILAN_FEED)), ...(await readShared(TRENORD))].map(
+      (stop) => ({
+        ...{ ...stop, station: `${stop.name} ${stop.station}` },
+        // The one place where a ticket for either is valid, by https://www.agenziatpl.it/open-data
+        zones: /^rho fiera/i.test(stop.name) ? ["Mi3", "Mi4"] : zonesAt(stop),
+      }),
+    );
     const zones = plainZones(["Mi1", "Mi3", "Mi4", "Mi5", "Mi6", "Mi7", "Mi8", "Mi9"]);
     const modes: Mode[] = ["rail", "suburban", "metro", "tram", "bus"];
     return [toNetwork({ id: "stibm", name: "Milano (STIBM)", modes, zones }, toStations(stops))];
@@ -215,6 +217,9 @@ export const turin: Source = {
   },
 };
 
+/** Buses of Cotral, and its railways to the sea and to Viterbo. */
+export const COTRAL = "http://travel.mob.cotralspa.it:7777/GTFS";
+
 /** What romamobilita.it has, which doesn't let programs in any more. */
 const ROME = "https://dati.comune.roma.it/catalog/dataset";
 const ROME_FEED = `${ROME}/a7dadb4a-66ae-4eff-8ded-a102064702ba/resource/266d82e1-ba53-4510-8a81-370880c4678f/download/rome_static_gtfs.zip`;
@@ -232,7 +237,7 @@ export const rome: Source = {
     const stops = [
       ...(await readGtfs(ROME_FEED)),
       // Regional buses.
-      ...(await readGtfs("http://travel.mob.cotralspa.it:7777/GTFS/GTFS_COTRAL.zip")),
+      ...(await readShared(`${COTRAL}/GTFS_COTRAL.zip`)),
       ...(await trenitalia()),
     ].map((stop) => ({
       ...{ ...stop, station: `${stop.name} ${stop.station}` },

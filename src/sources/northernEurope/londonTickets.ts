@@ -1,8 +1,8 @@
 import { fetchText } from "../../fetch.ts";
-import { toStations } from "../../read/stations.ts";
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Source, Stop } from "../../types.ts";
 import { londonTrams, type StopPoint, stopPoints } from "../london.ts";
-import { networkOf, placesOf, stationsOf, type Table, ticketNetwork } from "./tables.ts";
+import { networkOf, placesOf, stationsOf, type Table } from "./tables.ts";
 
 const TFL = {
   name: "Transport for London",
@@ -30,8 +30,7 @@ const buses: Source = {
           found.push({ name: name.replace(/\s+/g, " "), lng, lat, modes: ["bus"] });
       }
     }
-    const stops = toStations(found.map((stop) => ({ ...stop, zones: ["1"] })));
-    return [ticketNetwork({ id: "london-buses", name: "London buses", modes: ["bus"] }, stops)];
+    return [ticketNetwork({ id: "london-buses", name: "London buses", modes: ["bus"] }, found)];
   },
 };
 

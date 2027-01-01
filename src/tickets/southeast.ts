@@ -1,9 +1,9 @@
 import type { Derived } from "../derived.ts";
 import { manualLists } from "../sources/manual.ts";
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const HUNGARY = "Hungary";
-const NO_BUSES = "Bus stops aren't included";
 const NO_TRAM_TRAIN = "Stops of the tram-train in Szeged and Hódmezővásárhely are missing";
 const NO_SUPPLEMENT = "Not on trains with a supplement, such as most InterCity";
 

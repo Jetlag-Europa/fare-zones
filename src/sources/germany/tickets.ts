@@ -1,9 +1,10 @@
 import { fetchText } from "../../fetch.ts";
 import type { Row } from "../../read/csv.ts";
-import { type Platform, readGtfs } from "../../read/gtfs.ts";
+import { type Platform, readGtfs, readShared } from "../../read/gtfs.ts";
+import { once } from "../../read/once.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
-import { metersBetween, toNetwork, toStations } from "../../read/stations.ts";
-import { MODES, type Mode, type Network, type Source } from "../../types.ts";
+import { metersBetween, modesIn, ticketNetwork } from "../../read/stations.ts";
+import type { Mode, Network, Source } from "../../types.ts";
 import { CLOSED, type Line, stationsOf } from "./stations.ts";
 
 /** Every train, tram, underground and ferry in Germany for the next 30 days, as CC BY 4.0. */
@@ -49,7 +50,7 @@ const PLATFORMS: Record<string, string> = {
 };
 
 /** Without which platform it is. Borders and where trams leave the railway aren't stops. */
-export const stopName = (name: string): string | undefined =>
+const stopName = (name: string): string | undefined =>
   /\(Gr\)|\)Gr$|\[Grenze\]|fahrt über Gl|Karlsruhe Bh/.test(name)
     ? undefined
     : (PLATFORMS[name] ?? name)
@@ -234,9 +235,7 @@ export function platformsOf(pass: Pass, all: readonly Placed[]): Spot[] {
 }
 
 function networkOf({ id, name }: Pick<Pass, "id" | "name">, platforms: readonly Spot[]): Network {
-  const stops = toStations(platforms.map((platform) => ({ ...platform, zones: ["1"] })));
-  const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
-  return { ...toNetwork({ id, name, modes, zones: [{ id: "1", name }] }, stops), isTicket: true };
+  return ticketNetwork({ id, name, modes: modesIn(platforms) }, platforms);
 }
 
 /** With the stations whose line is closed, which the feed lacks. */
@@ -255,7 +254,7 @@ const named = (platforms: readonly Platform[], toName = trainStation): Spot[] =>
     return name ? [{ ...platform, name }] : [];
   });
 
-const placer = async () => {
+const placer = once(async () => {
   const { features }: { features: { properties: { ags: string }; geometry: Area }[] } = JSON.parse(
     await fetchText(DISTRICTS),
   );
@@ -263,7 +262,7 @@ const placer = async () => {
     features.map(({ properties, geometry }) => ({ id: properties.ags, geometry })),
   );
   return (platform: Spot): Placed => ({ ...platform, district: districtsAt(platform)[0] ?? "" });
-};
+});
 
 const GTFS_DE = { name: "gtfs.de, BKG", url: "https://gtfs.de/de/feeds/" };
 
@@ -272,7 +271,7 @@ const passes: Source = {
   ...{ id: "gtfs-de", ...GTFS_DE },
   collect: async () => {
     const place = await placer();
-    const trains = withClosed(named(await readGtfs(TRAINS, modeOfTrain)));
+    const trains = withClosed(named(await readShared(TRAINS, modeOfTrain)));
     // Hundreds of megabytes: the trains' feed is done with by then.
     const all = [...trains, ...named(await readGtfs(LOCAL, modeOfLocal), stopName)].map(place);
     return PASSES.map((pass) => networkOf(pass, platformsOf(pass, all)));
@@ -289,7 +288,7 @@ const acrossTheCountry: Source = {
   ...{ id: "gtfs-de-trains", ...GTFS_DE },
   collect: async () => {
     const place = await placer();
-    const platforms = await readGtfs(TRAINS, (line, route) => {
+    const platforms = await readShared(TRAINS, (line, route) => {
       const mode = NOT_ACROSS.test(route.agency_name ?? "") ? null : modeOfTrain(line, route);
       return mode === "tram" ? null : mode;
     });

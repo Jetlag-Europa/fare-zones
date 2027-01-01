@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 import { type EfaStop, readEfa } from "../../read/efa.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { modesIn, plainZones, toNetwork, toStations, zonesIn } from "../../read/stations.ts";
 import { type Mode, MODES, type Network, type Source, type Zone } from "../../types.ts";
 import { kvvZonesOf, KVV_ZONES } from "./karlsruhe.ts";
 import * as lists from "./zones.ts";
@@ -48,8 +48,8 @@ export const planner = ({ planner, around, networks, ...source }: Planner): Sour
           return [{ ...stop, modes, zones: zonesOf(stop, all) }];
         }),
       );
-      const modes = kinds.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
-      const own = zones ?? plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
+      const modes = modesIn(stops).filter((mode) => kinds.includes(mode));
+      const own = zones ?? zonesIn(stops);
       const found = toNetwork({ id, name, modes, zones: own }, stops);
       return isTicket ? { ...found, isTicket } : found;
     });

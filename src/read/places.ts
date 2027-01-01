@@ -22,11 +22,15 @@ export function placeStations(
   places: readonly Place[],
   modes: Mode[],
 ): Stop[] {
-  const byName = new Map(places.map((place) => [plain(place.name), place]));
+  const byName = new Map([
+    ...places.map((place) => [plain(place.name), place] as const),
+    // Pohled and Pohleď are two places.
+    ...places.map((place) => [place.name, place] as const),
+  ]);
   const missing: string[] = [];
   const stops = Object.entries(list).flatMap(([zones, names]) =>
     names.flatMap((name): Stop[] => {
-      const place = byName.get(plain(name));
+      const place = byName.get(name) ?? byName.get(plain(name));
       if (!place) missing.push(name);
       return place
         ? [{ name, lng: place.lng, lat: place.lat, zones: zones.split(" "), modes }]

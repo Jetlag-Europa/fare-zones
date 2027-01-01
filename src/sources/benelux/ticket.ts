@@ -1,22 +1,16 @@
 import type { Platform } from "../../read/gtfs.ts";
-import { metersBetween, toNetwork, toStations } from "../../read/stations.ts";
+import { metersBetween, ticketNetwork as networkOfTicket } from "../../read/stations.ts";
 import type { Mode, Network } from "../../types.ts";
 
 export type Line = Platform["routes"][number];
 
-/** The network of a ticket: all stops where one of these platforms is, in one zone. */
+/** The same as for other tickets, with each on a line. */
 export const ticketNetwork = (
   id: string,
   name: string,
   modes: readonly Mode[],
   platforms: readonly Platform[],
-): Network => ({
-  ...toNetwork(
-    { id, name, modes, zones: [{ id: "1", name }] },
-    toStations(platforms.map((platform) => ({ ...platform, zones: ["1"] }))),
-  ),
-  isTicket: true,
-});
+): Network => networkOfTicket({ id, name, modes }, platforms);
 
 /** Only what stops there of these lines; platforms without any are left out. */
 export const withLines = (

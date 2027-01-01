@@ -1,4 +1,4 @@
-import { type Platform, readGtfs } from "../../read/gtfs.ts";
+import { type Platform, readGtfs, readShared } from "../../read/gtfs.ts";
 import { once } from "../../read/once.ts";
 import type { Source } from "../../types.ts";
 import { namesOf, named, ticketNetwork, withLines } from "./ticket.ts";
@@ -26,7 +26,7 @@ const DUTCH = new Map(
 /** Trains of SNCB. Its feed also goes to stations abroad: their numbers don't start with 88. */
 export const belgianTrains = once(async () =>
   (
-    await readGtfs(`${FEEDS}/nmbssncb/static`, (_, route) =>
+    await readShared(`${FEEDS}/nmbssncb/static`, (_, route) =>
       route.route_type === "2" ? undefined : null,
     )
   )

@@ -1,6 +1,7 @@
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
 import { ferryTerminals, railStations, tramStops, wholeSystem } from "./naptan.ts";
-import { type Place, networkOf, stationsOf, type Table, ticketNetwork } from "./tables.ts";
+import { type Place, networkOf, stationsOf, type Table } from "./tables.ts";
 
 // What tickets of several operators are valid at, read off their maps. How each was read and compared
 // is in docs/coverage/uk-local.md.

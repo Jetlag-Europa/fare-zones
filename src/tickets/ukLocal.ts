@@ -1,9 +1,9 @@
 import type { Derived } from "../derived.ts";
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const region = "Great Britain";
 const NORTHERN_IRELAND = "Northern Ireland";
-const NO_BUSES = "Bus stops aren't included";
 const LONDON = "https://content.tfl.gov.uk/adult-fares.pdf";
 const LONDON_NOTE =
   "Also valid on all London buses, whose stops aren't included. Not on Heathrow Express or Southeastern high-speed trains";

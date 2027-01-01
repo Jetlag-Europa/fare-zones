@@ -1,7 +1,6 @@
 import { fetchText } from "../../fetch.ts";
-import { toStations } from "../../read/stations.ts";
+import { ticketNetwork } from "../../read/stations.ts";
 import type { Source } from "../../types.ts";
-import { ticketNetwork } from "./tables.ts";
 
 /** All stops within 20 km of the middle of the island, which is 15 km long. */
 const STOPS =
@@ -19,11 +18,9 @@ export const jersey: Source = {
     return [
       ticketNetwork(
         { id: "jersey-buses", name: "Jersey buses", modes: ["bus"] },
-        toStations(
-          stops.map(({ StopName: name, Longitude: lng, Latitude: lat }) => ({
-            ...{ name: name.trim(), lng, lat, zones: ["1"], modes: ["bus"] as const },
-          })),
-        ),
+        stops.map(({ StopName: name, Longitude: lng, Latitude: lat }) => ({
+          ...{ name: name.trim(), lng, lat, modes: ["bus"] as const },
+        })),
       ),
     ];
   },

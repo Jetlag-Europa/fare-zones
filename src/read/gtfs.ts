@@ -1,6 +1,7 @@
 import { fetchFile } from "../fetch.ts";
 import type { Mode } from "../types.ts";
 import { parseCsv, type Row } from "./csv.ts";
+import { once } from "./once.ts";
 import { unzip } from "./zip.ts";
 
 /** Somewhere passengers get on, as the feed has it: often one of several platforms. */
@@ -78,6 +79,12 @@ type ModeOfLine = (line: string, route: Row) => Mode | null | undefined;
  */
 export const readGtfs = async (url: string, modeOfLine?: ModeOfLine): Promise<Platform[]> =>
   parseGtfs(await fetchFile(url), url, modeOfLine);
+
+/** A feed that several sources need is kept until the end. So it isn't for the largest. */
+export const sharedFeed = once((url: string) => fetchFile(url));
+/** The same for such a feed: each source can have other lines of it. */
+export const readShared = async (url: string, modeOfLine?: ModeOfLine): Promise<Platform[]> =>
+  parseGtfs(await sharedFeed(url), url, modeOfLine);
 
 /** The same for a feed that is there already, as when it is read for one operator after the other. */
 export function parseGtfs(

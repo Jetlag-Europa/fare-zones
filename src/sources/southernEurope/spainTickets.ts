@@ -1,8 +1,7 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readGtfs, readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { plainZones, ticketNetwork, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Source } from "../../types.ts";
-import { ticketNetwork } from "./files.ts";
 
 export const RENFE_CERCANIAS =
   "https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip";
@@ -22,7 +21,7 @@ export const abonoUnico: Source = {
   collect: async () => {
     const stops = [
       // Some lines are buses while the tracks are closed.
-      ...(await readGtfs(RENFE_CERCANIAS, (_, { route_type }) =>
+      ...(await readShared(RENFE_CERCANIAS, (_, { route_type }) =>
         route_type === "2" ? "rail" : null,
       )),
       ...(
@@ -87,7 +86,7 @@ export const mugi: Source = {
       const zone = MUGI_EUSKOTREN[/Zone:(\d+):/.exec(stop.zone)?.[1] ?? ""];
       return zone && stop.modes.has("rail") ? [{ ...stop, zones: [zone] }] : [];
     });
-    const near = (await readGtfs(RENFE_CERCANIAS)).filter(
+    const near = (await readShared(RENFE_CERCANIAS)).filter(
       ({ lng, lat }) => lng > -2.4 && lng < -1.7 && lat > 42.95 && lat < 43.4,
     );
     const stops = [...euskotren, ...placeStations(MUGI_RENFE, near, ["rail"])];

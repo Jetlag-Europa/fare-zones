@@ -1,7 +1,6 @@
-import { readGtfs } from "../../read/gtfs.ts";
-import { toStations } from "../../read/stations.ts";
+import { readGtfs, readShared } from "../../read/gtfs.ts";
+import { ticketNetwork, toStations } from "../../read/stations.ts";
 import type { Source } from "../../types.ts";
-import { ticketNetwork } from "../benelux/ticket.ts";
 import { networkOf, placesOf, stationsOf, type Table } from "./tables.ts";
 
 const FEEDS = "https://www.transportforireland.ie/transitData/Data";
@@ -30,7 +29,7 @@ export const dublin: Source = {
   ...{ id: "tfi", name: "Transport for Ireland" },
   url: "https://www.irishrail.ie/en-ie/rail-fares-and-tickets/fares-info/dublin-city-commuter",
   collect: async () => {
-    const trains = await readGtfs(`${FEEDS}/GTFS_Irish_Rail.zip`);
+    const trains = await readShared(`${FEEDS}/GTFS_Irish_Rail.zip`);
     const trams = await readGtfs(`${FEEDS}/GTFS_LUAS.zip`);
     const stops = [
       ...stationsOf(STATIONS, ["rail", "suburban"], placesOf(trains)),
@@ -52,15 +51,13 @@ export const irishRail: Source = {
   ...{ id: "irish-rail", name: "Transport for Ireland" },
   url: "https://www.irishrail.ie/en-ie/rail-fares-and-tickets/tickets-explained",
   collect: async () => {
-    const trains = await readGtfs(`${FEEDS}/GTFS_Irish_Rail.zip`);
+    const trains = await readShared(`${FEEDS}/GTFS_Irish_Rail.zip`);
     const own = trains.filter(
       ({ name, modes }) => modes.has("rail") && !NORTHERN_IRELAND.includes(name),
     );
     return [
       ticketNetwork(
-        "irish-rail",
-        "Irish Rail",
-        ["rail", "suburban"],
+        { id: "irish-rail", name: "Irish Rail", modes: ["rail", "suburban"] },
         own.map((stop) => ({
           ...stop,
           modes: new Set(["rail", "suburban"] as const),
@@ -94,7 +91,7 @@ export const irishCities: Source = {
     const buses = await readGtfs(`${FEEDS}/GTFS_Bus_Eireann.zip`);
     return Object.entries(CITY_BUSES).map(([id, [name, lines]]) =>
       ticketNetwork(
-        ...([id, name, ["bus"]] as const),
+        { id, name, modes: ["bus"] },
         buses.filter(({ routes }) =>
           routes.some(({ route_short_name = "" }) => lines.test(route_short_name)),
         ),

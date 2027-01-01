@@ -122,6 +122,23 @@ test("a list kept by hand has the day it was checked, and a warning once that is
   assert.match(warnings.join(), /last checked by hand on 2026-12-01/);
 });
 
+test("asks no more sources when the others took too long, but has lists kept by hand", async () => {
+  const warnings: string[] = [];
+  const warn = (warning: string) => void warnings.push(warning);
+  const late = source(() => [net("a", stopsIn(4))]);
+  const byHand: Source = { ...source(() => [net("b", stopsIn(4))]), id: "hand", checked: today };
+  await collect([source(() => [net("a", stopsIn(3))])], dir, { today });
+  assert.deepEqual(await collect([late, byHand], dir, { today, warn, longestMs: -1 }), []);
+  assert.match(warnings.join(), /Not asked: the others took too long/);
+  assert.deepEqual(
+    (await readStatus(dir)).map(({ id, stops }) => [id, stops]),
+    [
+      ["a", 3],
+      ["b", 4],
+    ],
+  );
+});
+
 test("keeps a network that lost many stops, but updates the others", async () => {
   await collect([source(() => [net("a", stopsIn(10)), net("b", stopsIn(10))])], dir, { today });
   const later = [source(() => [net("a", stopsIn(5)), net("b", stopsIn(9))])];

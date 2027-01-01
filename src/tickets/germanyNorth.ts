@@ -1,10 +1,10 @@
 import type { Derived } from "../derived.ts";
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const region = "Germany";
 const DTV = "https://www.deutschlandtarifverbund.de/tarifbedingungen/";
-const NO_BUSES = "Bus stops aren't included";
-const FROM_NINE = "from 9 on weekdays";
+const FROM_NINE = "from 9:00 on weekdays";
 
 /** The Deutschlandticket, those of the states, and of networks in the north and east. */
 export const germanyNorthTickets: readonly Ticket[] = [
@@ -127,7 +127,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
     ...{ id: "waldbahn-tagesticket", name: "waldbahn-Tagesticket", region },
     ...{
       in: ["waldbahn-tagesticket"],
-      note: "Trains of the waldbahn only, from 8 on weekdays",
+      note: "Trains of the waldbahn only, from 8:00 on weekdays",
       url: DTV,
     },
   },
@@ -140,7 +140,7 @@ export const germanyNorthTickets: readonly Ticket[] = [
   {
     ...{ id: "vbb-gesamtnetz", name: "VBB-Gesamtnetz", region, in: ["vbb"] },
     also: ["Tageskarte VBB-Gesamtnetz", "Berlin", "Brandenburg"],
-    note: "The day ticket is valid from 9 on weekdays",
+    note: "The day ticket is valid from 9:00 on weekdays",
     url: "https://www.vbb.de/tickets/tages-und-wochentickets/24-stunden-karte/",
   },
   {

@@ -1,19 +1,13 @@
 import { fetchText } from "../../fetch.ts";
 import { parseCsv, type Row } from "../../read/csv.ts";
+import { once } from "../../read/once.ts";
 import { type Place, type Places, placesOf } from "./tables.ts";
 
-const answers = new Map<string, Promise<Row[]>>();
-/** What the national register has in these areas and is in use. Many sources ask for the same. */
-export function register(areas: string): Promise<Row[]> {
-  const known = answers.get(areas);
-  if (known) return known;
-  const url = `https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv&atcoAreaCodes=${areas}`;
-  const answer = fetchText(url).then((text) =>
-    parseCsv(text).filter((row) => row.Status === "active"),
-  );
-  answers.set(areas, answer);
-  return answer;
-}
+/** What the national register has in this area and is in use. Many sources ask for the same. */
+export const register = once(async (area: string): Promise<Row[]> => {
+  const url = `https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv&atcoAreaCodes=${area}`;
+  return parseCsv(await fetchText(url)).filter((row) => row.Status === "active");
+});
 
 export const placeOf = (row: Row): Place => ({
   ...{ name: row.CommonName!, lng: Number(row.Longitude), lat: Number(row.Latitude) },

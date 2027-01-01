@@ -1,6 +1,6 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readShared } from "../../read/gtfs.ts";
 import { placeStations } from "../../read/places.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { toNetwork, toStations, zonesIn } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
 import { RENFE_CERCANIAS } from "./spainTickets.ts";
 
@@ -347,7 +347,7 @@ export const cercanias: Source = {
   name: "Renfe Cercanías",
   url: "https://data.renfe.com/dataset/horarios-cercanias",
   collect: async () => {
-    const places = await readGtfs(RENFE_CERCANIAS);
+    const places = await readShared(RENFE_CERCANIAS);
     return CERCANIAS.map(({ id, name, within: [west, south, east, north], list, others = [] }) => {
       const own = places.filter(
         ({ lng, lat }) => lng > west && lng < east && lat > south && lat < north,
@@ -357,7 +357,7 @@ export const cercanias: Source = {
         ...others.flatMap(({ mode, list }) => placeStations(list, own, [mode])),
       ];
       const modes: Mode[] = ["rail", "suburban", ...others.map(({ mode }) => mode)];
-      const zones = plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
+      const zones = zonesIn(stops);
       return toNetwork({ id, name, modes, zones }, others.length > 0 ? toStations(stops) : stops);
     });
   },

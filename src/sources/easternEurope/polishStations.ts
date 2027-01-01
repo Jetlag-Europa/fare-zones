@@ -1,4 +1,4 @@
-import { names } from "./names.ts";
+import { names } from "../../read/names.ts";
 
 /**
  * "Dolnośląski Bilet Weekendowy": all in Lower Silesia where trains of Koleje Dolnośląskie or

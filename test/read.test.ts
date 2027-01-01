@@ -4,9 +4,12 @@ import { crc32, deflateRawSync } from "node:zlib";
 
 import { parseCsv } from "../src/read/csv.ts";
 import { readGtfs } from "../src/read/gtfs.ts";
+import { once } from "../src/read/once.ts";
 import { areaFinder } from "../src/read/outlines.ts";
-import { toNetwork, toStations } from "../src/read/stations.ts";
+import { placeStations } from "../src/read/places.ts";
+import { modesIn, ticketNetwork, toNetwork, toStations } from "../src/read/stations.ts";
 import { unzip } from "../src/read/zip.ts";
+import type { Mode } from "../src/types.ts";
 
 test("CSV: quotes, empty cells, and lines however they end", () => {
   assert.deepEqual(parseCsv('\uFEFFa, b,c\r\n1,"x, ""y""",3\r\n"two\nlines",,\n\n4,5'), [
@@ -121,4 +124,46 @@ test("outlines: in several at once, and not in a hole", () => {
     [at(1), at(5), at(9), at(11), at(25), at(15)],
     [["a"], [], ["a", "b"], ["b"], ["b"], []],
   );
+});
+
+test("asks once for each key, and has the same failure for everybody", async () => {
+  const asked: string[] = [];
+  const ask = once(async (key: string) => {
+    asked.push(key);
+    if (key === "down") throw new Error("down");
+    return key.length;
+  });
+  assert.deepEqual(await Promise.all([ask("a"), ask("bb"), ask("a")]), [1, 2, 1]);
+  await assert.rejects(ask("down"), /down/);
+  await assert.rejects(ask("down"), /down/);
+  assert.deepEqual(asked, ["a", "bb", "down"]);
+});
+
+test("the network of a ticket has one zone, and only kinds of transport it is for", () => {
+  const at = (name: string, ...modes: Mode[]) => ({ name, lng: 8, lat: 47, modes });
+  const places = [at("Zoo", "rail", "bus"), at("Zoo", "tram"), at("Pier", "ferry")];
+  assert.deepEqual(modesIn(places), ["rail", "tram", "ferry", "bus"]);
+  const network = { id: "pass", name: "Pass", modes: ["rail", "tram"] as const };
+  assert.deepEqual(ticketNetwork(network, places), {
+    ...{ ...network, zones: [{ id: "1", name: "Pass" }], isTicket: true },
+    stops: [{ name: "Zoo", lng: 8, lat: 47, zones: ["1"], modes: ["rail", "tram"] }],
+  });
+});
+
+test("stations of a list: however they are spelled, but the very same name first", () => {
+  const places = ["Pohled", "Pohleď", "Alcantara -  Mar"].map((name, lng) => ({
+    name,
+    lng,
+    lat: 49,
+  }));
+  const found = placeStations({ 1: ["Pohled", "Pohleď", "Alcântara-Mar"] }, places, ["rail"]);
+  assert.deepEqual(
+    found.map(({ name, lng }) => [name, lng]),
+    [
+      ["Pohled", 0],
+      ["Pohleď", 1],
+      ["Alcântara-Mar", 2],
+    ],
+  );
+  assert.throws(() => placeStations({ 1: ["Brno"] }, places, ["rail"]), /Not found: Brno/);
 });

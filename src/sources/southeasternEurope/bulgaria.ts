@@ -1,4 +1,3 @@
-import type { Source } from "../../types.ts";
 import { feedSource } from "../feeds.ts";
 
 /** Cards for all lines. They aren't valid on trains of the railway. */

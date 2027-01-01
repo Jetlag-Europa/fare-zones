@@ -1,4 +1,4 @@
-import { names } from "./names.ts";
+import { names } from "../../read/names.ts";
 
 /**
  * Stations where less than a quarter of all trains, and fewer than six a day, are of České dráhy in

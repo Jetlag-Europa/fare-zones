@@ -1,3 +1,4 @@
+import { names } from "../../read/names.ts";
 import { plainZones, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Stop } from "../../types.ts";
 
@@ -11,10 +12,8 @@ export type Place = Pick<Stop, "name" | "lng" | "lat">;
 /** The stations of a table. One that no feed knows the place of is an error: it has a new name. */
 export function stationsOf(table: Table, modes: readonly Mode[], placeOf: Places): Stop[] {
   const zonesOf = new Map<string, string[]>();
-  // A line of the table can end within a name.
-  for (const [zone, names] of Object.entries(table))
-    for (const name of names.replace(/\s+/g, " ").split(/, ?/))
-      zonesOf.set(name, [...(zonesOf.get(name) ?? []), zone]);
+  for (const [zone, list] of Object.entries(table))
+    for (const name of names(list)) zonesOf.set(name, [...(zonesOf.get(name) ?? []), zone]);
   const lost = [...zonesOf.keys()].filter((name) => !placeOf(name));
   if (lost.length > 0) throw new Error(`No place for ${lost.join(", ")}`);
   return toStations(
@@ -36,12 +35,3 @@ export function placesOf(places: readonly Place[], clean = (name: string) => nam
 /** Zones that are called as in the table. */
 export const networkOf = (network: Omit<Network, "zones" | "stops">, table: Table, stops: Stop[]) =>
   toNetwork({ ...network, zones: plainZones(Object.keys(table)) }, stops);
-
-/** Where a ticket is valid, as a network of its own with one zone. */
-export const ticketNetwork = (
-  { id, name, modes }: Pick<Network, "id" | "name" | "modes">,
-  stops: readonly Omit<Stop, "zones">[],
-): Network => ({
-  ...{ id, name, modes, zones: [{ id: "1", name }], isTicket: true },
-  stops: stops.map((stop) => ({ ...stop, zones: ["1"] })),
-});

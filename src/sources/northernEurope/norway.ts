@@ -2,7 +2,7 @@ import { fetchFile } from "../../fetch.ts";
 import type { Row } from "../../read/csv.ts";
 import { readGtfs } from "../../read/gtfs.ts";
 import { elementsOf, textOf, unzipParts } from "../../read/netex.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
+import { ticketNetwork, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Source, Zone } from "../../types.ts";
 
 /** Every stop in Norway, with its zones: https://developer.entur.no/open-data/stops */
@@ -238,9 +238,7 @@ export const norwegianBoats: Source = {
         `${TIMETABLES}/rb_${feed}-aggregated-gtfs.zip`,
         (_, route) => (Number(route.route_type) >= 1000 && isValid(route) ? "ferry" : null),
       );
-      const stops = toStations(platforms.map((platform) => ({ ...platform, zones: ["1"] })));
-      const zones = [{ id: "1", name }];
-      networks.push({ ...toNetwork({ id, name, modes: ["ferry"], zones }, stops), isTicket: true });
+      networks.push(ticketNetwork({ id, name, modes: ["ferry"] }, platforms));
     }
     return networks;
   },

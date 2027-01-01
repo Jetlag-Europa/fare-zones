@@ -1,8 +1,8 @@
 import type { Derived } from "../derived.ts";
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const region = "France";
-const NO_BUSES = "Bus stops aren't included";
 const TER = "https://www.ter.sncf.com";
 const ZOU = `${TER}/sud-provence-alpes-cote-d-azur/tarifs-cartes/bons-plans`;
 const ZOU_NOTE = "ZOU! trains only, not TGV. Ask before you go on to Monaco or Ventimiglia";

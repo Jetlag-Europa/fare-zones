@@ -1,7 +1,7 @@
-import { readGtfs } from "../../read/gtfs.ts";
+import { readShared } from "../../read/gtfs.ts";
 import type { Row } from "../../read/csv.ts";
 import { type Area, areaFinder } from "../../read/outlines.ts";
-import { toNetwork, toStations } from "../../read/stations.ts";
+import { ticketAt, toNetwork, toStations } from "../../read/stations.ts";
 import type { Mode, Network, Source } from "../../types.ts";
 import { json } from "./files.ts";
 import {
@@ -287,7 +287,7 @@ const citySource = (spec: City): Source => ({
   collect: async () => {
     const { id, name, city, feed, modes, modeOfLine, towns, beyond, trains = [] } = spec;
     const isIn = towns ? await within(...towns) : () => true;
-    const platforms = (await readGtfs(addressOf(feed), modeOfLine))
+    const platforms = (await readShared(addressOf(feed), modeOfLine))
       .filter((platform) => isIn(platform) && !beyond?.test(platform.name))
       .map((platform) => ({ ...platform, zones: ["1"] }));
     const stations =
@@ -305,7 +305,7 @@ const citySource = (spec: City): Source => ({
 /** Stops of a city's feed but those of buses, for a ticket that is also valid there. */
 const withoutBuses = async (feed: string) =>
   toStations(
-    (await readGtfs(addressOf(feed)))
+    (await readShared(addressOf(feed)))
       .filter(({ modes }) => [...modes].some((mode) => mode !== "bus"))
       .map((platform) => ({ ...platform, zones: ["1"] })),
   );
@@ -314,16 +314,10 @@ const feedOf = (id: string): string => CITIES.find((city) => city.id === id)!.fe
 
 /** A ticket for trains and for the trams, metros and boats of cities, but without buses. */
 const areaTicket = (
-  { id, name, modes }: Pick<Network, "id" | "name" | "modes">,
+  network: Pick<Network, "id" | "name" | "modes">,
   trains: readonly TrainStation[],
   cities: readonly Network["stops"][],
-): Network => ({
-  ...toNetwork({ id, name, modes, zones: [{ id: "1", name }] }, [
-    ...trainStops(trains),
-    ...cities.flat(),
-  ]),
-  isTicket: true,
-});
+): Network => ticketAt(network, [...trainStops(trains), ...cities.flat()]);
 
 /** Across the Rhine: for Alsa+, CTS only says that the train there is excluded, and nothing of the tram. */
 const KEHL = /^(Kehl (Bahnhof|Rathaus)|Hochschule \/ Läger)$/;

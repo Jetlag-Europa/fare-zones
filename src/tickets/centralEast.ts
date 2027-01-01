@@ -1,5 +1,6 @@
 import type { Derived } from "../derived.ts";
 import type { Ticket } from "../types.ts";
+import { NO_BUSES } from "./notes.ts";
 
 const CZECHIA = "Czechia";
 const SLOVAKIA = "Slovakia";
@@ -8,7 +9,6 @@ const POLAND = "Poland";
 const CD_DAY = "https://www.cd.cz/typy-jizdenek/vnitrostatni-jizdenky/-25903/";
 const PID_FARES = "https://pid.cz/jizdne-a-tarif/";
 const ONLY_CD = "Trains of České dráhy only. Stations where few trains are theirs aren't listed";
-const NO_BUSES = "Bus stops aren't included";
 
 /** "Celodenní jízdenka region", by the ids of `CD_REGIONS`. */
 const CD_REGIONS = {

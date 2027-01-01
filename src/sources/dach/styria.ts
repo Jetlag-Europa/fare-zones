@@ -1,6 +1,6 @@
 import { fetchFile } from "../../fetch.ts";
 import { readPoints } from "../../read/shapefile.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
+import { toNetwork, toStations, zonesIn } from "../../read/stations.ts";
 import { unzip } from "../../read/zip.ts";
 import type { Mode, Source } from "../../types.ts";
 
@@ -42,7 +42,7 @@ export const styria: Source = {
         {
           ...{ id: "verbundlinie", name: "Verbund Linie" },
           modes: ["rail", "suburban", "tram", "bus"],
-          zones: plainZones(inOrder(stops.flatMap((stop) => stop.zones))),
+          zones: zonesIn(stops),
         },
         stops,
       ),

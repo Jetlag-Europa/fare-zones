@@ -1,8 +1,8 @@
 import { fetchText } from "../../fetch.ts";
 import type { Row } from "../../read/csv.ts";
 import { type Platform, readGtfs } from "../../read/gtfs.ts";
-import { inOrder, plainZones, toNetwork, toStations } from "../../read/stations.ts";
-import { type Mode, MODES, type Source } from "../../types.ts";
+import { modesIn, toNetwork, toStations, zonesIn } from "../../read/stations.ts";
+import type { Mode, Source } from "../../types.ts";
 
 const CATALOGUE =
   "https://opendata.schleswig-holstein.de/api/3/action/package_show?id=fahrplandaten";
@@ -80,8 +80,8 @@ export const schleswigHolstein: Source = {
     ];
     const network = (id: string, name: string, zonesOf: (platform: Platform) => string[]) => {
       const stops = toStations(platforms.map((one) => ({ ...one, zones: zonesOf(one) })));
-      const modes = MODES.filter((mode) => stops.some((stop) => stop.modes?.includes(mode)));
-      const zones = plainZones(inOrder(stops.flatMap((stop) => stop.zones)));
+      const modes = modesIn(stops);
+      const zones = zonesIn(stops);
       return toNetwork({ id, name, modes, zones }, stops);
     };
     return [

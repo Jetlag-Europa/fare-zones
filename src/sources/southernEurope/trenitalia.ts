@@ -3,6 +3,7 @@ import { createGunzip } from "node:zlib";
 import { fetchFile, TemporaryOutage } from "../../fetch.ts";
 import type { Platform } from "../../read/gtfs.ts";
 import { elementsOf, textOf } from "../../read/netex.ts";
+import { once } from "../../read/once.ts";
 import type { Mode } from "../../types.ts";
 
 /** "IT-IT-TRENITALIA - Profilo NeTEx (Italia) livello 1", in the national access point. */
@@ -39,7 +40,7 @@ const MISPLACED: Record<string, [lng: number, lat: number]> = {
 };
 
 /** A stop, with the kinds of trains there: "REG", "RV", "FR", and "BUS". */
-export interface TrenitaliaStop extends Omit<Platform, "modes" | "routes"> {
+interface TrenitaliaStop extends Omit<Platform, "modes" | "routes"> {
   lines: Set<string>;
 }
 
@@ -78,7 +79,8 @@ export async function toTrenitaliaStops(parts: AsyncIterable<string>): Promise<T
   return [...stops.values()].filter(({ lines }) => lines.size > 0);
 }
 
-async function collectStops(): Promise<TrenitaliaStop[]> {
+/** Several sources need it, and its server is slow. So it is fetched only once. */
+const trenitaliaStops = once(async (): Promise<TrenitaliaStop[]> => {
   const file = await fetchFile(TIMETABLE);
   try {
     return await toTrenitaliaStops(unpacked(file));
@@ -88,11 +90,7 @@ async function collectStops(): Promise<TrenitaliaStop[]> {
       throw new TemporaryOutage(`Only ${file.length} bytes of ${TIMETABLE}`, { cause: err });
     throw err;
   }
-}
-
-let all: Promise<TrenitaliaStop[]> | undefined;
-/** Several sources need it, and its server is slow. So it is fetched only once. */
-const trenitaliaStops = () => (all ??= collectStops());
+});
 
 /** Regional, fast regional, those of Rome, Turin and other cities, and the Leonardo Express. */
 const REGIONAL = ["REG", "RV", "FL", "SFM", "MET", "EXP"];
