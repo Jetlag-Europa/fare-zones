@@ -1,0 +1,8 @@
+{"id":"belfast-metro","name":"Belfast Metro and Glider",
+"modes":["bus"],
+"zones":[
+{"id":"1","name":"Belfast Metro and Glider"}
+],
+"stops":[
+
+]}

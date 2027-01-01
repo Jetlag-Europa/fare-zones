@@ -1,0 +1,24 @@
+{"id":"salzburg-stadt","name":"Salzburg",
+"modes":["rail","suburban","bus"],
+"zones":[
+{"id":"kernzone","name":"Kernzone"}
+],
+"stops":[
+["Bergheim S-Bahn",13.02092,47.83963,["kernzone"],["suburban","bus"]],
+["Bergheim Schlachthof S-Bahn",13.01273,47.84598,["kernzone"],["suburban"]],
+["Salzburg Aigen S-Bahn",13.07838,47.78865,["kernzone"]],
+["Salzburg Aiglhof S-Bahn",13.02678,47.80787,["kernzone"]],
+["Salzburg Europark",13.00905,47.81604,["kernzone"]],
+["Salzburg Gnigl S-Bahn",13.0664,47.81173,["kernzone"]],
+["Salzburg Hagenau S-Bahn",13.02956,47.83218,["kernzone"],["suburban"]],
+["Salzburg Hauptbahnhof",13.04513,47.81306,["kernzone"]],
+["Salzburg Itzling S-Bahn",13.04056,47.81967,["kernzone"],["suburban"]],
+["Salzburg Kasern S-Bahn",13.06526,47.83911,["kernzone"],["rail","suburban"]],
+["Salzburg Liefering S-Bahn",13.00084,47.82398,["kernzone"],["rail","suburban"]],
+["Salzburg Mülln-Altstadt S-Bahn",13.03454,47.80845,["kernzone"],["rail","suburban"]],
+["Salzburg Parsch S-Bahn",13.07334,47.79841,["kernzone"],["rail","suburban"]],
+["Salzburg Plainbrücke",13.03722,47.82674,["kernzone"],["suburban","bus"]],
+["Salzburg Sam S-Bahn",13.06325,47.81965,["kernzone"]],
+["Salzburg Taxham Europark S-Bahn",13.01027,47.81627,["kernzone"],["rail"]],
+["Salzburg-Süd S-Bahn",13.07845,47.76997,["kernzone"]]
+]}

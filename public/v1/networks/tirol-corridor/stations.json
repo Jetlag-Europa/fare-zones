@@ -1,0 +1,12 @@
+{"id":"tirol-corridor","name":"Tirol, Korridorzonen",
+"modes":["rail","suburban"],
+"zones":[
+{"id":"1","name":"Tirol, Korridorzonen"}
+],
+"stops":[
+["Garmisch-Partenkirchen",11.09787,47.49144,["1"],["rail"]],
+["Griesen (Oberbay)",10.94231,47.47792,["1"],["rail"]],
+["Kiefersfelden",12.19053,47.61009,["1"],["rail"]],
+["Klais",11.23805,47.48283,["1"],["rail"]],
+["Oberaudorf",12.17284,47.65274,["1"],["rail"]]
+]}

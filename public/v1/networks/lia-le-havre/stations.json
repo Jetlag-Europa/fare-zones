@@ -1,0 +1,32 @@
+{"id":"lia-le-havre","name":"Le Havre (LiA)",
+"modes":["tram","cable","bus"],
+"zones":[
+{"id":"1","name":"Le Havre"}
+],
+"stops":[
+["Atrium",0.17047,49.51597,["1"],["tram"]],
+["Bigne à Fosse",0.1152,49.52944,["1"],["tram"]],
+["Curie",0.15765,49.50925,["1"],["tram"]],
+["Frileuse",0.14888,49.5092,["1"],["tram","bus"]],
+["Gares",0.12438,49.49271,["1"],["tram","bus"]],
+["Grand Hameau",0.10552,49.52995,["1"],["tram","bus"]],
+["Hôtel de Ville",0.1086,49.49333,["1"],["tram","bus"]],
+["La Plage",0.09572,49.49414,["1"],["tram","bus"]],
+["Lycée C. Monet",0.11058,49.50098,["1"],["cable"]],
+["Mare Au Clerc",0.12823,49.51125,["1"],["tram","bus"]],
+["Mare Rouge",0.11649,49.51873,["1"],["tram","bus"]],
+["Mt Gaillard",0.11381,49.52257,["1"],["tram","bus"]],
+["P. de Justice",0.11826,49.49256,["1"],["tram","bus"]],
+["Pl. Thiers",0.1116,49.49793,["1"],["cable","bus"]],
+["Place Jenner A",0.13682,49.50856,["1"],["tram"]],
+["Place Jenner B",0.13811,49.50861,["1"],["tram"]],
+["Pré Fleuri",0.18006,49.50836,["1"],["tram","bus"]],
+["Queneau",0.11565,49.52604,["1"],["tram"]],
+["Rond-Point",0.12952,49.49929,["1"],["tram","bus"]],
+["Sacré Coeur",0.12125,49.51548,["1"],["tram"]],
+["Schuman",0.16376,49.51382,["1"],["tram","bus"]],
+["St Pierre",0.17469,49.51217,["1"],["tram"]],
+["St Roch",0.10142,49.49345,["1"],["tram"]],
+["Université",0.12703,49.49618,["1"],["tram"]],
+["Verlaine",0.16365,49.50938,["1"],["tram"]]
+]}

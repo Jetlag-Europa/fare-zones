@@ -1,0 +1,31 @@
+{"id":"grand-reims","name":"Reims (Grand Reims Mobilités)",
+"modes":["tram","bus"],
+"zones":[
+{"id":"1","name":"Reims"}
+],
+"stops":[
+["ARAGO",4.00786,49.22964,["1"],["tram"]],
+["BELGES",4.01787,49.27485,["1"]],
+["CAMPUS CRX ROUGE",4.00475,49.23684,["1"]],
+["COMEDIE",4.02004,49.25035,["1"]],
+["COURLANCY",4.01803,49.24603,["1"],["tram"]],
+["DANTON-RAUSEO",4.0215,49.27093,["1"],["tram"]],
+["DE FERMAT",4.02149,49.27973,["1"],["tram"]],
+["Franchet d'Espèrey",4.01459,49.24223,["1"]],
+["GEORGES HEBERT",4.02129,49.28316,["1"],["tram"]],
+["Gare de Champagne-Ardenne TGV",3.99505,49.21508,["1"]],
+["Gare de Reims - Centre",4.02535,49.25857,["1"]],
+["HOPITAL DEBRE",4.018,49.22564,["1"]],
+["JEAN MACE",4.02162,49.27609,["1"]],
+["KENNEDY",4.00717,49.23408,["1"]],
+["LANGLET",4.03054,49.25648,["1"],["tram"]],
+["LEON BLUM",4.00979,49.22546,["1"],["tram"]],
+["MEDIATHEQUE",4.01378,49.22748,["1"]],
+["NEUFCHATEL",4.02783,49.28501,["1"]],
+["OPERA-CATHEDRALE",4.03139,49.25434,["1"]],
+["POLYCLINIQUE",4.00047,49.21768,["1"]],
+["SAINT JOHN PERSE",4.00954,49.2403,["1"]],
+["SCHNEITER",4.02904,49.26132,["1"]],
+["ST THOMAS",4.02609,49.26564,["1"],["tram"]],
+["VESLE",4.02451,49.25225,["1"]]
+]}

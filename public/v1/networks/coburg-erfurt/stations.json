@@ -1,0 +1,10 @@
+{"id":"coburg-erfurt","name":"Coburg – Erfurt",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"Coburg – Erfurt"}
+],
+"stops":[
+["Coburg",10.95733,50.26292,["1"]],
+["Dörfles-Esbach",10.99776,50.28275,["1"]],
+["Erfurt, Hauptbahnhof",11.0373,50.97206,["1"]]
+]}

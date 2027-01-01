@@ -1,0 +1,22 @@
+{"id":"saveaway-a","name":"Saveaway, area A (St Helens)",
+"modes":["rail","suburban","bus"],
+"zones":[
+{"id":"1","name":"Saveaway, area A (St Helens)"}
+],
+"stops":[
+["Earlestown",-2.63766,53.45114,["1"],["rail","suburban"]],
+["Eccleston Park",-2.78004,53.43079,["1"],["rail","suburban"]],
+["Garswood",-2.67213,53.48852,["1"],["rail","suburban"]],
+["Headbolt Lane",-2.88559,53.49114,["1"],["rail","suburban"]],
+["Huyton",-2.84299,53.40968,["1"],["rail","suburban"]],
+["Kirkby",-2.90283,53.48619,["1"],["rail","suburban"]],
+["Lea Green",-2.72498,53.42681,["1"],["rail","suburban"]],
+["Newton-le-Willows",-2.6136,53.45306,["1"],["rail","suburban"]],
+["Prescot",-2.79917,53.42356,["1"],["rail","suburban"]],
+["Rainford",-2.78947,53.51711,["1"],["rail","suburban"]],
+["Rainhill",-2.7664,53.41712,["1"],["rail","suburban"]],
+["St Helens Central",-2.7303,53.45312,["1"],["rail","suburban"]],
+["St Helens Junction",-2.70026,53.43373,["1"],["rail","suburban"]],
+["Thatto Heath",-2.75937,53.43658,["1"],["rail","suburban"]],
+["Whiston",-2.79643,53.41387,["1"],["rail","suburban"]]
+]}

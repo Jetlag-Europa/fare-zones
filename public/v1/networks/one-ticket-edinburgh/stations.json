@@ -1,0 +1,22 @@
+{"id":"one-ticket-edinburgh","name":"One-Ticket Edinburgh, Rail + Bus",
+"modes":["rail","suburban"],
+"zones":[
+{"id":"1","name":"One-Ticket Edinburgh, Rail + Bus"}
+],
+"stops":[
+["Brunstane",-3.10099,55.94251,["1"]],
+["Curriehill",-3.31875,55.90057,["1"]],
+["Dalmeny",-3.38162,55.98632,["1"]],
+["Edinburgh",-3.18823,55.95239,["1"]],
+["Edinburgh Gateway",-3.32025,55.94094,["1"]],
+["Edinburgh Park",-3.30766,55.92755,["1"]],
+["Haymarket",-3.21845,55.94581,["1"]],
+["Kingsknowe",-3.26497,55.91881,["1"]],
+["Musselburgh",-3.0732,55.93359,["1"]],
+["Newcraighall",-3.09084,55.93312,["1"]],
+["Shawfair",-3.09022,55.9179,["1"]],
+["Slateford",-3.24346,55.92669,["1"]],
+["South Gyle",-3.29948,55.93635,["1"]],
+["Wallyford",-3.01495,55.94028,["1"]],
+["Wester Hailes",-3.28434,55.91432,["1"]]
+]}

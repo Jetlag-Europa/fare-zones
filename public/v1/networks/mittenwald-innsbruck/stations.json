@@ -1,0 +1,19 @@
+{"id":"mittenwald-innsbruck","name":"Mittenwald – Innsbruck",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"Mittenwald – Innsbruck"}
+],
+"stops":[
+["Allerheiligenhöfe",11.35297,47.26903,["1"]],
+["Gießenbach in Tirol",11.2367,47.37438,["1"]],
+["Hochzirl",11.24929,47.28094,["1"]],
+["Innsbruck Hbf",11.40103,47.26324,["1"]],
+["Innsbruck Hötting",11.374,47.26077,["1"]],
+["Innsbruck Westbahnhof",11.39187,47.25559,["1"]],
+["Kranebitten",11.32869,47.26962,["1"]],
+["Leithen b.Seefeld",11.22193,47.29079,["1"]],
+["Mittenwald",11.26552,47.44014,["1"]],
+["Reith b.Seefeld",11.20065,47.30085,["1"]],
+["Scharnitz",11.26693,47.39226,["1"]],
+["Seefeld in Tirol",11.18948,47.32873,["1"]]
+]}

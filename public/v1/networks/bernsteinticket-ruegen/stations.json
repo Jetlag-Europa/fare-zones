@@ -1,0 +1,25 @@
+{"id":"bernsteinticket-ruegen","name":"Bernsteinticket Rügen",
+"modes":["rail"],
+"zones":[
+{"id":"1","name":"Bernsteinticket Rügen"}
+],
+"stops":[
+["Altefähr",13.14108,54.32299,["1"]],
+["Bergen",13.41874,54.42082,["1"]],
+["Lancken",13.60789,54.51803,["1"]],
+["Lauterbach",13.50043,54.34527,["1"]],
+["Lauterbach Mole",13.50298,54.34226,["1"]],
+["Lietzow",13.51116,54.48112,["1"]],
+["Ostseebad Binz",13.6005,54.40482,["1"]],
+["Prora",13.56405,54.445,["1"]],
+["Prora Ost",13.576,54.42917,["1"]],
+["Putbus",13.48075,54.35709,["1"]],
+["Rambin",13.20404,54.35449,["1"]],
+["Sagard",13.56371,54.52349,["1"]],
+["Samtens",13.29081,54.35467,["1"]],
+["Sassnitz",13.63653,54.51608,["1"]],
+["Stralsund Hauptbahnhof",13.07777,54.30911,["1"]],
+["Stralsund Rügendammbahnhof",13.10712,54.30568,["1"]],
+["Stralsund-Grünhufe (DB)",13.04398,54.30428,["1"]],
+["Teschenhagen",13.37349,54.38935,["1"]]
+]}
