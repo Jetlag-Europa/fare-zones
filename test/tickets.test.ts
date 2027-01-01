@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { readStatus } from "../src/files.ts";
 import { oysterStops, type StopPoint } from "../src/sources/london.ts";
-import { stopsOn } from "../src/sources/swissPasses.ts";
+import { stopsOn, swissPasses } from "../src/sources/swissPasses.ts";
 import { TICKETS } from "../src/tickets.ts";
 import type { Mode } from "../src/types.ts";
 
@@ -52,10 +52,25 @@ test("Swiss passes: both ends of every link, and what the pass is valid for ther
     ["Eischoll (Bergstation)", "bus"],
   ]);
   assert.deepEqual(found(bus, link("4/1"))[1], ["Eischoll (Bergstation)", "cable", "bus"]);
+  assert.deepEqual(found(bus, link("5/4", "schiff"))[0], ["Eischoll, Dorf", "bus"]);
   // Across the border, where the register of stops ends.
   assert.deepEqual(found(link("1/8774549"))[1], ["Annemasse", "rail"]);
   assert.throws(() => found(link("1/9")), /Only 1 of 2 stops have a position/);
   assert.throws(() => found({ link: "https://example.org/x" }), /Not a link/);
+});
+
+test("Swiss passes: when the stops don't come, only they fail", async (t) => {
+  // As the service is down for good, and not at once for every question.
+  t.mock.method(globalThis, "fetch", async (_url: string, { body }: RequestInit) => {
+    if (!String(body).includes("GROUP_CONCAT")) await new Promise((done) => setTimeout(done, 20));
+    return new Response("no", { status: 403 });
+  });
+  const results = await Promise.allSettled(swissPasses.map((source) => source.collect()));
+  assert.deepEqual(
+    results.map((result) => result.status),
+    ["rejected", "rejected"],
+  );
+  await new Promise((done) => setTimeout(done, 50));
 });
 
 test("Oyster: the stations beyond zone 9 and London's trams", () => {

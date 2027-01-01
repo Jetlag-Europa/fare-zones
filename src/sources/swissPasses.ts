@@ -56,10 +56,12 @@ export function stopsOn(links: readonly Row[], places: ReadonlyMap<string, Place
   const stops = [...kindsAt].flatMap(([id, kinds]): Stop[] => {
     const place = places.get(id) ?? ABROAD[id];
     if (!place) return [];
+    // Some links between bus stops also say that ships go there, as far inland as Chur.
+    const isPier = !place.modes || place.modes.includes("ferry") || kinds.size === 1;
     const onRails = ON_RAILS.filter((mode) => place.modes?.includes(mode));
     const modes: Mode[] = [
       ...(kinds.has("bahn") ? (onRails.length > 0 ? onRails : (["rail"] as const)) : []),
-      ...(kinds.has("schiff") ? (["ferry"] as const) : []),
+      ...(kinds.has("schiff") && isPier ? (["ferry"] as const) : []),
       ...(kinds.has("bus") ? (["bus"] as const) : []),
     ];
     return [{ ...place, zones: ["1"], modes }];
@@ -88,8 +90,9 @@ export const swissPasses: readonly Source[] = Object.entries(PASSES).map(([id, [
   ...{ id: `nova-${id}`, name: "opentransportdata.swiss" },
   url: "https://opentransportdata.swiss/",
   collect: async (): Promise<Network[]> => {
-    places ??= askInTurn(PLACES).then(placesById);
-    const stops = stopsOn(await askInTurn(linksOf(area)), await places);
+    // First, as when nobody waits for it, its failure would end all of Collect.
+    const known = await (places ??= askInTurn(PLACES).then(placesById));
+    const stops = stopsOn(await askInTurn(linksOf(area)), known);
     return [{ id, name, modes: MODES, zones: [{ id: "1", name }], stops, isTicket: true }];
   },
 }));
