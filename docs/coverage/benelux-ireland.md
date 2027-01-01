@@ -63,7 +63,7 @@ Stops of a ticket are those where a line of its operators stops, by `agency_id` 
   Oost (niet geldig buurtbus)". Without line 58 of NIAG to Kleve. Whether night buses are included isn't said; their
   stops have other lines, too.
 - **`bravo-dalurendagkaart`**: [conditions of 2027](https://www.bravo.info/vervoerbewijzen/losse-kaartjes/dalurendagkaart):
-  not on lines 82, 870 and 871. Without lines 360, 500 and 501, which cost two or three times as much on longer trips.
+  not on lines 82 (Boxmeer-Venray, which is 230 in the feed now), 870 and 871. Without lines 360, 500 and 501, which cost two or three times as much on longer trips.
 - **`dagkaart-groningen-drenthe`**: [terms](https://busgd.nl/productvoorwaarden-ov-chipkaart): all buses in
   both provinces. Those of Qbuzz and Transdev within the borders of the provinces.
 

@@ -130,13 +130,14 @@ export const netherlands: Source = {
       ticketNetwork("htm", "HTM", ["tram", "bus"], of(all, "HTM", NIGHT)),
       ticketNetwork("u-ov", "U-OV", ["tram", "bus"], of(all, "UOV", NIGHT)),
       ticketNetwork("rrreis", "RRReis", ["bus"], of(rrreis, "RRREIS", /flex/i)),
-      // 360, 500 and 501 go far into other provinces, where they cost more. 82, 870 and 871 are left
-      // out on https://www.bravo.info/vervoerbewijzen/losse-kaartjes/dalurendagkaart. The feed has one
+      // 360, 500 and 501 go far into other provinces, where they cost more. 870, 871 and "82
+      // (Boxmeer-Venray)", which is 230 now, are left out on
+      // https://www.bravo.info/vervoerbewijzen/losse-kaartjes/dalurendagkaart. The feed has one
       // platform in Veghel 100 km away, in Belgium.
       ticketNetwork(
         ...(["bravo", "Bravo"] as const),
         ["bus"],
-        of(all, "BRAVO BRAVO:ARR BRAVO:CXX", /^(82|360|500|501|870|871) /).filter(inCountry),
+        of(all, "BRAVO BRAVO:ARR BRAVO:CXX", /^(82|230|360|500|501|870|871) /).filter(inCountry),
       ),
       ticketNetwork(
         ...(["groningen-drenthe", "Groningen and Drenthe"] as const),
