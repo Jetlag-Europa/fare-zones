@@ -68,17 +68,24 @@ function routesByStop(times: Buffer, routeOfTrip: ReadonlyMap<string, Row>): Map
   return found;
 }
 
+type ModeOfLine = (line: string, route: Row) => Mode | null | undefined;
+
 /**
  * Every platform of a feed where something stops. Where an operator calls all of its lines buses,
  * `modeOfLine` tells by their number what they are. It gets all of `routes.txt` there is of a line, with
  * the `agency_name` of who runs it, and `null` leaves one out: trains of an operator whose tickets
  * aren't valid.
  */
-export async function readGtfs(
+export const readGtfs = async (url: string, modeOfLine?: ModeOfLine): Promise<Platform[]> =>
+  parseGtfs(await fetchFile(url), url, modeOfLine);
+
+/** The same for a feed that is there already, as when it is read for one operator after the other. */
+export function parseGtfs(
+  zip: Buffer,
   url: string,
-  modeOfLine: (line: string, route: Row) => Mode | null | undefined = () => undefined,
-): Promise<Platform[]> {
-  const file = unzip(await fetchFile(url));
+  modeOfLine: ModeOfLine = () => undefined,
+): Platform[] {
+  const file = unzip(zip);
   const rows = (name: string): Row[] => parseCsv(file(name)?.toString("utf8") ?? "");
   const stops = rows("stops.txt");
   if (stops.length === 0) throw new Error(`No stops in ${url}`);
