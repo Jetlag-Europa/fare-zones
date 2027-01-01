@@ -1,0 +1,10 @@
+{"id":"renfe-leon","name":"Cercanías León",
+"modes":["bus"],
+"zones":[
+{"id":"1","code":"1"}
+],
+"stops":[
+["Estación de tren Hospitales",-5.56986,42.61262,["1"]],
+["Feve-León",-5.57493,42.60249,["1"]],
+["Ventas/S.mamés",-5.57118,42.60988,["1"]]
+]}
