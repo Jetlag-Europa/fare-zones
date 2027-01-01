@@ -19,6 +19,8 @@ const PAGES =
 const SCOTRAIL = "ScotRail trains only";
 const SOUTHEASTERN = "Southeastern trains only";
 const TFW = "Transport for Wales trains only";
+/** For tickets that some buses take, too. */
+const NO_BUSES = "Bus stops aren't included";
 
 // The pages are seldom updated: most are missing the stations that opened in the last ten years.
 // These lines are on several tickets.
@@ -43,6 +45,7 @@ const CLOSED = ["Redcar British Steel"];
 export const ROVERS: readonly Rover[] = [
   {
     ...{ id: "anglia-plus", name: "Anglia Plus", page: "anglia-plus-3-days-in-7-flexi-rover" },
+    note: NO_BUSES,
     with: ["Waterbeach"],
   },
   {
@@ -89,7 +92,11 @@ export const ROVERS: readonly Rover[] = [
     ],
   },
   {
-    ...{ id: "explore-cambrian-coast", name: "Explore Cambrian Coast", note: TFW },
+    ...{
+      id: "explore-cambrian-coast",
+      name: "Explore Cambrian Coast",
+      note: `${TFW}. ${NO_BUSES}`,
+    },
     page: "explore-cambrian-coast",
     with: ["Bow Street", "Penychain"],
   },
@@ -99,16 +106,18 @@ export const ROVERS: readonly Rover[] = [
     with: VALLEYS,
   },
   {
-    ...{ id: "explore-north-and-mid-wales", name: "Explore North & Mid Wales" },
+    ...{ id: "explore-north-and-mid-wales", name: "Explore North & Mid Wales", note: NO_BUSES },
     page: "explore-north-and-mid-wales",
     with: ["Bow Street", "Crewe", "Penychain"],
   },
   {
     ...{ id: "explore-south-wales", name: "Explore South Wales", page: "explore-south-wales" },
+    note: NO_BUSES,
     with: [...VALLEYS, "Fishguard & Goodwick", "Gloucester"],
   },
   {
     ...{ id: "explore-wales", name: "Explore Wales", page: "explore-wales" },
+    note: NO_BUSES,
     with: [
       ...[...VALLEYS, "Bow Street", "Caldicot", "Cheltenham Spa", "Church Stretton", "Crewe"],
       ...["Fishguard & Goodwick", "Gloucester", "Llantwit Major", "Llwynypia", "Penychain"],
@@ -116,7 +125,7 @@ export const ROVERS: readonly Rover[] = [
     ],
   },
   {
-    ...{ id: "explore-west-wales", name: "Explore West Wales", note: TFW },
+    ...{ id: "explore-west-wales", name: "Explore West Wales", note: `${TFW}. ${NO_BUSES}` },
     page: "explore-west-wales",
     with: ["Fishguard & Goodwick"],
   },
@@ -183,7 +192,8 @@ export const ROVERS: readonly Rover[] = [
     without: ["Exton"],
   },
   {
-    ...{ id: "highland-rover", name: "Highland Rover", page: "highland-rover", note: SCOTRAIL },
+    ...{ id: "highland-rover", name: "Highland Rover", page: "highland-rover" },
+    note: `${SCOTRAIL}. ${NO_BUSES}`,
     with: ["Conon Bridge", "Inverness Airport", "Kintore"],
   },
   {
