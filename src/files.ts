@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { page } from "./page.ts";
+import { page, supportPage } from "./page.ts";
 import {
   type Bounds,
   type Listed,
@@ -233,4 +233,5 @@ export async function writeIndex(
   await writeFile(join(dir, "v1/tickets.json"), `{"tickets":${lines(rows)}}\n`);
   await writeFile(statusPath(dir), `{"networks":${lines(networks)}}\n`);
   await writeFile(join(dir, "index.html"), page(networks, tickets));
+  await writeFile(join(dir, "support.html"), supportPage(networks, tickets));
 }

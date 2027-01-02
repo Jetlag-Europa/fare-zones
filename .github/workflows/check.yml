@@ -2,7 +2,7 @@ name: Check
 on:
   push:
     branches: [main]
-    paths-ignore: ["public/v1/**", public/index.html]
+    paths-ignore: ["public/v1/**", public/index.html, public/support.html]
   pull_request:
 permissions:
   contents: read
