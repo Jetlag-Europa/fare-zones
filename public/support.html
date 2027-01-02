@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Support by country and region — Fare zones</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 2.5rem auto; padding: 0 1rem }
+h1 { margin: 0 0 .5rem }
+h2 { margin: 2.25rem 0 .75rem }
+h3 { margin: 1.25rem 0 .4rem; font-size: 1rem }
+nav { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; margin: 1rem 0 1.5rem }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+th, td { text-align: left; vertical-align: top; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid #8884 }
+th.num, td.num { text-align: right; white-space: nowrap }
+.wide { overflow-x: auto }
+.muted { opacity: .72 }
+.lvl { display: inline-block; font-size: .84em; line-height: 1.3; padding: .05rem .45rem; border-radius: .25rem; border: 1px solid #8884; white-space: nowrap }
+.lvl-full { background: #2e8b5726; border-color: #2e8b5766 }
+.lvl-high { background: #2b7bb922; border-color: #2b7bb955 }
+.lvl-partial { background: #c78b0022; border-color: #c78b0055 }
+.lvl-minimal { background: #8882; border-color: #8885 }
+.lvl-none, .lvl-not-examined { opacity: .65; border-color: #8883 }
+
+body { max-width: 78rem }
+.legend { padding-left: 1.25rem }
+.legend li { margin: .2rem 0 }
+</style>
+<p><a href="./">← Fare zones</a></p>
+<h1>Support by country and region</h1>
+<p>Overview of how much of each country and region is currently supported (data updated 2027-01-01):
+<strong>227 networks</strong> and <strong>406 tickets</strong>
+across <strong>37 countries and territories</strong>,
+plus 23 examined European countries and territories without support yet.</p>
+<p>Europe was researched systematically on 2027-01-01 (see <a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/README.md">docs/coverage</a>).
+Outside Europe, only selected fare-zone networks in North America and Oceania have been added so far.</p>
+<h2>Legend</h2>
+<ul class="legend">
+<li><span class="lvl lvl-full">Full</span> Whole country or territory covered across its main networks and nationwide/island-wide passes.</li>
+<li><span class="lvl lvl-high">High</span> Nationwide ticket(s) and/or most regions and major cities covered, with some regional zones, bus networks, or smaller areas missing.</li>
+<li><span class="lvl lvl-partial">Partial</span> Selected regions, major cities, or rail networks covered, while large parts of the country or nationwide passes are missing.</li>
+<li><span class="lvl lvl-minimal">Minimal</span> Only a single city, one rail network, or a single pass.</li>
+<li><span class="lvl lvl-none">None</span> Examined, nothing included yet.</li>
+</ul>
+<p class="muted">Cross-border networks and tickets are counted under their primary region (Bodensee Ticket, Léman Pass, and Triregio under Switzerland; Euregioticket under Netherlands; Interrail Benelux under Belgium; Labe-Elbe under Czechia; EUROPASS under Germany).</p>
+<h2>Europe</h2>
+<div class="wide"><table>
+<thead><tr><th>Country / region</th><th>Support</th><th class="num">Networks</th><th class="num">Tickets</th><th>Nationwide</th><th>What is supported</th><th>Main gaps</th><th>Research</th></tr></thead>
+<tbody>
+<tr>
+<td>Albania</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No day ticket; conditions not confirmed</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td>Andorra</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Bus passes exist, no open stop data</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td>Armenia</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No open feed for Yerevan</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#austria">Austria</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">6</td>
+<td class="num">20</td>
+<td>Rail &amp; urban rail</td>
+<td>KlimaTicket Ö, Einfach-Raus-Ticket; state passes for VOR, Salzburg, Tyrol, Vorarlberg, Carinthia, Styria; Vienna, Graz, Linz, Salzburg, Innsbruck; Styria and Vorarlberg (rail) zones</td>
+<td>Upper Austria (KlimaTicket OÖ) missing due to unmapped small stations; bus stops missing on tickets outside Vienna, Graz, and Linz; no zone breakdowns for VOR, OÖVV, SVV, VVT, or Kärntner Linien; mostly maintained in manual/</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/alps.md">alps.md</a></td>
+</tr>
+<tr>
+<td>Azerbaijan</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No unlimited pass sold in Baku</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td>Belarus</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No open stop data; no cross-border area tickets</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/central-east.md">central-east.md</a></td>
+</tr>
+<tr>
+<td><a href="./#belgium">Belgium</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">1</td>
+<td class="num">9</td>
+<td>Rail (+ regional buses/trams)</td>
+<td>SNCB/NMBS Unlimited (all trains), De Lijn (Flanders), TEC (Wallonia), STIB/MIVB, Brupass &amp; Brupass XL (Brussels 2 zones), City Pass Antwerpen &amp; Gent, Interrail Benelux</td>
+<td>City Pass Liège and Charleroi missing (conditions after TEC's 2026 zone abolition unconfirmed); no nationwide rail day ticket sold</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/benelux-ireland.md">benelux-ireland.md</a></td>
+</tr>
+<tr>
+<td>Bosnia and Herzegovina</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No open feed for Sarajevo trams/buses</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#bulgaria">Bulgaria</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">2</td>
+<td>No</td>
+<td>Sofia urban transport; BDZ Sofia region rail ticket (manual/)</td>
+<td>Nationwide BDZ rail pass unavailable (validity on Ivkoni Express unconfirmed); no other cities</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#croatia">Croatia</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td>No</td>
+<td>Zagreb ZET–HŽPP (7 zones, trams and suburban rail)</td>
+<td>Zagreb buses excluded; Osijek lacks open tram data; no nationwide HŽPP pass exists</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td>Cyprus</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Unclear whether daily pass covers intercity buses</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#czechia">Czechia</a></td>
+<td><span class="lvl lvl-full">Full</span></td>
+<td class="num">12</td>
+<td class="num">24</td>
+<td>Rail</td>
+<td>All 12 regional fare-zone networks (PID Prague, IDS JMK Brno, ODIS Ostrava, IREDO, VDV Vysočina, IDESKA, IDOL, DÚK, IDOK, IDPK, IDSOK, IDZK); OneTicket &amp; ČD nationwide rail; 7 ČD regional passes; Labe-Elbe</td>
+<td>No day tickets exist for IDZK or IDOK; EURO-NISA-Ticket+ and EgroNet missing; Hradec Králové and Pardubice city transport separate</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/central-east.md">central-east.md</a></td>
+</tr>
+<tr>
+<td><a href="./#denmark">Denmark</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">2</td>
+<td class="num">4</td>
+<td>No</td>
+<td>DOT (Copenhagen/Zealand, 208 zones) with City Pass Small &amp; Large; NT Travel Pass (North Jutland); BAT Bornholm</td>
+<td>No open zone data for Fynbus, Sydtrafik, Midttrafik, or NT; no Aarhus day ticket or nationwide rail pass</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#estonia">Estonia</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">4</td>
+<td class="num">3</td>
+<td>No</td>
+<td>Elron rail (6 zones around Tallinn), Põhja-Eesti / IIL (20 bus zones), Tallinn, Tartu, Põhja-Eesti joint ticket</td>
+<td>No nationwide Elron pass exists; other regional counties not included</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td>Faroe Islands</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>SSL Travel Card exists, but no open stop positions</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#finland">Finland</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">9</td>
+<td class="num">10</td>
+<td>No</td>
+<td>9 regional/city networks (HSL Helsinki, Nysse Tampere, Föli Turku, OSL Oulu, LSL Lahti, Linkki Jyväskylä, Vilkku Kuopio, JOJO Joensuu, Jouko Lappeenranta), with tickets for the first 5</td>
+<td>VR nationwide pass is summer-only; smaller Waltti cities unverified against zone maps; Åland has no stop data</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#france">France</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">34</td>
+<td class="num">27</td>
+<td>No</td>
+<td>Paris (Navigo 5 zones + 6 passes), Lyon (TCL 6 zones), 32 single-zone cities (Marseille, Toulouse, Bordeaux, Lille, Nantes, Nice, Strasbourg, etc.), and regional TER passes for Brittany, Normandy, Centre-Val de Loire, Pays de la Loire, Grand Est (incl. Alsa+), PACA (ZOU!, SudAzur, Pass Intégral), Corsica</td>
+<td>No nationwide rail pass; 5 regions offer no general unlimited TER pass (Hauts-de-France, Occitanie, Nouvelle-Aquitaine, Bourgogne-Franche-Comté, Auvergne-Rhône-Alpes); Saint-Étienne, smaller bus cities, and overseas territories not included</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/france.md">france.md</a></td>
+</tr>
+<tr>
+<td>Georgia</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Tbilisi operator site blocks automated access; no open feed confirmed</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#germany">Germany</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">42</td>
+<td class="num">62</td>
+<td>Yes (excl. buses)</td>
+<td>Deutschlandticket, Quer-durchs-Land-Ticket, all state Länder-Tickets, 42 multi-zone networks (all of NRW, Berlin/Brandenburg, Hamburg, Schleswig-Holstein; nearly all of Baden-Württemberg; most of Saxony, Rhineland-Palatinate, Bavaria), plus whole-network tickets for RMV, NVV, VRM, saarVV, NVM, VAB, htv, and regional rail passes</td>
+<td>Fare zones missing for RMV (Hessen), NVV, saarVV, VRM, VBN (Bremen), MDV (Leipzig/Halle), VMT (Thuringia), marego (Magdeburg), VVW (Rostock), and parts of Lower Saxony &amp; Bavaria; bus stops excluded on nationwide/state rail tickets</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/germany-north.md">germany-north.md</a>, <a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/germany-south.md">germany-south.md</a></td>
+</tr>
+<tr>
+<td>Gibraltar</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Bus day ticket exists, no open stop data</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td><a href="./#greece">Greece</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td>No</td>
+<td>Athens OASA (metro, trams, suburban rail; manual/)</td>
+<td>Athens bus stops excluded; Thessaloniki has no combined metro+bus day ticket; no nationwide rail pass</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#greenland">Greenland</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td>No</td>
+<td>Nuuk city buses (Nuup Bussii)</td>
+<td>Only Nuuk</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td>Guernsey</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Island bus day passes exist, no open stop data</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/uk-local.md">uk-local.md</a></td>
+</tr>
+<tr>
+<td><a href="./#hungary">Hungary</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">2</td>
+<td class="num">23</td>
+<td>Rail &amp; Budapest</td>
+<td>Országbérlet, Magyarország24, all 19 county rail passes (megyeberlet / &lt;county&gt;-megye24, manual/), and Budapest (BKK + HÉV + suburban rail)</td>
+<td>Intercity bus stops excluded outside Budapest; local transport in Szeged, Debrecen, Miskolc, and Pécs not examined</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#iceland">Iceland</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td>No</td>
+<td>Strætó capital area (Reykjavík buses)</td>
+<td>Intercity Strætó outside the capital area (distance-based zones with no stop list)</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#ireland">Ireland</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">1</td>
+<td class="num">7</td>
+<td>Rail</td>
+<td>Irish Rail Explorer &amp; Trekker (all Republic rail); Dublin (4 rail/tram zones, Leap Visitor Card, Zones 1–4); city bus tickets for Cork, Galway, Limerick, Waterford</td>
+<td>Dublin bus stops excluded from dublin; Cork commuter/Green Zone and Bus Éireann Open Road unavailable</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/benelux-ireland.md">benelux-ireland.md</a></td>
+</tr>
+<tr>
+<td>Isle of Man</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Go Explore exists (seasonal), but dozens of rail/tram halts lack open coordinates</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/uk-local.md">uk-local.md</a></td>
+</tr>
+<tr>
+<td><a href="./#italy">Italy</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">6</td>
+<td class="num">14</td>
+<td>Rail (excl. Lombardy &amp; South Tyrol)</td>
+<td>Italia in Tour (Trenitalia regional rail), Lombardy (IVOL), South Tyrol (Mobilcard), Romagna Rail SmartPass; Milan (STIBM), Turin (Formula), Rome &amp; Lazio (Metrebus), Bologna/Ferrara (TPER), Venice (ACTV + Daily Pass), Genoa, Naples, Palermo</td>
+<td>Bus stops excluded on IVOL and Italia in Tour; Trentino, Florence, Umbria.GO, and many central/southern regions and cities missing or unavailable</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td><a href="./#jersey">Jersey</a></td>
+<td><span class="lvl lvl-full">Full</span></td>
+<td class="num">0</td>
+<td class="num">1</td>
+<td>Yes (island-wide)</td>
+<td>Discover Jersey (all LibertyBus stops across the island)</td>
+<td>None</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/uk-local.md">uk-local.md</a></td>
+</tr>
+<tr>
+<td>Kosovo</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No open stop data for Prishtina buses</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#latvia">Latvia</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">2</td>
+<td class="num">1</td>
+<td>No</td>
+<td>Rīgas satiksme (Riga urban transit + day tickets); Vivi (5 rail zones around Riga)</td>
+<td>Vivi multi-day ticket scope unclear; no nationwide pass or other cities</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#liechtenstein">Liechtenstein</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td>Via Swiss passes</td>
+<td>LIEmobil (9 bus zones); also covered by Switzerland's GA, Swiss Travel Pass, Ostwind, and Bodensee Ticket</td>
+<td>The 3 railway stations are missing from liemobil in the Swiss register</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/alps.md">alps.md</a></td>
+</tr>
+<tr>
+<td><a href="./#lithuania">Lithuania</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">1</td>
+<td>No</td>
+<td>Vilnius city transport (24h/72h ticket)</td>
+<td>Kaunas (monthly capped fare only); no LTG Link nationwide pass</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#luxembourg">Luxembourg</a></td>
+<td><span class="lvl lvl-full">Full</span></td>
+<td class="num">0</td>
+<td class="num">2</td>
+<td>Yes (free transport)</td>
+<td>Nationwide free public transport (trains, trams, buses, border rail stations) and RegioZone cross-border buses (manual/ while data.public.lu times out)</td>
+<td>None</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/benelux-ireland.md">benelux-ireland.md</a></td>
+</tr>
+<tr>
+<td>Malta</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Explore bus cards exist, no official stop list found</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td>Moldova</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Chișinău monthly bus/trolleybus pass only; conditions not confirmed</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td>Monaco</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Rail station included in France's pass-sudazur-explore</td>
+<td>Own bus day pass likely includes harbour ferry, which has no open feed</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/france.md">france.md</a></td>
+</tr>
+<tr>
+<td><a href="./#montenegro">Montenegro</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">0</td>
+<td class="num">1</td>
+<td>Rail</td>
+<td>ŽPCG Montenegro rail pass K-10 (all stations, manual/)</td>
+<td>No bus networks or city transport</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#netherlands">Netherlands</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">0</td>
+<td class="num">13</td>
+<td>Yes (excl. buses)</td>
+<td>NS Dagkaart (all trains), Holland Travel Ticket (trains + metro/tram), Amsterdam (GVB, ATT, ARTT), Rotterdam (RET), The Hague (HTM, Regio Vrij M99), Utrecht (U-OV), RRReis, Bravo, Groningen/Drenthe, Euregioticket</td>
+<td>No zone networks (distance-based fares); bus stops excluded from Holland Travel Ticket; several provincial bus tickets missing or discontinued</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/benelux-ireland.md">benelux-ireland.md</a></td>
+</tr>
+<tr>
+<td>North Macedonia</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Skopje feed has zones, but operator site has broken certificate and no zone map</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#norway">Norway</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">10</td>
+<td class="num">13</td>
+<td>No</td>
+<td>10 county zone networks (Ruter, Østfold, VKT, Brakar, AKT, Kolumbus, Skyss, FRAM, AtB, Svipper) and 13 county passes incl. Oslo Pass, Farte (Telemark), Nordland, and Snelandia (Finnmark), with boats/ferries where included</td>
+<td>No national pass exists; Innlandstrafikk (Innlandet) missing (no zone map to verify); Svalbard has no zoned public transport</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#poland">Poland</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">3</td>
+<td class="num">17</td>
+<td>Regional rail</td>
+<td>POLREGIO Bilet turystyczny &amp; REGIOkarnet; regional passes for Masovia (KM, Mazobilet), Silesia (Silesia 24, GZM Metrobilet), Lower Silesia, Lesser Poland (MBZ), Tri-City (MZKZG); cities: Warsaw, Kraków, Poznań, Szczecin, Bydgoszcz, Toruń</td>
+<td>Wrocław (open data blocked/403), Łódź (zones unconfirmed), Olsztyn, and smaller bus-only cities missing; PKP Intercity weekend pass excluded</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/central-east.md">central-east.md</a></td>
+</tr>
+<tr>
+<td><a href="./#portugal">Portugal</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">2</td>
+<td class="num">5</td>
+<td>No</td>
+<td>Lisbon (Navegante 18 municipal zones + Metropolitano &amp; 24h tickets) and Porto (Andante 22 zones + Andante Tour)</td>
+<td>Passe Ferroviário Verde (nationwide rail) unavailable (CP blocks automated access); Algarve, Braga, Coimbra, Madeira, Azores missing</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td><a href="./#romania">Romania</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">2</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Timișoara (1 zone) and Iași (2 zones) local transit</td>
+<td>Bucharest held back (TPBI robots.txt); Cluj-Napoca and other cities lack readable current tariffs; no CFR nationwide rail pass</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td>San Marino</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No day ticket found for buses/cable car</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td><a href="./#serbia">Serbia</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Belgrade free public transport (buses, trams, trolleybuses, BG Voz)</td>
+<td>Novi Sad (no open feed); no Srbijavoz area pass</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#slovakia">Slovakia</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">1</td>
+<td class="num">6</td>
+<td>Rail</td>
+<td>ZSSK MAXI KLASIK (nationwide rail); Bratislava IDS BK (19 zones + passes); IDS Východ &amp; IDS PLUS (rail); High Tatras TEŽ</td>
+<td>No zone maps or bus stops for IDS Východ and IDS PLUS; no passes for Trenčín, Nitra, or Banská Bystrica</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/central-east.md">central-east.md</a></td>
+</tr>
+<tr>
+<td>Slovenia</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Vozovnica Slovenija is a good nationwide pass, but nap.si requires a login and railway sites answer 403</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#spain">Spain</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">28</td>
+<td class="num">9</td>
+<td>Regional rail</td>
+<td>Abono Único (Renfe Cercanías/Rodalies/Media Distancia); 28 zone networks incl. Madrid, Barcelona (ATM), Valencia (Metrovalencia + SUMA), Bilbao (Bizkaia), Gipuzkoa (Mugi), TRAM d'Alacant, Metro de Sevilla, 9 Andalusian bus consortia, 11 Cercanías networks; tourist/island passes for Madrid, Barcelona, Valencia, Mallorca, Tenerife</td>
+<td>Bus stops excluded on Abono Único and Valencia SUMA; Bilbao Bizkaia Card pending 2027 zone reform; Ibiza, Gran Canaria, Zaragoza (CTAZ), Galicia missing</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+<tr>
+<td>Sweden</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Trafiklab GTFS Sverige 2 requires an API key (and has no zones); Mobility Database forbids bots</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/nordics-baltics.md">nordics-baltics.md</a></td>
+</tr>
+<tr>
+<td><a href="./#switzerland">Switzerland</a></td>
+<td><span class="lvl lvl-full">Full</span></td>
+<td class="num">19</td>
+<td class="num">27</td>
+<td>Yes (all modes)</td>
+<td>GA travelcard &amp; Swiss Travel Pass (all modes); all 17 NOVA regional fare-zone networks + Bodensee Ticket &amp; Léman Pass; regional passes (Berner Oberland, Lucerne, Jungfrau, Graubünden, BÜGA, Matterhorn Gotthard, Léman-Alpes) and Triregio</td>
+<td>Minor only: Frimobil all-zone day ticket conditions unreadable; a few mountain-railway passes and minor border bus stops omitted</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/alps.md">alps.md</a></td>
+</tr>
+<tr>
+<td>Turkey</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Istanbulkart tourist card has a trip limit and data is unreachable; no confirmed day/network passes elsewhere</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td>Ukraine</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Kyiv feed lacks metro; travel game not sensible during the war</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/southeast.md">southeast.md</a></td>
+</tr>
+<tr>
+<td><a href="./#great-britain">United Kingdom (Great Britain)</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">13</td>
+<td class="num">93</td>
+<td>Rail</td>
+<td>All Line Rover, BritRail &amp; Interrail GB; 40+ National Rail regional rovers/rangers across England, Scotland, Wales; London (zones 1–9, Oyster, Contactless, Travelcards, Bus &amp; Tram Pass, Thames Clippers); multi-zone rail/tram networks and tickets for Manchester, Merseyside, South &amp; West Yorkshire, Tyne &amp; Wear, West Midlands, Bristol/Bath, Nottingham, Blackpool, Glasgow, Edinburgh, South Wales Metro</td>
+<td>Bus stops excluded outside London (county bus-only tickets omitted due to BODS feed size); single-line/circular rovers and TfGM Wayfarer omitted</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/uk-rail.md">uk-rail.md</a>, <a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/uk-local.md">uk-local.md</a></td>
+</tr>
+<tr>
+<td><a href="./#northern-ireland">United Kingdom (Northern Ireland)</a></td>
+<td><span class="lvl lvl-high">High</span></td>
+<td class="num">1</td>
+<td class="num">8</td>
+<td>Rail (+ Belfast buses)</td>
+<td>iLink (5 rail zones + tickets for zones 1–4 and North West), Sunday Day Tracker (all rail), Belfast Visitor Pass, Belfast Metro &amp; Glider day ticket</td>
+<td>Ulsterbus regional bus stops excluded; Foyle Metro (Derry) not yet extracted</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/uk-local.md">uk-local.md</a></td>
+</tr>
+<tr>
+<td>Vatican City</td>
+<td><span class="lvl lvl-none">None</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>No transit of its own (surrounded by Rome's Metrebus)</td>
+<td><a href="https://github.com/Jetlag-Europa/fare-zones/blob/main/docs/coverage/south.md">south.md</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Outside Europe</h2>
+<p>Only selected fare-zone networks have been added; tickets and other countries have not been systematically researched yet.</p>
+<div class="wide"><table>
+<thead><tr><th>Country / region</th><th>Support</th><th class="num">Networks</th><th class="num">Tickets</th><th>Nationwide</th><th>What is supported</th><th>Main gaps</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="./#australia">Australia</a></td>
+<td><span class="lvl lvl-minimal">Minimal</span></td>
+<td class="num">1</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Perth Free Transit Zone</td>
+<td>All other cities and states; no tickets</td>
+</tr>
+<tr>
+<td><a href="./#canada">Canada</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">3</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Montréal (ARTM, 3 zones), Vancouver (TransLink SkyTrain/SeaBus, West Coast Express)</td>
+<td>Toronto/GO Transit and all other cities/provinces; no tickets</td>
+</tr>
+<tr>
+<td><a href="./#new-zealand">New Zealand</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">2</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Auckland (AT, 9 zones) and Wellington (Metlink, 14 zones)</td>
+<td>Ferries excluded; other regions; no tickets</td>
+</tr>
+<tr>
+<td><a href="./#united-states">United States</a></td>
+<td><span class="lvl lvl-partial">Partial</span></td>
+<td class="num">13</td>
+<td class="num">0</td>
+<td>No</td>
+<td>Commuter rail/bus zone networks: New York (LIRR, Metro-North), NJ Transit rail, Philadelphia (SEPTA), Boston (MBTA), Washington (VRE), Miami (Tri-Rail), Orlando (SunRail), Chicago (Metra), Dallas–Fort Worth, New Mexico (Rail Runner), San Francisco Bay Area (Caltrain, Golden Gate Transit)</td>
+<td>Most US metro areas and buses; no tickets</td>
+</tr>
+<tr>
+<td>Rest of the world</td>
+<td><span class="lvl lvl-not-examined">Not examined</span></td>
+<td class="num">0</td>
+<td class="num">0</td>
+<td>No</td>
+<td>—</td>
+<td>Not yet researched (Asia, Africa, Latin America, Middle East, remaining Oceania)</td>
+</tr>
+</tbody>
+</table></div>
+</html>

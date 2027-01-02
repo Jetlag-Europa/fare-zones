@@ -1,7 +1,8 @@
 # Coverage research
 
 What was looked at, country by country, and why it is or isn't here. One file for each area. Look
-here first, before you research a ticket again.
+here first, before you research a ticket again. For a country-by-country summary table of what is
+currently supported, see [docs/support.md](../support.md).
 
 Each file has these parts:
 

@@ -7,10 +7,11 @@ Which public transport stops are in which fare zone, as files the
 - **Updates:** the Collect workflow runs every Monday and commits what is new.
 - **Tickets:** passes, day tickets and rovers, such as the GA travelcard, the Länder-Tickets or the
   KlimaTickets. They are listed apart, with the stops they are valid at.
-- **Covered:** more than 200 networks and 350 tickets, most of them in Europe, all
-  listed on https://fare-zones.jl-e.org. What was looked at in each country, and why some of it isn't
-  here, is in [docs/coverage](docs/coverage/README.md). A region with one ticket for all of it, such as Vienna, is a
-  network with one zone.
+- **Covered:** more than 200 networks and 400 tickets, most of them in Europe, all
+  listed on https://fare-zones.jl-e.org. See [docs/support.md](docs/support.md) for a
+  country-by-country overview, and [docs/coverage](docs/coverage/README.md) for what was looked at
+  in each country and why some of it isn't here. A region with one ticket for all of it, such as
+  Vienna, is a network with one zone.
 
 ## Format
 
@@ -101,8 +102,9 @@ Tickets to find by name, whose stops are those of whole networks:
   goes to `v2/`, next to it.
 - A stop that isn't listed isn't known to be in any zone.
 
-`status.json` and `index.html` are for people and for Collect: when each network was collected, how
-many zones and stops it has, and where they are from.
+`status.json`, `index.html` and `support.html` are for people and for Collect: when each network
+was collected, how many zones and stops it has, where they are from, and the country-by-country
+support overview.
 
 ## Collection warnings and failures
 
